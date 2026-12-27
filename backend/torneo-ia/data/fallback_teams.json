@@ -1,0 +1,170 @@
+{
+  "version": "1.0.0",
+  "teams": [
+    {
+      "id": "DOM",
+      "code": "DOM",
+      "country": "República Dominicana",
+      "flag": "🇩🇴",
+      "isHumanTeam": false,
+      "players": [
+        { "id": "DOM_P1", "name": "Rafael Peña", "isHuman": false, "role": "CAPITAN" },
+        { "id": "DOM_P2", "name": "Mateo Castillo", "isHuman": false, "role": "COMPANERO" }
+      ]
+    },
+    {
+      "id": "PRI",
+      "code": "PRI",
+      "country": "Puerto Rico",
+      "flag": "🇵🇷",
+      "isHumanTeam": false,
+      "players": [
+        { "id": "PRI_P1", "name": "Carlos Rivera", "isHuman": false, "role": "CAPITAN" },
+        { "id": "PRI_P2", "name": "Héctor Ortiz", "isHuman": false, "role": "COMPANERO" }
+      ]
+    },
+    {
+      "id": "COL",
+      "code": "COL",
+      "country": "Colombia",
+      "flag": "🇨🇴",
+      "isHumanTeam": false,
+      "players": [
+        { "id": "COL_P1", "name": "Andrés Mendoza", "isHuman": false, "role": "CAPITAN" },
+        { "id": "COL_P2", "name": "Julián Restrepo", "isHuman": false, "role": "COMPANERO" }
+      ]
+    },
+    {
+      "id": "CUB",
+      "code": "CUB",
+      "country": "Cuba",
+      "flag": "🇨🇺",
+      "isHumanTeam": false,
+      "players": [
+        { "id": "CUB_P1", "name": "Yosvani Delgado", "isHuman": false, "role": "CAPITAN" },
+        { "id": "CUB_P2", "name": "Lázaro Valdés", "isHuman": false, "role": "COMPANERO" }
+      ]
+    },
+    {
+      "id": "MEX",
+      "code": "MEX",
+      "country": "México",
+      "flag": "🇲🇽",
+      "isHumanTeam": false,
+      "players": [
+        { "id": "MEX_P1", "name": "Diego Morales", "isHuman": false, "role": "CAPITAN" },
+        { "id": "MEX_P2", "name": "Fernando Salinas", "isHuman": false, "role": "COMPANERO" }
+      ]
+    },
+    {
+      "id": "ESP",
+      "code": "ESP",
+      "country": "España",
+      "flag": "🇪🇸",
+      "isHumanTeam": false,
+      "players": [
+        { "id": "ESP_P1", "name": "Javier Navarro", "isHuman": false, "role": "CAPITAN" },
+        { "id": "ESP_P2", "name": "Álvaro Serrano", "isHuman": false, "role": "COMPANERO" }
+      ]
+    },
+    {
+      "id": "USA",
+      "code": "USA",
+      "country": "Estados Unidos",
+      "flag": "🇺🇸",
+      "isHumanTeam": false,
+      "players": [
+        { "id": "USA_P1", "name": "Marcus Bennett", "isHuman": false, "role": "CAPITAN" },
+        { "id": "USA_P2", "name": "Daniel Brooks", "isHuman": false, "role": "COMPANERO" }
+      ]
+    },
+    {
+      "id": "PAN",
+      "code": "PAN",
+      "country": "Panamá",
+      "flag": "🇵🇦",
+      "isHumanTeam": false,
+      "players": [
+        { "id": "PAN_P1", "name": "Gabriel Quintero", "isHuman": false, "role": "CAPITAN" },
+        { "id": "PAN_P2", "name": "Ernesto Arosemena", "isHuman": false, "role": "COMPANERO" }
+      ]
+    },
+    {
+      "id": "BRA",
+      "code": "BRA",
+      "country": "Brasil",
+      "flag": "🇧🇷",
+      "isHumanTeam": false,
+      "players": [
+        { "id": "BRA_P1", "name": "Thiago Oliveira", "isHuman": false, "role": "CAPITAN" },
+        { "id": "BRA_P2", "name": "Lucas Ferreira", "isHuman": false, "role": "COMPANERO" }
+      ]
+    },
+    {
+      "id": "ARG",
+      "code": "ARG",
+      "country": "Argentina",
+      "flag": "🇦🇷",
+      "isHumanTeam": false,
+      "players": [
+        { "id": "ARG_P1", "name": "Martín Giménez", "isHuman": false, "role": "CAPITAN" },
+        { "id": "ARG_P2", "name": "Sebastián Pereyra", "isHuman": false, "role": "COMPANERO" }
+      ]
+    },
+    {
+      "id": "PER",
+      "code": "PER",
+      "country": "Perú",
+      "flag": "🇵🇪",
+      "isHumanTeam": false,
+      "players": [
+        { "id": "PER_P1", "name": "Renato Quispe", "isHuman": false, "role": "CAPITAN" },
+        { "id": "PER_P2", "name": "Bruno Paredes", "isHuman": false, "role": "COMPANERO" }
+      ]
+    },
+    {
+      "id": "CHL",
+      "code": "CHL",
+      "country": "Chile",
+      "flag": "🇨🇱",
+      "isHumanTeam": false,
+      "players": [
+        { "id": "CHL_P1", "name": "Matías Araya", "isHuman": false, "role": "CAPITAN" },
+        { "id": "CHL_P2", "name": "Cristóbal Fuentes", "isHuman": false, "role": "COMPANERO" }
+      ]
+    },
+    {
+      "id": "ECU",
+      "code": "ECU",
+      "country": "Ecuador",
+      "flag": "🇪🇨",
+      "isHumanTeam": false,
+      "players": [
+        { "id": "ECU_P1", "name": "Esteban Cevallos", "isHuman": false, "role": "CAPITAN" },
+        { "id": "ECU_P2", "name": "Patricio Zambrano", "isHuman": false, "role": "COMPANERO" }
+      ]
+    },
+    {
+      "id": "CRI",
+      "code": "CRI",
+      "country": "Costa Rica",
+      "flag": "🇨🇷",
+      "isHumanTeam": false,
+      "players": [
+        { "id": "CRI_P1", "name": "Rodrigo Solís", "isHuman": false, "role": "CAPITAN" },
+        { "id": "CRI_P2", "name": "Mauricio Vargas", "isHuman": false, "role": "COMPANERO" }
+      ]
+    },
+    {
+      "id": "ITA",
+      "code": "ITA",
+      "country": "Italia",
+      "flag": "🇮🇹",
+      "isHumanTeam": false,
+      "players": [
+        { "id": "ITA_P1", "name": "Lorenzo Conti", "isHuman": false, "role": "CAPITAN" },
+        { "id": "ITA_P2", "name": "Marco Bellini", "isHuman": false, "role": "COMPANERO" }
+      ]
+    }
+  ]
+}

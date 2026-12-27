@@ -1,0 +1,146 @@
+/* ==========================================================================
+   BARRA DE COLOCACIÓN TÁCTICA EN ESQUINA SUPERIOR DERECHA
+   [ ⬅️ Izquierda ]  [ Derecha ➡️ ]  [ ✕ Cancelar ]
+   ========================================================================== */
+.barra-colocar-top-right {
+  position: fixed;
+  top: calc(12px / var(--k, 1));
+  right: calc(14px / var(--k, 1));
+  bottom: auto;
+  left: auto;
+  z-index: 960;
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+  animation: fadeInDown 0.18s ease-out;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.barra-acciones-fila {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: calc(5px / var(--k, 1));
+  background-color: rgba(6, 20, 16, 0.96);
+  padding: calc(4px / var(--k, 1)) calc(6px / var(--k, 1));
+  border-radius: calc(8px / var(--k, 1));
+  border: 1px solid rgba(212, 175, 55, 0.7);
+  box-shadow: 0 calc(4px / var(--k, 1)) calc(12px / var(--k, 1)) rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+/* Botones de acción reducidos al 50% de su tamaño */
+.btn-tactico-accion {
+  height: calc(25px / var(--k, 1));
+  padding: 0 calc(9px / var(--k, 1));
+  border-radius: calc(6px / var(--k, 1));
+  font-family: inherit;
+  font-size: calc(10.5px / var(--k, 1));
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(4px / var(--k, 1));
+  border: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  white-space: nowrap;
+  transition: all 0.12s ease;
+}
+
+.btn-activo-izq {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: 1px solid rgba(147, 197, 253, 0.75);
+  box-shadow: 0 calc(2px / var(--k, 1)) calc(6px / var(--k, 1)) rgba(37, 99, 235, 0.5);
+}
+
+.btn-activo-der {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  color: #ffffff;
+  border: 1px solid rgba(110, 231, 183, 0.75);
+  box-shadow: 0 calc(2px / var(--k, 1)) calc(6px / var(--k, 1)) rgba(5, 150, 105, 0.5);
+}
+
+.btn-activo-centro {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  color: #ffffff;
+  border: 1px solid rgba(253, 230, 138, 0.75);
+  box-shadow: 0 calc(2px / var(--k, 1)) calc(6px / var(--k, 1)) rgba(217, 119, 6, 0.5);
+}
+
+.btn-activo-cancelar {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: #ffffff;
+  border: 1px solid rgba(254, 202, 202, 0.7);
+  box-shadow: 0 calc(2px / var(--k, 1)) calc(6px / var(--k, 1)) rgba(220, 38, 38, 0.5);
+}
+
+.btn-tactico-accion:active:not(:disabled) {
+  transform: scale(0.94);
+  filter: brightness(1.25);
+}
+
+.btn-sugerido-balance {
+  outline: 1.5px solid #ffd700 !important;
+  outline-offset: 1px !important;
+  box-shadow: 0 0 calc(8px / var(--k, 1)) rgba(255, 215, 0, 0.8) !important;
+  animation: pulse-balance-btn 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse-balance-btn {
+  0%, 100% {
+    box-shadow: 0 0 calc(6px / var(--k, 1)) rgba(255, 215, 0, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 calc(12px / var(--k, 1)) rgba(255, 215, 0, 0.95);
+  }
+}
+
+/* Estado deshabilitado si el extremo no calza con la ficha */
+.btn-deshabilitado,
+.btn-tactico-accion:disabled {
+  background: #1e293b !important;
+  color: rgba(255, 255, 255, 0.25) !important;
+  opacity: 0.3 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Botón pasar */
+.barra-btn-pasar {
+  min-width: 90px;
+  height: 25px;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #4a148c 0%, #2a0a52 100%);
+  border: 1px solid rgba(186, 104, 255, 0.6);
+  color: #e1bee7;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.barra-btn-pasar.es-confirmado {
+  background: linear-gradient(135deg, #b71b1b 0%, #5a0a0a 100%);
+  border-color: #ff5252;
+  color: #ffffff;
+}

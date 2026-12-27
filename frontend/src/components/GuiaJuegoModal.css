@@ -1,0 +1,515 @@
+/* ============================================================
+   GUÍA DE AYUDA Y MANUAL DE JUEGO (GuiaJuegoModal.css)
+   Estética premium para la ventana principal de Domino WLOPERA
+   ============================================================ */
+
+.guia-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: rgba(4, 12, 18, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: guiaFadeIn 0.25s ease-out;
+}
+
+@keyframes guiaFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes guiaZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.guia-modal-container {
+  width: 1040px;
+  max-width: 96vw;
+  max-height: 90vh;
+  max-height: 90dvh;
+  background: linear-gradient(170deg, #102433 0%, #0a1722 55%, #061017 100%);
+  border: 1px solid rgba(82, 168, 236, 0.35);
+  border-radius: 20px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8),
+              0 0 35px rgba(28, 126, 214, 0.18);
+  display: flex;
+  flex-direction: column;
+  color: #e6f0fa;
+  overflow: hidden;
+  animation: guiaZoomIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Cabecera */
+.guia-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.guia-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.guia-header-icon {
+  font-size: 32px;
+  background: rgba(28, 126, 214, 0.15);
+  border: 1px solid rgba(28, 126, 214, 0.4);
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guia-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+.guia-subtitle {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #8da4b8;
+}
+
+.guia-btn-close {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #c4d7e6;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.18s ease;
+}
+
+.guia-btn-close:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: #ef4444;
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+/* Pestañas de navegación */
+.guia-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: rgba(0, 0, 0, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.guia-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #9cb4c9;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.guia-tab-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.guia-tab-btn.activa {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(28, 126, 214, 0.35), rgba(0, 176, 155, 0.35));
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: 0 4px 15px rgba(28, 126, 214, 0.25);
+}
+
+.guia-tab-icon {
+  font-size: 15px;
+}
+
+/* Contenido con scroll */
+.guia-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(28, 126, 214, 0.4) transparent;
+}
+
+.guia-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.guia-body::-webkit-scrollbar-thumb {
+  background: rgba(28, 126, 214, 0.4);
+  border-radius: 4px;
+}
+
+/* Secciones y Tarjetas informativas */
+.guia-seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: guiaFadeIn 0.2s ease-out;
+}
+
+.guia-banner-intro {
+  background: linear-gradient(135deg, rgba(28, 126, 214, 0.18), rgba(16, 185, 129, 0.14));
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.guia-banner-badge {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.guia-banner-content h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  color: #ffffff;
+}
+
+.guia-banner-content p {
+  margin: 0;
+  font-size: 14px;
+  color: #b0c8dc;
+  line-height: 1.5;
+}
+
+/* Cuadrículas de características */
+.guia-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 16px;
+}
+
+.guia-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.guia-card-info {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 16px 18px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.guia-card-info:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.guia-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.guia-card-icon {
+  font-size: 20px;
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guia-card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #eaf3fa;
+}
+
+.guia-card-body {
+  font-size: 13.5px;
+  color: #9cb5cb;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.guia-card-body strong {
+  color: #ffffff;
+}
+
+.guia-card-body ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.guia-card-body li {
+  color: #b5cce0;
+}
+
+/* Pasos numerados */
+.guia-pasos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guia-paso-item {
+  display: flex;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 14px 16px;
+  align-items: flex-start;
+}
+
+.guia-paso-num {
+  background: linear-gradient(135deg, #1c7ed6, #00b09b);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 176, 155, 0.35);
+}
+
+.guia-paso-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.guia-paso-titulo {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.guia-paso-desc {
+  font-size: 13px;
+  color: #9cb4c9;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Tarjetas de Glosario / Modales */
+.guia-glosario-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.guia-glosario-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-left: 4px solid #1c7ed6;
+}
+
+.guia-glosario-card.verde {
+  border-left-color: #10b981;
+}
+
+.guia-glosario-card.dorado {
+  border-left-color: #f59e0b;
+}
+
+.guia-glosario-card.morado {
+  border-left-color: #8b5cf6;
+}
+
+.guia-glosario-card.rojo {
+  border-left-color: #ef4444;
+}
+
+.guia-glosario-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.guia-glosario-badge {
+  font-size: 20px;
+}
+
+.guia-glosario-nombre {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.guia-glosario-desc {
+  font-size: 13px;
+  color: #a4bccf;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.guia-glosario-atajo {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffd43b;
+  margin-top: 4px;
+  align-self: flex-start;
+}
+
+/* Footer de la modal */
+.guia-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: rgba(0, 0, 0, 0.3);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.guia-footer-hint {
+  font-size: 12px;
+  color: #728a9c;
+}
+
+.guia-btn-entendido {
+  background: linear-gradient(135deg, #1c7ed6 0%, #00b09b 100%);
+  border: none;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 176, 155, 0.35);
+  transition: all 0.18s ease;
+}
+
+.guia-btn-entendido:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+/* Botón disparador en Inicio */
+.inicio-btn-guia {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #e0f2fe;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 14px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s ease;
+}
+
+.inicio-btn-guia:hover {
+  background: rgba(28, 126, 214, 0.22);
+  border-color: #38bdf8;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(56, 189, 248, 0.25);
+}
+
+.inicio-card-guia-link {
+  font-size: 12px;
+  color: #38bdf8;
+  margin-top: 6px;
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  transition: color 0.15s ease;
+}
+
+.inicio-card-guia-link:hover {
+  color: #7dd3fc;
+}
+
+/* Responsividad en móviles */
+@media (max-width: 680px) {
+  .guia-modal-container {
+    max-width: 100vw;
+    max-height: 96vh;
+    border-radius: 14px;
+  }
+  .guia-header {
+    padding: 14px 16px;
+  }
+  .guia-title {
+    font-size: 18px;
+  }
+  .guia-tabs {
+    padding: 8px 10px;
+    gap: 5px;
+  }
+  .guia-tab-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .guia-body {
+    padding: 16px;
+  }
+  .guia-grid-2, .guia-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}

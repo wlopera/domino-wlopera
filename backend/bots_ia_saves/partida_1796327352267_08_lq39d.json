@@ -1,0 +1,2154 @@
+{
+  "version": 1,
+  "tipo": "bots_avanzados_partida",
+  "partidaId": "partida_1796327352267_08_lq39d",
+  "creadaEn": "2026-12-03T19:52:26.876Z",
+  "actualizadaEn": "2026-12-03T19:52:26.876Z",
+  "nombreHumano": "Wlopera",
+  "nivelesPorBot": {
+    "BOT_IA_ESTE": 3,
+    "BOT_IA_COMPANERO": 3,
+    "BOT_IA_OESTE": 3
+  },
+  "equipos": {
+    "team1": {
+      "id": "team1",
+      "name": "Wlopera & Tigre",
+      "players": [
+        "HUMANO_IA",
+        "BOT_IA_COMPANERO"
+      ]
+    },
+    "team2": {
+      "id": "team2",
+      "name": "Huracán & Halcón",
+      "players": [
+        "BOT_IA_ESTE",
+        "BOT_IA_OESTE"
+      ]
+    }
+  },
+  "marcador": {
+    "team1": 27,
+    "team2": 0
+  },
+  "finalizada": false,
+  "ganadorPartidoTeamId": null,
+  "rondas": [
+    {
+      "roundNumber": 1,
+      "fecha": "2026-12-03T19:52:26.875Z",
+      "salidorId": "BOT_IA_ESTE",
+      "requireDoubleSix": true,
+      "marcadorInicial": {
+        "team1": 0,
+        "team2": 0
+      },
+      "marcadorFinal": {
+        "team1": 27,
+        "team2": 0
+      },
+      "resultado": {
+        "roundNumber": 1,
+        "reason": "empty_hand",
+        "draw": false,
+        "winnerTeamId": "team1",
+        "winnerPlayerId": "BOT_IA_COMPANERO",
+        "winnerName": "Wlopera & Tigre",
+        "pointsAwarded": 27,
+        "pipsTeam1": 13,
+        "pipsTeam2": 27,
+        "team1Pips": 13,
+        "team2Pips": 27,
+        "team1Scores": 27,
+        "team2Scores": 0,
+        "teamScores": {
+          "team1": 27,
+          "team2": 0
+        },
+        "totalPlays": 22
+      },
+      "jugadores": [
+        {
+          "id": "HUMANO_IA",
+          "nombre": "Wlopera",
+          "silla": 0,
+          "equipo": "A",
+          "esBot": false,
+          "nivel": null,
+          "fichasIniciales": [
+            {
+              "left": 3,
+              "right": 3
+            },
+            {
+              "left": 1,
+              "right": 1
+            },
+            {
+              "left": 3,
+              "right": 2
+            },
+            {
+              "left": 6,
+              "right": 5
+            },
+            {
+              "left": 5,
+              "right": 5
+            },
+            {
+              "left": 4,
+              "right": 3
+            },
+            {
+              "left": 4,
+              "right": 1
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_ESTE",
+          "nombre": "Huracán N3",
+          "silla": 1,
+          "equipo": "B",
+          "esBot": true,
+          "nivel": 3,
+          "fichasIniciales": [
+            {
+              "left": 6,
+              "right": 0
+            },
+            {
+              "left": 2,
+              "right": 2
+            },
+            {
+              "left": 5,
+              "right": 2
+            },
+            {
+              "left": 2,
+              "right": 0
+            },
+            {
+              "left": 6,
+              "right": 6
+            },
+            {
+              "left": 5,
+              "right": 1
+            },
+            {
+              "left": 3,
+              "right": 1
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_COMPANERO",
+          "nombre": "Tigre N3",
+          "silla": 2,
+          "equipo": "A",
+          "esBot": true,
+          "nivel": 3,
+          "fichasIniciales": [
+            {
+              "left": 5,
+              "right": 4
+            },
+            {
+              "left": 5,
+              "right": 0
+            },
+            {
+              "left": 6,
+              "right": 3
+            },
+            {
+              "left": 3,
+              "right": 0
+            },
+            {
+              "left": 0,
+              "right": 0
+            },
+            {
+              "left": 5,
+              "right": 3
+            },
+            {
+              "left": 2,
+              "right": 1
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_OESTE",
+          "nombre": "Halcón N3",
+          "silla": 3,
+          "equipo": "B",
+          "esBot": true,
+          "nivel": 3,
+          "fichasIniciales": [
+            {
+              "left": 4,
+              "right": 2
+            },
+            {
+              "left": 4,
+              "right": 0
+            },
+            {
+              "left": 6,
+              "right": 4
+            },
+            {
+              "left": 4,
+              "right": 4
+            },
+            {
+              "left": 1,
+              "right": 0
+            },
+            {
+              "left": 6,
+              "right": 1
+            },
+            {
+              "left": 6,
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "acciones": [
+        {
+          "paso": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 6
+          },
+          "extremo": "CENTER",
+          "origen": "obligada",
+          "motivo": "Salida obligatoria de primera mano con [6|6].",
+          "descripcion": "Huracán N3 jugó [6|6] al centro, abriendo la mesa en 6|6 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 2,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 3
+          },
+          "extremo": "LEFT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Tigre N3 jugó [6|3] por la izquierda, cambiando extremos de 6|6 a 3|6 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 3,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 2
+          },
+          "extremo": "RIGHT",
+          "origen": "fallback_mc",
+          "motivo": "Fallback automático a MC #1 (51.9% victoria): Timeout Gemini (898 ms).",
+          "descripcion": "Halcón N3 jugó [6|2] por la derecha, cambiando extremos de 3|6 a 3|2 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 4,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 3,
+            "right": 2
+          },
+          "extremo": "RIGHT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [3|2] por la derecha, cambiando extremos de 3|2 a 3|3, cuadrando a 3 (2/7 en mesa) (le quedan 6 fichas)."
+        },
+        {
+          "paso": 5,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 3,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Huracán N3 jugó [3|1] por la izquierda, cambiando extremos de 3|3 a 1|3 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 6,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 3
+          },
+          "extremo": "RIGHT",
+          "origen": "monte_carlo",
+          "motivo": "Monte Carlo (80 muestras): [5|3] con 45.6% victoria y -0.7 pts promedio (ganador claro: brecha 8.1% >= 8%, sin llamar a Gemini).",
+          "descripcion": "Tigre N3 jugó [5|3] por la derecha, cambiando extremos de 1|3 a 1|5 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 7,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "origen": "monte_carlo",
+          "motivo": "Monte Carlo (80 muestras): [6|1] con 54.4% victoria y -0.9 pts promedio (ganador claro: brecha 10% >= 8%, sin llamar a Gemini).",
+          "descripcion": "Halcón N3 jugó [6|1] por la izquierda, cambiando extremos de 1|5 a 6|5 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 8,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 5
+          },
+          "extremo": "RIGHT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [5|5] por la derecha, cambiando extremos de 6|5 a 6|5 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 9,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "origen": "fallback_mc",
+          "motivo": "Fallback automático a MC #1 (52.5% victoria): Timeout Gemini (900 ms).",
+          "descripcion": "Huracán N3 jugó [6|0] por la izquierda, cambiando extremos de 6|5 a 0|5 (le quedan 4 fichas)."
+        },
+        {
+          "paso": 10,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "fallback_mc",
+          "motivo": "Fallback automático a MC #1 (48.8% victoria): Timeout Gemini (894 ms).",
+          "descripcion": "Tigre N3 jugó [5|0] por la derecha, cambiando extremos de 0|5 a 0|0, cuadrando a 0 (2/7 en mesa) (le quedan 4 fichas)."
+        },
+        {
+          "paso": 11,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "origen": "fallback_mc",
+          "motivo": "Fallback automático a MC #1 (54.4% victoria): Timeout Gemini (900 ms).",
+          "descripcion": "Halcón N3 jugó [4|0] por la izquierda, cambiando extremos de 0|0 a 4|0 (le quedan 4 fichas)."
+        },
+        {
+          "paso": 12,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [4|1] por la izquierda, cambiando extremos de 4|0 a 1|0 (le quedan 4 fichas)."
+        },
+        {
+          "paso": 13,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "origen": "monte_carlo",
+          "motivo": "Monte Carlo (80 muestras): [5|1] con 57.5% victoria y +4.9 pts promedio (tope Gemini por mano alcanzado: 4/4).",
+          "descripcion": "Huracán N3 jugó [5|1] por la izquierda, cambiando extremos de 1|0 a 5|0 (le quedan 3 fichas)."
+        },
+        {
+          "paso": 14,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 4
+          },
+          "extremo": "LEFT",
+          "origen": "monte_carlo",
+          "motivo": "Monte Carlo (80 muestras): [5|4] con 56.9% victoria y +4.3 pts promedio (ganador claro: brecha 10% >= 8%, sin llamar a Gemini).",
+          "descripcion": "Tigre N3 jugó [5|4] por la izquierda, cambiando extremos de 5|0 a 4|0 (le quedan 3 fichas)."
+        },
+        {
+          "paso": 15,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 4
+          },
+          "extremo": "LEFT",
+          "origen": "monte_carlo",
+          "motivo": "Monte Carlo (80 muestras): [4|4] con 62.5% victoria y +2.8 pts promedio (ganador claro: brecha 10% >= 8%, sin llamar a Gemini).",
+          "descripcion": "Halcón N3 jugó [4|4] por la izquierda, cambiando extremos de 4|0 a 4|0 (le quedan 3 fichas)."
+        },
+        {
+          "paso": 16,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 3
+          },
+          "extremo": "LEFT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [4|3] por la izquierda, cambiando extremos de 4|0 a 3|0 (le quedan 3 fichas)."
+        },
+        {
+          "paso": 17,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 2,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Huracán N3 jugó [2|0] por la derecha, cambiando extremos de 3|0 a 3|2 (le quedan 2 fichas)."
+        },
+        {
+          "paso": 18,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 2,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "origen": "monte_carlo",
+          "motivo": "Monte Carlo (80 muestras): [2|1] con 87.5% victoria y +19.6 pts promedio (ganador claro: brecha 55% >= 8%, sin llamar a Gemini).",
+          "descripcion": "Tigre N3 jugó [2|1] por la derecha, cambiando extremos de 3|2 a 3|1 (le quedan 2 fichas)."
+        },
+        {
+          "paso": 19,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 1,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Halcón N3 jugó [1|0] por la derecha, cambiando extremos de 3|1 a 3|0 (le quedan 2 fichas)."
+        },
+        {
+          "paso": 20,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 3,
+            "right": 3
+          },
+          "extremo": "LEFT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [3|3] por la izquierda, cambiando extremos de 3|0 a 3|0 (le quedan 2 fichas)."
+        },
+        {
+          "paso": 21,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 3 y 0).",
+          "descripcion": "Huracán N3 pasó con extremos 3|0 (falla confirmada a 3 y 0); le quedan 2 fichas."
+        },
+        {
+          "paso": 22,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 3,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "origen": "monte_carlo",
+          "motivo": "Monte Carlo (80 muestras): [3|0] con 100% victoria y +27.7 pts promedio (tope Gemini por mano alcanzado: 4/4).",
+          "descripcion": "Tigre N3 jugó [3|0] por la izquierda, cambiando extremos de 3|0 a 0|0, cuadrando a 0 (6/7 en mesa) (le quedan 1 ficha)."
+        },
+        {
+          "paso": 23,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 0).",
+          "descripcion": "Halcón N3 pasó con extremos 0|0 (falla confirmada a 0); le quedan 2 fichas."
+        },
+        {
+          "paso": 24,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 0).",
+          "descripcion": "Wlopera pasó con extremos 0|0 (falla confirmada a 0); le quedan 2 fichas."
+        },
+        {
+          "paso": 25,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 0).",
+          "descripcion": "Huracán N3 pasó con extremos 0|0 (falla confirmada a 0); le quedan 2 fichas."
+        },
+        {
+          "paso": 26,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 0,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Tigre N3 jugó [0|0] por la derecha, cambiando extremos de 0|0 a 0|0, cuadrando a 0 (7/7 en mesa) — ganó la ronda por dominó."
+        }
+      ],
+      "historialDecisiones": [
+        {
+          "turno": 1,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "obligada",
+          "reglaId": "SALIDA_OBLIGADA_6_6",
+          "ficha": {
+            "left": 6,
+            "right": 6
+          },
+          "extremo": "CENTER",
+          "motivo": "Salida obligatoria de primera mano con [6|6].",
+          "tiempoMs": 4,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": null,
+              "rightValue": null
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 6
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": null,
+            "pintasEnMesaPunta": null,
+            "esSalida": true,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Salida"
+            ],
+            "resumenPublico": "Huracán N3 jugó [6|6] al centro, abriendo la mesa en 6|6 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 2,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 3
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 6
+            },
+            "extremosDespues": {
+              "leftValue": 3,
+              "rightValue": 6
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 3,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre N3 jugó [6|3] por la izquierda, cambiando extremos de 6|6 a 3|6 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 3,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "fallback_mc",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 2
+          },
+          "extremo": "RIGHT",
+          "motivo": "Fallback automático a MC #1 (51.9% victoria): Timeout Gemini (898 ms).",
+          "tiempoMs": 2661,
+          "usoGemini": true,
+          "vetadasTranca": 0,
+          "playoutsTotales": 240,
+          "brechaMcPct": 3.8,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 3,
+              "rightValue": 6
+            },
+            "extremosDespues": {
+              "leftValue": 3,
+              "rightValue": 2
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 2,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón N3 jugó [6|2] por la derecha, cambiando extremos de 3|6 a 3|2 (le quedan 6 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 6,
+                "right": 2
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 2,
+              "winRatePct": 51.9,
+              "difPuntosProm": -0.3,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 6,
+                "right": 1
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 1,
+              "winRatePct": 48.1,
+              "difPuntosProm": -3.8,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_3",
+              "tile": {
+                "left": 6,
+                "right": 4
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 4,
+              "winRatePct": 42.5,
+              "difPuntosProm": -1.9,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 4,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 3,
+            "right": 2
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 3,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 3,
+              "rightValue": 3
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 3,
+            "pintasEnMesaPunta": 2,
+            "esSalida": false,
+            "esCuadre": true,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Cuadre a 3"
+            ],
+            "resumenPublico": "Wlopera jugó [3|2] por la derecha, cambiando extremos de 3|2 a 3|3, cuadrando a 3 (2/7 en mesa) (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 5,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 3,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 1,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 3,
+              "rightValue": 3
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 3
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán N3 jugó [3|1] por la izquierda, cambiando extremos de 3|3 a 1|3 (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 6,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "monte_carlo",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 3
+          },
+          "extremo": "RIGHT",
+          "motivo": "Monte Carlo (80 muestras): [5|3] con 45.6% victoria y -0.7 pts promedio (ganador claro: brecha 8.1% >= 8%, sin llamar a Gemini).",
+          "tiempoMs": 26,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 240,
+          "brechaMcPct": 8.1,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 3
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 5
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 5,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre N3 jugó [5|3] por la derecha, cambiando extremos de 1|3 a 1|5 (le quedan 5 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 5,
+                "right": 3
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 5,
+              "winRatePct": 45.6,
+              "difPuntosProm": -0.7,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 3,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 0,
+              "winRatePct": 37.5,
+              "difPuntosProm": -3.4,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_3",
+              "tile": {
+                "left": 2,
+                "right": 1
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 2,
+              "winRatePct": 33.8,
+              "difPuntosProm": -6.3,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 7,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "monte_carlo",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "motivo": "Monte Carlo (80 muestras): [6|1] con 54.4% victoria y -0.9 pts promedio (ganador claro: brecha 10% >= 8%, sin llamar a Gemini).",
+          "tiempoMs": 20,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 160,
+          "brechaMcPct": 10,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 5
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 6,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón N3 jugó [6|1] por la izquierda, cambiando extremos de 1|5 a 6|5 (le quedan 5 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 6,
+                "right": 1
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 6,
+              "winRatePct": 54.4,
+              "difPuntosProm": -0.9,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 1,
+                "right": 0
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 0,
+              "winRatePct": 44.4,
+              "difPuntosProm": -5.1,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 8,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 5
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 5
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 5,
+            "pintasEnMesaPunta": 2,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [5|5] por la derecha, cambiando extremos de 6|5 a 6|5 (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 9,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "fallback_mc",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "motivo": "Fallback automático a MC #1 (52.5% victoria): Timeout Gemini (900 ms).",
+          "tiempoMs": 2624,
+          "usoGemini": true,
+          "vetadasTranca": 0,
+          "playoutsTotales": 240,
+          "brechaMcPct": 0.6,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 5
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán N3 jugó [6|0] por la izquierda, cambiando extremos de 6|5 a 0|5 (le quedan 4 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 6,
+                "right": 0
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 0,
+              "winRatePct": 52.5,
+              "difPuntosProm": 1.3,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 5,
+                "right": 1
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 1,
+              "winRatePct": 51.9,
+              "difPuntosProm": -0.8,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_3",
+              "tile": {
+                "left": 5,
+                "right": 2
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 2,
+              "winRatePct": 50.6,
+              "difPuntosProm": 0.9,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 10,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "fallback_mc",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Fallback automático a MC #1 (48.8% victoria): Timeout Gemini (894 ms).",
+          "tiempoMs": 2627,
+          "usoGemini": true,
+          "vetadasTranca": 0,
+          "playoutsTotales": 400,
+          "brechaMcPct": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 0
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 2,
+            "esSalida": false,
+            "esCuadre": true,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Cuadre a 0"
+            ],
+            "resumenPublico": "Tigre N3 jugó [5|0] por la derecha, cambiando extremos de 0|5 a 0|0, cuadrando a 0 (2/7 en mesa) (le quedan 4 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 5,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 0,
+              "winRatePct": 48.8,
+              "difPuntosProm": 1.9,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 0,
+                "right": 0
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 0,
+              "winRatePct": 48.8,
+              "difPuntosProm": 0.2,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_3",
+              "tile": {
+                "left": 3,
+                "right": 0
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 3,
+              "winRatePct": 45.6,
+              "difPuntosProm": 0.4,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_4",
+              "tile": {
+                "left": 5,
+                "right": 4
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 4,
+              "winRatePct": 45.6,
+              "difPuntosProm": -1.3,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_5",
+              "tile": {
+                "left": 5,
+                "right": 0
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 5,
+              "winRatePct": 44.4,
+              "difPuntosProm": 1.1,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 11,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "fallback_mc",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "motivo": "Fallback automático a MC #1 (54.4% victoria): Timeout Gemini (900 ms).",
+          "tiempoMs": 2608,
+          "usoGemini": true,
+          "vetadasTranca": 0,
+          "playoutsTotales": 160,
+          "brechaMcPct": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 4,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón N3 jugó [4|0] por la izquierda, cambiando extremos de 0|0 a 4|0 (le quedan 4 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 4,
+                "right": 0
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 4,
+              "winRatePct": 54.4,
+              "difPuntosProm": -0.8,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 1,
+                "right": 0
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 1,
+              "winRatePct": 54.4,
+              "difPuntosProm": -1,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 12,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 0
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [4|1] por la izquierda, cambiando extremos de 4|0 a 1|0 (le quedan 4 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 13,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "monte_carlo",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "motivo": "Monte Carlo (80 muestras): [5|1] con 57.5% victoria y +4.9 pts promedio (tope Gemini por mano alcanzado: 4/4).",
+          "tiempoMs": 4,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 160,
+          "brechaMcPct": 4.4,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 5,
+              "rightValue": 0
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 5,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán N3 jugó [5|1] por la izquierda, cambiando extremos de 1|0 a 5|0 (le quedan 3 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 5,
+                "right": 1
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 5,
+              "winRatePct": 57.5,
+              "difPuntosProm": 4.9,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 2,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 2,
+              "winRatePct": 53.1,
+              "difPuntosProm": 3,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 14,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "monte_carlo",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 4
+          },
+          "extremo": "LEFT",
+          "motivo": "Monte Carlo (80 muestras): [5|4] con 56.9% victoria y +4.3 pts promedio (ganador claro: brecha 10% >= 8%, sin llamar a Gemini).",
+          "tiempoMs": 4,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 240,
+          "brechaMcPct": 10,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 5,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 4,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre N3 jugó [5|4] por la izquierda, cambiando extremos de 5|0 a 4|0 (le quedan 3 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 5,
+                "right": 4
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 4,
+              "winRatePct": 56.9,
+              "difPuntosProm": 4.3,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 0,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 0,
+              "winRatePct": 46.9,
+              "difPuntosProm": -0.1,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_3",
+              "tile": {
+                "left": 3,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 3,
+              "winRatePct": 35,
+              "difPuntosProm": -2.7,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 15,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "monte_carlo",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 4
+          },
+          "extremo": "LEFT",
+          "motivo": "Monte Carlo (80 muestras): [4|4] con 62.5% victoria y +2.8 pts promedio (ganador claro: brecha 10% >= 8%, sin llamar a Gemini).",
+          "tiempoMs": 5,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 320,
+          "brechaMcPct": 10,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 4,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón N3 jugó [4|4] por la izquierda, cambiando extremos de 4|0 a 4|0 (le quedan 3 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 4,
+                "right": 4
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 4,
+              "winRatePct": 62.5,
+              "difPuntosProm": 2.8,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 1,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 1,
+              "winRatePct": 52.5,
+              "difPuntosProm": -2.2,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_3",
+              "tile": {
+                "left": 4,
+                "right": 2
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 2,
+              "winRatePct": 46.9,
+              "difPuntosProm": -3.1,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_4",
+              "tile": {
+                "left": 6,
+                "right": 4
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 6,
+              "winRatePct": 43.1,
+              "difPuntosProm": -3.5,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 16,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 3
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 3,
+              "rightValue": 0
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 3,
+            "pintasEnMesaPunta": 5,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [4|3] por la izquierda, cambiando extremos de 4|0 a 3|0 (le quedan 3 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 17,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 2,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 3,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 3,
+              "rightValue": 2
+            },
+            "fichasRestantes": 2,
+            "nuevaPunta": 2,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán N3 jugó [2|0] por la derecha, cambiando extremos de 3|0 a 3|2 (le quedan 2 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 18,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "monte_carlo",
+          "reglaId": null,
+          "ficha": {
+            "left": 2,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "motivo": "Monte Carlo (80 muestras): [2|1] con 87.5% victoria y +19.6 pts promedio (ganador claro: brecha 55% >= 8%, sin llamar a Gemini).",
+          "tiempoMs": 8,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 160,
+          "brechaMcPct": 55,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 3,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 3,
+              "rightValue": 1
+            },
+            "fichasRestantes": 2,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 5,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre N3 jugó [2|1] por la derecha, cambiando extremos de 3|2 a 3|1 (le quedan 2 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 2,
+                "right": 1
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 1,
+              "winRatePct": 87.5,
+              "difPuntosProm": 19.6,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 3,
+                "right": 0
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 0,
+              "winRatePct": 32.5,
+              "difPuntosProm": -1.9,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 19,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 1,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 3,
+              "rightValue": 1
+            },
+            "extremosDespues": {
+              "leftValue": 3,
+              "rightValue": 0
+            },
+            "fichasRestantes": 2,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 5,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón N3 jugó [1|0] por la derecha, cambiando extremos de 3|1 a 3|0 (le quedan 2 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 20,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 3,
+            "right": 3
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 3,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 3,
+              "rightValue": 0
+            },
+            "fichasRestantes": 2,
+            "nuevaPunta": 3,
+            "pintasEnMesaPunta": 6,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [3|3] por la izquierda, cambiando extremos de 3|0 a 3|0 (le quedan 2 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 21,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 3 y 0).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 3,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 3,
+              "rightValue": 0
+            },
+            "fichasRestantes": 2,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 3 y 0"
+            ],
+            "resumenPublico": "Huracán N3 pasó con extremos 3|0 (falla confirmada a 3 y 0); le quedan 2 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 22,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "monte_carlo",
+          "reglaId": null,
+          "ficha": {
+            "left": 3,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "motivo": "Monte Carlo (80 muestras): [3|0] con 100% victoria y +27.7 pts promedio (tope Gemini por mano alcanzado: 4/4).",
+          "tiempoMs": 4,
+          "usoGemini": false,
+          "vetadasTranca": 1,
+          "playoutsTotales": 160,
+          "brechaMcPct": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 3,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 0
+            },
+            "fichasRestantes": 1,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 6,
+            "esSalida": false,
+            "esCuadre": true,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Cuadre a 0"
+            ],
+            "resumenPublico": "Tigre N3 jugó [3|0] por la izquierda, cambiando extremos de 3|0 a 0|0, cuadrando a 0 (6/7 en mesa) (le quedan 1 ficha)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 3,
+                "right": 0
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 0,
+              "winRatePct": 100,
+              "difPuntosProm": 27.7,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 0,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 0,
+              "winRatePct": 100,
+              "difPuntosProm": 27.7,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 23,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 0).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 0
+            },
+            "fichasRestantes": 2,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 0"
+            ],
+            "resumenPublico": "Halcón N3 pasó con extremos 0|0 (falla confirmada a 0); le quedan 2 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 24,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 0).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 0
+            },
+            "fichasRestantes": 2,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 0"
+            ],
+            "resumenPublico": "Wlopera pasó con extremos 0|0 (falla confirmada a 0); le quedan 2 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 25,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 0).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 0
+            },
+            "fichasRestantes": 2,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 0"
+            ],
+            "resumenPublico": "Huracán N3 pasó con extremos 0|0 (falla confirmada a 0); le quedan 2 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null
+        },
+        {
+          "turno": 26,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 0,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 0
+            },
+            "fichasRestantes": 0,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 7,
+            "esSalida": false,
+            "esCuadre": true,
+            "matoPinta": true,
+            "esAutoTranca": false,
+            "esDomino": true,
+            "eventosPublicos": [
+              "Dominó (mano vacía)",
+              "Cuadre a 0",
+              "Pinta 0 muerta (7/7)"
+            ],
+            "resumenPublico": "Tigre N3 jugó [0|0] por la derecha, cambiando extremos de 0|0 a 0|0, cuadrando a 0 (7/7 en mesa) — ganó la ronda por dominó."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null
+        }
+      ],
+      "auditoriaMC": null
+    }
+  ]
+}

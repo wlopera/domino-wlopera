@@ -1,0 +1,131 @@
+{
+  "version": "1.2.0",
+  "descripcion": "Configuración por defecto del módulo aislado de Bots Avanzados (Niveles 1, 2, 3 y 4).",
+  "nivelesPorDefecto": {
+    "asiento1": 2,
+    "asiento2": 2,
+    "asiento3": 3
+  },
+  "niveles": {
+    "1": {
+      "nombre": "Nivel 1 — Heurístico",
+      "usaMonteCarlo": false,
+      "usaGemini": false,
+      "playoutsPorOpcion": 0,
+      "timeoutMs": 200
+    },
+    "2": {
+      "nombre": "Nivel 2 — Monte Carlo",
+      "usaMonteCarlo": true,
+      "usaGemini": false,
+      "playoutsPorOpcion": 40,
+      "timeoutMs": 800
+    },
+    "3": {
+      "nombre": "Nivel 3 — Monte Carlo + Gemini",
+      "usaMonteCarlo": true,
+      "usaGemini": true,
+      "playoutsPorOpcion": 80,
+      "timeoutMs": 1000
+    },
+    "4": {
+      "nombre": "Nivel 4 — Orquestador Multi-Estrategia",
+      "usaMonteCarlo": true,
+      "usaGemini": true,
+      "playoutsPorOpcion": 150,
+      "timeoutMs": 1500
+    }
+  },
+  "monteCarlo": {
+    "maxReintentosDeterminizacion": 50,
+    "maxTurnosPlayout": 60,
+    "loteSetImmediate": 10,
+    "simularSalidasAbiertas": true,
+    "coachPlayoutsPorOpcion": 600,
+    "coachTimeoutMs": 1200
+  },
+  "gemini": {
+    "umbralEmpatePct": 8,
+    "maxLlamadasPorMano": 4,
+    "timeoutMs": 2600,
+    "temperaturaBot": 0.15,
+    "temperaturaCoach": 0.25,
+    "maxTokensBot": 260,
+    "maxTokensCoach": 750,
+    "maxTokensResumen": 800
+  },
+  "nivel4": {
+    "playouts": 150,
+    "timeoutMcMs": 1500,
+    "umbralAmbiguedadMcPct": 10,
+    "maxLlamadasGeminiMano": 21,
+    "timeoutGeminiMs": 10000,
+    "bonoBloqueoMax": 15,
+    "umbralJuegoAvanzadoMesa": 12,
+    "umbralJuegoAvanzadoMano": 3,
+    "umbralDesventajaPips": 25,
+    "umbralInicioMesa": 8,
+    "umbralFinalMesa": 18,
+    "umbralFinalFichasJugador": 2,
+    "pesoWinRateSim": 0.78,
+    "pesoDifPuntosSim": 0.22,
+    "umbralEmpateWinRateConsensoPct": 1.5,
+    "umbralVentajaPuntosConsenso": 2.0,
+    "umbralEmpateUtilidad": 1.5,
+    "pesosFase": {
+      "inicio": {
+        "sim": 0.40,
+        "gem": 0.25,
+        "coop": 0.20,
+        "est": 0.15
+      },
+      "desarrollo": {
+        "sim": 0.45,
+        "gem": 0.30,
+        "coop": 0.20,
+        "est": 0.05
+      },
+      "final": {
+        "sim": 0.55,
+        "gem": 0.25,
+        "coop": 0.18,
+        "est": 0.02
+      }
+    }
+  },
+  "solverFinales": {
+    "maxFichasOcultas": 7,
+    "maxMundos": 120,
+    "maxNodosEnumeracion": 3500,
+    "maxNodosPorMundo": 6000,
+    "maxProfundidad": 24,
+    "timeoutMs": 250,
+    "habilitadoEnNiveles": [2, 3, 4],
+    "bonoCierre100": 12
+  },
+  "creencias": {
+    "maxIteracionesArcConsistency": 12,
+    "maxEventosHistorial": 60,
+    "pesoMin": 0.08,
+    "pesoMax": 3.5,
+    "factores": {
+      "salidaLibreSinDobleAlto": 0.42,
+      "dobleNoAcostadoAlto": 0.35,
+      "dobleNoAcostadoBajo": 0.62,
+      "pintaEvitadaReiterada": 0.50,
+      "pintaPropuestaVoluntaria": 1.65,
+      "pintaPropuestaReiterada": 2.25,
+      "pintaPropuestaFinal": 2.15,
+      "taparPintaCompanero": 0.85
+    }
+  },
+  "ritmoTurnoMs": {
+    "min": 4000,
+    "max": 5000
+  },
+  "tiemposUi": {
+    "demoraMinBotMs": 3000,
+    "demoraMaxBotMs": 4000,
+    "demoraPasoMs": 3500
+  }
+}

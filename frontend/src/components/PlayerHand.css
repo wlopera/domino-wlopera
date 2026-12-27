@@ -1,0 +1,727 @@
+.player-hand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background-color: transparent;
+  /* Sin fondo verde: se fusiona con la mesa de madera */
+  border: none;
+  box-shadow: none;
+  pointer-events: none;
+  /* Block interactions by default */
+  opacity: 1;
+}
+
+/* Estado inactivo: limpio y sin bordes externos */
+.player-hand.inactive-turn {
+  opacity: 1;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* Turno activo: el contenedor externo NO tiene brillo exterior */
+.player-hand.active-turn {
+  opacity: 1;
+  pointer-events: auto;
+  /* Enable interactions */
+  /* Área iluminada del jugador en turno: aura verde suave que pintada SOBRE la
+     caja del rotulo + bandeja. `background` no participa del layout, así que
+     NO desplaza las fichas (a diferencia de un padding o un borde nuevo). */
+  background-color: transparent;
+  background-image: radial-gradient(
+    ellipse at center,
+    rgba(0, 255, 51, 0.14) 0%,
+    rgba(0, 255, 51, 0.04) 45%,
+    rgba(0, 255, 51, 0) 72%
+  );
+  border: none;
+  box-shadow: none;
+}
+
+/* UNIFIED_PLAYER_NAMES_REFACTOR.md
+   .player-info queda como contenedor de flujo SIN caja propia: la cápsula
+   anthracita es ahora .player-name, igual para humano y bots (una sola caja).
+   Los selectores .hud-informacion-bot / .hud-informacion-multijugador ya no
+   existen en el JSX; se conservan por si el HUD vuelve a usarlos. */
+.player-info {
+  margin-bottom: 8px;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  background: transparent;
+  /* Padding lateral a 0: la cápsula .player-name ya trae su propio padding y
+     su borde, así que el del rótulo solo era espacio muerto. Con el ancho fijo
+     de 98px, cada px aquí acaba robándoselo al texto del nombre. */
+  padding: 2px 0;
+  /* Necesario para que `width: 98px` sea el ANCHO TOTAL de la caja y no el
+     ancho de contenido (no hay reset global de box-sizing en index.css). */
+  box-sizing: border-box;
+}
+
+/* ANCHO FIJO DEL ROTULO: elimina el re-layout al pasar por "Paso".
+   .player-info muestra tres contenidos mutuamente excluyentes (PlayerHand.jsx)
+   con tres anchos distintos: la cápsula del nombre, el botón "PASAR" y el
+   label "Paso" confirmado. Como .area-left / .area-right son `width:auto`
+   (shrink-to-fit) dentro de .area-middle con `justify-content:space-between`,
+   ese ancho variable hacía que la fila se redistribuyera y MOVIERA las bandejas
+   de los laterales al colocar Paso. Fijando el ancho, el ancho de la columna
+   deja de depender del contenido y las fichas quedan estaticas en los 4
+   cuadrantes. `flex:none` evita que el rotulo crezca con el contenido; la
+   bandeja conserva su reparto.
+
+   98px, y el número no es estético: es el piso que imponen las fichas.
+   MEDIDO sobre 200.000 tableros generados en geometryUtils.js (mesa lógica
+   1400x820, banda declarada 140..1260):
+     - La cadena respeta la banda por la DERECHA (x máx = 1260.0 exacto).
+     - Por la IZQUIERDA se sale: x mín real = 100.0px, 40px por fuera de la
+       banda, en las columnas verticales (allí la "lineX" se hereda al abrir
+       el tramo y ya no se vuelve a clampar, geometryUtils.js:32-35 y :88).
+       2.957 fichas de ~2,7M caen fuera, todas entre x=100 y x=129.
+     - Presupuesto real de panel: izquierda <= 100px, derecha <= 104px
+       (.area-middle va de 0 a 1440-76 del carril) => manda 100px.
+   Y la pila de fichas del panel lateral mide exactamente 98px:
+     ficha 84 + margen 2x2 = 88 ; contenedor padding 4x2 = 8 ; borde 1x2 = 2.
+   O sea: 98px es a la vez el MINIMO posible (bajo el minúsculo, las fichas
+   saldrían del panel) y el que menos terreno roba al tablero. Margen real que
+   queda: 2px a la izquierda, 6px a la derecha. */
+.player-hand .player-info {
+  width: 98px;
+  max-width: 98px;
+  flex: none;
+}
+
+/* 3.A Sin caja duplicada: el fondo estructurado pasa a la cápsula del nombre */
+.hud-informacion-bot,
+.player-hand.bot-hand .player-info {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 2px 6px;
+}
+
+/* El área multijugador / humano se vuelve totalmente integrada y limpia */
+.hud-informacion-multijugador,
+.player-hand.human-hand .player-info {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 2px 6px;
+}
+
+/* Top/Bottom: el nombre va a la IZQUIERDA de las fichas para ganar altura vertical. */
+.player-hand.name-left {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: none;
+  padding: 2px 4px;
+}
+
+.player-hand.name-left .player-info,
+.player-hand.bottom .player-info,
+.player-hand.top .player-info {
+  width: auto !important;
+  max-width: none !important;
+  flex: 0 0 auto !important;
+}
+
+.player-hand.name-left .player-name,
+.player-hand.bottom .player-name,
+.player-hand.top .player-name {
+  width: auto !important;
+  max-width: none !important;
+}
+
+/* Anclaje a los extremos: pegados a los bordes de la pantalla */
+.player-hand.top {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.player-hand.bottom {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.player-hand.left {
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.player-hand.right {
+  margin-right: 0;
+  padding-right: 0;
+}
+
+.player-hand.name-left .player-info {
+  margin-bottom: 0;
+  margin-right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 70px;
+  text-align: center;
+  background: transparent;
+}
+
+.player-hand.name-left .tiles-container {
+  flex: 1;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   CÁPSULA DE NOMBRE MAESTRA (UNIFIED_PLAYER_NAMES_REFACTOR.md)
+   Idéntica para humano y bots. El texto es blanco puro por defecto. Los dos
+   estados de la mesa se codifican SOLO con estilos, sin asteriscos ni etiquetas
+   que ocupen píxeles:
+      - SALIDOR de ronda -> cápsula negra con el nombre en verde y peso 400
+        (.is-starter), una señal constante durante toda la ronda.
+     - TURNO ACTIVO -> anillo verde exterior de .player-hand.active-turn.
+   ========================================================================== */
+.player-name {
+  /* Caja envolvente: gris anthracita/negro mate muy elegante */
+  background: #1e2227 !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  /* Padding lateral 12px -> 6px. Los 12px costaban 12px de texto y el rótulo
+     ahora mide 98px: con 12px al nombre solo le quedaban 72px útiles. */
+  padding: 6px 6px !important;
+  /* `border-box` para que el `max-width: 100%` de abajo incluya padding y
+     borde. Sin esto, `max-width` mide solo el contenido y una cápsula llena
+     puede medir 26px más que el rótulo y salirse por los dos lados. */
+  box-sizing: border-box;
+  display: inline-flex !important;
+  align-items: center !important;
+  /* flex-start (no space-between): el nombre queda pegado a la izquierda
+     dentro de la cápsula. */
+  justify-content: flex-start !important;
+  gap: 6px !important;
+
+  /* La cápsula NUNCA puede superar el ancho reservado de .player-info (98px):
+     si lo hiciera, el nombre se montaría sobre la primera ficha. El
+     `max-width` recorta el borde; el texto de dentro se encoge con la elipsis
+     (ver .player-name-text). `overflow: hidden` es la red de seguridad: no
+     recorta ni el `outline` ni el `box-shadow` del turno activo, que se pintan
+     fuera de la caja. Va en % (no en px) para que la caja siga al rótulo si
+     este se vuelve a ajustar: hoy los nombres cortos entran de sobra y la
+     elipsis no llega a activarse. */
+  max-width: 100%;
+  overflow: hidden;
+
+  /* Texto blanco puro, sans-serif sólido, sin resplandores.
+     Tamaño único e idéntico para los 4 jugadores (el !important impide que
+     alguna regla por posición lo sobreescriba). */
+  color: #ffffff !important;
+  font-family: sans-serif !important;
+  /* Peso 400, no negrita. Medido en Arial (lo que resuelve `sans-serif` en
+     Windows) a 16px: bajar de 700 a 400 solo ahorra ~2px, porque en mayúscula
+     las mayúsculas de Arial miden casi igual en ambos pesos (W, M, O y G son
+     idénticas). El grosor casi no era una palanca. Lo que sí da un 24% de
+     ancho es el CAMEL CASE de abajo. Y al bajar a 400, la cápsula negra y verde
+     del salidor destaca de verdad: antes 800 contra 700 no se distinguía. */
+  font-weight: 400 !important;
+  font-size: 16px !important;
+  /* Nombres en Camel Case tal cual llegan del backend ("William", "Halcón",
+     "Tigre", "Huracán"). Ya NO se fuerzan a mayúsculas: en Arial una
+     minúscula es un 20-25% más estrecha que su mayúscula (i=222, l=222,
+     t=278 frente a W=944), y en un rótulo de 98px esa diferencia es la que
+     permite que quepan 8-9 letras en vez de 7-8. El nombre se muestra
+     EXACTAMENTE como viene en games_config.json, así que el dato tiene que
+     llegar ya escrito en Camel Case. */
+  text-transform: none;
+  /* Tracking 0.2px -> 0.3px: a peso 400 las minúsculas se leen algo más
+     sueltas y 0,1px por letra es irrelevante frente a los 84px de texto. */
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  text-shadow: none !important;
+  line-height: 1.2;
+
+  /* Sombra de contacto muy sutil sobre el fieltro */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4) !important;
+  user-select: none !important;
+  transition: background 0.25s ease, color 0.25s ease, text-shadow 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Texto del nombre. Al ser el nombre un nodo suelto dentro de una caja flex no
+   se le podía aplicar `text-overflow`, por eso JSX lo envuelve en este span.
+   `min-width: 0` es la clave: permite que el flex item se encoja por debajo de
+   su ancho de contenido, que es lo que dispara la elipsis. Al ser el único
+   hijo, todo el ancho de texto de la cápsula queda disponible para el nombre.
+   Los nombres se recortan si hicieran falta y el nombre completo sigue
+   disponible en el `title` de la cápsula. */
+.player-name-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Indicador LED / Gema del color del jugador */
+.player-color-gem {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  display: inline-block;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.player-color-gem.dev-col-humano {
+  background: linear-gradient(135deg, #94a3b8 0%, #334155 100%);
+  box-shadow: 0 0 7px rgba(148, 163, 184, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.player-color-gem.dev-col-maria {
+  background: #FF1744;
+  box-shadow: 0 0 8px #FF1744;
+}
+
+.player-color-gem.dev-col-carlos {
+  background: #FFD600;
+  box-shadow: 0 0 8px #FFD600;
+}
+
+.player-color-gem.dev-col-violeta {
+  background: #00E676;
+  box-shadow: 0 0 8px #00E676;
+}
+
+.player-color-gem.dev-col-otro {
+  background: #E4DCC6;
+  box-shadow: 0 0 5px #E4DCC6;
+}
+
+.player-info.dev-marcado.dev-col-humano .player-name {
+  border-color: rgba(148, 163, 184, 0.5) !important;
+}
+.player-info.dev-marcado.dev-col-maria .player-name {
+  border-color: rgba(255, 23, 68, 0.45) !important;
+}
+.player-info.dev-marcado.dev-col-carlos .player-name {
+  border-color: rgba(255, 214, 0, 0.45) !important;
+}
+.player-info.dev-marcado.dev-col-violeta .player-name {
+  border-color: rgba(0, 230, 118, 0.45) !important;
+}
+
+/* El nombre deja de volverse verde: la cápsula es idéntica para los 4
+   jugadores y su ancho es FIJO durante toda la ronda (ver .player-info).
+   El jugador en turno se resalta con el MISMO anillo verde de la bandeja, de
+   modo que nombre y fichas se leen como una sola unidad. `outline` y
+   `box-shadow` no participan del layout: no mueven nada al cambiar el turno. */
+.player-hand.active-turn .player-name {
+  color: #ffffff !important;
+  text-shadow: none !important;
+  outline: 3px solid #00ff33;
+  outline-offset: 0;
+  box-shadow:
+    0 0 8px 2px rgba(0, 255, 51, 0.8),
+    0 0 24px 8px rgba(0, 255, 51, 0.45),
+    0 0 48px 18px rgba(0, 255, 51, 0.2) !important;
+}
+
+/* EL SALIDOR de ronda: cápsula NEGRA con el nombre en verde, sin asterisco ni
+   etiqueta que ocupen un solo pixel. El negro puro (#000) lo separa de los
+   otros tres jugadores, que son anthracita (#1e2227), y el verde #00ff33 es el
+   MISMO que ya usa el anillo de turno activo en `.active-turn .player-name`:
+   una sola familia de color para las dos señales de "aquí", y ~15:1 de
+   contraste sobre negro (el triple del 4.5:1 de WCAG AA).
+
+   PESO 400, no 800: el salidor ya se distingue por el color y por el fondo
+   negro, así que el grosor sobra. `font-weight` se declara aquí a propósito en
+   lugar de omitirse, para que si algún día la base `.player-name` cambia de
+   peso el salidor no se Ive a arrastrar ese cambio.
+
+   Ni el fondo ni el color participan del layout (mismo ancho, mismo padding,
+   mismo borde): la señal no mueve un solo píxel de la fila.
+
+   ORDEN Y ESPECIFICIDAD IMPORTANTES: esta regla usa (0,3,0), la misma que
+   `.player-hand.active-turn .player-name`, y va DESPUES a proposito. Salidor y
+   turno activo coinciden en la primera jugada de cada ronda, que es
+   justamente cuando mas importa leer quien sale: si esta regla se declarara
+     antes, el blanco del anillo verde se comería el verde del salidor. */
+.player-hand .player-name.is-starter {
+  background: #000000 !important;
+  color: #00ff33 !important;
+  font-weight: 400 !important;
+  /* Sin grosor: la señal la dan el fondo negro y el verde, y el salidor queda
+     alineado con el peso 400 del resto de nombres. */
+  /* Resplandor suave en el mismo verde: da cuerpo al texto fino sobre negro
+     sin necesidad de engordarlo. */
+  text-shadow: 0 0 7px rgba(0, 255, 51, 0.4) !important;
+}
+
+
+.turn-indicator {
+  font-size: 0.8em;
+  color: #00FF00;
+}
+
+/* Contenedor de Fichas Desnudo sobre el tapete continuo */
+.tiles-container {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 4px;
+  transition: border 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Dinámica del Turno Activo: el aro vuelve a como estaba (3px, sin separación).
+   La sensación de "más iluminado" NO se hace con un borde más grueso, sino con
+   un glow en CAPAS: 3 sombras concéntricas de distinto radio y opacidad que,
+   superpuestas, leen como una fuente de luz más intensa. `outline` y
+   `box-shadow` no participan del layout, y el `border` se mantiene constante
+   (1px transparente) en ambos estados: antes se alternaba 1px transparente → 2px
+   verde, lo que cambiaba la caja de la bandeja. */
+.player-hand.active-turn .tiles-container {
+  border: 1px solid transparent;
+  outline: 3px solid #00ff33;
+  outline-offset: 0;
+  box-shadow:
+    0 0 8px 2px rgba(0, 255, 51, 0.9),
+    0 0 24px 8px rgba(0, 255, 51, 0.55),
+    0 0 48px 18px rgba(0, 255, 51, 0.25) !important;
+}
+
+.player-hand.left .player-info,
+.player-hand.right .player-info {
+  flex-direction: column;
+  align-items: center;
+}
+
+.player-hand.left .tiles-container,
+.player-hand.right .tiles-container {
+  flex-direction: column;
+}
+
+/* Prevenir desplazamiento o desborde a la derecha al montar/revelar fichas */
+.player-hand .tile {
+  transition: box-shadow 0.2s ease !important;
+}
+
+.hand-tile-wrapper {
+  /* Give it some spacing for rotated tiles if needed */
+  margin: 2px;
+  /* Fuente de luz fija (top-left): la sombra se aplica aquí, sobre el wrapper
+     no rotado, para que no se invierta al girar las fichas verticales 90°. */
+  filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.45));
+  flex-shrink: 0 !important;
+}
+
+.hand-tile-wrapper.is-empty,
+.hand-tile-wrapper:has(.hand-tile-empty),
+.hand-tile-wrapper:has(.domino-tile-empty-slot) {
+  filter: none;
+}
+
+/* Ranura vacía de la mano: TODO el aspecto visual vive en Tile.css con
+   !important (CONTAINER_SLOT_REFACTOR.md + MINIMAL_SLOT_REFACTOR.md).
+   Aquí queda únicamente el layout base; los pseudo-elementos ::before/::after
+   (divisor y remache) fueron PURGADOS por la spec minimalista y ya no se
+   declaran: fondo liso #0f1217, sin ninguna marca en el centro. */
+.hand-tile-empty,
+.domino-tile-empty-slot {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: inline-block;
+}
+
+/* Ficha enmascarada (mano rival en multijugador): se ve boca abajo con "?". */
+.hand-tile-masked {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: linear-gradient(145deg, #8b1a1a, #5a1010);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffd0d0;
+  font-weight: bold;
+  font-size: 16px;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
+.player-hand.inactive-turn {
+  opacity: 1;
+}
+
+.hand-tile-wrapper.not-playable {
+  /* Temporal: no resaltar la diferencia entre jugables y no jugables.
+     Todas las fichas se ven igual; solo el verde aparece al seleccionar. */
+}
+
+.pass-btn {
+  margin-left: 10px;
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 0 8px rgba(211, 47, 47, 0.7);
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.passed-btn {
+  cursor: default;
+  margin-left: 10px;
+  animation: none;
+}
+
+/* Pipeline visual de Paso (INTERACTION_FLOWS_SPECS.md): Mutación de Identidad.
+   FUSIÓN de las dos specs: look del bloque 1 (fondo rojo, texto blanco, borde
+   CUADRADO tipo label/etiqueta, texto más grande) + mecánica de atención del
+   bloque 2 (mayúsculas, tracking, pulso cíclico y hover invertido que detiene
+   la animación). Se renderiza solo cuando el activo no tiene jugadas
+   (PlayerHand.jsx: canInteract && !gameState.hasValidMoves). */
+.pass-pill-btn {
+  background: #b3261e;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0; /* borde cuadrado: que parezca texto/label, no píldora */
+  /* Padding 16px -> 14px: "PASAR" a 14px/700 con tracking 1px mide ~54px de
+     texto, así que la píldora pasaba de 87 a 84px y sigue bajo los 98px del
+     rótulo. Con 16px de padding eran 87px, justo al borde del panel. */
+  padding: 8px 14px;
+  font-family: sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  text-transform: uppercase; /* acción obligatoria */
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  outline: none;
+  animation: pulsoAtencion 2s infinite ease-in-out;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Animación de pulso: altera tamaño y brillo de manera fluida. `transform`
+   y `box-shadow` no participan del layout, así que el pulso no reintroduce
+   el re-layout de las fichas. */
+@keyframes pulsoAtencion {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+  }
+
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.65);
+    border-color: rgba(255, 255, 255, 1);
+  }
+}
+
+/* Hover: invierte a fondo blanco/texto oscuro y detiene la animación */
+.pass-pill-btn:hover {
+  background: #ffffff;
+  color: #1e1e1e;
+  border-color: #ffffff;
+  animation: none;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+/* Estado confirmado (ya pasó): etiqueta plana, sin interacción ni pulso.
+   Fondo VINO TINTO (#722f37), texto blanco, algo más ancha y con el texto
+   centrado, para que se lea como sello de estado y no como algo pulsable.
+   El centrado lo aporta el padre (.player-info: text-align/align-items), aquí
+   se refuerza con text-align. */
+.pass-pill-text {
+  display: inline-block;
+  text-align: center;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  /* Padding lateral 28px -> 12px. ESTA píldora era la que se salía del panel:
+     "PASO" mide ~44px de texto, así que con 28px por lado la caja llegaba a
+     101.7px — 3.7px POR ENCIMA de los 98px del rótulo, y por tanto 1.7px
+     por encima del límite de 100px que deja la mesa. Con 12px queda en
+     69.7px, holgadamente dentro. */
+  padding: 10px 12px;
+  border-radius: 0;
+  background: #722f37;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes pulse-pass {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 6px rgba(211, 47, 47, 0.4);
+  }
+
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 14px rgba(211, 47, 47, 0.8);
+  }
+
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 6px rgba(211, 47, 47, 0.4);
+  }
+}
+
+/* El acceso al análisis estratégico vive en el HUD del humano (icono puro) y
+   también en las pantallas de cierre. Sus estilos están en Tile.css
+   (`.btn-analisis-icono-puro`), que es la hoja que siempre se carga. */
+
+/* ==========================================================================
+   ERGONOMÍA DE FICHAS GRANDES EN MÓVIL (Efecto Lupa & Elevación)
+   ========================================================================== */
+/* Fuera de turno (reposo): tamaño compacto estándar para máxima visibilidad */
+.responsive-app.es-movil .atril-jugador-humano.inactive-turn,
+.tactil-device .atril-jugador-humano.inactive-turn {
+  transform: scale(1.0);
+  transform-origin: bottom center;
+  margin-bottom: 6px;
+  transition: transform 0.22s ease-out;
+}
+
+/* En tu turno activo: las fichas aumentan de tamaño suavemente para facilitar el toque */
+.responsive-app.es-movil .atril-jugador-humano.active-turn,
+.tactil-device .atril-jugador-humano.active-turn {
+  transform: scale(1.35);
+  transform-origin: bottom center;
+  margin-bottom: 12px;
+  z-index: 60;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.responsive-app.es-movil .atril-jugador-humano .tiles-container,
+.tactil-device .atril-jugador-humano .tiles-container {
+  gap: 6px;
+}
+
+.responsive-app.es-movil .atril-jugador-humano .componente-ficha-estructura,
+.tactil-device .atril-jugador-humano .componente-ficha-estructura {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+}
+
+/* Reducción al 70% de atriles de Bots (Halcón, Tigre, Huracán) y solapamiento de fichas */
+.responsive-app.es-movil .player-hand.bot-hand,
+.tactil-device .player-hand.bot-hand {
+  transform: scale(0.7);
+}
+
+.responsive-app.es-movil .player-hand.bot-hand.left,
+.tactil-device .player-hand.bot-hand.left {
+  transform-origin: center left;
+}
+
+.responsive-app.es-movil .player-hand.bot-hand.right,
+.tactil-device .player-hand.bot-hand.right {
+  transform-origin: center right;
+}
+
+.responsive-app.es-movil .player-hand.bot-hand.top,
+.tactil-device .player-hand.bot-hand.top {
+  transform-origin: top center;
+}
+
+.responsive-app.es-movil .player-hand.bot-hand .tiles-container.left .hand-tile-wrapper + .hand-tile-wrapper,
+.responsive-app.es-movil .player-hand.bot-hand .tiles-container.right .hand-tile-wrapper + .hand-tile-wrapper,
+.tactil-device .player-hand.bot-hand .tiles-container.left .hand-tile-wrapper + .hand-tile-wrapper,
+.tactil-device .player-hand.bot-hand .tiles-container.right .hand-tile-wrapper + .hand-tile-wrapper {
+  margin-top: -12px;
+}
+
+.responsive-app.es-movil .player-hand.bot-hand .tiles-container.top .hand-tile-wrapper + .hand-tile-wrapper,
+.tactil-device .player-hand.bot-hand .tiles-container.top .hand-tile-wrapper + .hand-tile-wrapper {
+  margin-left: -10px;
+}
+
+@media (max-width: 1024px) and (orientation: landscape) {
+  .atril-jugador-humano.inactive-turn {
+    transform: scale(1.0);
+    transform-origin: bottom center;
+    margin-bottom: 6px;
+    transition: transform 0.22s ease-out;
+  }
+
+  .atril-jugador-humano.active-turn {
+    transform: scale(1.35);
+    transform-origin: bottom center;
+    margin-bottom: 12px;
+    z-index: 60;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .atril-jugador-humano .tiles-container {
+    gap: 6px;
+  }
+
+  .atril-jugador-humano .componente-ficha-estructura {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+  }
+
+  .player-hand.bot-hand {
+    transform: scale(0.7);
+  }
+
+  .player-hand.bot-hand.left { transform-origin: center left; }
+  .player-hand.bot-hand.right { transform-origin: center right; }
+  .player-hand.bot-hand.top { transform-origin: top center; }
+
+  .player-hand.bot-hand .tiles-container.left .hand-tile-wrapper + .hand-tile-wrapper,
+  .player-hand.bot-hand .tiles-container.right .hand-tile-wrapper + .hand-tile-wrapper {
+    margin-top: -12px;
+  }
+
+  .player-hand.bot-hand .tiles-container.top .hand-tile-wrapper + .hand-tile-wrapper {
+    margin-left: -10px;
+  }
+}
+
+/* Ficha seleccionada en la mano:
+   - Web: Elevación moderada con zoom sutil 1.15x para no invadir la mesa ni solapar elementos
+   - Celulares: Efecto Lupa Dinámico 1.5x con elevación para máxima legibilidad táctil */
+.hand-tile-wrapper.is-selected {
+  transform: translateY(-14px) scale(1.15);
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 70;
+}
+
+.tactil-device .hand-tile-wrapper.is-selected,
+.responsive-app.es-movil .hand-tile-wrapper.is-selected,
+.es-movil .hand-tile-wrapper.is-selected {
+  transform: translateY(-24px) scale(1.5);
+}
+
+/* Celulares Multijugador: Ficha seleccionada aún más grande (1.80x) */
+.tactil-device .red-view .hand-tile-wrapper.is-selected,
+.responsive-app.es-movil .red-view .hand-tile-wrapper.is-selected,
+.es-movil .red-view .hand-tile-wrapper.is-selected {
+  transform: translateY(-30px) scale(1.80) !important;
+}
+
+.hand-tile-wrapper.is-selected .tile {
+  box-shadow: 0 0 20px 6px #ffd54f, 0 12px 24px rgba(0, 0, 0, 0.85) !important;
+}

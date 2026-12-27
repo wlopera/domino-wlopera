@@ -1,0 +1,565 @@
+.tile {
+  box-sizing: border-box;
+  background-color: #fcf8ed;
+  /* Color hueso cremoso */
+  border-radius: 6px;
+  box-shadow: inset 0 0 8px rgba(255, 255, 255, 1), inset -2px -2px 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  position: absolute;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.2s ease;
+  overflow: hidden;
+  border: 1px solid #d4c6b1;
+  user-select: none;
+}
+
+.tile.face-up {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* Envoltura de las fichas ya consolidadas en la mesa: fuente de luz FIJA
+   (top-left), la sombra NO rota con la pieza porque se aplica aquí, sobre un
+   contenedor que solo se posiciona. Los dobles quedan por encima (z-index)
+   y no son "asfixiados" por la sombra de las fichas horizontales adyacentes. */
+.tile-slot {
+  position: absolute;
+  filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.45));
+  z-index: 1;
+}
+
+.tile.is-double {
+  z-index: 2;
+}
+
+.tile.selected {
+  box-shadow: 0 0 15px 4px #00ff00;
+  z-index: 10;
+}
+
+/* ==========================================================================
+   ACCESO AL ANÁLISIS ESTRATÉGICO (icono puro)
+   Vive en dos sitios: en el HUD del humano durante SU turno y en las pantallas
+   de cierre de la partida, donde se muestra a todos. Es un nodo interactivo
+   TRANSPARENTE: sin texto "Ver Análisis", sin fondo y sin bordes. Vive aquí
+   (y no en PlayerHand.css) porque esta hoja se carga siempre, y el botón
+   también se monta en las modales de resultados.
+   ========================================================================== */
+.btn-analisis-icono-puro {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 4px;
+  margin-top: 2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: transform 0.2s ease-in-out;
+}
+
+.btn-analisis-icono-puro:hover {
+  transform: scale(1.15);
+}
+
+.btn-analisis-icono-puro:active {
+  transform: scale(0.95);
+}
+
+.btn-analisis-icono-puro svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.4;
+}
+
+.tile-inner {
+  display: flex;
+  flex-direction: row;
+  /* Siempre horizontal, la rotación se hace con transform */
+  width: 100%;
+  height: 100%;
+}
+
+/* 3.1 El Hueso (Efecto Resina/Marfil Pulido) */
+.tile.face-up .tile-inner {
+  background: linear-gradient(145deg, #ffffff 0%, #faf5ea 35%, #eadecc 100%);
+  border: 1px solid #d4c6b1;
+  border-radius: 6px;
+  box-shadow:
+    inset 1.5px 1.5px 2px rgba(255, 255, 255, 1),
+    /* Brillo superior izquierdo */
+    inset -1.5px -1.5px 2px rgba(0, 0, 0, 0.12),
+    /* Sombra interior inferior derecha */
+    0 4px 10px rgba(0, 0, 0, 0.35);
+  /* Sombra proyectada amplia sobre el tapete */
+}
+
+/* 3.1.b Tono de ficha más oscuro y de alto contraste exclusivo para la mesa de bots */
+.game-layout .tile.face-up .tile-inner {
+  background: linear-gradient(145deg, #ede1cd 0%, #d8c29d 45%, #be9f72 100%);
+  border: 1.5px solid #8e734c;
+  box-shadow:
+    inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.7),
+    inset -1.5px -1.5px 3px rgba(0, 0, 0, 0.28),
+    0 5px 12px rgba(0, 0, 0, 0.45);
+}
+
+.game-layout .tile:not(.face-up) {
+  background-color: #2b3036;
+  border-color: #1a1e22;
+}
+
+.face {
+  flex: 1;
+  display: grid;
+  padding: 10%;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 5%;
+  place-items: center;
+  position: relative;
+}
+
+.divider {
+  width: 2px;
+  background: linear-gradient(to right, #9c8e76 50%, #ffffff 50%);
+  margin: 4% 0;
+  box-shadow: inset 1px 0 1px rgba(0, 0, 0, 0.4);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 3.3 El Remache Central (Bronce Pulido de Casino) */
+.tile .divider-rivet,
+.divider::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff0b3 0%, #d4af37 40%, #8a6d1c 85%, #423307 100%);
+  box-shadow:
+    0px 1px 1.5px rgba(0, 0, 0, 0.65),
+    inset -0.5px -0.5px 1px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+
+/* 3.2 Los Pips (Efecto Grabado / Bajorrelieve) */
+.tile .dot {
+  width: 75%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 30% 30%, #3a3a3a 0%, #111111 60%, #000000 100%);
+  border-radius: 50%;
+  box-shadow:
+    inset 1px 1.5px 2px rgba(0, 0, 0, 0.9),
+    /* Profundidad del tallado */
+    0px 0.5px 0.5px rgba(255, 255, 255, 0.6);
+  /* Reflejo del borde inferior */
+}
+
+/* Posiciones exactas del grid 3x3 para fichas horizontales */
+.value-1 .dot:nth-child(1) {
+  grid-area: 2 / 2;
+}
+
+.value-2 .dot:nth-child(1) {
+  grid-area: 1 / 1;
+}
+
+.value-2 .dot:nth-child(2) {
+  grid-area: 3 / 3;
+}
+
+.value-3 .dot:nth-child(1) {
+  grid-area: 1 / 1;
+}
+
+.value-3 .dot:nth-child(2) {
+  grid-area: 2 / 2;
+}
+
+.value-3 .dot:nth-child(3) {
+  grid-area: 3 / 3;
+}
+
+.value-4 .dot:nth-child(1) {
+  grid-area: 1 / 1;
+}
+
+.value-4 .dot:nth-child(2) {
+  grid-area: 1 / 3;
+}
+
+.value-4 .dot:nth-child(3) {
+  grid-area: 3 / 1;
+}
+
+.value-4 .dot:nth-child(4) {
+  grid-area: 3 / 3;
+}
+
+.value-5 .dot:nth-child(1) {
+  grid-area: 1 / 1;
+}
+
+.value-5 .dot:nth-child(2) {
+  grid-area: 1 / 3;
+}
+
+.value-5 .dot:nth-child(3) {
+  grid-area: 2 / 2;
+}
+
+.value-5 .dot:nth-child(4) {
+  grid-area: 3 / 1;
+}
+
+.value-5 .dot:nth-child(5) {
+  grid-area: 3 / 3;
+}
+
+.value-6 .dot:nth-child(1) {
+  grid-area: 1 / 1;
+}
+
+.value-6 .dot:nth-child(2) {
+  grid-area: 1 / 2;
+}
+
+.value-6 .dot:nth-child(3) {
+  grid-area: 1 / 3;
+}
+
+.value-6 .dot:nth-child(4) {
+  grid-area: 3 / 1;
+}
+
+.value-6 .dot:nth-child(5) {
+  grid-area: 3 / 2;
+}
+
+.value-6 .dot:nth-child(6) {
+  grid-area: 3 / 3;
+}
+
+/* ==========================================================================
+   SISTEMA DE PINTAS EN COLOR (Modo Estudio / Análisis Post-Partida)
+   Paleta Minimalista Nórdica / Casino Pro sobre textura de resina marfil.
+   ========================================================================== */
+
+.tile-inner.color-pips .face {
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 4px;
+  margin: 1px;
+}
+
+/* 0 (Blanca): Resina limpia, sin puntos, tinte neutro muy suave */
+.tile-inner.color-pips .face.pinta-0 {
+  background: rgba(226, 232, 240, 0.25);
+  box-shadow: inset 0 0 4px rgba(148, 163, 184, 0.2);
+}
+
+/* 1: Azul Índigo Zafiro */
+.tile-inner.color-pips .face.pinta-1 {
+  background: rgba(30, 64, 175, 0.05);
+  box-shadow: inset 0 0 3px rgba(30, 64, 175, 0.15);
+}
+.tile-inner.color-pips .face.pinta-1 .dot {
+  background: radial-gradient(circle at 30% 30%, #3b82f6 0%, #1e40af 65%, #172554 100%);
+  box-shadow: inset 1px 1.5px 2px rgba(15, 23, 42, 0.9), 0px 0.5px 0.5px rgba(255, 255, 255, 0.5);
+}
+
+/* 2: Verde Esmeralda / Bosque Profundo */
+.tile-inner.color-pips .face.pinta-2 {
+  background: rgba(21, 128, 61, 0.05);
+  box-shadow: inset 0 0 3px rgba(21, 128, 61, 0.15);
+}
+.tile-inner.color-pips .face.pinta-2 .dot {
+  background: radial-gradient(circle at 30% 30%, #22c55e 0%, #15803d 65%, #052e16 100%);
+  box-shadow: inset 1px 1.5px 2px rgba(5, 46, 22, 0.9), 0px 0.5px 0.5px rgba(255, 255, 255, 0.5);
+}
+
+/* 3: Rojo Terracota / Vino Suave */
+.tile-inner.color-pips .face.pinta-3 {
+  background: rgba(185, 28, 28, 0.05);
+  box-shadow: inset 0 0 3px rgba(185, 28, 28, 0.15);
+}
+.tile-inner.color-pips .face.pinta-3 .dot {
+  background: radial-gradient(circle at 30% 30%, #ef4444 0%, #b91c1c 65%, #450a0a 100%);
+  box-shadow: inset 1px 1.5px 2px rgba(69, 10, 10, 0.9), 0px 0.5px 0.5px rgba(255, 255, 255, 0.5);
+}
+
+/* 4: Morado Amatista Profundo */
+.tile-inner.color-pips .face.pinta-4 {
+  background: rgba(107, 33, 168, 0.05);
+  box-shadow: inset 0 0 3px rgba(107, 33, 168, 0.15);
+}
+.tile-inner.color-pips .face.pinta-4 .dot {
+  background: radial-gradient(circle at 30% 30%, #a855f7 0%, #6b21a8 65%, #3b0764 100%);
+  box-shadow: inset 1px 1.5px 2px rgba(59, 7, 100, 0.9), 0px 0.5px 0.5px rgba(255, 255, 255, 0.5);
+}
+
+/* 5: Ámbar Cálido / Oro Tostado */
+.tile-inner.color-pips .face.pinta-5 {
+  background: rgba(180, 83, 9, 0.06);
+  box-shadow: inset 0 0 3px rgba(180, 83, 9, 0.18);
+}
+.tile-inner.color-pips .face.pinta-5 .dot {
+  background: radial-gradient(circle at 30% 30%, #f59e0b 0%, #b45309 65%, #451a03 100%);
+  box-shadow: inset 1px 1.5px 2px rgba(69, 26, 3, 0.9), 0px 0.5px 0.5px rgba(255, 255, 255, 0.5);
+}
+
+/* 6: Turquesa / Cian Nórdico Profundo */
+.tile-inner.color-pips .face.pinta-6 {
+  background: rgba(14, 116, 144, 0.06);
+  box-shadow: inset 0 0 3px rgba(14, 116, 144, 0.18);
+}
+.tile-inner.color-pips .face.pinta-6 .dot {
+  background: radial-gradient(circle at 30% 30%, #06b6d4 0%, #0e7490 65%, #083344 100%);
+  box-shadow: inset 1px 1.5px 2px rgba(8, 51, 68, 0.9), 0px 0.5px 0.5px rgba(255, 255, 255, 0.5);
+}
+
+/* ==========================================================================
+   PUNTOS POR JUGADOR (OPCIÓN 1: Marco Joya + Puntos Vivos sobre Marfil Puro)
+   Fondo clásico de resina/marfil intacto con marco perimetral fino y puntos luminosos.
+   ========================================================================== */
+
+/* Humano / Admin (Abajo): Grafito titanio ahumado con degradado satinado */
+.tile-inner.player-pips.dev-col-humano {
+  border: 1.5px solid #475569 !important;
+  box-shadow: inset 0 0 6px rgba(100, 116, 139, 0.45), 0 0 8px rgba(71, 85, 105, 0.5) !important;
+}
+.tile-inner.player-pips.dev-col-humano .dot {
+  background: radial-gradient(circle at 30% 30%, #94a3b8 0%, #334155 52%, #0f172a 100%) !important;
+  box-shadow: 0 0 4px rgba(100, 116, 139, 0.75), inset 1px 1.5px 2px rgba(15, 23, 42, 0.9) !important;
+}
+
+/* María / Huracán: Rojo rubí brillante y marco joya */
+.tile-inner.player-pips.dev-col-maria {
+  border: 1.5px solid #ff1744 !important;
+  box-shadow: inset 0 0 6px rgba(255, 23, 68, 0.4), 0 0 8px rgba(255, 23, 68, 0.5) !important;
+}
+.tile-inner.player-pips.dev-col-maria .dot {
+  background: radial-gradient(circle at 30% 30%, #fecdd3 0%, #ff1744 52%, #9f1239 100%) !important;
+  box-shadow: 0 0 4px rgba(255, 23, 68, 0.85), inset 1px 1.5px 2px rgba(60, 0, 10, 0.9) !important;
+}
+
+/* Carlos / Tigre: Ámbar / Oro cálido de casino y marco joya */
+.tile-inner.player-pips.dev-col-carlos {
+  border: 1.5px solid #ffd600 !important;
+  box-shadow: inset 0 0 6px rgba(255, 214, 0, 0.4), 0 0 8px rgba(255, 214, 0, 0.5) !important;
+}
+.tile-inner.player-pips.dev-col-carlos .dot {
+  background: radial-gradient(circle at 30% 30%, #fef08a 0%, #ffd600 52%, #b45309 100%) !important;
+  box-shadow: 0 0 4px rgba(255, 214, 0, 0.85), inset 1px 1.5px 2px rgba(60, 45, 0, 0.9) !important;
+}
+
+/* Violeta / Halcón (anterior de azul, ahora VERDE): Verde esmeralda vivo y marco joya */
+.tile-inner.player-pips.dev-col-violeta {
+  border: 1.5px solid #00e676 !important;
+  box-shadow: inset 0 0 6px rgba(0, 230, 118, 0.4), 0 0 8px rgba(0, 230, 118, 0.5) !important;
+}
+.tile-inner.player-pips.dev-col-violeta .dot {
+  background: radial-gradient(circle at 30% 30%, #bbf7d0 0%, #00e676 52%, #007a37 100%) !important;
+  box-shadow: 0 0 4px rgba(0, 230, 118, 0.85), inset 1px 1.5px 2px rgba(0, 50, 20, 0.9) !important;
+}
+
+/* Otro / Fallback */
+.tile-inner.player-pips.dev-col-otro {
+  border: 1.5px solid #d4c6b1 !important;
+  box-shadow: inset 0 0 4px rgba(150, 140, 120, 0.25) !important;
+}
+.tile-inner.player-pips.dev-col-otro .dot {
+  background: radial-gradient(circle at 30% 30%, #ffffff 0%, #dcd3b8 50%, #8a7e63 100%) !important;
+  box-shadow: 0 0 3px rgba(200, 190, 170, 0.8), inset 1px 1.5px 2px rgba(40, 35, 25, 0.9) !important;
+}
+
+/* ==========================================================================
+   COLORPIECE EXCLUSIVO MESA BOTS WEB (.game-layout)
+   Estilo joya iluminada (glow + degradado vivo) con tonos más oscuros/saturados
+   y puntos más grandes para máxima presencia visual.
+   ========================================================================== */
+
+/* Puntos un poco más grandes para mejor visibilidad */
+.game-layout .tile-inner.player-pips .dot {
+  width: 86% !important;
+}
+
+/* Humano / Creador: Titanio ahumado / grafito profundo iluminado */
+.game-layout .tile-inner.player-pips.dev-col-humano {
+  border: 1.5px solid #334155 !important;
+  box-shadow: inset 0 0 6px rgba(51, 65, 85, 0.45), 0 0 8px rgba(30, 41, 59, 0.5) !important;
+}
+.game-layout .tile-inner.player-pips.dev-col-humano .dot {
+  background: radial-gradient(circle at 30% 30%, #94a3b8 0%, #334155 48%, #020617 100%) !important;
+  box-shadow: 0 0 4.5px rgba(100, 116, 139, 0.8), inset 1px 1.5px 2px rgba(15, 23, 42, 0.9) !important;
+}
+
+/* María / Huracán: Rojo rubí profundo y saturado con brillo joya */
+.game-layout .tile-inner.player-pips.dev-col-maria {
+  border: 1.5px solid #b91c1c !important;
+  box-shadow: inset 0 0 6px rgba(185, 28, 28, 0.4), 0 0 8px rgba(185, 28, 28, 0.5) !important;
+}
+.game-layout .tile-inner.player-pips.dev-col-maria .dot {
+  background: radial-gradient(circle at 30% 30%, #f87171 0%, #dc2626 48%, #881337 100%) !important;
+  box-shadow: 0 0 5px rgba(220, 38, 38, 0.85), inset 1px 1.5px 2px rgba(60, 0, 10, 0.9) !important;
+}
+
+/* Carlos / Tigre: Ámbar / Miel dorada oscura y tostada iluminada */
+.game-layout .tile-inner.player-pips.dev-col-carlos {
+  border: 1.5px solid #d97706 !important;
+  box-shadow: inset 0 0 6px rgba(217, 119, 6, 0.4), 0 0 8px rgba(217, 119, 6, 0.5) !important;
+}
+.game-layout .tile-inner.player-pips.dev-col-carlos .dot {
+  background: radial-gradient(circle at 30% 30%, #fde047 0%, #d97706 48%, #78350f 100%) !important;
+  box-shadow: 0 0 5px rgba(217, 119, 6, 0.85), inset 1px 1.5px 2px rgba(70, 35, 0, 0.9) !important;
+}
+
+/* Violeta / Halcón: Verde esmeralda profundo con brillo joya */
+.game-layout .tile-inner.player-pips.dev-col-violeta {
+  border: 1.5px solid #047857 !important;
+  box-shadow: inset 0 0 6px rgba(4, 120, 87, 0.4), 0 0 8px rgba(4, 120, 87, 0.5) !important;
+}
+.game-layout .tile-inner.player-pips.dev-col-violeta .dot {
+  background: radial-gradient(circle at 30% 30%, #6ee7b7 0%, #059669 48%, #064e3b 100%) !important;
+  box-shadow: 0 0 5px rgba(5, 150, 105, 0.85), inset 1px 1.5px 2px rgba(0, 45, 25, 0.9) !important;
+}
+
+/* Otro / Fallback */
+.game-layout .tile-inner.player-pips.dev-col-otro {
+  border: 1.5px solid #64748b !important;
+  box-shadow: inset 0 0 4px rgba(100, 116, 139, 0.3) !important;
+}
+.game-layout .tile-inner.player-pips.dev-col-otro .dot {
+  background: radial-gradient(circle at 30% 30%, #e2e8f0 0%, #64748b 48%, #1e293b 100%) !important;
+  box-shadow: 0 0 3.5px rgba(100, 116, 139, 0.7), inset 1px 1.5px 2px rgba(30, 41, 59, 0.9) !important;
+}
+
+
+/* ---- Ficha BOCA ABAJO (manos rivales) --------------------------------
+   Reverso en marfil pulido con bisel 3D: luz incidente arriba-izquierda,
+   canto apilado hacia abajo-derecha y sombra suave sobre el tapete.
+   La cara queda limpia (sin puntos, sin texto, sin costura central). */
+.tile.face-down {
+  border: 1px solid #d4c6b1;
+  border-radius: 6px;
+}
+
+.tile.face-down .tile-back,
+.tile-back {
+  background: linear-gradient(145deg, #ffffff 0%, #faf5ea 40%, #eadecc 100%);
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 5px;
+}
+
+.tile.face-down {
+  box-shadow:
+    /* Bisel interno: luz reflejada (sup-izq) y sombra interna del relieve (inf-der) */
+    inset 2px 2px 3px rgba(255, 255, 255, 0.95),
+    inset -2px -2px 3px rgba(0, 0, 0, 0.12),
+    /* Canto / grosor de la ficha: extrusión marfil hacia abajo-derecha */
+    1px 1px 0px #eadecc,
+    2px 2px 0px #d4c6b1,
+    3px 3px 0px #baab95,
+    /* Sombra proyectada sobre el tapete */
+    5px 6px 9px rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================================================
+   Efecto Silueta Fantasma Impresa (UX Premium)
+   ADVANCED_SLOT_GHOST_REFACTOR.md
+   ========================================================================== */
+
+/* ==========================================================================
+   BANDEJA CONTENEDORA ULTRA OSCURA — MÁXIMO CONTRASTE
+   + RANURA VACÍA #1A1D21 CON BORDE ÚNICO CLARO CONTINUO
+   PERFECT_CONTRAST_REFACTOR.md
+
+   CALIBRACIÓN INVERTIDA: la bandeja (#0b0d10) es la base más profunda y la
+   ranura (#1A1D21) es ligeramente MÁS CLARA, simulando un relieve limpio
+   y definido sobre el bloque ultra oscuro.
+
+   MAPEO DE CLASES (el render real de la mano no usa los nombres en español
+   del doc; ver PlayerHand.jsx:148 → <div className="tiles-container {position}">):
+     .contenedor-mano-fichas        → .tiles-container
+     .contenedor-jugador-superior   → .player-hand.top
+     .contenedor-jugador-inferior   → .player-hand.bottom
+     .contenedor-jugador-izquierdo  → .player-hand.left
+     .contenedor-jugador-derecho    → .player-hand.right
+     .mano-bot-vertical             → (no existe en este proyecto)
+   ========================================================================== */
+
+/* 1. BANDEJA: bloque ultra oscuro y masivo, base más profunda del mazo.
+      NO se declara `border` para no pisar el anillo verde de turno activo
+      (.player-hand.active-turn .tiles-container). */
+.tiles-container,
+.player-hand.top .tiles-container,
+.player-hand.bottom .tiles-container,
+.player-hand.left .tiles-container,
+.player-hand.right .tiles-container {
+  background: #0b0d10 !important; /* Fondo base masivo, más oscuro que las ranuras */
+  padding: 10px 14px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.65),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.03) !important;
+  display: inline-flex !important;
+  gap: 8px !important;
+  align-items: center !important;
+}
+
+/* Las bandejas de los laterales (Halcón / Huracán) van en columna. */
+.player-hand.left .tiles-container,
+.player-hand.right .tiles-container {
+  flex-direction: column !important;
+}
+
+/* 2. RANURA VACÍA PERFECCIONADA: relieve limpio sobre la bandeja.
+      width/height al 100% reproducen la geometría exacta que fija el wrapper
+      en PlayerHand.jsx: 42x84 en top/bottom (ficha vertical rotada 90°) y
+      84x42 en left/right (ficha horizontal). Fijar 84x42 en px desbordaría
+      el hueco en las manos superior e inferior. */
+.domino-tile-empty-slot,
+.hand-tile-empty {
+  width: 100% !important;
+  height: 100% !important;
+  box-sizing: border-box !important; /* el borde no debe hacer crecer el hueco */
+  border-radius: 6px !important;
+  position: relative !important;
+  display: inline-block !important;
+
+  /* Color exacto solicitado por el Diseñador */
+  background: #1A1D21 !important;
+
+  /* Borde único continuo, muy claro y fino (se elimina el dashed) */
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+
+  /* Sombra interna sutil para definir los límites del encaje claro */
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* 3. PURGA TOTAL de elementos internos: sin remache ni divisor, fondo liso.
+      Se cubren los dos alias que inyecta PlayerHand.jsx
+      (`hand-tile-empty domino-tile-empty-slot`) y las 4 posiciones; el
+      `content: none !important` anula los pseudo-elementos, ganándole a
+      PlayerHand.css (que se carga después). */
+.domino-tile-empty-slot::before,
+.domino-tile-empty-slot::after,
+.hand-tile-empty::before,
+.hand-tile-empty::after,
+.player-hand.top .domino-tile-empty-slot::before,
+.player-hand.top .domino-tile-empty-slot::after,
+.player-hand.bottom .domino-tile-empty-slot::before,
+.player-hand.bottom .domino-tile-empty-slot::after,
+.player-hand.left .domino-tile-empty-slot::before,
+.player-hand.left .domino-tile-empty-slot::after,
+.player-hand.right .domino-tile-empty-slot::before,
+.player-hand.right .domino-tile-empty-slot::after {
+  content: none !important;
+  display: none !important;
+}

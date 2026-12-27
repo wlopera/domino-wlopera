@@ -1,0 +1,40 @@
+{
+  "jugadores": {
+    "humano": {
+      "id": "HUMANO_WLOPERA",
+      "nombre": "William"
+    },
+    "bots": [
+      {
+        "id": "BOT_VIOLETA",
+        "nombre": "Halcón"
+      },
+      {
+        "id": "BOT_CARLOS",
+        "nombre": "Tigre"
+      },
+      {
+        "id": "BOT_MARIA",
+        "nombre": "Huracán"
+      }
+    ]
+  },
+  "equipos": {
+    "team1": {
+      "id": "team1",
+      "nombre": "William-Tigre",
+      "jugadores": [
+        "HUMANO_WLOPERA",
+        "BOT_CARLOS"
+      ]
+    },
+    "team2": {
+      "id": "team2",
+      "nombre": "Huracán-Halcón",
+      "jugadores": [
+        "BOT_MARIA",
+        "BOT_VIOLETA"
+      ]
+    }
+  }
+}

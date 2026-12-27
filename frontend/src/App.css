@@ -1,0 +1,1340 @@
+.game-layout {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  /* Padding lateral a 0: los bloques `.area-left` / `.area-right` se apoyan en el
+     borde del stage y no se comen fondo de la mesa. Cada pixel que el panel
+     devuelve al centro es margen visual para las fichas, sin tocar los topes
+     de geometryUtils.js. Arriba/abajo se conservan los 2px de respiro. */
+  padding: 2px 0;
+  /* Carril derecho limpio para la barra lateral (`.top-rail`): 76px que siguen
+     siendo intocables, el carril es `position:fixed` a pantalla completa y ocupa
+     esa franja de arriba abajo. El bloque derecho llega hasta ahi, no mas. */
+  padding-right: 76px;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  background: radial-gradient(circle at center, #228c5a 0%, #186B44 60%, #0d472c 100%);
+}
+
+/* ---- Escalado global (zoom proporcional) ----
+   Contenedor raíz flexible y centrado simétrico en Honor 9A y pantallas móviles. */
+.stage-root-contenedor,
+.responsive-app {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  width: 100dvw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #05130f;
+  background: radial-gradient(circle at center, #1b5e3a 0%, #0e3d25 60%, #05130f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Marco exterior perimetral imantado a los extremos de la pantalla */
+.stage-root-contenedor::before,
+.responsive-app::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none; /* No interfiere con las interacciones del juego */
+  z-index: 9999;       /* Siempre al frente de todo */
+  /* Borde doble premium: línea dorada fina interna + sombra interna profunda */
+  border: 4px solid rgba(212, 175, 55, 0.4); 
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.7), 
+              inset 0 0 50px rgba(0, 0, 0, 0.5);
+}
+
+/* En un teléfono el marco de 4px + el inset shadow se comen la franja del
+   notch y de la barra de gestos. `viewport-fit=cover` (index.html) habilita que
+   `env()` devuelva esos insets: el marco se dibuja dentro del área segura en
+   lugar de quedar debajo del notch. */
+@supports (top: env(safe-area-inset-top)) {
+  .stage-root-contenedor::before,
+  .responsive-app::before {
+    top: env(safe-area-inset-top);
+    left: env(safe-area-inset-left);
+    right: env(safe-area-inset-right);
+    bottom: env(safe-area-inset-bottom);
+  }
+}
+
+.responsive-stage-canvas,
+.responsive-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center center;
+}
+
+
+/* Dentro del stage, los contenedores lógicos pasan a ocupar el 100% del
+   stage (ya no 100vw/100vh); al escalar se redimensiona todo uniformemente. */
+.responsive-stage .game-layout,
+.responsive-stage .red-view,
+.responsive-stage .loading {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.area-top {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: auto;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.area-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: auto;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.area-middle {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.area-left {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+}
+
+.area-right {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+}
+
+.loading {
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  height: 100dvh;
+  font-size: 24px;
+}
+
+.settings-gear {
+  position: relative;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #555;
+  border-radius: 8px;
+  color: white;
+  font-size: 22px;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: background 0.2s;
+}
+
+.settings-gear:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Columna de controles lateral derecha: grupo superior anclado (Pausa,
+   Trofeo, Sonido) + isla central de herramientas colapsable + chats
+   inferiores anclados (backend e IA), siempre visibles. */
+.top-rail {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rail-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.rail-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Botón chevron que despliega/oculta la isla de herramientas. */
+.menu-toggle {
+  position: relative;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #555;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.5);
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: background 0.2s, color 0.2s;
+}
+
+.menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.menu-toggle.open {
+  color: #ffd54f;
+  border-color: #ffd54f;
+}
+
+/* Isla central de herramientas: colapsable (desvanecida y sin eventos). */
+.menu-island {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transform: scale(0.95);
+  transform-origin: top center;
+  pointer-events: none;
+  transition: max-height 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+.menu-island.open {
+  max-height: 340px;
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* Botones de chat anclados en la columna (neutralizan su position:fixed
+   original para que fluyan dentro de .rail-bottom sin solaparse). */
+.chat-flotante-btn.chat-in-rail {
+  position: static;
+  right: auto;
+  bottom: auto;
+}
+
+.new-round-btn {
+  position: relative;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #00c853;
+  border-radius: 8px;
+  color: #00e676;
+  font-size: 22px;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: background 0.2s;
+}
+
+.new-round-btn:hover {
+  background: rgba(0, 200, 83, 0.25);
+}
+
+.restart-round-btn {
+  position: relative;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #26c6da;
+  border-radius: 8px;
+  color: #4dd0e1;
+  font-size: 22px;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: background 0.2s;
+}
+
+.restart-round-btn:hover {
+  background: rgba(38, 198, 218, 0.25);
+}
+
+.top-music-btn {
+  position: relative;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #38bdf8;
+  border-radius: 8px;
+  color: #7dd3fc;
+  font-size: 22px;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: background 0.2s;
+}
+
+.top-music-btn:hover {
+  background: rgba(56, 189, 248, 0.25);
+}
+
+.top-music-btn.off {
+  background: rgba(40, 48, 56, 0.8);
+  border-color: rgba(255, 255, 255, 0.25);
+  opacity: 0.85;
+}
+
+.top-music-btn.off:hover {
+  opacity: 1;
+  border-color: #38bdf8;
+}
+
+.pause-btn {
+  position: relative;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #ff9800;
+  border-radius: 8px;
+  color: #ffb300;
+  font-size: 22px;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: background 0.2s;
+}
+
+.pause-btn:hover {
+  background: rgba(255, 152, 0, 0.25);
+}
+
+.pause-btn.is-paused {
+  background: rgba(255, 152, 0, 0.35);
+  border-color: #00e676;
+  box-shadow: 0 0 10px rgba(0, 230, 118, 0.5);
+}
+
+.dev-console-toggle {
+  position: relative;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #00e676;
+  border-radius: 8px;
+  color: #69f0ae;
+  font-size: 20px;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: background 0.2s;
+}
+
+.dev-console-toggle:hover {
+  background: rgba(0, 230, 118, 0.25);
+}
+
+.dev-console-toggle.off {
+  background: rgba(40, 48, 56, 0.8);
+  border-color: rgba(255, 255, 255, 0.25);
+  opacity: 0.85;
+}
+
+.dev-console-toggle.off:hover {
+  opacity: 1;
+  border-color: #00e676;
+}
+
+.results-btn {
+  position: relative;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #ffd54f;
+  border-radius: 8px;
+  color: #ffd54f;
+  font-size: 20px;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: background 0.2s;
+}
+
+.results-btn:hover {
+  background: rgba(255, 213, 79, 0.25);
+}
+
+/* ============================================================
+   MÓVIL / TABLET APAISADA — TAMAÑO REAL DE LOS CONTROLES
+   ============================================================
+   El stage se dibuja en píxeles lógicos y se reduce con
+   `transform: scale(k)` (ResponsiveStage.jsx). En un teléfono apaisado k ≈ 0.48,
+   así que un botón de 42px lógicos mide 20px REALES, muy por debajo del mínimo
+   táctil de 44px (WCAG 2.5.5 / Material 48dp).
+
+   POR QUÉ NO SE AGRANDA EL CARRIL
+   -------------------------------
+   La opción natural sería ensanchar `.game-layout { padding-right }`, pero eso
+   cambia `tableWidth` (1440 - 76 - 40 = 1324) y por tanto los topes `LIMITS` de
+   geometryUtils.js: el celular giraría la cadena en otra ficha que el desktop
+   con el mismo `board`. Eso esta expressly prohibido (App.jsx, caso 'juego').
+   Asi que el carril se queda en 76px lógicos SIEMPRE y lo que se agranda es el
+   TAMAÑO LOGICO de los botones, dividiendo por `--k` (que publica el propio
+   stage). El resultado en pantalla es el tamaño real buscado, el carril no se
+   mueve y `tableWidth` sigue siendo 1324 en todos los clientes.
+
+   Se aplica solo con `.es-movil` (k < 0.62, ver ResponsiveStage.jsx): el
+   escritorio no cambia ni un píxel. */
+.responsive-app.es-movil .top-rail {
+  top: calc(12px / var(--k));
+  right: calc(12px / var(--k));
+  bottom: calc(12px / var(--k));
+  /* Con los botones agrandados la columna pasa la altura de la pantalla (11
+     controles). Se hace scrolleable en vez de desbordar sobre la mesa. */
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  /* La columna es casi todo espacio vacío (`justify-content: space-between`).
+     Sin esto ese hueco se come los taps del borde derecho del tapete. Los
+     grupos con botones recuperan los eventos mas abajo. */
+  pointer-events: none;
+}
+.responsive-app.es-movil .top-rail::-webkit-scrollbar {
+  display: none;
+}
+.responsive-app.es-movil .rail-top,
+.responsive-app.es-movil .rail-bottom,
+.responsive-app.es-movil .menu-island {
+  pointer-events: auto;
+  gap: calc(10px / var(--k));
+}
+
+.responsive-app.es-movil .settings-gear,
+.responsive-app.es-movil .new-round-btn,
+.responsive-app.es-movil .restart-round-btn,
+.responsive-app.es-movil .top-music-btn,
+.responsive-app.es-movil .pause-btn,
+.responsive-app.es-movil .dev-console-toggle,
+.responsive-app.es-movil .results-btn,
+.responsive-app.es-movil .menu-toggle {
+  width: calc(42px / var(--k));
+  height: calc(42px / var(--k));
+  font-size: calc(22px / var(--k));
+  border-radius: calc(10px / var(--k));
+}
+.responsive-app.es-movil .menu-toggle {
+  width: calc(34px / var(--k));
+  height: calc(34px / var(--k));
+}
+.responsive-app.es-movil .menu-island.open {
+  max-height: calc(340px / var(--k));
+}
+.responsive-app.es-movil .top-rail svg {
+  width: calc(24px / var(--k));
+  height: calc(24px / var(--k));
+}
+/* Los botones flotantes de chat (chat.css) miden 56px y van dentro del carril. */
+.responsive-app.es-movil .chat-flotante-btn {
+  width: calc(56px / var(--k));
+  height: calc(56px / var(--k));
+}
+
+/* ---- Affordances de hover sin equivalente táctil ----
+   Los `:hover` de escritorio se quedan "pegados" en táctil: al tocar, el
+   navegador deja el estado hover activo para siempre. Se acotan a punteros que
+   de verdad soportan hover y se les da un espejo en `:active` para el dedo. */
+@media (hover: none) {
+  .responsive-app .top-rail button:hover {
+    background: rgba(0, 0, 0, 0.6);
+  }
+  .responsive-app .top-rail button:active {
+    filter: brightness(1.5);
+  }
+  .responsive-app .menu-toggle:hover {
+    background: rgba(0, 0, 0, 0.6);
+    color: rgba(255, 255, 255, 0.5);
+  }
+}
+
+/* ==========================================================================
+   VISIBILIDAD Y TAMAÑO DE ICONOS DE BOTS (TOP-RAIL)
+   - Celulares bots: NO MOSTRAR ICONOS (se usan los controles táctiles del botón superior).
+   - Web (escritorio): MOSTRAR ICONOS CON +20% DE AUMENTO.
+   ========================================================================== */
+.tactil-device .top-rail,
+.responsive-app.es-movil .top-rail {
+  display: none !important;
+}
+
+.tactil-device.game-layout,
+.responsive-app.es-movil .game-layout {
+  padding-right: 0 !important;
+}
+
+/* En web (escritorio): riel visible y botones aumentados un 20% */
+@media (min-width: 1025px) {
+  .top-rail {
+    display: flex !important;
+  }
+
+  .game-layout:not(.tactil-device) {
+    padding-right: 86px;
+  }
+
+  .settings-gear,
+  .new-round-btn,
+  .restart-round-btn,
+  .top-music-btn,
+  .pause-btn,
+  .results-btn,
+  .dev-console-toggle,
+  .chat-flotante-btn.chat-in-rail {
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 10px !important;
+  }
+
+  .top-rail svg {
+    width: 26px !important;
+    height: 26px !important;
+  }
+
+  .menu-toggle {
+    width: 30px !important;
+    height: 30px !important;
+  }
+}
+
+/* Botón minimalista de menú en el riel superior izquierdo */
+.btn-menu-tactil-superior {
+  position: fixed;
+  top: calc(14px / var(--k, 1));
+  left: calc(min(520px, 36%) + 18px);
+  z-index: 920;
+  width: calc(44px / var(--k, 1));
+  height: calc(44px / var(--k, 1));
+  border-radius: calc(12px / var(--k, 1));
+  background: rgba(14, 30, 22, 0.94);
+  border: 1.5px solid rgba(212, 175, 55, 0.7);
+  color: #ffd54f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  touch-action: manipulation;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-menu-tactil-superior:active {
+  transform: scale(0.92);
+  background: rgba(24, 50, 36, 0.95);
+}
+
+/* Botón de Pantalla Completa: gana espacio ocultando la barra de URL del navegador */
+.btn-pantalla-completa-superior {
+  position: fixed;
+  top: 14px;
+  left: calc(min(480px, 28%) + 18px);
+  z-index: 920;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(14, 30, 22, 0.94);
+  border: 1.5px solid #4dd0e1;
+  color: #4dd0e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  touch-action: manipulation;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-pantalla-completa-superior:active {
+  transform: scale(0.92);
+  background: rgba(24, 50, 36, 0.95);
+}
+
+/* Variante específica en la vista multijugador: a la derecha del botón 'Zoom Mesa', con 38px de altura y centrado */
+.btn-pantalla-completa-superior.red-fs-btn {
+  top: 14px;
+  left: calc(50% + 490px);
+  right: auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* En mesa de bots web: colocado a la derecha del botón 'Zoom Mesa', con su misma altura (38px) y centrado */
+.game-layout .btn-pantalla-completa-superior {
+  top: 14px;
+  left: calc(50% + 490px);
+  right: auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+  .btn-pantalla-completa-superior.red-fs-btn,
+  .game-layout .btn-pantalla-completa-superior,
+  .tactil-device .btn-pantalla-completa-superior {
+    top: 14px !important;
+    right: 14px !important;
+    left: auto !important;
+    width: 44px !important;
+    height: 44px !important;
+  }
+}
+
+/* Botón de Girar Teléfono / Orientación Horizontal */
+.btn-rotar-pantalla-superior {
+  position: fixed;
+  top: calc(14px / var(--k, 1));
+  left: calc(min(520px, 36%) + 122px);
+  z-index: 920;
+  width: calc(44px / var(--k, 1));
+  height: calc(44px / var(--k, 1));
+  border-radius: calc(12px / var(--k, 1));
+  background: rgba(14, 30, 22, 0.94);
+  border: 1.5px solid #ab47bc;
+  color: #ce93d8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  touch-action: manipulation;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-rotar-pantalla-superior:active {
+  transform: scale(0.92);
+  background: rgba(45, 18, 55, 0.95);
+}
+
+/* En vista multijugador */
+.btn-rotar-pantalla-superior.red-rotar-btn {
+  top: 14px;
+  left: auto;
+  right: 68px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+@media (max-width: 900px) {
+  .btn-rotar-pantalla-superior.red-rotar-btn {
+    top: 12px;
+    right: 60px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* Toast flotante de aviso para rotación física */
+.aviso-rotacion-toast {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  background: rgba(10, 24, 30, 0.96);
+  border: 1.5px solid #ffd54f;
+  color: #fff9c4;
+  padding: 12px 22px;
+  border-radius: 24px;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.3s ease;
+  pointer-events: none;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Modal de menú de controles táctil */
+.menu-tactil-modal {
+  background: #0d1e16;
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  border-radius: 16px;
+  padding: 18px;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.85);
+  color: #ffffff;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.menu-tactil-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.menu-tactil-title {
+  margin: 0;
+  font-size: 18px;
+  color: #ffd54f;
+  letter-spacing: 0.5px;
+}
+
+.menu-tactil-close {
+  background: transparent;
+  border: none;
+  color: #ff6b6b;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.menu-tactil-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.menu-tactil-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e0f2e9;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: all 0.15s ease;
+}
+
+.menu-tactil-btn:active {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: #ffd54f;
+  transform: scale(0.96);
+}
+
+/* ==========================================================================
+   🔍 MODO INSPECCIÓN TÁCTICO (ZOOM DE MESA)
+   ========================================================================== */
+
+/* Botón flotante de la Lupa (Accesibilidad y móviles)
+   - Web: a la derecha del jugador superior (calc(50% + 340px))
+   - Celulares: adaptado ergonómicamente */
+.btn-lupa-zoom {
+  position: fixed;
+  top: 14px;
+  left: calc(50% + 340px);
+  transform: none;
+  z-index: 999;
+  height: 38px;
+  padding: 0 18px;
+  box-sizing: border-box;
+  background-color: rgba(10, 24, 20, 0.88);
+  color: #fff;
+  border: 1.5px solid #4dd0e1;
+  border-radius: 20px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  user-select: none;
+}
+
+.btn-lupa-zoom:hover {
+  background-color: rgba(18, 42, 35, 0.95);
+  border-color: #80deea;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  transform: scale(1.04);
+}
+
+.btn-lupa-zoom.activo {
+  background-color: rgba(230, 81, 0, 0.92);
+  border-color: #ffb74d;
+  color: #fff;
+  box-shadow: 0 0 16px rgba(255, 152, 0, 0.65);
+}
+
+/* Celulares generales: opción lupa colocada antes del icono de maximizar */
+@media (max-width: 900px) {
+  .btn-lupa-zoom {
+    left: auto !important;
+    right: 66px !important;
+    top: 14px !important;
+    width: 44px !important;
+    height: 44px !important;
+    padding: 0 !important;
+    border-radius: 12px !important;
+    transform: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
+
+/* Celulares Multijugador: Botón lupa subido 60%, 40px más a la izquierda y más grande */
+.tactil-device .red-view .btn-lupa-zoom,
+.es-movil .red-view .btn-lupa-zoom {
+  top: 22%;
+  right: 56px;
+  left: auto;
+  transform: translateY(-50%);
+  padding: 14px 28px;
+  font-size: 20px;
+  border-radius: 30px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+}
+
+/* Transiciones base de elementos periféricos para ocultamiento suave */
+.mesa-info-panel,
+.red-equipos-panel,
+.top-rail,
+.btn-menu-tactil-superior,
+.btn-pantalla-completa-superior,
+.btn-rotar-pantalla-superior,
+.red-mesa-icons,
+.semaforo-panel,
+.dev-marcar-leyenda,
+.area-top,
+.area-left,
+.area-right,
+.ultima-jugada-container,
+.red-ultima-jugada {
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Transición cinemática del paño / mesa de juego */
+.table-container {
+  transition: background-color 0.3s ease;
+}
+
+.mesa-fichas {
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* --- ESTADO ACTIVO: .modo-inspeccion --- */
+.modo-inspeccion .mesa-info-panel,
+.modo-inspeccion .red-equipos-panel,
+.modo-inspeccion .top-rail,
+.modo-inspeccion .btn-menu-tactil-superior,
+.modo-inspeccion .btn-pantalla-completa-superior,
+.modo-inspeccion .btn-rotar-pantalla-superior,
+.modo-inspeccion .red-mesa-icons,
+.modo-inspeccion .semaforo-panel,
+.modo-inspeccion .dev-marcar-leyenda,
+.modo-inspeccion .ultima-jugada-container,
+.modo-inspeccion .red-ultima-jugada {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Áreas de jugadores rivales en Modo Inspección (Multijugador Web y Bots Web):
+   Visibles en sus extremos como el jugador de abajo, sin interferir en el juego */
+.red-view.modo-inspeccion .area-top,
+.red-view.modo-inspeccion .area-left,
+.red-view.modo-inspeccion .area-right,
+.game-layout.modo-inspeccion .area-top,
+.game-layout.modo-inspeccion .area-left,
+.game-layout.modo-inspeccion .area-right {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  z-index: 20;
+}
+
+/* Homologación estructural de la mesa de bots en Modo Inspección:
+   - Elimina padding lateral derecho del carril para centrado perfecto de pantalla completa
+   - Posiciona áreas de jugadores en bordes idéntico a mesa multijugador */
+.game-layout.modo-inspeccion {
+  padding-right: 0 !important;
+}
+
+.game-layout.modo-inspeccion .area-top {
+  position: absolute !important;
+  top: 4px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 20 !important;
+  width: auto !important;
+}
+
+.game-layout.modo-inspeccion .area-bottom {
+  position: absolute !important;
+  bottom: 4px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 20 !important;
+  width: auto !important;
+}
+
+.game-layout.modo-inspeccion .area-middle {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.game-layout.modo-inspeccion .area-left {
+  position: absolute !important;
+  left: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 20 !important;
+}
+
+.game-layout.modo-inspeccion .area-right {
+  position: absolute !important;
+  right: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 20 !important;
+}
+
+/* 2. Contenedor deslizable en horizontal y vertical sobre el paño verde esmeralda */
+.modo-inspeccion .table-container {
+  background: transparent !important;
+  background-color: transparent !important;
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: none;
+  padding: 0;
+}
+
+/* Barra de scroll de gran espesor (28px) y máxima accesibilidad táctil */
+.modo-inspeccion .table-container::-webkit-scrollbar {
+  height: 28px !important;
+  width: 28px !important;
+}
+
+.modo-inspeccion .table-container::-webkit-scrollbar-track {
+  background: rgba(10, 25, 20, 0.9);
+  border-radius: 14px;
+  margin: 0 20px;
+  border: 1px solid rgba(77, 208, 225, 0.25);
+}
+
+.modo-inspeccion .table-container::-webkit-scrollbar-thumb {
+  background: rgba(77, 208, 225, 0.75);
+  border: 3px solid rgba(5, 26, 16, 0.95);
+  border-radius: 14px;
+}
+
+.modo-inspeccion .table-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(77, 208, 225, 1);
+}
+
+.modo-inspeccion .table-container {
+  scrollbar-width: auto;
+  scrollbar-color: rgba(77, 208, 225, 0.75) rgba(10, 25, 20, 0.9);
+}
+
+/* Modo Inspección (Lupa) Homologado para Multijugador Web y Bots Web:
+   - Escala exacta 1.40 con soporte dinámico de zoom con rueda (--zoom-mesa)
+   - Área de colocación de fichas (geometría y layout) 100% preservada intacta
+   - Scroll real en X e Y mediante lienzo virtual de gran formato (2400px x 1500px)
+   - Ficha inicial y mesa centradas en el viewport (sin sesgos laterales)
+   - Desplazamiento libre por Pan/Drag (Pointer Events) y teclado (flechas) */
+.red-view.modo-inspeccion .table-container,
+.game-layout.modo-inspeccion .table-container {
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: none;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: block !important;
+  cursor: grab;
+  user-select: none;
+}
+
+.red-view.modo-inspeccion .table-container.is-panning,
+.game-layout.modo-inspeccion .table-container.is-panning {
+  cursor: grabbing !important;
+}
+
+.red-view.modo-inspeccion .table-scroll-canvas,
+.game-layout.modo-inspeccion .table-scroll-canvas {
+  width: 4200px !important;
+  height: 2600px !important;
+  min-width: 4200px !important;
+  min-height: 2600px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+
+.red-view.modo-inspeccion .mesa-fichas,
+.game-layout.modo-inspeccion .mesa-fichas {
+  width: 1400px !important;
+  height: 700px !important;
+  transform: scale(var(--zoom-mesa, 1.40)) !important;
+  transform-origin: center center !important;
+  transition: transform 0.12s ease-out;
+  flex: 0 0 auto !important;
+  position: relative !important;
+}
+
+/* Botonera flotante táctil e indicador de zoom: pegada arriba a la derecha */
+.zoom-controls-floating {
+  position: fixed !important;
+  top: calc(2px / var(--k, 1)) !important;
+  right: calc(36px / var(--k, 1)) !important;
+  left: auto !important;
+  bottom: auto !important;
+  display: flex !important;
+  align-items: center;
+  gap: calc(5px / var(--k, 1));
+  background: rgba(8, 22, 18, 0.96);
+  border: 1.5px solid rgba(77, 208, 225, 0.65);
+  border-radius: calc(20px / var(--k, 1));
+  padding: calc(4px / var(--k, 1)) calc(8px / var(--k, 1));
+  z-index: 970 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7), 0 0 10px rgba(77, 208, 225, 0.2);
+  backdrop-filter: blur(10px);
+  user-select: none;
+  pointer-events: auto !important;
+  transition: all 0.22s ease-out;
+}
+
+.zoom-controls-floating .zoom-level-badge {
+  position: static;
+  background: rgba(77, 208, 225, 0.14);
+  border: 1px dashed rgba(77, 208, 225, 0.5);
+  border-radius: calc(14px / var(--k, 1));
+  padding: calc(3px / var(--k, 1)) calc(8px / var(--k, 1));
+  box-shadow: none;
+  font-size: calc(12.5px / var(--k, 1));
+  color: #4dd0e1;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.zoom-controls-floating .zoom-level-badge:active {
+  cursor: grabbing;
+  background: rgba(77, 208, 225, 0.3);
+  border-color: #4dd0e1;
+}
+
+.zoom-control-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(26px / var(--k, 1));
+  height: calc(26px / var(--k, 1));
+  border-radius: 50%;
+  border: 1.5px solid rgba(77, 208, 225, 0.65);
+  background: rgba(18, 52, 42, 0.95);
+  color: #e0f7fa;
+  font-size: calc(14px / var(--k, 1));
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.zoom-control-btn:hover {
+  background: rgba(33, 94, 76, 0.98);
+  color: #ffffff;
+  border-color: #4dd0e1;
+  transform: scale(1.08);
+}
+
+.zoom-control-btn:active {
+  transform: scale(0.92);
+}
+
+.zoom-control-btn.zoom-btn-close {
+  background: rgba(120, 24, 24, 0.95);
+  border-color: rgba(255, 100, 100, 0.8);
+  color: #ffffff;
+  font-size: calc(12px / var(--k, 1));
+}
+
+.zoom-control-btn.zoom-btn-reset {
+  font-size: calc(13px / var(--k, 1));
+}
+
+.tactil-device .zoom-control-btn {
+  width: calc(30px / var(--k, 1));
+  height: calc(30px / var(--k, 1));
+  font-size: calc(16px / var(--k, 1));
+}
+
+.tactil-device .zoom-controls-floating .zoom-level-badge {
+  font-size: calc(13.5px / var(--k, 1));
+}
+
+/* Botón flotante al terminar partida para iniciar la siguiente desde el centro de la mesa */
+.game-over-floating-banner {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-nueva-partida-flotante {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: calc(18px / var(--k, 1));
+  font-weight: 800;
+  padding: calc(12px / var(--k, 1)) calc(24px / var(--k, 1));
+  border-radius: calc(24px / var(--k, 1));
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 calc(6px / var(--k, 1)) calc(20px / var(--k, 1)) rgba(0, 0, 0, 0.7), 0 0 calc(16px / var(--k, 1)) rgba(16, 185, 129, 0.5);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  animation: pulse-nueva-partida 1.8s ease-in-out infinite;
+}
+
+.btn-nueva-partida-flotante:active {
+  transform: scale(0.95);
+}
+
+@keyframes pulse-nueva-partida {
+  0%, 100% { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7), 0 0 12px rgba(16, 185, 129, 0.4); }
+  50% { box-shadow: 0 6px 24px rgba(0, 0, 0, 0.8), 0 0 24px rgba(16, 185, 129, 0.8); }
+}
+
+/* Nombres de jugadores en celulares y dispositivos táctiles:
+   Grandes, largos y de alta legibilidad, compensando la escala 0.7x del atril del bot */
+.tactil-device .player-name,
+.responsive-app.es-movil .player-name,
+.es-movil .player-name {
+  font-size: 22px !important;
+  padding: 6px 10px !important;
+  border-radius: 8px !important;
+  gap: 8px !important;
+  font-weight: 700 !important;
+}
+
+/* En celulares, rivales laterales (izquierda y derecha):
+   font-size 22px con scale(0.7) se ve a ~15.5px reales (grande y legible),
+   y max-width 135px al 70% mide ~95px reales sin invadir el tapete */
+.tactil-device .area-left .player-info,
+.tactil-device .area-right .player-info,
+.responsive-app.es-movil .area-left .player-info,
+.responsive-app.es-movil .area-right .player-info {
+  width: auto !important;
+  max-width: 140px !important;
+}
+
+.tactil-device .area-left .player-name,
+.tactil-device .area-right .player-name,
+.responsive-app.es-movil .area-left .player-name,
+.responsive-app.es-movil .area-right .player-name {
+  font-size: 22px !important;
+  padding: 5px 10px !important;
+  max-width: 135px !important;
+  border-radius: 8px !important;
+  font-weight: 700 !important;
+}
+
+.tactil-device .area-top .player-name,
+.responsive-app.es-movil .area-top .player-name,
+.es-movil .area-top .player-name {
+  font-size: 24px !important;
+  padding: 6px 12px !important;
+  max-width: none !important;
+  width: auto !important;
+}
+
+.tactil-device .player-color-gem,
+.responsive-app.es-movil .player-color-gem,
+.es-movil .player-color-gem {
+  width: 13px !important;
+  height: 13px !important;
+}
+
+.tactil-device .area-bottom .player-name,
+.responsive-app.es-movil .area-bottom .player-name,
+.es-movil .area-bottom .player-name {
+  font-size: 22px !important;
+  padding: 7px 14px !important;
+  max-width: none !important;
+  width: auto !important;
+}
+
+/* Nombres en Modo Zoom / Lupa:
+   Legibles, nítidos y sin recortes artificiales */
+.modo-inspeccion .area-top .player-name {
+  font-size: 24px !important;
+  padding: 6px 12px !important;
+  border-radius: 8px !important;
+}
+
+.modo-inspeccion .area-bottom .player-name {
+  font-size: 24px !important;
+  padding: 8px 16px !important;
+}
+
+.modo-inspeccion .area-left .player-info,
+.modo-inspeccion .area-right .player-info {
+  width: auto !important;
+  max-width: 130px !important;
+}
+
+.modo-inspeccion .area-left .player-name,
+.modo-inspeccion .area-right .player-name {
+  font-size: 20px !important;
+  padding: 4px 8px !important;
+  max-width: 125px !important;
+  gap: 6px !important;
+  border-radius: 7px !important;
+}
+
+.modo-inspeccion .area-left .player-color-gem,
+.modo-inspeccion .area-right .player-color-gem {
+  width: 11px !important;
+  height: 11px !important;
+}
+
+/* En web de escritorio (con o sin zoom): los laterales tienen espacio amplio (hasta x=190px).
+   Mostramos nombres largos con más de tres caracteres completos sin recortar con elipsis */
+@media (min-width: 1025px) {
+  .game-layout:not(.tactil-device) .area-left .player-info,
+  .game-layout:not(.tactil-device) .area-right .player-info,
+  .red-view:not(.tactil-device) .area-left .player-info,
+  .red-view:not(.tactil-device) .area-right .player-info {
+    width: 130px !important;
+    max-width: 130px !important;
+  }
+
+  .game-layout:not(.tactil-device) .area-left .player-name,
+  .game-layout:not(.tactil-device) .area-right .player-name,
+  .red-view:not(.tactil-device) .area-left .player-name,
+  .red-view:not(.tactil-device) .area-right .player-name {
+    font-size: 15px !important;
+    padding: 5px 8px !important;
+    max-width: 130px !important;
+    width: auto !important;
+  }
+}
+
+.zoom-level-badge {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  background: rgba(10, 25, 20, 0.88);
+  color: #4dd0e1;
+  border: 1px solid rgba(77, 208, 225, 0.45);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  pointer-events: none;
+  z-index: 60;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(4px);
+}
+
+/* 4. Persistencia e interactividad de la mano del jugador humano */
+.area-bottom {
+  position: relative;
+  z-index: 100;
+  pointer-events: auto !important;
+}
+
+/* En celulares multijugador: aumentar aún más el tamaño de las fichas del jugador en zoom */
+.tactil-device .red-view.modo-inspeccion .area-bottom,
+.es-movil .red-view.modo-inspeccion .area-bottom {
+  transform: scale(1.30);
+  transform-origin: bottom center;
+}

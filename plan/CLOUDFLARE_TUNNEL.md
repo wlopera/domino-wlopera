@@ -1,0 +1,5 @@
+Cuando vayas a cerrar todo y mañana quieras volver a abrir una sesión para tus amigos, solo tienes que repetir estos 3 pasos (que además Antigravity te dejó documentados en CLOUDFLARE_TUNNEL.md):
+1. Si hiciste cambios visuales en React: ejecutas npm run build dentro de frontend/ (si no cambiaste código, no hace falta).
+2. En una terminal: arrancas tu servidor unificado (cd backend && npm start).
+3. En otra terminal: abres el túnel (cloudflared tunnel --url http://localhost:3001), copias la nueva URL https://...trycloudflare.com que te dé Cloudflare, la abres en tu navegador, entras como Super Admin y generas el enlace VIP para mandarlo por WhatsApp.
+Cuando termines la sesión de juego, cierras ambas terminales (o usas el botón de apagado del Panel Super Admin) y tu laptop queda completamente desconectada de internet.

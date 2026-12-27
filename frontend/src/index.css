@@ -1,0 +1,100 @@
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  /* `dvh` sigue a la barra de URL del móvil (se encoge y crece al hacer scroll).
+     El `vh` de respaldo queda declarado antes para navegadores sin soporte. */
+  height: 100vh;
+  height: 100dvh;
+  background-color: #1a1a1a; /* Dark background */
+  overflow: auto;
+  font-family: 'Inter', 'Roboto', sans-serif;
+  /* iOS/Android inflan el texto con rotación; sin esto las fichas cambian de
+     tamaño al girar el teléfono. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* ---- Base táctil ----
+   `touch-action: manipulation` quita el retardo de 300ms del primer toque y
+   desactiva el doble-toque-zoom, que en un stage ya escalado compite con el
+   `transform: scale(k)` de ResponsiveStage. NO se usa `none`: el juego no
+   arrastra la página y `manipulation` conserva el scroll de los menús. */
+html, body, #root {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  /* El rubber-band del navegador al scrollear sobre la mesa se siente como
+     bug en un juego de mesa completa. */
+  overscroll-behavior: none;
+}
+
+/* ==========================================================================
+   MARCADO POR JUGADOR — PALETA VIVA PREMIUM (amarillo, azul, verde, rojo)
+   plan/multijugador/nuevos_ajustes_14Sep26-1.md — TAREA 2.
+   Colores vivos de alta saturación con brillo periférico (glow) para que
+   las fichas se lean sobre el tapete y los puntos se entiendan.
+   Vive aquí (index.css, cargado SIEMPRE) para que aplica también en el
+   multijugador, no solo con la consola dev montada.
+   ========================================================================== */
+
+/* ---- Paleta por jugador ---- */
+.dev-col-humano  { --dev-col: #475569; --dev-grad: linear-gradient(135deg, #64748b 0%, #334155 100%); --dev-glow: rgba(148, 163, 184, 0.65); --dev-dot-color: #334155; --dev-dot-diff: inset 0 1px 1px rgba(255, 255, 255, 0.35); }
+.dev-col-maria   { --dev-col: #FF1744; --dev-grad: linear-gradient(135deg, #FF5252 0%, #D50000 100%); --dev-glow: rgba(255, 23, 68, 0.65); --dev-dot-color: #FFFFFF; --dev-dot-diff: inset 0 1px 1px rgba(0, 0, 0, 0.35); }
+.dev-col-carlos  { --dev-col: #FFD600; --dev-grad: linear-gradient(135deg, #FFEA00 0%, #FFB300 100%); --dev-glow: rgba(255, 214, 0, 0.7); --dev-dot-color: #1A1A1A; --dev-dot-diff: inset 0 1px 1px rgba(255, 255, 255, 0.45); }
+.dev-col-violeta { --dev-col: #00E676; --dev-grad: linear-gradient(135deg, #00E676 0%, #00B248 100%); --dev-glow: rgba(0, 230, 118, 0.65); --dev-dot-color: #00E676; --dev-dot-diff: inset 0 1px 1px rgba(0, 0, 0, 0.35); }
+.dev-col-otro    { --dev-col: #E4DCC6; --dev-grad: linear-gradient(135deg, #E4DCC6 0%, #C9BEA2 100%); --dev-glow: rgba(150, 140, 120, 0.35); --dev-dot-color: #161616; --dev-dot-diff: inset 0 -2px 1px rgba(255, 255, 255, 0.5); }
+
+/* Resaltado sutil del slot de la ficha en la mesa con el aura del jugador */
+.mesa-fichas .tile-slot.dev-marcado {
+  filter: drop-shadow(0 0 7px var(--dev-glow)) drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.45));
+}
+
+/* Lomo de las fichas BOCA ABAJO (manos rivales con /colorPiece): el color del
+   dueño se aplica sutilmente al borde o reverso conservando el bisel 3D. */
+.tiles-container.dev-marcado .tile.face-down .tile-back {
+  background: var(--dev-grad);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.28);
+}
+.tiles-container.dev-marcado .tile.face-down {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Badge de color en el área de cada jugador (asocia ficha <-> color). */
+.dev-player-chip {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--dev-col);
+  box-shadow: 0 0 6px var(--dev-glow), inset 0 -1px 1px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  flex: none;
+  display: inline-block;
+}
+.player-info .dev-player-chip {
+  margin-left: 6px;
+}
+
+/* Leyenda flotante de colores (/colorPiece): ubicada a la izquierda para no tapar el carril de herramientas */
+.dev-marcar-leyenda {
+  position: fixed;
+  top: 72px;
+  left: 18px;
+  z-index: 800;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: rgba(10, 16, 26, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 8px 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 13px;
+  color: #ffffff;
+}
+.dev-marcar-leyenda .dev-leyenda-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

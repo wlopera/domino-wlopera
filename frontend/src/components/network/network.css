@@ -1,0 +1,1891 @@
+/* ============================================================
+   Vistas del multijugador local (components/network)
+   ============================================================ */
+
+.red-view {
+  min-height: 100dvh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 50% 0%, #123045, #0a1a26 70%);
+  color: #e8eef2;
+}
+
+.red-view:has(.red-game-mat) {
+  background: radial-gradient(circle at center, #228c5a 0%, #186B44 60%, #0d472c 100%);
+}
+
+.red-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  background: rgba(0, 0, 0, 0.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.red-header-title {
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.red-header-placeholder {
+  color: #9fb4be;
+  font-size: 13px;
+}
+
+.red-header-player {
+  color: #38bdf8;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.red-body {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 28px 16px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.red-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 22px 26px;
+  max-width: 460px;
+  width: 100%;
+  align-self: flex-start;
+}
+
+.red-card h3 {
+  margin: 0 0 8px;
+}
+
+.red-hero {
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+}
+
+.red-hero h2 {
+  font-size: 30px;
+  margin: 0 0 6px;
+}
+
+.red-field {
+  margin: 16px 0 4px;
+  text-align: left;
+}
+
+.red-field label,
+.red-card label {
+  display: block;
+  font-size: 13px;
+  color: #9fb4be;
+  margin-bottom: 4px;
+}
+
+.red-field input,
+.red-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font-size: 15px;
+}
+
+.red-hint {
+  color: #9fb4be;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+
+.red-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.red-actions.big {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.red-btn {
+  background: #1c7ed6;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.red-btn:hover:not(:disabled) {
+  background: #2f8de0;
+}
+
+.red-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.red-btn.outline {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.red-btn.outline:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.red-btn.mini {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+/* ---- Panel de partidas ---- */
+
+.red-left-col {
+  max-width: 680px;
+  width: 100%;
+}
+
+.red-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.red-tab {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #b9cbd4;
+  padding: 9px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.red-tab.active {
+  background: #1c7ed6;
+  color: #fff;
+  border-color: #1c7ed6;
+}
+
+.red-tab-count {
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 10px;
+  padding: 1px 7px;
+  margin-left: 4px;
+  font-size: 12px;
+}
+
+.red-tab-body {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.red-partida {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 10px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.red-partida-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.red-partida-nombre {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.red-partida-info {
+  color: #9fb4be;
+  font-size: 13px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.red-partida-foot {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.red-badge {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 2px 9px;
+  font-size: 12px;
+}
+
+.red-badge.owner {
+  background: rgba(28, 126, 214, 0.35);
+  border-color: #1c7ed6;
+}
+
+.red-badge.humano {
+  background: rgba(40, 167, 69, 0.3);
+  border-color: #28a745;
+}
+
+.red-badge.bot {
+  background: rgba(255, 152, 0, 0.25);
+  border-color: #ff9800;
+}
+
+/* ---- Mapa de desalojo (asientos alrededor de la mesa) ---- */
+
+.red-mapa-title {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.red-mapa-title h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.red-mapa {
+  position: relative;
+  width: 560px;
+  max-width: 92vw;
+  height: 430px;
+  margin: 0 auto;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.red-mesa-marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 110px;
+  border-radius: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  background: #12354a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #cfe6f0;
+  letter-spacing: 3px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.red-asiento {
+  position: absolute;
+  width: 190px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  text-align: center;
+}
+
+.red-asiento.occupied {
+  border-color: rgba(255, 152, 0, 0.5);
+  background: rgba(255, 152, 0, 0.08);
+}
+
+.red-asiento.free {
+  border-style: dashed;
+}
+
+.red-asiento.top { top: 12px; left: 50%; transform: translateX(-50%); }
+.red-asiento.bottom { bottom: 12px; left: 50%; transform: translateX(-50%); }
+.red-asiento.right { right: 12px; top: 50%; transform: translateY(-50%); }
+.red-asiento.left { left: 12px; top: 50%; transform: translateY(-50%); }
+
+.red-asiento-silla {
+  font-size: 11px;
+  color: #9fb4be;
+  margin-bottom: 4px;
+}
+
+.red-asiento-ocupante {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.red-asiento-ocupante.yo {
+  outline: 2px solid #1c7ed6;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.red-asiento-nombre {
+  font-weight: 600;
+}
+
+.red-asiento-vacio {
+  color: #7f95a0;
+  font-style: italic;
+  font-size: 13px;
+  display: block;
+  margin: 4px 0 6px;
+}
+
+.red-asiento-accion {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- Mesa de espera ---- */
+
+.red-mesa {
+  position: relative;
+  width: 620px;
+  max-width: 94vw;
+  height: 440px;
+  margin: 0 auto;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.red-mesa-titulo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  background: #12354a;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  padding: 18px 26px;
+  min-width: 240px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.red-mesa-titulo h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.red-mesa-centro {
+  position: absolute;
+  top: calc(50% + 60px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: #7f95a0;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.red-asiento.mesa {
+  transform: none;
+}
+
+.red-asiento.mesa.top { top: 12px; left: 50%; translate: -50% 0; }
+.red-asiento.mesa.bottom { bottom: 12px; left: 50%; translate: -50% 0; }
+.red-asiento.mesa.right { right: 12px; top: 50%; translate: 0 -50%; }
+.red-asiento.mesa.left { left: 12px; top: 50%; translate: 0 -50%; }
+
+/* ---- Juego en red (marcador + tablero) ---- */
+
+.red-marcador {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  padding: 8px 14px;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.red-team b {
+  color: #ffd166;
+}
+
+.red-marcador-chip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.red-pto-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  display: inline-block;
+  flex: none;
+}
+
+.red-pto-dot.r1 { background: #ffd166; box-shadow: 0 0 7px rgba(255, 209, 102, 0.9); }
+.red-pto-dot.r2 { background: #4fc3f7; box-shadow: 0 0 7px rgba(79, 195, 247, 0.9); }
+
+/* Panel informativo flotante: misma posición que el Semaforo del análisis.
+   Muestra navegación, nombre de la mesa, equipos con puntos y turno actual.
+
+   ANCHOS ADAPTATIVOS: el tablero vive dentro de `.responsive-stage`, un lienzo
+   lógico de altura FIJA (820px) y ancho variable = (vw/vh) x 820, escalado con
+   `transform: scale(vh/820)`. Como el stage tiene transform, este `fixed` se
+   resuelve contra el STAGE, no contra la pantalla, y las medidas en % se
+   calculan sobre el ancho del stage. El tope `min(px, %)` mantiene el panel
+   dentro de la franja libre que dejan las manos centradas (stageW/2 - 291px en
+   multijugador) en 16:9 y 21:9, y en ratios estrechos (4:3) se auto-limita al
+   tamaño que ya tenia, sin empeorar el solape preexistente. */
+/* Panel informativo:
+   - Web: +20%
+   - Celulares: +50% */
+.red-equipos-panel {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 900;
+  min-width: min(360px, 26%);
+  max-width: min(480px, 28%);
+  padding: 14px 20px;
+  border-radius: 12px;
+  background-color: rgba(18, 30, 40, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 5px solid #ffd166;
+  color: #fff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.5);
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.red-panel-back {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #e8f4f8;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.red-panel-back:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.red-equipos-titulo {
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #ffd166;
+  margin-bottom: 8px;
+  padding-right: 66px;
+  font-weight: 700;
+}
+
+.red-equipo-linea {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  padding: 3px 0;
+}
+
+.red-turno-linea {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.2);
+  font-size: 15px;
+  color: #cfe3ec;
+}
+
+/* Celulares: Área de resultados al +50% con tipografía de alto impacto */
+.tactil-device .red-equipos-panel,
+.es-movil .red-equipos-panel {
+  min-width: min(450px, 35%);
+  max-width: min(600px, 38%);
+  padding: 19px 26px;
+  border-radius: 14px;
+  border-left-width: 6px;
+}
+
+.tactil-device .red-equipos-titulo,
+.es-movil .red-equipos-titulo {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.tactil-device .red-equipo-linea,
+.es-movil .red-equipo-linea {
+  font-size: 26px;
+  font-weight: 800;
+  gap: 14px;
+}
+
+.tactil-device .red-pto-dot,
+.es-movil .red-pto-dot {
+  width: 20px;
+  height: 20px;
+}
+
+/* Mensaje dinámico de última jugada:
+   - Web: +15%
+   - Celulares: +60% */
+.red-ultima-jugada {
+  position: fixed;
+  bottom: 8px;
+  left: 8px;
+  z-index: 950;
+  min-width: min(391px, 28%);
+  max-width: min(506px, 30%);
+  padding: 12px 21px;
+  border-radius: 12px;
+  background: rgba(10, 20, 30, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 5px solid #00e676;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  font-family: 'Consolas', 'Courier New', monospace;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: red-ulj-pop 0.25s ease-out;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.red-ultima-jugada.pase {
+  border-left-color: #ffd166;
+  color: #ffd166;
+}
+
+/* Celulares Multijugador: Área de última jugada reducida un 40% en contenedor pero letra más grande */
+.tactil-device .red-ultima-jugada,
+.es-movil .red-ultima-jugada {
+  min-width: min(320px, 24%);
+  max-width: min(420px, 27%);
+  padding: 8px 16px;
+  border-radius: 12px;
+  border-left-width: 6px;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+@keyframes red-ulj-pop {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.red-game-board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+/* Bloque Superior (Carlos / Bots arriba): Desplazado lo más arriba posible */
+.red-game-board .area-top {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: auto;
+}
+
+/* Bloque Inferior (William / Humano abajo): Clavado lo más abajo posible */
+.red-game-board .area-bottom {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: auto;
+}
+
+.red-game-board .area-middle {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Bloques Laterales: clavados a los EXTREMOS del stage (left:0 / right:0).
+   Los 4px/16px que se ahorran no son decorativos: cada pixel que el panel
+   devuelve al centro es un pixel de fondo verde que la cadena de fichas puede
+   respirar, sin tocar ni un solo numero de geometryUtils.js. */
+.red-game-board .area-left {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+}
+
+/* El jugador de la DERECHA queda pegado al borde derecho del stage.
+   `right` reposiciona el bloque absoluto sin afectar a nadie más ni
+   provocar re-layout, así que las fichas no se mueven al jugar/pasar. */
+.red-game-board .area-right {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+}
+
+/* Los ROTULOS se recolocan: antes cada nombre se empujaba HACIA la mesa
+   (-20px el derecho, +5px el izquierdo) para compensarlos dentro del panel.
+   Con el panel ya clavado al borde, esos empujones son contraproducentes
+   (meten la etiqueta debajo de la zona de fichas), asi que se anulan.
+   Se sigue aplicando `transform` sobre `.player-info`, que no participa del
+   layout: ni las fichas ni el ancho reservado de la columna se ven afectados. */
+.red-game-board .area-right .player-info {
+  transform: none;
+}
+
+.red-game-board .area-left .player-info {
+  transform: none;
+}
+
+/* Tapete expandido que envuelve el tablero en juego multijugador */
+.green-game-mat.red-game-mat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  background: radial-gradient(circle at center, #228c5a 0%, #186B44 60%, #0d472c 100%);
+}
+
+/* Iconos de mesa multijugador:
+   - Web: +30% de área (48px)
+   - Celulares: +50% de área (52px) */
+.red-mesa-icons {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+  z-index: 900;
+  display: flex;
+  gap: 8px;
+}
+
+.red-mesa-icon-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(18, 30, 40, 0.92);
+  color: #e8eef2;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.red-mesa-icon-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Para celulares multijugador: eliminar los iconos de la esquina superior derecha */
+.tactil-device .red-mesa-icons,
+.es-movil .red-mesa-icons {
+  display: none !important;
+}
+
+.red-mesa-icon-btn:hover {
+  background: rgba(40, 60, 80, 0.95);
+  border-color: #1c7ed6;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+.red-mesa-icon-btn.next-game {
+  border-color: rgba(0, 230, 118, 0.3);
+}
+
+.red-mesa-icon-btn.next-game:hover {
+  border-color: #00e676;
+  background: rgba(0, 230, 118, 0.12);
+}
+
+/* Ver resultado del torneo: amarillo (Tigre). */
+.red-mesa-icon-btn.trophy-ico {
+  border-color: rgba(255, 214, 0, 0.35);
+  color: #ffd600;
+}
+
+.red-mesa-icon-btn.trophy-ico:hover {
+  border-color: #ffd600;
+  background: rgba(255, 214, 0, 0.12);
+}
+
+/* Análisis táctico (solo con la partida finalizada): sin color de equipo, se
+   mantiene el trazo claro de la barra y el color de los demás iconos. */
+.red-mesa-icon-btn.analysis-ico {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #e8eef2;
+}
+
+.red-mesa-icon-btn.analysis-ico:hover {
+  border-color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Cerrar partida: rojo (Huracán). */
+.red-mesa-icon-btn.exit {
+  border-color: rgba(255, 23, 68, 0.35);
+}
+
+.red-mesa-icon-btn.exit:hover {
+  border-color: #ff1744;
+  background: rgba(255, 23, 68, 0.15);
+}
+
+/* Sonido activo: azul (Halcón). */
+.red-mesa-icon-btn.music-toggle.on {
+  border-color: rgba(41, 121, 255, 0.35);
+  color: #3d8bff;
+}
+
+.red-mesa-icon-btn.music-toggle.on:hover {
+  border-color: #2979ff;
+  background: rgba(41, 121, 255, 0.15);
+}
+
+.red-mesa-icon-btn.music-toggle.off {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(60, 70, 80, 0.85);
+  opacity: 0.85;
+}
+
+.red-mesa-icon-btn.music-toggle.off:hover {
+  border-color: #38bdf8;
+  opacity: 1;
+}
+
+/* ---- Panel Run-Debug ---- */
+.dbg-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4000;
+}
+
+.dbg-panel {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  width: 720px;
+  max-width: 94vw;
+  max-height: 82dvh;
+  display: flex;
+  flex-direction: column;
+  color: #e2e8f0;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  font-family: Consolas, 'Courier New', monospace;
+}
+
+.dbg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #334155;
+}
+
+.dbg-head h3 {
+  margin: 0;
+  font-size: 15px;
+  color: #4ade80;
+}
+
+.dbg-body {
+  flex: 1;
+  overflow: auto;
+  margin: 0;
+  padding: 12px 16px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #94a3b8;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: rgba(2, 6, 23, 0.6);
+}
+
+.dbg-actions {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid #334155;
+}
+
+.dbg-btn {
+  background: #1e293b;
+  color: #cbd5e1;
+  border: 1px solid #475569;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dbg-btn:hover {
+  background: #2b3a4f;
+  border-color: #64748b;
+  color: #fff;
+}
+
+/* Overlay de fin de partida */
+.red-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 900;
+}
+
+.red-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid #ff9800;
+  color: #ffd9a0;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  z-index: 950;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  max-width: 80vw;
+}
+
+.red-overlay-card {
+  background: #12354a;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  padding: 30px 36px;
+  max-width: 440px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+}
+
+.red-overlay-card h2 {
+  margin: 0 0 10px;
+}
+
+/* ---- Selector de ambiente (inicio) ---- */
+
+.inicio-view {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background: radial-gradient(circle at 50% 0%, #123045, #0a1a26 70%);
+  color: #e8eef2;
+  text-align: center;
+  padding: 20px 24px 36px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.inicio-titulo {
+  font-size: 36px;
+  margin: 0 0 4px;
+  letter-spacing: 1px;
+}
+
+.inicio-subtitulo {
+  font-size: 16px;
+  font-weight: normal;
+  color: #9fb4be;
+  margin: 0 0 18px;
+}
+
+.inicio-opciones {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 860px;
+}
+
+.inicio-card {
+  flex: 1 1 320px;
+  max-width: 400px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: 18px 20px;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.inicio-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #1c7ed6;
+}
+
+.inicio-icon {
+  font-size: 34px;
+}
+
+.inicio-nombre {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.inicio-desc {
+  font-size: 13px;
+  color: #9fb4be;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   HOJA DE ESTILOS PREMIUM (plan ajuste_estilos.md)
+   Lobby con tapete verde central + panel lateral de acciones
+   ============================================================ */
+
+/* Layout Principal Dividido */
+.lobby-screen-layout {
+  display: flex;
+  background-color: #020617;
+  min-height: 100dvh;
+  padding: 32px;
+  gap: 32px;
+  box-sizing: border-box;
+  align-items: stretch;
+}
+
+/* El Tapete Verde Central (Estructura en Cruz) */
+.green-game-mat {
+  flex: 1;
+  background: radial-gradient(circle, #0f5132 0%, #0a3622 100%);
+  border: 4px solid #146c43;
+  border-radius: 28px;
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.8), 0 12px 30px rgba(0, 0, 0, 0.4);
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tarjetas de formulario del lobby */
+.lobby-card {
+  width: 430px;
+  max-width: 92vw;
+}
+
+.right-actions-panel.inline {
+  width: 100%;
+}
+
+/* Bloque Informativo Flotante Central (Compacto) */
+.central-mesh-badge {
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 18px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  color: #ffffff;
+  z-index: 5;
+  max-width: 230px;
+}
+
+.central-mesh-badge h3 {
+  margin: 0 0 2px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.central-mesh-badge p {
+  margin: 0;
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.3;
+}
+
+/* 1. El Ancla Central de la Mesa */
+.lobby-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 440px;   /* Diámetro de la órbita compacta */
+  height: 440px;  /* Control maestro: reduce estos px para juntar más las sillas */
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 2. La Caja de Información de la Mesa en el centro exacto */
+.info-mesa-central {
+  position: absolute;
+  z-index: 5;
+  margin: 0;
+}
+
+/* 3. Posicionamiento de Órbitas Estrechas (Disminución de Separación) */
+.silla-pos-0 { /* Silla 0: Abajo (Anfitrión) */
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.silla-pos-2 { /* Silla 2: Arriba */
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.silla-pos-3 { /* Silla 3: Izquierda */
+  position: absolute;
+  left: -48px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.silla-pos-1 { /* Silla 1: Derecha */
+  position: absolute;
+  right: -48px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Burbujas Circulares Limpias con bordes sutiles de equipo */
+.chair-bubble {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px;
+  box-sizing: border-box;
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.chair-bubble.team-1 {
+  border: 2.5px solid #38bdf8;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+}
+
+.chair-bubble.team-2 {
+  border: 2.5px solid #f87171;
+  box-shadow: 0 0 14px rgba(248, 113, 113, 0.25);
+}
+
+.chair-bubble.is-empty:hover {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.15);
+  transform: scale(1.08);
+  cursor: pointer;
+}
+
+.chair-bubble .chair-avatar {
+  font-size: 24px;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.chair-bubble .chair-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #f8fafc;
+  max-width: 80px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chair-bubble .chair-sub {
+  font-size: 9px;
+  color: #94a3b8;
+  margin-top: 1px;
+  max-width: 80px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Modal para selección dinámica de nombre al sentarse */
+.modal-overlay-silla {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-silla-card {
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 22px;
+  width: 320px;
+  max-width: 90vw;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  text-align: center;
+}
+
+.modal-silla-card h4 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  color: #f8fafc;
+}
+
+.modal-silla-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 14px;
+  margin-bottom: 16px;
+  outline: none;
+}
+
+.modal-silla-card input:focus {
+  border-color: #38bdf8;
+}
+
+.modal-silla-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* Panel Lateral Derecho de Acciones (Ancho fijo controlado) */
+.right-actions-panel {
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+}
+
+.right-actions-panel .panel-hint {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Botones con alturas estables y efectos hover */
+.btn-primary-action {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: none;
+  height: 52px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.35);
+}
+
+.btn-primary-action:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(29, 78, 216, 0.5);
+}
+
+.btn-primary-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-invite-action {
+  height: 40px;
+  font-size: 13px;
+  border-radius: 10px;
+}
+
+.btn-secondary-action {
+  height: 38px;
+  font-size: 13px;
+  border-radius: 10px;
+}
+
+.btn-secondary-action {
+  background: #0f172a;
+  color: #f87171;
+  border: 1px solid #f87171;
+  height: 52px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary-action:hover:not(:disabled) {
+  background: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
+}
+
+.btn-secondary-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Formularios del lobby (nombre + crear) */
+.lobby-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.lobby-form label {
+  display: block;
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+  text-align: left;
+}
+
+.lobby-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(0, 0, 0, 0.35);
+  color: #f8fafc;
+  font-size: 15px;
+  outline: none;
+}
+
+.lobby-form input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+/* Pestañas segmentadas del panel de partidas */
+.segment-tabs {
+  display: flex;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 6px;
+}
+
+.segment-tab {
+  flex: 1;
+  background: transparent;
+  color: #94a3b8;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.segment-tab.active {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.segment-tab:hover:not(.active) {
+  color: #e2e8f0;
+}
+
+/* Lista de partidas del panel */
+.partida-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.partida-card {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.partida-card .partida-nombre {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.partida-card .partida-meta {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.partida-card .partida-unirse {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.partida-card .partida-unirse:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+}
+
+/* Marcador por equipos en partidas Iniciadas / Terminadas */
+.partida-marcador {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 6px 12px;
+  flex-wrap: wrap;
+}
+
+.partida-marcador.en-curso {
+  border-color: rgba(255, 209, 102, 0.4);
+}
+
+.partida-team {
+  font-size: 12px;
+  color: #b9cbd4;
+}
+
+.partida-team b {
+  font-size: 15px;
+}
+
+.partida-team.t1 b {
+  color: #ffd166;
+}
+
+.partida-team.t2 b {
+  color: #4fc3f7;
+}
+
+.partida-vs {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 700;
+}
+
+/* El tapete verde también envuelve el tablero en juego */
+.green-game-mat .table-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ============================================================
+   DIÁLOGO DE ACCESO MULTIJUGADOR (tarjeta de cristal flotante)
+   ============================================================ */
+
+.access-modal-card {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 36px;
+  width: 440px;
+  max-width: 92vw;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  color: #f8fafc;
+  margin: auto;
+}
+
+.access-modal-title {
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.input-label {
+  font-size: 13px;
+  color: #94a3b8;
+  font-weight: 500;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: block;
+}
+
+.name-text-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #ffffff;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.25s ease;
+  margin-bottom: 24px;
+}
+
+.name-text-input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.name-text-input:focus {
+  border-color: #3b82f6;
+  background: rgba(30, 41, 59, 0.8);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
+}
+
+/* Botón 1: Crear Partida (Acción Principal) */
+.btn-create-lobby {
+  width: 100%;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: none;
+  height: 48px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-create-lobby:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.5);
+}
+
+.btn-create-lobby:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Botón 2: Conectarse (Acción Secundaria) */
+.btn-connect-lobby {
+  width: 100%;
+  background: rgba(30, 41, 59, 0.4);
+  color: #f87171;
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  height: 48px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-connect-lobby:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+.btn-connect-lobby:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.form-hint {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+/* ---- Sistema de Invitaciones por Enlace (Ticket One-Time) ---- */
+.btn-invite-action {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  border: none;
+  height: 52px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-invite-action:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+}
+
+.btn-invite-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Estado de confirmación tras copiar el enlace: el botón mismo se pone dorado y
+   muestra el "¡Enlace copiado!" con icono de check durante 2.5s. Reutiliza el
+   `gap: 8px` y el `display:flex` que ya tenía el botón, así que el icono entra
+   sin cambiar el alto (52px) ni provocar re-layout en el panel de acciones. */
+.btn-invite-action.copiado {
+  background: linear-gradient(135deg, #ffd166 0%, #f0a500 100%);
+  color: #1e2227;
+  box-shadow: 0 4px 14px rgba(255, 209, 102, 0.45);
+}
+
+.btn-invite-action.copiado:hover:not(:disabled) {
+  box-shadow: 0 6px 20px rgba(255, 209, 102, 0.6);
+}
+
+.invite-link-box {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+}
+
+.invite-link-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #34d399;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.invite-link-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.invite-link-input {
+  flex: 1;
+  min-width: 0;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: #e2e8f0;
+  font-size: 12px;
+  outline: none;
+  font-family: monospace;
+}
+
+.btn-copy-link {
+  background: #10b981;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.btn-copy-link:hover {
+  background: #059669;
+}
+
+/* ============================================================
+   MAPA DE DESALOJO — sillas (fix de estilo)
+   ============================================================
+   MapaDesalojo.jsx dibuja `.chair-card` con modificadores `.silla-bottom`,
+   `.silla-right`, `.silla-top` y `.silla-left`, pero NINGUNA de esas clases
+   existia en el CSS: las cuatro sillas salian como bloques sin posicionar,
+   apiladas en columna dentro del tapete. Se definen aqui, con el mismo
+   esquema orbital que usa MesaEspera (`.silla-pos-N`). */
+.chair-card {
+  position: absolute;
+  min-width: 156px;
+  max-width: 200px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  text-align: center;
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+/* El hover SOLO en punteros reales: en tactil se queda pegado tras el toque.
+   El tactile equivalente es `:active` mas abajo. */
+@media (hover: hover) and (pointer: fine) {
+  .chair-card:hover {
+    border-color: #22c55e;
+    background: rgba(34, 197, 94, 0.15);
+  }
+}
+
+/* NO usar `transform` aqui: las cuatro posiciones orbitales (.silla-top,
+   .silla-bottom, .silla-left, .silla-right) ya lo consumen para centrar la
+   silla, y pisarlo con un `scale` las descoloca. La pulsacion tactil se
+   marca solo con color, nunca moviendo la caja. */
+.chair-card:active {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.15);
+}
+
+.chair-silla {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #ffd966;
+}
+
+.chair-nombre {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+/* Las cuatro posiciones orbitales del mapa. */
+.silla-bottom { bottom: 16px; left: 50%; transform: translateX(-50%); }
+.silla-top { top: 16px; left: 50%; transform: translateX(-50%); }
+.silla-left { left: 16px; top: 50%; transform: translateY(-50%); }
+.silla-right { right: 16px; top: 50%; transform: translateY(-50%); }
+
+/* ============================================================
+   LOBBY MÓVIL / TABLET EN VERTICAL
+   ============================================================
+   El lobby es un flex en FILA (`.lobby-screen-layout`: tapete + panel derecho de
+   280px) con un `.lobby-core` de 440x440 cuyas sillas laterales sobresalen 48px
+   (`left/right: -48px`): en total pide ~536px de ancho. Un telefono en vertical
+   tiene 390. Ademas las pantallas de red NO pasan por `ResponsiveStage`, asi que
+   aqui no hay escala `k` que compense: hay que reflujar de verdad. */
+@media (max-width: 860px) {
+  .lobby-screen-layout {
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    justify-content: flex-start;
+  }
+
+.green-game-mat {
+    width: 100%;
+    min-height: clamp(300px, 52dvh, 420px);
+    padding: 0;
+  }
+
+  .right-actions-panel {
+    width: 100%;
+    gap: 10px;
+    justify-content: flex-start;
+  }
+
+  /* Lista de partidas: sin tope crecia sin limite y empujaba el scroll de la
+     pagina, con lo que el `overflow` del panel no alcanzaba. */
+  .partida-list {
+    margin-top: 12px;
+    max-height: min(430px, 52dvh);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 4px;
+  }
+
+  .lobby-card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Tablas de segmented tabs: 3 botones en fila no entran en 390px. */
+  .red-tabs,
+  .segment-tabs {
+    flex-wrap: wrap;
+  }
+
+  /* Mapa de desalojo: en columna las sillas no pueden ocupar los cuatro
+     bordes, asi que se vuelven una lista con scroll. */
+  .chair-card {
+    position: static;
+    transform: none;
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+  }
+  .green-game-mat:has(.chair-card) {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    padding: 12px;
+    overflow-y: auto;
+  }
+}
+
+/* Mesa de espera (MesaEspera) en vertical: el `.lobby-core` de 440x440 con las
+   sillas laterales a -48px no entra. Se achica la orbita y se recolan las
+   sillas dentro del circulo para que no se salgan del tapete. */
+@media (max-width: 860px) {
+  .lobby-core {
+    width: min(82vw, 40dvh);
+    height: min(82vw, 40dvh);
+  }
+
+  .chair-bubble {
+    width: 76px;
+    height: 76px;
+    padding: 4px;
+  }
+
+  .chair-bubble .chair-avatar {
+    font-size: 19px;
+  }
+
+  .chair-bubble .chair-label,
+  .chair-bubble .chair-sub {
+    max-width: 66px;
+    font-size: 10px;
+  }
+
+  /* Sin el voladizo de -48px: en un tapete de 350px se salia del borde. */
+  .silla-pos-3 {
+    left: 0;
+  }
+
+  .silla-pos-1 {
+    right: 0;
+  }
+
+  .modal-silla-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 18px;
+  }
+}
+
+/* ---- Inputs en móvil: iOS hace auto-zoom al enfocar cualquier campo por
+   debajo de 16px y deja la página descolocada. El cutoff está en 16px exactos,
+   así que se sube solo en pantallas donde el zoom molesta de verdad. ---- */
+@media (max-width: 860px) {
+  .invite-link-input {
+    font-size: 16px;
+    padding: 10px 12px;
+  }
+}

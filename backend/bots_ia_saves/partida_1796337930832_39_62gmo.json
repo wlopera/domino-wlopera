@@ -1,0 +1,3509 @@
+{
+  "version": 1,
+  "tipo": "bots_avanzados_partida",
+  "partidaId": "partida_1796337930832_39_62gmo",
+  "creadaEn": "2026-12-03T22:47:27.896Z",
+  "actualizadaEn": "2026-12-03T22:47:27.896Z",
+  "nombreHumano": "Wlopera",
+  "nivelesPorBot": {
+    "BOT_IA_ESTE": 4,
+    "BOT_IA_COMPANERO": 4,
+    "BOT_IA_OESTE": 4
+  },
+  "equipos": {
+    "team1": {
+      "id": "team1",
+      "name": "Wlopera & Tigre",
+      "players": [
+        "HUMANO_IA",
+        "BOT_IA_COMPANERO"
+      ]
+    },
+    "team2": {
+      "id": "team2",
+      "name": "Huracán & Halcón",
+      "players": [
+        "BOT_IA_ESTE",
+        "BOT_IA_OESTE"
+      ]
+    }
+  },
+  "marcador": {
+    "team1": 0,
+    "team2": 17
+  },
+  "finalizada": false,
+  "ganadorPartidoTeamId": null,
+  "rondas": [
+    {
+      "roundNumber": 1,
+      "fecha": "2026-12-03T22:47:27.895Z",
+      "salidorId": "BOT_IA_ESTE",
+      "requireDoubleSix": true,
+      "marcadorInicial": {
+        "team1": 0,
+        "team2": 0
+      },
+      "marcadorFinal": {
+        "team1": 0,
+        "team2": 17
+      },
+      "resultado": {
+        "roundNumber": 1,
+        "reason": "empty_hand",
+        "draw": false,
+        "winnerTeamId": "team2",
+        "winnerPlayerId": "BOT_IA_OESTE",
+        "winnerName": "Huracán & Halcón",
+        "pointsAwarded": 17,
+        "pipsTeam1": 17,
+        "pipsTeam2": 5,
+        "team1Pips": 17,
+        "team2Pips": 5,
+        "team1Scores": 0,
+        "team2Scores": 17,
+        "teamScores": {
+          "team1": 0,
+          "team2": 17
+        },
+        "totalPlays": 23
+      },
+      "jugadores": [
+        {
+          "id": "HUMANO_IA",
+          "nombre": "Wlopera",
+          "silla": 0,
+          "equipo": "A",
+          "esBot": false,
+          "nivel": null,
+          "fichasIniciales": [
+            {
+              "left": 6,
+              "right": 1
+            },
+            {
+              "left": 4,
+              "right": 1
+            },
+            {
+              "left": 6,
+              "right": 5
+            },
+            {
+              "left": 3,
+              "right": 1
+            },
+            {
+              "left": 5,
+              "right": 4
+            },
+            {
+              "left": 5,
+              "right": 5
+            },
+            {
+              "left": 5,
+              "right": 0
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_ESTE",
+          "nombre": "Huracán N4",
+          "silla": 1,
+          "equipo": "B",
+          "esBot": true,
+          "nivel": 4,
+          "fichasIniciales": [
+            {
+              "left": 6,
+              "right": 6
+            },
+            {
+              "left": 5,
+              "right": 3
+            },
+            {
+              "left": 2,
+              "right": 1
+            },
+            {
+              "left": 4,
+              "right": 0
+            },
+            {
+              "left": 1,
+              "right": 0
+            },
+            {
+              "left": 2,
+              "right": 2
+            },
+            {
+              "left": 4,
+              "right": 4
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_COMPANERO",
+          "nombre": "Tigre N4",
+          "silla": 2,
+          "equipo": "A",
+          "esBot": true,
+          "nivel": 4,
+          "fichasIniciales": [
+            {
+              "left": 6,
+              "right": 3
+            },
+            {
+              "left": 6,
+              "right": 2
+            },
+            {
+              "left": 0,
+              "right": 0
+            },
+            {
+              "left": 6,
+              "right": 0
+            },
+            {
+              "left": 2,
+              "right": 0
+            },
+            {
+              "left": 3,
+              "right": 3
+            },
+            {
+              "left": 4,
+              "right": 3
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_OESTE",
+          "nombre": "Halcón N4",
+          "silla": 3,
+          "equipo": "B",
+          "esBot": true,
+          "nivel": 4,
+          "fichasIniciales": [
+            {
+              "left": 3,
+              "right": 0
+            },
+            {
+              "left": 5,
+              "right": 2
+            },
+            {
+              "left": 3,
+              "right": 2
+            },
+            {
+              "left": 5,
+              "right": 1
+            },
+            {
+              "left": 4,
+              "right": 2
+            },
+            {
+              "left": 6,
+              "right": 4
+            },
+            {
+              "left": 1,
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "acciones": [
+        {
+          "paso": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 6
+          },
+          "extremo": "CENTER",
+          "origen": "obligada",
+          "motivo": "Salida obligatoria de primera mano con [6|6].",
+          "descripcion": "Huracán N4 jugó [6|6] al centro, abriendo la mesa en 6|6 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 2,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "origen": "n4_desempate_mc_bloqueo",
+          "motivo": "Nivel 4 (Desempate MC% + Bloqueo (39.3% + 1.5 = 40.8)): [6|0] por LEFT.",
+          "descripcion": "Tigre N4 jugó [6|0] por la izquierda, cambiando extremos de 6|6 a 0|6 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 3,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 3,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "origen": "n4_consenso",
+          "motivo": "Nivel 4 (Consenso estricto (3/4 votos: Monte Carlo + Gemini + Cooperativa)): [3|0] por LEFT.",
+          "descripcion": "Halcón N4 jugó [3|0] por la izquierda, cambiando extremos de 0|6 a 3|6 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 4,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 5
+          },
+          "extremo": "RIGHT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [6|5] por la derecha, cambiando extremos de 3|6 a 3|5 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 5,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 3
+          },
+          "extremo": "LEFT",
+          "origen": "n4_desempate_mc_bloqueo",
+          "motivo": "Nivel 4 (Desempate MC% + Bloqueo (52% + 0 = 52)): [5|3] por LEFT.",
+          "descripcion": "Huracán N4 jugó [5|3] por la izquierda, cambiando extremos de 3|5 a 5|5, cuadrando a 5 (2/7 en mesa) (le quedan 5 fichas)."
+        },
+        {
+          "paso": 6,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 5).",
+          "descripcion": "Tigre N4 pasó con extremos 5|5 (falla confirmada a 5); le quedan 6 fichas."
+        },
+        {
+          "paso": 7,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 2
+          },
+          "extremo": "RIGHT",
+          "origen": "n4_consenso",
+          "motivo": "Nivel 4 (Consenso estricto (3/3 votos: Estadística + Monte Carlo + Cooperativa)): [5|2] por RIGHT.",
+          "descripcion": "Halcón N4 jugó [5|2] por la derecha, cambiando extremos de 5|5 a 5|2 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 8,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 5
+          },
+          "extremo": "LEFT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [5|5] por la izquierda, cambiando extremos de 5|2 a 5|2 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 9,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 2,
+            "right": 2
+          },
+          "extremo": "RIGHT",
+          "origen": "n4_consenso",
+          "motivo": "Nivel 4 (Consenso estricto (3/3 votos: Estadística + Monte Carlo + Cooperativa)): [2|2] por RIGHT.",
+          "descripcion": "Huracán N4 jugó [2|2] por la derecha, cambiando extremos de 5|2 a 5|2 (le quedan 4 fichas)."
+        },
+        {
+          "paso": 10,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 2
+          },
+          "extremo": "RIGHT",
+          "origen": "n4_consenso",
+          "motivo": "Nivel 4 (Consenso estricto (3/3 votos: Estadística + Monte Carlo + Cooperativa)): [6|2] por RIGHT.",
+          "descripcion": "Tigre N4 jugó [6|2] por la derecha, cambiando extremos de 5|2 a 5|6 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 11,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 4
+          },
+          "extremo": "RIGHT",
+          "origen": "n4_consenso",
+          "motivo": "Nivel 4 (Consenso estricto (3/3 votos: Estadística + Monte Carlo + Cooperativa)): [6|4] por RIGHT.",
+          "descripcion": "Halcón N4 jugó [6|4] por la derecha, cambiando extremos de 5|6 a 5|4 (le quedan 4 fichas)."
+        },
+        {
+          "paso": 12,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 4
+          },
+          "extremo": "RIGHT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [5|4] por la derecha, cambiando extremos de 5|4 a 5|5, cuadrando a 5 (5/7 en mesa) (le quedan 4 fichas)."
+        },
+        {
+          "paso": 13,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 5).",
+          "descripcion": "Huracán N4 pasó con extremos 5|5 (falla confirmada a 5); le quedan 4 fichas."
+        },
+        {
+          "paso": 14,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 5).",
+          "descripcion": "Tigre N4 pasó con extremos 5|5 (falla confirmada a 5); le quedan 5 fichas."
+        },
+        {
+          "paso": 15,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Halcón N4 jugó [5|1] por la izquierda, cambiando extremos de 5|5 a 1|5 (le quedan 3 fichas)."
+        },
+        {
+          "paso": 16,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [6|1] por la izquierda, cambiando extremos de 1|5 a 6|5 (le quedan 3 fichas)."
+        },
+        {
+          "paso": 17,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 6 y 5).",
+          "descripcion": "Huracán N4 pasó con extremos 6|5 (falla confirmada a 6 y 5); le quedan 4 fichas."
+        },
+        {
+          "paso": 18,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 3
+          },
+          "extremo": "LEFT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Tigre N4 jugó [6|3] por la izquierda, cambiando extremos de 6|5 a 3|5 (le quedan 4 fichas)."
+        },
+        {
+          "paso": 19,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 3,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Halcón N4 jugó [3|2] por la izquierda, cambiando extremos de 3|5 a 2|5 (le quedan 2 fichas)."
+        },
+        {
+          "paso": 20,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [5|0] por la derecha, cambiando extremos de 2|5 a 2|0 (le quedan 2 fichas)."
+        },
+        {
+          "paso": 21,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 2,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "origen": "n4_desempate_mc_bloqueo",
+          "motivo": "Nivel 4 (Desempate MC% + Bloqueo (69.3% + 2 = 71.3)): [2|1] por LEFT.",
+          "descripcion": "Huracán N4 jugó [2|1] por la izquierda, cambiando extremos de 2|0 a 1|0 (le quedan 3 fichas)."
+        },
+        {
+          "paso": 22,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 0,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "n4_consenso",
+          "motivo": "Nivel 4 (Consenso estricto (3/3 votos: Estadística + Monte Carlo + Cooperativa)): [0|0] por RIGHT.",
+          "descripcion": "Tigre N4 jugó [0|0] por la derecha, cambiando extremos de 1|0 a 1|0 (le quedan 3 fichas)."
+        },
+        {
+          "paso": 23,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 1,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Halcón N4 jugó [1|1] por la izquierda, cambiando extremos de 1|0 a 1|0 (le quedan 1 ficha)."
+        },
+        {
+          "paso": 24,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [4|1] por la izquierda, cambiando extremos de 1|0 a 4|0 (le quedan 1 ficha)."
+        },
+        {
+          "paso": 25,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 4
+          },
+          "extremo": "LEFT",
+          "origen": "n4_consenso",
+          "motivo": "Nivel 4 (Consenso estricto (3/3 votos: Estadística + Monte Carlo + Cooperativa)): [4|4] por LEFT.",
+          "descripcion": "Huracán N4 jugó [4|4] por la izquierda, cambiando extremos de 4|0 a 4|0 (le quedan 2 fichas)."
+        },
+        {
+          "paso": 26,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 2,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "n4_desempate_mc_bloqueo",
+          "motivo": "Nivel 4 (Desempate MC% + Bloqueo (37.3% + 0 = 37.3)): [2|0] por RIGHT.",
+          "descripcion": "Tigre N4 jugó [2|0] por la derecha, cambiando extremos de 4|0 a 4|2 (le quedan 2 fichas)."
+        },
+        {
+          "paso": 27,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "origen": "obligada",
+          "motivo": "Última ficha en mano: victoria inmediata por dominó.",
+          "descripcion": "Halcón N4 jugó [4|2] por la izquierda, cambiando extremos de 4|2 a 2|2, cuadrando a 2 (7/7 en mesa) — ganó la ronda por dominó."
+        }
+      ],
+      "historialDecisiones": [
+        {
+          "turno": 1,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "obligada",
+          "reglaId": "SALIDA_OBLIGADA_6_6",
+          "ficha": {
+            "left": 6,
+            "right": 6
+          },
+          "extremo": "CENTER",
+          "motivo": "Salida obligatoria de primera mano con [6|6].",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": null,
+              "rightValue": null
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 6
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": null,
+            "pintasEnMesaPunta": null,
+            "esSalida": true,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Salida"
+            ],
+            "resumenPublico": "Huracán N4 jugó [6|6] al centro, abriendo la mesa en 6|6 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 2,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "n4_desempate_mc_bloqueo",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "motivo": "Nivel 4 (Desempate MC% + Bloqueo (39.3% + 1.5 = 40.8)): [6|0] por LEFT.",
+          "tiempoMs": 1235,
+          "usoGemini": true,
+          "vetadasTranca": 0,
+          "playoutsTotales": 450,
+          "brechaMcPct": 4.3,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 6
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 6
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre N4 jugó [6|0] por la izquierda, cambiando extremos de 6|6 a 0|6 (le quedan 6 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 6,
+                "right": 0
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 0,
+              "winRatePct": 39.3,
+              "difPuntosProm": -3.2,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 6,
+                "right": 2
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 2,
+              "winRatePct": 35,
+              "difPuntosProm": -7.1,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_3",
+              "tile": {
+                "left": 6,
+                "right": 3
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 3,
+              "winRatePct": 29,
+              "difPuntosProm": -7.1,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": {
+            "opcionElegidaId": "OP_1",
+            "ficha": "6-0",
+            "lado": "izq",
+            "confianza": 0.39,
+            "motivoPrincipal": "Mayor tasa de victoria según Monte Carlo con un 39.3% y mejor saldo de puntos.",
+            "descarteAlternativa": "OP_3 tiene un winRatePct notablemente inferior (29%) a pesar de la sugerencia cooperativa."
+          },
+          "matrizNivel4": {
+            "tipoResolucion": "desempate_mc_bloqueo",
+            "totalVotantes": 4,
+            "votosGanadora": 2,
+            "reglaAplicada": "Desempate MC% + Bloqueo (39.3% + 1.5 = 40.8)",
+            "gemini": {
+              "requerido": true,
+              "consultado": true,
+              "omitidoPorConsensoLocal": false,
+              "motivoCompuerta": "mc_disidente_2_vs_1",
+              "ok": true,
+              "error": null,
+              "tiempoMs": 1199
+            },
+            "pasos": {
+              "paso1": {
+                "nombre": "Estadística Básica",
+                "tile": {
+                  "left": 6,
+                  "right": 3
+                },
+                "extreme": "LEFT",
+                "claveJugada": "6-3@LEFT",
+                "puntaje": 59.9,
+                "motivo": "Paso 1 (Estadística): alto respaldo en nueva punta 3 (2 fichas), mantiene cobertura en ambos extremos."
+              },
+              "paso2": {
+                "nombre": "Monte Carlo",
+                "ok": true,
+                "tile": {
+                  "left": 6,
+                  "right": 0
+                },
+                "extreme": "LEFT",
+                "claveJugada": "6-0@LEFT",
+                "winRatePct": 39.3,
+                "brechaMcPct": 4.3,
+                "playouts": 150,
+                "motivo": "Monte Carlo (150 muestras): [6|0] con 39.3% victoria (brecha 4.3%)."
+              },
+              "paso3": {
+                "nombre": "Gemini API",
+                "consultado": true,
+                "ok": true,
+                "tile": {
+                  "left": 6,
+                  "right": 0
+                },
+                "extreme": "LEFT",
+                "claveJugada": "6-0@LEFT",
+                "confianza": 0.39,
+                "motivo": "Mayor tasa de victoria según Monte Carlo con un 39.3% y mejor saldo de puntos.",
+                "error": null
+              },
+              "paso4": {
+                "nombre": "Heurística Cooperativa",
+                "tile": {
+                  "left": 6,
+                  "right": 3
+                },
+                "extreme": "LEFT",
+                "claveJugada": "6-3@LEFT",
+                "puntaje": 29.7,
+                "bonoBloqueo": 1.5,
+                "juegoAvanzado": false,
+                "enDesventaja": false,
+                "motivo": "Paso 4 (Cooperativa): corta pinta rival (6)."
+              }
+            },
+            "tablaDecision": [
+              {
+                "claveJugada": "6-0@LEFT",
+                "tile": {
+                  "left": 6,
+                  "right": 0
+                },
+                "extreme": "LEFT",
+                "votosPor": [
+                  "paso2",
+                  "paso3"
+                ],
+                "votosEtiquetas": [
+                  "Monte Carlo",
+                  "Gemini"
+                ],
+                "totalVotos": 2,
+                "winRateMc": 39.3,
+                "bonoBloqueo": 1.5,
+                "puntajeCompuesto": 40.8,
+                "puntajeEstadistico": 56.6,
+                "puntajeCooperativo": 25.8,
+                "esGanadora": true
+              },
+              {
+                "claveJugada": "6-3@LEFT",
+                "tile": {
+                  "left": 6,
+                  "right": 3
+                },
+                "extreme": "LEFT",
+                "votosPor": [
+                  "paso1",
+                  "paso4"
+                ],
+                "votosEtiquetas": [
+                  "Estadística",
+                  "Cooperativa"
+                ],
+                "totalVotos": 2,
+                "winRateMc": 29,
+                "bonoBloqueo": 1.5,
+                "puntajeCompuesto": 30.5,
+                "puntajeEstadistico": 59.9,
+                "puntajeCooperativo": 29.7,
+                "esGanadora": false
+              },
+              {
+                "claveJugada": "6-2@LEFT",
+                "tile": {
+                  "left": 6,
+                  "right": 2
+                },
+                "extreme": "LEFT",
+                "votosPor": [],
+                "votosEtiquetas": [],
+                "totalVotos": 0,
+                "winRateMc": 35,
+                "bonoBloqueo": 1.5,
+                "puntajeCompuesto": 36.5,
+                "puntajeEstadistico": 40.8,
+                "puntajeCooperativo": 24.4,
+                "esGanadora": false
+              }
+            ]
+          }
+        },
+        {
+          "turno": 3,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "n4_consenso",
+          "reglaId": null,
+          "ficha": {
+            "left": 3,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "motivo": "Nivel 4 (Consenso estricto (3/4 votos: Monte Carlo + Gemini + Cooperativa)): [3|0] por LEFT.",
+          "tiempoMs": 2375,
+          "usoGemini": true,
+          "vetadasTranca": 0,
+          "playoutsTotales": 300,
+          "brechaMcPct": 0.4,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 6
+            },
+            "extremosDespues": {
+              "leftValue": 3,
+              "rightValue": 6
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 3,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón N4 jugó [3|0] por la izquierda, cambiando extremos de 0|6 a 3|6 (le quedan 6 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 3,
+                "right": 0
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 3,
+              "winRatePct": 59.7,
+              "difPuntosProm": 4.8,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 6,
+                "right": 4
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 4,
+              "winRatePct": 59.3,
+              "difPuntosProm": 4.4,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": {
+            "opcionElegidaId": "OP_1",
+            "ficha": "3-0",
+            "lado": "izq",
+            "confianza": 0.85,
+            "motivoPrincipal": "Cierra la pinta cero abierta por el rival anterior con alta probabilidad de victoria respaldada por Monte Carlo.",
+            "descarteAlternativa": "La jugada 6-4 deja abiertas opciones al rival pero 3-0 neutraliza el extremo del oponente con mayor efectividad."
+          },
+          "matrizNivel4": {
+            "tipoResolucion": "consenso_3_de_4",
+            "totalVotantes": 4,
+            "votosGanadora": 3,
+            "reglaAplicada": "Consenso estricto (3/4 votos: Monte Carlo + Gemini + Cooperativa)",
+            "gemini": {
+              "requerido": true,
+              "consultado": true,
+              "omitidoPorConsensoLocal": false,
+              "motivoCompuerta": "margen_mc_estrecho_2_vs_1",
+              "ok": true,
+              "error": null,
+              "tiempoMs": 2359
+            },
+            "pasos": {
+              "paso1": {
+                "nombre": "Estadística Básica",
+                "tile": {
+                  "left": 6,
+                  "right": 4
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "6-4@RIGHT",
+                "puntaje": 43,
+                "motivo": "Paso 1 (Estadística): mantiene cobertura en ambos extremos."
+              },
+              "paso2": {
+                "nombre": "Monte Carlo",
+                "ok": true,
+                "tile": {
+                  "left": 3,
+                  "right": 0
+                },
+                "extreme": "LEFT",
+                "claveJugada": "3-0@LEFT",
+                "winRatePct": 59.7,
+                "brechaMcPct": 0.4,
+                "playouts": 150,
+                "motivo": "Monte Carlo (150 muestras): [3|0] con 59.7% victoria (brecha 0.4%)."
+              },
+              "paso3": {
+                "nombre": "Gemini API",
+                "consultado": true,
+                "ok": true,
+                "tile": {
+                  "left": 3,
+                  "right": 0
+                },
+                "extreme": "LEFT",
+                "claveJugada": "3-0@LEFT",
+                "confianza": 0.85,
+                "motivo": "Cierra la pinta cero abierta por el rival anterior con alta probabilidad de victoria respaldada por Monte Carlo.",
+                "error": null
+              },
+              "paso4": {
+                "nombre": "Heurística Cooperativa",
+                "tile": {
+                  "left": 3,
+                  "right": 0
+                },
+                "extreme": "LEFT",
+                "claveJugada": "3-0@LEFT",
+                "puntaje": 17.9,
+                "bonoBloqueo": 1.5,
+                "juegoAvanzado": false,
+                "enDesventaja": false,
+                "motivo": "Paso 4 (Cooperativa): corta pinta rival (0)."
+              }
+            },
+            "tablaDecision": [
+              {
+                "claveJugada": "3-0@LEFT",
+                "tile": {
+                  "left": 3,
+                  "right": 0
+                },
+                "extreme": "LEFT",
+                "votosPor": [
+                  "paso2",
+                  "paso3",
+                  "paso4"
+                ],
+                "votosEtiquetas": [
+                  "Monte Carlo",
+                  "Gemini",
+                  "Cooperativa"
+                ],
+                "totalVotos": 3,
+                "winRateMc": 59.7,
+                "bonoBloqueo": 1.5,
+                "puntajeCompuesto": 61.2,
+                "puntajeEstadistico": 35.3,
+                "puntajeCooperativo": 17.9,
+                "esGanadora": true
+              },
+              {
+                "claveJugada": "6-4@RIGHT",
+                "tile": {
+                  "left": 6,
+                  "right": 4
+                },
+                "extreme": "RIGHT",
+                "votosPor": [
+                  "paso1"
+                ],
+                "votosEtiquetas": [
+                  "Estadística"
+                ],
+                "totalVotos": 1,
+                "winRateMc": 59.3,
+                "bonoBloqueo": 0,
+                "puntajeCompuesto": 59.3,
+                "puntajeEstadistico": 43,
+                "puntajeCooperativo": 5,
+                "esGanadora": false
+              }
+            ]
+          }
+        },
+        {
+          "turno": 4,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 5
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 3,
+              "rightValue": 6
+            },
+            "extremosDespues": {
+              "leftValue": 3,
+              "rightValue": 5
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 5,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [6|5] por la derecha, cambiando extremos de 3|6 a 3|5 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 5,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "n4_desempate_mc_bloqueo",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 3
+          },
+          "extremo": "LEFT",
+          "motivo": "Nivel 4 (Desempate MC% + Bloqueo (52% + 0 = 52)): [5|3] por LEFT.",
+          "tiempoMs": 4623,
+          "usoGemini": true,
+          "vetadasTranca": 0,
+          "playoutsTotales": 300,
+          "brechaMcPct": 5,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 3,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 5,
+              "rightValue": 5
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 5,
+            "pintasEnMesaPunta": 2,
+            "esSalida": false,
+            "esCuadre": true,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Cuadre a 5"
+            ],
+            "resumenPublico": "Huracán N4 jugó [5|3] por la izquierda, cambiando extremos de 3|5 a 5|5, cuadrando a 5 (2/7 en mesa) (le quedan 5 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 5,
+                "right": 3
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 5,
+              "winRatePct": 52,
+              "difPuntosProm": 1.4,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 5,
+                "right": 3
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 3,
+              "winRatePct": 47,
+              "difPuntosProm": 0.8,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": {
+            "opcionElegidaId": "OP_1",
+            "ficha": "5-3",
+            "lado": "izq",
+            "confianza": 0.52,
+            "motivoPrincipal": "Seleccionada por mayor porcentaje de victoria en simulacion Monte Carlo y continuidad en el extremo izquierdo.",
+            "descarteAlternativa": "Se descarta OP_2 por menor tasa de victoria proyectada."
+          },
+          "matrizNivel4": {
+            "tipoResolucion": "desempate_mc_bloqueo",
+            "totalVotantes": 4,
+            "votosGanadora": 2,
+            "reglaAplicada": "Desempate MC% + Bloqueo (52% + 0 = 52)",
+            "gemini": {
+              "requerido": true,
+              "consultado": true,
+              "omitidoPorConsensoLocal": false,
+              "motivoCompuerta": "mc_disidente_2_vs_1",
+              "ok": true,
+              "error": null,
+              "tiempoMs": 4606
+            },
+            "pasos": {
+              "paso1": {
+                "nombre": "Estadística Básica",
+                "tile": {
+                  "left": 5,
+                  "right": 3
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "5-3@RIGHT",
+                "puntaje": -15.2,
+                "motivo": "Paso 1 (Estadística): riesgo de quedar sin respuesta en ambos extremos."
+              },
+              "paso2": {
+                "nombre": "Monte Carlo",
+                "ok": true,
+                "tile": {
+                  "left": 5,
+                  "right": 3
+                },
+                "extreme": "LEFT",
+                "claveJugada": "5-3@LEFT",
+                "winRatePct": 52,
+                "brechaMcPct": 5,
+                "playouts": 150,
+                "motivo": "Monte Carlo (150 muestras): [5|3] con 52% victoria (brecha 5%)."
+              },
+              "paso3": {
+                "nombre": "Gemini API",
+                "consultado": true,
+                "ok": true,
+                "tile": {
+                  "left": 5,
+                  "right": 3
+                },
+                "extreme": "LEFT",
+                "claveJugada": "5-3@LEFT",
+                "confianza": 0.52,
+                "motivo": "Seleccionada por mayor porcentaje de victoria en simulacion Monte Carlo y continuidad en el extremo izquierdo.",
+                "error": null
+              },
+              "paso4": {
+                "nombre": "Heurística Cooperativa",
+                "tile": {
+                  "left": 5,
+                  "right": 3
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "5-3@RIGHT",
+                "puntaje": 40.4,
+                "bonoBloqueo": 3.5,
+                "juegoAvanzado": false,
+                "enDesventaja": false,
+                "motivo": "Paso 4 (Cooperativa): corta pinta rival (5), apoya pinta abierta del compañero (3)."
+              }
+            },
+            "tablaDecision": [
+              {
+                "claveJugada": "5-3@LEFT",
+                "tile": {
+                  "left": 5,
+                  "right": 3
+                },
+                "extreme": "LEFT",
+                "votosPor": [
+                  "paso2",
+                  "paso3"
+                ],
+                "votosEtiquetas": [
+                  "Monte Carlo",
+                  "Gemini"
+                ],
+                "totalVotos": 2,
+                "winRateMc": 52,
+                "bonoBloqueo": 0,
+                "puntajeCompuesto": 52,
+                "puntajeEstadistico": -15.2,
+                "puntajeCooperativo": -1.6,
+                "esGanadora": true
+              },
+              {
+                "claveJugada": "5-3@RIGHT",
+                "tile": {
+                  "left": 5,
+                  "right": 3
+                },
+                "extreme": "RIGHT",
+                "votosPor": [
+                  "paso1",
+                  "paso4"
+                ],
+                "votosEtiquetas": [
+                  "Estadística",
+                  "Cooperativa"
+                ],
+                "totalVotos": 2,
+                "winRateMc": 47,
+                "bonoBloqueo": 3.5,
+                "puntajeCompuesto": 50.5,
+                "puntajeEstadistico": -15.2,
+                "puntajeCooperativo": 40.4,
+                "esGanadora": false
+              }
+            ]
+          }
+        },
+        {
+          "turno": 6,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 5).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 5,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 5,
+              "rightValue": 5
+            },
+            "fichasRestantes": 6,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 5"
+            ],
+            "resumenPublico": "Tigre N4 pasó con extremos 5|5 (falla confirmada a 5); le quedan 6 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 7,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "n4_consenso",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 2
+          },
+          "extremo": "RIGHT",
+          "motivo": "Nivel 4 (Consenso estricto (3/3 votos: Estadística + Monte Carlo + Cooperativa)): [5|2] por RIGHT.",
+          "tiempoMs": 10,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 300,
+          "brechaMcPct": 5,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 5,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 5,
+              "rightValue": 2
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 2,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón N4 jugó [5|2] por la derecha, cambiando extremos de 5|5 a 5|2 (le quedan 5 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 5,
+                "right": 2
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 2,
+              "winRatePct": 69,
+              "difPuntosProm": 6,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 5,
+                "right": 1
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 1,
+              "winRatePct": 64,
+              "difPuntosProm": 4.4,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": {
+            "tipoResolucion": "consenso_3_de_3",
+            "totalVotantes": 3,
+            "votosGanadora": 3,
+            "reglaAplicada": "Consenso estricto (3/3 votos: Estadística + Monte Carlo + Cooperativa)",
+            "gemini": {
+              "requerido": false,
+              "consultado": false,
+              "omitidoPorConsensoLocal": true,
+              "motivoCompuerta": "consenso_local_3_de_3",
+              "ok": false,
+              "error": null,
+              "tiempoMs": 0
+            },
+            "pasos": {
+              "paso1": {
+                "nombre": "Estadística Básica",
+                "tile": {
+                  "left": 5,
+                  "right": 2
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "5-2@RIGHT",
+                "puntaje": 75.7,
+                "motivo": "Paso 1 (Estadística): abre pinta dominante en mano (2), mantiene cobertura en ambos extremos."
+              },
+              "paso2": {
+                "nombre": "Monte Carlo",
+                "ok": true,
+                "tile": {
+                  "left": 5,
+                  "right": 2
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "5-2@RIGHT",
+                "winRatePct": 69,
+                "brechaMcPct": 5,
+                "playouts": 150,
+                "motivo": "Monte Carlo (150 muestras): [5|2] con 69% victoria (brecha 5%)."
+              },
+              "paso3": {
+                "nombre": "Gemini API",
+                "consultado": false,
+                "ok": false,
+                "tile": null,
+                "extreme": null,
+                "claveJugada": null,
+                "confianza": null,
+                "motivo": "Omitido (consenso_local_3_de_3).",
+                "error": null
+              },
+              "paso4": {
+                "nombre": "Heurística Cooperativa",
+                "tile": {
+                  "left": 5,
+                  "right": 2
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "5-2@RIGHT",
+                "puntaje": 15.1,
+                "bonoBloqueo": 1.5,
+                "juegoAvanzado": false,
+                "enDesventaja": false,
+                "motivo": "Paso 4 (Cooperativa): corta pinta rival (5), tapa pinta del compañero (5)."
+              }
+            },
+            "tablaDecision": [
+              {
+                "claveJugada": "5-2@RIGHT",
+                "tile": {
+                  "left": 5,
+                  "right": 2
+                },
+                "extreme": "RIGHT",
+                "votosPor": [
+                  "paso1",
+                  "paso2",
+                  "paso4"
+                ],
+                "votosEtiquetas": [
+                  "Estadística",
+                  "Monte Carlo",
+                  "Cooperativa"
+                ],
+                "totalVotos": 3,
+                "winRateMc": 69,
+                "bonoBloqueo": 1.5,
+                "puntajeCompuesto": 70.5,
+                "puntajeEstadistico": 75.7,
+                "puntajeCooperativo": 15.1,
+                "esGanadora": true
+              },
+              {
+                "claveJugada": "5-1@RIGHT",
+                "tile": {
+                  "left": 5,
+                  "right": 1
+                },
+                "extreme": "RIGHT",
+                "votosPor": [],
+                "votosEtiquetas": [],
+                "totalVotos": 0,
+                "winRateMc": 64,
+                "bonoBloqueo": 1.5,
+                "puntajeCompuesto": 65.5,
+                "puntajeEstadistico": 38.6,
+                "puntajeCooperativo": 9.8,
+                "esGanadora": false
+              }
+            ]
+          }
+        },
+        {
+          "turno": 8,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 5
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 5,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 5,
+              "rightValue": 2
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 5,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [5|5] por la izquierda, cambiando extremos de 5|2 a 5|2 (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 9,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "n4_consenso",
+          "reglaId": null,
+          "ficha": {
+            "left": 2,
+            "right": 2
+          },
+          "extremo": "RIGHT",
+          "motivo": "Nivel 4 (Consenso estricto (3/3 votos: Estadística + Monte Carlo + Cooperativa)): [2|2] por RIGHT.",
+          "tiempoMs": 8,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 300,
+          "brechaMcPct": 13,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 5,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 5,
+              "rightValue": 2
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 2,
+            "pintasEnMesaPunta": 2,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán N4 jugó [2|2] por la derecha, cambiando extremos de 5|2 a 5|2 (le quedan 4 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 2,
+                "right": 2
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 2,
+              "winRatePct": 72.7,
+              "difPuntosProm": 11.1,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 2,
+                "right": 1
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 1,
+              "winRatePct": 59.7,
+              "difPuntosProm": 5.9,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": {
+            "tipoResolucion": "consenso_3_de_3",
+            "totalVotantes": 3,
+            "votosGanadora": 3,
+            "reglaAplicada": "Consenso estricto (3/3 votos: Estadística + Monte Carlo + Cooperativa)",
+            "gemini": {
+              "requerido": false,
+              "consultado": false,
+              "omitidoPorConsensoLocal": true,
+              "motivoCompuerta": "consenso_local_3_de_3",
+              "ok": false,
+              "error": null,
+              "tiempoMs": 0
+            },
+            "pasos": {
+              "paso1": {
+                "nombre": "Estadística Básica",
+                "tile": {
+                  "left": 2,
+                  "right": 2
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "2-2@RIGHT",
+                "puntaje": 42.4,
+                "motivo": "Paso 1 (Estadística): evacúa doble [2|2]."
+              },
+              "paso2": {
+                "nombre": "Monte Carlo",
+                "ok": true,
+                "tile": {
+                  "left": 2,
+                  "right": 2
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "2-2@RIGHT",
+                "winRatePct": 72.7,
+                "brechaMcPct": 13,
+                "playouts": 150,
+                "motivo": "Monte Carlo (150 muestras): [2|2] con 72.7% victoria (brecha 13%)."
+              },
+              "paso3": {
+                "nombre": "Gemini API",
+                "consultado": false,
+                "ok": false,
+                "tile": null,
+                "extreme": null,
+                "claveJugada": null,
+                "confianza": null,
+                "motivo": "Omitido (consenso_local_3_de_3).",
+                "error": null
+              },
+              "paso4": {
+                "nombre": "Heurística Cooperativa",
+                "tile": {
+                  "left": 2,
+                  "right": 2
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "2-2@RIGHT",
+                "puntaje": 41.2,
+                "bonoBloqueo": 2,
+                "juegoAvanzado": false,
+                "enDesventaja": false,
+                "motivo": "Paso 4 (Cooperativa): apoya pinta abierta del compañero (2), descarga doble [2|2]."
+              }
+            },
+            "tablaDecision": [
+              {
+                "claveJugada": "2-2@RIGHT",
+                "tile": {
+                  "left": 2,
+                  "right": 2
+                },
+                "extreme": "RIGHT",
+                "votosPor": [
+                  "paso1",
+                  "paso2",
+                  "paso4"
+                ],
+                "votosEtiquetas": [
+                  "Estadística",
+                  "Monte Carlo",
+                  "Cooperativa"
+                ],
+                "totalVotos": 3,
+                "winRateMc": 72.7,
+                "bonoBloqueo": 2,
+                "puntajeCompuesto": 74.7,
+                "puntajeEstadistico": 42.4,
+                "puntajeCooperativo": 41.2,
+                "esGanadora": true
+              },
+              {
+                "claveJugada": "2-1@RIGHT",
+                "tile": {
+                  "left": 2,
+                  "right": 1
+                },
+                "extreme": "RIGHT",
+                "votosPor": [],
+                "votosEtiquetas": [],
+                "totalVotos": 0,
+                "winRateMc": 59.7,
+                "bonoBloqueo": 0,
+                "puntajeCompuesto": 59.7,
+                "puntajeEstadistico": 25.3,
+                "puntajeCooperativo": -4.1,
+                "esGanadora": false
+              }
+            ]
+          }
+        },
+        {
+          "turno": 10,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "n4_consenso",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 2
+          },
+          "extremo": "RIGHT",
+          "motivo": "Nivel 4 (Consenso estricto (3/3 votos: Estadística + Monte Carlo + Cooperativa)): [6|2] por RIGHT.",
+          "tiempoMs": 18,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 300,
+          "brechaMcPct": 10.7,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 5,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 5,
+              "rightValue": 6
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 6,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre N4 jugó [6|2] por la derecha, cambiando extremos de 5|2 a 5|6 (le quedan 5 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 6,
+                "right": 2
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 6,
+              "winRatePct": 29.7,
+              "difPuntosProm": -8.8,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 2,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 0,
+              "winRatePct": 19,
+              "difPuntosProm": -15.2,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": {
+            "tipoResolucion": "consenso_3_de_3",
+            "totalVotantes": 3,
+            "votosGanadora": 3,
+            "reglaAplicada": "Consenso estricto (3/3 votos: Estadística + Monte Carlo + Cooperativa)",
+            "gemini": {
+              "requerido": false,
+              "consultado": false,
+              "omitidoPorConsensoLocal": true,
+              "motivoCompuerta": "consenso_local_3_de_3",
+              "ok": false,
+              "error": null,
+              "tiempoMs": 0
+            },
+            "pasos": {
+              "paso1": {
+                "nombre": "Estadística Básica",
+                "tile": {
+                  "left": 6,
+                  "right": 2
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "6-2@RIGHT",
+                "puntaje": 30.8,
+                "motivo": "Paso 1 (Estadística): mejor balance de frecuencias y descarga (8 pts)."
+              },
+              "paso2": {
+                "nombre": "Monte Carlo",
+                "ok": true,
+                "tile": {
+                  "left": 6,
+                  "right": 2
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "6-2@RIGHT",
+                "winRatePct": 29.7,
+                "brechaMcPct": 10.7,
+                "playouts": 150,
+                "motivo": "Monte Carlo (150 muestras): [6|2] con 29.7% victoria (brecha 10.7%)."
+              },
+              "paso3": {
+                "nombre": "Gemini API",
+                "consultado": false,
+                "ok": false,
+                "tile": null,
+                "extreme": null,
+                "claveJugada": null,
+                "confianza": null,
+                "motivo": "Omitido (consenso_local_3_de_3).",
+                "error": null
+              },
+              "paso4": {
+                "nombre": "Heurística Cooperativa",
+                "tile": {
+                  "left": 6,
+                  "right": 2
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "6-2@RIGHT",
+                "puntaje": 24.4,
+                "bonoBloqueo": 1.5,
+                "juegoAvanzado": false,
+                "enDesventaja": false,
+                "motivo": "Paso 4 (Cooperativa): corta pinta rival (2)."
+              }
+            },
+            "tablaDecision": [
+              {
+                "claveJugada": "6-2@RIGHT",
+                "tile": {
+                  "left": 6,
+                  "right": 2
+                },
+                "extreme": "RIGHT",
+                "votosPor": [
+                  "paso1",
+                  "paso2",
+                  "paso4"
+                ],
+                "votosEtiquetas": [
+                  "Estadística",
+                  "Monte Carlo",
+                  "Cooperativa"
+                ],
+                "totalVotos": 3,
+                "winRateMc": 29.7,
+                "bonoBloqueo": 1.5,
+                "puntajeCompuesto": 31.2,
+                "puntajeEstadistico": 30.8,
+                "puntajeCooperativo": 24.4,
+                "esGanadora": true
+              },
+              {
+                "claveJugada": "2-0@RIGHT",
+                "tile": {
+                  "left": 2,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "votosPor": [],
+                "votosEtiquetas": [],
+                "totalVotos": 0,
+                "winRateMc": 19,
+                "bonoBloqueo": 1.5,
+                "puntajeCompuesto": 20.5,
+                "puntajeEstadistico": 24.2,
+                "puntajeCooperativo": 16.6,
+                "esGanadora": false
+              }
+            ]
+          }
+        },
+        {
+          "turno": 11,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "n4_consenso",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 4
+          },
+          "extremo": "RIGHT",
+          "motivo": "Nivel 4 (Consenso estricto (3/3 votos: Estadística + Monte Carlo + Cooperativa)): [6|4] por RIGHT.",
+          "tiempoMs": 10,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 300,
+          "brechaMcPct": 8.7,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 5,
+              "rightValue": 6
+            },
+            "extremosDespues": {
+              "leftValue": 5,
+              "rightValue": 4
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 4,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón N4 jugó [6|4] por la derecha, cambiando extremos de 5|6 a 5|4 (le quedan 4 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 6,
+                "right": 4
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 4,
+              "winRatePct": 79,
+              "difPuntosProm": 10.5,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 5,
+                "right": 1
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 1,
+              "winRatePct": 70.3,
+              "difPuntosProm": 6.3,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": {
+            "tipoResolucion": "consenso_3_de_3",
+            "totalVotantes": 3,
+            "votosGanadora": 3,
+            "reglaAplicada": "Consenso estricto (3/3 votos: Estadística + Monte Carlo + Cooperativa)",
+            "gemini": {
+              "requerido": false,
+              "consultado": false,
+              "omitidoPorConsensoLocal": true,
+              "motivoCompuerta": "consenso_local_3_de_3",
+              "ok": false,
+              "error": null,
+              "tiempoMs": 0
+            },
+            "pasos": {
+              "paso1": {
+                "nombre": "Estadística Básica",
+                "tile": {
+                  "left": 6,
+                  "right": 4
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "6-4@RIGHT",
+                "puntaje": 61,
+                "motivo": "Paso 1 (Estadística): abre pinta dominante en mano (4), mantiene cobertura en ambos extremos."
+              },
+              "paso2": {
+                "nombre": "Monte Carlo",
+                "ok": true,
+                "tile": {
+                  "left": 6,
+                  "right": 4
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "6-4@RIGHT",
+                "winRatePct": 79,
+                "brechaMcPct": 8.7,
+                "playouts": 150,
+                "motivo": "Monte Carlo (150 muestras): [6|4] con 79% victoria (brecha 8.7%)."
+              },
+              "paso3": {
+                "nombre": "Gemini API",
+                "consultado": false,
+                "ok": false,
+                "tile": null,
+                "extreme": null,
+                "claveJugada": null,
+                "confianza": null,
+                "motivo": "Omitido (consenso_local_3_de_3).",
+                "error": null
+              },
+              "paso4": {
+                "nombre": "Heurística Cooperativa",
+                "tile": {
+                  "left": 6,
+                  "right": 4
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "6-4@RIGHT",
+                "puntaje": 15,
+                "bonoBloqueo": 1.5,
+                "juegoAvanzado": false,
+                "enDesventaja": false,
+                "motivo": "Paso 4 (Cooperativa): corta pinta rival (6), tapa pinta del compañero (6)."
+              }
+            },
+            "tablaDecision": [
+              {
+                "claveJugada": "6-4@RIGHT",
+                "tile": {
+                  "left": 6,
+                  "right": 4
+                },
+                "extreme": "RIGHT",
+                "votosPor": [
+                  "paso1",
+                  "paso2",
+                  "paso4"
+                ],
+                "votosEtiquetas": [
+                  "Estadística",
+                  "Monte Carlo",
+                  "Cooperativa"
+                ],
+                "totalVotos": 3,
+                "winRateMc": 79,
+                "bonoBloqueo": 1.5,
+                "puntajeCompuesto": 80.5,
+                "puntajeEstadistico": 61,
+                "puntajeCooperativo": 15,
+                "esGanadora": true
+              },
+              {
+                "claveJugada": "5-1@LEFT",
+                "tile": {
+                  "left": 5,
+                  "right": 1
+                },
+                "extreme": "LEFT",
+                "votosPor": [],
+                "votosEtiquetas": [],
+                "totalVotos": 0,
+                "winRateMc": 70.3,
+                "bonoBloqueo": 1.5,
+                "puntajeCompuesto": 71.8,
+                "puntajeEstadistico": 38.6,
+                "puntajeCooperativo": 9.8,
+                "esGanadora": false
+              }
+            ]
+          }
+        },
+        {
+          "turno": 12,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 4
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 5,
+              "rightValue": 4
+            },
+            "extremosDespues": {
+              "leftValue": 5,
+              "rightValue": 5
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 5,
+            "pintasEnMesaPunta": 5,
+            "esSalida": false,
+            "esCuadre": true,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Cuadre a 5"
+            ],
+            "resumenPublico": "Wlopera jugó [5|4] por la derecha, cambiando extremos de 5|4 a 5|5, cuadrando a 5 (5/7 en mesa) (le quedan 4 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 13,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 5).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 5,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 5,
+              "rightValue": 5
+            },
+            "fichasRestantes": 4,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 5"
+            ],
+            "resumenPublico": "Huracán N4 pasó con extremos 5|5 (falla confirmada a 5); le quedan 4 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 14,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 5).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 5,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 5,
+              "rightValue": 5
+            },
+            "fichasRestantes": 5,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 5"
+            ],
+            "resumenPublico": "Tigre N4 pasó con extremos 5|5 (falla confirmada a 5); le quedan 5 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 15,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 5,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 5
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón N4 jugó [5|1] por la izquierda, cambiando extremos de 5|5 a 1|5 (le quedan 3 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 16,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 5
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 6,
+            "pintasEnMesaPunta": 6,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [6|1] por la izquierda, cambiando extremos de 1|5 a 6|5 (le quedan 3 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 17,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 6 y 5).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 5
+            },
+            "fichasRestantes": 4,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 6 y 5"
+            ],
+            "resumenPublico": "Huracán N4 pasó con extremos 6|5 (falla confirmada a 6 y 5); le quedan 4 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 18,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 3
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 3,
+              "rightValue": 5
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 3,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre N4 jugó [6|3] por la izquierda, cambiando extremos de 6|5 a 3|5 (le quedan 4 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 19,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 3,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 3,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 5
+            },
+            "fichasRestantes": 2,
+            "nuevaPunta": 2,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón N4 jugó [3|2] por la izquierda, cambiando extremos de 3|5 a 2|5 (le quedan 2 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 20,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 0
+            },
+            "fichasRestantes": 2,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [5|0] por la derecha, cambiando extremos de 2|5 a 2|0 (le quedan 2 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 21,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "n4_desempate_mc_bloqueo",
+          "reglaId": null,
+          "ficha": {
+            "left": 2,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "motivo": "Nivel 4 (Desempate MC% + Bloqueo (69.3% + 2 = 71.3)): [2|1] por LEFT.",
+          "tiempoMs": 1325,
+          "usoGemini": true,
+          "vetadasTranca": 0,
+          "playoutsTotales": 450,
+          "brechaMcPct": 4.3,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 0
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán N4 jugó [2|1] por la izquierda, cambiando extremos de 2|0 a 1|0 (le quedan 3 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 2,
+                "right": 1
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 1,
+              "winRatePct": 69.3,
+              "difPuntosProm": 4.5,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 1,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 1,
+              "winRatePct": 65,
+              "difPuntosProm": 2.5,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_3",
+              "tile": {
+                "left": 4,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 4,
+              "winRatePct": 57.7,
+              "difPuntosProm": 1.7,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": {
+            "opcionElegidaId": "OP_1",
+            "ficha": "2-1",
+            "lado": "izq",
+            "confianza": 0.89,
+            "motivoPrincipal": "Mayor tasa de victoria según simulaciones Monte Carlo (69.3%) manteniendo la iniciativa de juego en el extremo izquierdo con alta probabilidad de cierre.",
+            "descarteAlternativa": "OP_3 ofrece control cooperativo pero baja la efectividad general de victoria del emparejamiento según los playouts."
+          },
+          "matrizNivel4": {
+            "tipoResolucion": "desempate_mc_bloqueo",
+            "totalVotantes": 4,
+            "votosGanadora": 2,
+            "reglaAplicada": "Desempate MC% + Bloqueo (69.3% + 2 = 71.3)",
+            "gemini": {
+              "requerido": true,
+              "consultado": true,
+              "omitidoPorConsensoLocal": false,
+              "motivoCompuerta": "mc_disidente_2_vs_1",
+              "ok": true,
+              "error": null,
+              "tiempoMs": 1316
+            },
+            "pasos": {
+              "paso1": {
+                "nombre": "Estadística Básica",
+                "tile": {
+                  "left": 4,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "4-0@RIGHT",
+                "puntaje": 54.4,
+                "motivo": "Paso 1 (Estadística): abre pinta dominante en mano (4), mantiene cobertura en ambos extremos."
+              },
+              "paso2": {
+                "nombre": "Monte Carlo",
+                "ok": true,
+                "tile": {
+                  "left": 2,
+                  "right": 1
+                },
+                "extreme": "LEFT",
+                "claveJugada": "2-1@LEFT",
+                "winRatePct": 69.3,
+                "brechaMcPct": 4.3,
+                "playouts": 150,
+                "motivo": "Monte Carlo (150 muestras): [2|1] con 69.3% victoria (brecha 4.3%)."
+              },
+              "paso3": {
+                "nombre": "Gemini API",
+                "consultado": true,
+                "ok": true,
+                "tile": {
+                  "left": 2,
+                  "right": 1
+                },
+                "extreme": "LEFT",
+                "claveJugada": "2-1@LEFT",
+                "confianza": 0.89,
+                "motivo": "Mayor tasa de victoria según simulaciones Monte Carlo (69.3%) manteniendo la iniciativa de juego en el extremo izquierdo con alta probabilidad de cierre.",
+                "error": null
+              },
+              "paso4": {
+                "nombre": "Heurística Cooperativa",
+                "tile": {
+                  "left": 4,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "4-0@RIGHT",
+                "puntaje": 44.4,
+                "bonoBloqueo": 3.5,
+                "juegoAvanzado": true,
+                "enDesventaja": false,
+                "motivo": "Paso 4 (Cooperativa): corta pinta rival (0), apoya pinta abierta del compañero (4)."
+              }
+            },
+            "tablaDecision": [
+              {
+                "claveJugada": "2-1@LEFT",
+                "tile": {
+                  "left": 2,
+                  "right": 1
+                },
+                "extreme": "LEFT",
+                "votosPor": [
+                  "paso2",
+                  "paso3"
+                ],
+                "votosEtiquetas": [
+                  "Monte Carlo",
+                  "Gemini"
+                ],
+                "totalVotos": 2,
+                "winRateMc": 69.3,
+                "bonoBloqueo": 2,
+                "puntajeCompuesto": 71.3,
+                "puntajeEstadistico": 35.3,
+                "puntajeCooperativo": 19.8,
+                "esGanadora": true
+              },
+              {
+                "claveJugada": "4-0@RIGHT",
+                "tile": {
+                  "left": 4,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "votosPor": [
+                  "paso1",
+                  "paso4"
+                ],
+                "votosEtiquetas": [
+                  "Estadística",
+                  "Cooperativa"
+                ],
+                "totalVotos": 2,
+                "winRateMc": 57.7,
+                "bonoBloqueo": 3.5,
+                "puntajeCompuesto": 61.2,
+                "puntajeEstadistico": 54.4,
+                "puntajeCooperativo": 44.4,
+                "esGanadora": false
+              },
+              {
+                "claveJugada": "1-0@RIGHT",
+                "tile": {
+                  "left": 1,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "votosPor": [],
+                "votosEtiquetas": [],
+                "totalVotos": 0,
+                "winRateMc": 65,
+                "bonoBloqueo": 3.5,
+                "puntajeCompuesto": 68.5,
+                "puntajeEstadistico": 33.1,
+                "puntajeCooperativo": 36.6,
+                "esGanadora": false
+              }
+            ]
+          }
+        },
+        {
+          "turno": 22,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "n4_consenso",
+          "reglaId": null,
+          "ficha": {
+            "left": 0,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Nivel 4 (Consenso estricto (3/3 votos: Estadística + Monte Carlo + Cooperativa)): [0|0] por RIGHT.",
+          "tiempoMs": 6,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 300,
+          "brechaMcPct": 5,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 0
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre N4 jugó [0|0] por la derecha, cambiando extremos de 1|0 a 1|0 (le quedan 3 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 0,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 0,
+              "winRatePct": 37.7,
+              "difPuntosProm": -3.8,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 2,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 2,
+              "winRatePct": 32.7,
+              "difPuntosProm": -3.6,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": {
+            "tipoResolucion": "consenso_3_de_3",
+            "totalVotantes": 3,
+            "votosGanadora": 3,
+            "reglaAplicada": "Consenso estricto (3/3 votos: Estadística + Monte Carlo + Cooperativa)",
+            "gemini": {
+              "requerido": false,
+              "consultado": false,
+              "omitidoPorConsensoLocal": true,
+              "motivoCompuerta": "consenso_local_3_de_3",
+              "ok": false,
+              "error": null,
+              "tiempoMs": 0
+            },
+            "pasos": {
+              "paso1": {
+                "nombre": "Estadística Básica",
+                "tile": {
+                  "left": 0,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "0-0@RIGHT",
+                "puntaje": 46,
+                "motivo": "Paso 1 (Estadística): evacúa doble [0|0]."
+              },
+              "paso2": {
+                "nombre": "Monte Carlo",
+                "ok": true,
+                "tile": {
+                  "left": 0,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "0-0@RIGHT",
+                "winRatePct": 37.7,
+                "brechaMcPct": 5,
+                "playouts": 150,
+                "motivo": "Monte Carlo (150 muestras): [0|0] con 37.7% victoria (brecha 5%)."
+              },
+              "paso3": {
+                "nombre": "Gemini API",
+                "consultado": false,
+                "ok": false,
+                "tile": null,
+                "extreme": null,
+                "claveJugada": null,
+                "confianza": null,
+                "motivo": "Omitido (consenso_local_3_de_3).",
+                "error": null
+              },
+              "paso4": {
+                "nombre": "Heurística Cooperativa",
+                "tile": {
+                  "left": 0,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "0-0@RIGHT",
+                "puntaje": 50,
+                "bonoBloqueo": 2,
+                "juegoAvanzado": true,
+                "enDesventaja": true,
+                "motivo": "Paso 4 (Cooperativa): apoya pinta abierta del compañero (0), descarga doble [0|0]."
+              }
+            },
+            "tablaDecision": [
+              {
+                "claveJugada": "0-0@RIGHT",
+                "tile": {
+                  "left": 0,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "votosPor": [
+                  "paso1",
+                  "paso2",
+                  "paso4"
+                ],
+                "votosEtiquetas": [
+                  "Estadística",
+                  "Monte Carlo",
+                  "Cooperativa"
+                ],
+                "totalVotos": 3,
+                "winRateMc": 37.7,
+                "bonoBloqueo": 2,
+                "puntajeCompuesto": 39.7,
+                "puntajeEstadistico": 46,
+                "puntajeCooperativo": 50,
+                "esGanadora": true
+              },
+              {
+                "claveJugada": "2-0@RIGHT",
+                "tile": {
+                  "left": 2,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "votosPor": [],
+                "votosEtiquetas": [],
+                "totalVotos": 0,
+                "winRateMc": 32.7,
+                "bonoBloqueo": 0,
+                "puntajeCompuesto": 32.7,
+                "puntajeEstadistico": -21.8,
+                "puntajeCooperativo": -3.6,
+                "esGanadora": false
+              }
+            ]
+          }
+        },
+        {
+          "turno": 23,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 1,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 0
+            },
+            "fichasRestantes": 1,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón N4 jugó [1|1] por la izquierda, cambiando extremos de 1|0 a 1|0 (le quedan 1 ficha)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 24,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "fichasRestantes": 1,
+            "nuevaPunta": 4,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [4|1] por la izquierda, cambiando extremos de 1|0 a 4|0 (le quedan 1 ficha)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 25,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "n4_consenso",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 4
+          },
+          "extremo": "LEFT",
+          "motivo": "Nivel 4 (Consenso estricto (3/3 votos: Estadística + Monte Carlo + Cooperativa)): [4|4] por LEFT.",
+          "tiempoMs": 5,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 600,
+          "brechaMcPct": 4.7,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "fichasRestantes": 2,
+            "nuevaPunta": 4,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán N4 jugó [4|4] por la izquierda, cambiando extremos de 4|0 a 4|0 (le quedan 2 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 4,
+                "right": 4
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 4,
+              "winRatePct": 68,
+              "difPuntosProm": 6.6,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 4,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 4,
+              "winRatePct": 63.3,
+              "difPuntosProm": 3.5,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_3",
+              "tile": {
+                "left": 4,
+                "right": 0
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 0,
+              "winRatePct": 62,
+              "difPuntosProm": 5.4,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_4",
+              "tile": {
+                "left": 1,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 1,
+              "winRatePct": 49.3,
+              "difPuntosProm": -2,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": {
+            "tipoResolucion": "consenso_3_de_3",
+            "totalVotantes": 3,
+            "votosGanadora": 3,
+            "reglaAplicada": "Consenso estricto (3/3 votos: Estadística + Monte Carlo + Cooperativa)",
+            "gemini": {
+              "requerido": false,
+              "consultado": false,
+              "omitidoPorConsensoLocal": true,
+              "motivoCompuerta": "consenso_local_3_de_3",
+              "ok": false,
+              "error": null,
+              "tiempoMs": 0
+            },
+            "pasos": {
+              "paso1": {
+                "nombre": "Estadística Básica",
+                "tile": {
+                  "left": 4,
+                  "right": 4
+                },
+                "extreme": "LEFT",
+                "claveJugada": "4-4@LEFT",
+                "puntaje": 90.8,
+                "motivo": "Paso 1 (Estadística): abre pinta dominante en mano (4), mantiene cobertura en ambos extremos, evacúa doble [4|4]."
+              },
+              "paso2": {
+                "nombre": "Monte Carlo",
+                "ok": true,
+                "tile": {
+                  "left": 4,
+                  "right": 4
+                },
+                "extreme": "LEFT",
+                "claveJugada": "4-4@LEFT",
+                "winRatePct": 68,
+                "brechaMcPct": 4.7,
+                "playouts": 150,
+                "motivo": "Monte Carlo (150 muestras): [4|4] con 68% victoria (brecha 4.7%)."
+              },
+              "paso3": {
+                "nombre": "Gemini API",
+                "consultado": false,
+                "ok": false,
+                "tile": null,
+                "extreme": null,
+                "claveJugada": null,
+                "confianza": null,
+                "motivo": "Omitido (consenso_local_3_de_3).",
+                "error": null
+              },
+              "paso4": {
+                "nombre": "Heurística Cooperativa",
+                "tile": {
+                  "left": 4,
+                  "right": 4
+                },
+                "extreme": "LEFT",
+                "claveJugada": "4-4@LEFT",
+                "puntaje": 72.8,
+                "bonoBloqueo": 2,
+                "juegoAvanzado": true,
+                "enDesventaja": false,
+                "motivo": "Paso 4 (Cooperativa): apoya pinta abierta del compañero (4), descarga doble [4|4]."
+              }
+            },
+            "tablaDecision": [
+              {
+                "claveJugada": "4-4@LEFT",
+                "tile": {
+                  "left": 4,
+                  "right": 4
+                },
+                "extreme": "LEFT",
+                "votosPor": [
+                  "paso1",
+                  "paso2",
+                  "paso4"
+                ],
+                "votosEtiquetas": [
+                  "Estadística",
+                  "Monte Carlo",
+                  "Cooperativa"
+                ],
+                "totalVotos": 3,
+                "winRateMc": 68,
+                "bonoBloqueo": 2,
+                "puntajeCompuesto": 70,
+                "puntajeEstadistico": 90.8,
+                "puntajeCooperativo": 72.8,
+                "esGanadora": true
+              },
+              {
+                "claveJugada": "4-0@RIGHT",
+                "tile": {
+                  "left": 4,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "votosPor": [],
+                "votosEtiquetas": [],
+                "totalVotos": 0,
+                "winRateMc": 63.3,
+                "bonoBloqueo": 3.5,
+                "puntajeCompuesto": 66.8,
+                "puntajeEstadistico": 54.4,
+                "puntajeCooperativo": 44.4,
+                "esGanadora": false
+              },
+              {
+                "claveJugada": "4-0@LEFT",
+                "tile": {
+                  "left": 4,
+                  "right": 0
+                },
+                "extreme": "LEFT",
+                "votosPor": [],
+                "votosEtiquetas": [],
+                "totalVotos": 0,
+                "winRateMc": 62,
+                "bonoBloqueo": 1.5,
+                "puntajeCompuesto": 63.5,
+                "puntajeEstadistico": 36.4,
+                "puntajeCooperativo": 12.4,
+                "esGanadora": false
+              },
+              {
+                "claveJugada": "1-0@RIGHT",
+                "tile": {
+                  "left": 1,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "votosPor": [],
+                "votosEtiquetas": [],
+                "totalVotos": 0,
+                "winRateMc": 49.3,
+                "bonoBloqueo": 3.5,
+                "puntajeCompuesto": 52.8,
+                "puntajeEstadistico": 3.1,
+                "puntajeCooperativo": 32.6,
+                "esGanadora": false
+              }
+            ]
+          }
+        },
+        {
+          "turno": 26,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "n4_desempate_mc_bloqueo",
+          "reglaId": null,
+          "ficha": {
+            "left": 2,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Nivel 4 (Desempate MC% + Bloqueo (37.3% + 0 = 37.3)): [2|0] por RIGHT.",
+          "tiempoMs": 1029,
+          "usoGemini": true,
+          "vetadasTranca": 0,
+          "playoutsTotales": 300,
+          "brechaMcPct": 8,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 2
+            },
+            "fichasRestantes": 2,
+            "nuevaPunta": 2,
+            "pintasEnMesaPunta": 6,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre N4 jugó [2|0] por la derecha, cambiando extremos de 4|0 a 4|2 (le quedan 2 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 2,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 2,
+              "winRatePct": 37.3,
+              "difPuntosProm": -6.1,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 4,
+                "right": 3
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 3,
+              "winRatePct": 29.3,
+              "difPuntosProm": -4.9,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": {
+            "opcionElegidaId": "OP_1",
+            "ficha": "2-0",
+            "lado": "der",
+            "confianza": 0.88,
+            "motivoPrincipal": "Seleccionada por tener la mayor tasa de victoria en Monte Carlo (37.3%), superior a la alternativa.",
+            "descarteAlternativa": "OP_2 presenta un winRate inferior y menor rendimiento estadistico global."
+          },
+          "matrizNivel4": {
+            "tipoResolucion": "desempate_mc_bloqueo",
+            "totalVotantes": 4,
+            "votosGanadora": 2,
+            "reglaAplicada": "Desempate MC% + Bloqueo (37.3% + 0 = 37.3)",
+            "gemini": {
+              "requerido": true,
+              "consultado": true,
+              "omitidoPorConsensoLocal": false,
+              "motivoCompuerta": "mc_disidente_2_vs_1",
+              "ok": true,
+              "error": null,
+              "tiempoMs": 1025
+            },
+            "pasos": {
+              "paso1": {
+                "nombre": "Estadística Básica",
+                "tile": {
+                  "left": 4,
+                  "right": 3
+                },
+                "extreme": "LEFT",
+                "claveJugada": "4-3@LEFT",
+                "puntaje": 57.7,
+                "motivo": "Paso 1 (Estadística): abre pinta dominante en mano (3), mantiene cobertura en ambos extremos."
+              },
+              "paso2": {
+                "nombre": "Monte Carlo",
+                "ok": true,
+                "tile": {
+                  "left": 2,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "2-0@RIGHT",
+                "winRatePct": 37.3,
+                "brechaMcPct": 8,
+                "playouts": 150,
+                "motivo": "Monte Carlo (150 muestras): [2|0] con 37.3% victoria (brecha 8%)."
+              },
+              "paso3": {
+                "nombre": "Gemini API",
+                "consultado": true,
+                "ok": true,
+                "tile": {
+                  "left": 2,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "2-0@RIGHT",
+                "confianza": 0.88,
+                "motivo": "Seleccionada por tener la mayor tasa de victoria en Monte Carlo (37.3%), superior a la alternativa.",
+                "error": null
+              },
+              "paso4": {
+                "nombre": "Heurística Cooperativa",
+                "tile": {
+                  "left": 4,
+                  "right": 3
+                },
+                "extreme": "LEFT",
+                "claveJugada": "4-3@LEFT",
+                "puntaje": 31.4,
+                "bonoBloqueo": 1.5,
+                "juegoAvanzado": true,
+                "enDesventaja": true,
+                "motivo": "Paso 4 (Cooperativa): corta pinta rival (4), tapa pinta del compañero (4)."
+              }
+            },
+            "tablaDecision": [
+              {
+                "claveJugada": "2-0@RIGHT",
+                "tile": {
+                  "left": 2,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "votosPor": [
+                  "paso2",
+                  "paso3"
+                ],
+                "votosEtiquetas": [
+                  "Monte Carlo",
+                  "Gemini"
+                ],
+                "totalVotos": 2,
+                "winRateMc": 37.3,
+                "bonoBloqueo": 0,
+                "puntajeCompuesto": 37.3,
+                "puntajeEstadistico": 0.2,
+                "puntajeCooperativo": -3.6,
+                "esGanadora": true
+              },
+              {
+                "claveJugada": "4-3@LEFT",
+                "tile": {
+                  "left": 4,
+                  "right": 3
+                },
+                "extreme": "LEFT",
+                "votosPor": [
+                  "paso1",
+                  "paso4"
+                ],
+                "votosEtiquetas": [
+                  "Estadística",
+                  "Cooperativa"
+                ],
+                "totalVotos": 2,
+                "winRateMc": 29.3,
+                "bonoBloqueo": 1.5,
+                "puntajeCompuesto": 30.8,
+                "puntajeEstadistico": 57.7,
+                "puntajeCooperativo": 31.4,
+                "esGanadora": false
+              }
+            ]
+          }
+        },
+        {
+          "turno": 27,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón N4",
+          "esHumano": false,
+          "nivel": 4,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "motivo": "Última ficha en mano: victoria inmediata por dominó.",
+          "tiempoMs": 1,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 2
+            },
+            "fichasRestantes": 0,
+            "nuevaPunta": 2,
+            "pintasEnMesaPunta": 7,
+            "esSalida": false,
+            "esCuadre": true,
+            "matoPinta": true,
+            "esAutoTranca": false,
+            "esDomino": true,
+            "eventosPublicos": [
+              "Dominó (mano vacía)",
+              "Cuadre a 2",
+              "Pinta 2 muerta (7/7)"
+            ],
+            "resumenPublico": "Halcón N4 jugó [4|2] por la izquierda, cambiando extremos de 4|2 a 2|2, cuadrando a 2 (7/7 en mesa) — ganó la ronda por dominó."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        }
+      ],
+      "auditoriaMC": null
+    }
+  ]
+}

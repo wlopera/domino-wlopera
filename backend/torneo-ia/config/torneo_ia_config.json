@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "tipoTorneo": "BOTS_AVANZADOS",
+  "puntosMeta": 100,
+  "equiposTotal": 16,
+  "jugadoresPorEquipo": 2,
+  "rondasGrupo": 6,
+  "rondaDesempate": 7,
+  "modos": {
+    "BOTS_HEADLESS": {
+      "botLevel": "N1",
+      "usarMonteCarlo": false,
+      "geminiMaxLlamadasPorMano": 0,
+      "delayJugadaMinMs": 0,
+      "delayJugadaMaxMs": 0,
+      "delayPaseMs": 0,
+      "manosVisibles": false
+    },
+    "BOTS_VISIBLE": {
+      "botLevel": "N2",
+      "usarMonteCarlo": true,
+      "geminiMaxLlamadasPorMano": 0,
+      "delayJugadaMinMs": 4000,
+      "delayJugadaMaxMs": 5000,
+      "delayPaseMs": 3000,
+      "manosVisibles": true
+    },
+    "HUMAN_VS_BOTS": {
+      "botLevel": "N4",
+      "usarMonteCarlo": true,
+      "geminiMaxLlamadasPorMano": 21,
+      "delayJugadaMinMs": 6000,
+      "delayJugadaMaxMs": 8000,
+      "delayPaseMs": 4000,
+      "manosVisibles": false
+    }
+  },
+  "guardiasHeadless": {
+    "maxRebarajadosPorMano": 10,
+    "maxJugadasPorMano": 60,
+    "maxManosPorPartido": 40
+  }
+}

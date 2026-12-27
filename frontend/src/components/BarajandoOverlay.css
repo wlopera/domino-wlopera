@@ -1,0 +1,92 @@
+/* ============================================================
+   INTRO VISUAL DE BARAJADO LIMPIO
+   Overlay transparente sobre el paño verde de la mesa:
+   - Sin tapete marrón ni desenfoque (blur).
+   - Mesa y jugadores limpios y visibles desde el inicio.
+   - Las 28 fichas se barajan en el centro y viajan por grupos:
+     Abajo -> Derecha -> Arriba -> Izquierda.
+   - Cero parpadeo al finalizar la animación.
+   ============================================================ */
+
+.barajando-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+  overflow: hidden;
+  contain: layout paint;
+}
+
+.barajando-overlay.fase-ocultar {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Ficha real de marfil boca abajo en proporción 1:2 */
+.barajando-ficha {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 38px;
+  height: 76px;
+  transform: translate(-50%, -50%) translate(var(--j1x, 0px), var(--j1y, 0px)) rotate(var(--r1, 0deg));
+  will-change: transform, opacity;
+  filter: drop-shadow(2px 6px 10px rgba(0, 0, 0, 0.55));
+}
+
+.barajando-ficha .tile {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform: none !important;
+  transition: none !important;
+  pointer-events: none !important;
+}
+
+/* ---- FASE SHUFFLE: las fichas bailan mezclándose en el centro ---- */
+.fase-shuffle .barajando-ficha {
+  animation: barajar-brincar 0.8s ease-in-out var(--delShuffle) infinite alternate;
+}
+
+@keyframes barajar-brincar {
+  from {
+    transform: translate(-50%, -50%) translate(var(--j1x), var(--j1y)) rotate(var(--r1));
+  }
+  to {
+    transform: translate(-50%, -50%) translate(var(--j2x), var(--j2y)) rotate(var(--r2));
+  }
+}
+
+/* ---- FASE DEAL: reparto por grupos fluido hacia el atril de cada jugador ---- */
+.fase-deal .barajando-ficha {
+  animation: none;
+  transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) rotate(var(--rotDeal, 0deg));
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--delDeal);
+  filter: drop-shadow(4px 10px 14px rgba(0, 0, 0, 0.65));
+}
+
+/* ---- FASE ESPERA y OCULTAR: fichas permanecen fijas en destino y se apagan limpiamente ---- */
+.fase-espera .barajando-ficha,
+.fase-ocultar .barajando-ficha {
+  animation: none !important;
+  transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) rotate(var(--rotDeal, 0deg)) !important;
+  opacity: 0 !important;
+  transition: opacity 0.25s ease;
+}
+
+/* ---- CELULARES / PANTALLAS PEQUEÑAS ---- */
+@media (max-width: 650px) {
+  .barajando-ficha {
+    width: 26px;
+    height: 52px;
+  }
+}

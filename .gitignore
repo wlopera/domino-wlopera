@@ -1,0 +1,10 @@
+backend/node_modules/
+frontend/node_modules/
+
+# Secretos locales (claves de API, puertos)
+backend/.env
+*.env
+*.env.local
+
+# Logs y artefactos de prueba
+*.log

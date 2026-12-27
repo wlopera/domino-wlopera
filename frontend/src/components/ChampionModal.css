@@ -1,0 +1,142 @@
+.champ-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+  animation: champFadeIn 0.4s ease;
+}
+
+.champ-fireworks-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 3001;
+  pointer-events: none;
+}
+
+@keyframes champFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.champ-modal {
+  background: linear-gradient(160deg, #1a2332, #0f1923);
+  color: #e8eef2;
+  border-radius: 20px;
+  padding: 0;
+  width: 480px;
+  max-width: 92vw;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(255, 209, 102, 0.15);
+  animation: champSlideUp 0.5s ease;
+  overflow: hidden;
+  z-index: 3002;
+  position: relative;
+}
+
+@keyframes champSlideUp {
+  from { transform: translateY(40px) scale(0.95); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.champ-header {
+  text-align: center;
+  padding: 28px 22px 18px;
+  background: linear-gradient(180deg, rgba(255, 209, 102, 0.12) 0%, transparent 100%);
+}
+
+.champ-header h2 {
+  margin: 0;
+  font-size: 26px;
+  color: #ffd166;
+  text-shadow: 0 0 20px rgba(255, 209, 102, 0.5);
+  letter-spacing: 1px;
+}
+
+.champ-body {
+  text-align: center;
+  padding: 10px 28px 24px;
+}
+
+.champ-trophy-icon,
+.champ-shoe-icon {
+  font-size: 72px;
+  margin-bottom: 10px;
+  animation: champBounce 1s ease-in-out infinite alternate;
+}
+
+@keyframes champBounce {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-8px) scale(1.05); }
+}
+
+.champ-winner-name {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffd166;
+  margin-bottom: 6px;
+  text-shadow: 0 0 10px rgba(255, 209, 102, 0.4);
+}
+
+.champ-reason {
+  font-size: 14px;
+  color: #b0c4d0;
+  margin: 0 0 16px;
+  line-height: 1.5;
+}
+
+.champ-loser {
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.champ-loser-text {
+  font-size: 14px;
+  color: #9fb4be;
+}
+
+.champ-footer {
+  padding: 16px 22px 22px;
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.champ-btn {
+  background: linear-gradient(135deg, #ffd166 0%, #f0b429 100%);
+  color: #1a1a1a;
+  border: none;
+  padding: 14px 36px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(255, 209, 102, 0.35);
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+
+.champ-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(255, 209, 102, 0.5);
+}
+
+.champ-btn-new-game {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4) !important;
+}
+
+.champ-btn-new-game:hover {
+  box-shadow: 0 6px 24px rgba(16, 185, 129, 0.6) !important;
+}
+
+.champ-btn-secondary {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: #e0e0e0 !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+}

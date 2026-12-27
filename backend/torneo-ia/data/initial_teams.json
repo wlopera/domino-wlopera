@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "teams": [
+    {
+      "id": "VEN",
+      "code": "VEN",
+      "country": "Venezuela",
+      "flag": "🇻🇪",
+      "isHumanTeam": true,
+      "players": [
+        {
+          "id": "VEN_P1",
+          "name": "William",
+          "isHuman": true,
+          "role": "CAPITAN"
+        },
+        {
+          "id": "VEN_P2",
+          "name": "Tigre",
+          "isHuman": false,
+          "role": "COMPANERO"
+        }
+      ]
+    }
+  ]
+}
