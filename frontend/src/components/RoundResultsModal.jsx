@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { GripHorizontal } from 'lucide-react';
+import { nombreCamelCase, formatearEquipoTotales } from '../utils/nombre';
 import './RoundResultsModal.css';
 
 const REASON_LABELS = {
@@ -100,8 +101,10 @@ const RoundResultsModal = ({
 
   if (!matchHistory) return null;
 
-  const team1 = (teamNames && teamNames.team1 && teamNames.team1.name) || 'Equipo 1';
-  const team2 = (teamNames && teamNames.team2 && teamNames.team2.name) || 'Equipo 2';
+  const team1Raw = (teamNames && teamNames.team1 && teamNames.team1.name) || 'Equipo 1';
+  const team2Raw = (teamNames && teamNames.team2 && teamNames.team2.name) || 'Equipo 2';
+  const team1 = formatearEquipoTotales(team1Raw) || team1Raw;
+  const team2 = formatearEquipoTotales(team2Raw) || team2Raw;
   const t1Score = (teamScores && teamScores.team1) || 0;
   const t2Score = (teamScores && teamScores.team2) || 0;
   const ultima = matchHistory[matchHistory.length - 1];
@@ -114,7 +117,7 @@ const RoundResultsModal = ({
     BOT_CARLOS: 'Tigre',
     BOT_MARIA: 'Huracán',
   };
-  const nombreJugador = (id) => (playerNames && playerNames[id]) || NOMBRES_CORTOS[id] || id;
+  const nombreJugador = (id) => nombreCamelCase((playerNames && playerNames[id]) || NOMBRES_CORTOS[id] || id, true);
   // Ganador de una ronda: el jugador que se quedó sin fichas si la ronda se
   // cerró por mano vacía; en tranca, el nombre del equipo ganador.
   const ganadorTexto = (r) => {

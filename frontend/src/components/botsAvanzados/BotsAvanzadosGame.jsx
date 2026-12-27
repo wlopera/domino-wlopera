@@ -16,7 +16,7 @@ import {
 import { useBotsAvanzados } from '../../context/BotsAvanzadosContext';
 import useSonidosJuego from '../../hooks/useSonidosJuego';
 import { toggleSonido, setSonidoActivado } from '../../utils/audioEngine';
-import { obtenerNombreSalidor } from '../../utils/nombre';
+import { obtenerNombreSalidor, formatearEquipoTotales } from '../../utils/nombre';
 import PlayerHand from '../PlayerHand';
 import Table from '../Table';
 import RoundResultsModal from '../RoundResultsModal';
@@ -277,11 +277,11 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
         </div>
         <div className="red-equipo-linea">
           <span className="red-pto-dot r1" />
-          {equiposNombre.team1.name} — <b>{marcador.team1 ?? 0}</b>
+          {formatearEquipoTotales(equiposNombre.team1.name)} — <b>{marcador.team1 ?? 0}</b>
         </div>
         <div className="red-equipo-linea">
           <span className="red-pto-dot r2" />
-          {equiposNombre.team2.name} — <b>{marcador.team2 ?? 0}</b>
+          {formatearEquipoTotales(equiposNombre.team2.name)} — <b>{marcador.team2 ?? 0}</b>
         </div>
         {(() => {
           const usadasGem = meta.llamadasGeminiUsadas ?? 0;

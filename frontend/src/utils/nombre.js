@@ -27,8 +27,13 @@
 
 export const MAX_NOMBRE = 25;
 
+const capitalizarPalabra = (palabra) => {
+  if (!palabra) return '';
+  return palabra.charAt(0).toUpperCase() + palabra.slice(1).toLowerCase();
+};
+
 /**
- * Primera letra en mayúscula.
+ * Primera letra de cada palabra (nombre y apellido) en mayúscula.
  * Colapsa espacios redundantes pero permite escribir espacios intermedios y finales mientras se teclea.
  * @param {unknown} valor
  * @param {boolean} [estricto=false] Si es true, recorta espacios al final (al enviar)
@@ -42,7 +47,10 @@ export const nombreCamelCase = (valor, estricto = false) => {
   if (estricto) {
     texto = texto.trim();
   }
-  return texto.charAt(0).toUpperCase() + texto.slice(1);
+  return texto
+    .split(' ')
+    .map((palabra) => capitalizarPalabra(palabra))
+    .join(' ');
 };
 
 /**
@@ -121,6 +129,58 @@ export const abreviarApellidoNombre = (valor) => {
   const completo = nombreCamelCase(valor, true);
   const candidatos = candidatosAbreviacionNombre(completo);
   return candidatos[0] || completo;
+};
+
+/**
+ * Formatea un nombre de jugador para el área de totales:
+ *   - Primer nombre (máx. 12 caracteres) con inicial mayúscula
+ *   - Letra inicial en mayúscula del apellido (si tiene apellido)
+ *   Ej.: "william Lopera" -> "William L", "carlos Ortega" -> "Carlos O", "Huracán" -> "Huracán".
+ *
+ * @param {unknown} valor
+ * @param {number} [maxNombre=12]
+ * @returns {string}
+ */
+export const formatearJugadorTotales = (valor, maxNombre = 12) => {
+  const completo = nombreCamelCase(valor, true);
+  if (!completo) return '';
+
+  const partes = completo.split(' ').filter(Boolean);
+  if (partes.length === 0) return '';
+
+  const primerNombre = partes[0].slice(0, maxNombre);
+  if (partes.length === 1) return primerNombre;
+
+  const ultimo = partes[partes.length - 1];
+  if (partes.length === 2 && SUFIJO_NIVEL_BOT_RE.test(ultimo)) {
+    return `${primerNombre} ${ultimo.toUpperCase()}`;
+  }
+
+  const partesSinNivel = SUFIJO_NIVEL_BOT_RE.test(ultimo) ? partes.slice(0, -1) : partes;
+  const apellido = partesSinNivel[partesSinNivel.length - 1];
+  if (!apellido || partesSinNivel.length < 2) return primerNombre;
+
+  return `${primerNombre} ${apellido.charAt(0).toUpperCase()}`;
+};
+
+/**
+ * Formatea el nombre compuesto de un equipo para el área de totales:
+ *   "william Lopera-carlos Ortega" -> "William L - Carlos O"
+ *   "Huracán-Halcón" -> "Huracán - Halcón"
+ *
+ * @param {unknown} nombreEquipo
+ * @param {number} [maxNombre=12]
+ * @returns {string}
+ */
+export const formatearEquipoTotales = (nombreEquipo, maxNombre = 12) => {
+  if (nombreEquipo == null) return '';
+  const texto = String(nombreEquipo).trim();
+  if (!texto) return '';
+  return texto
+    .split('-')
+    .map((parte) => formatearJugadorTotales(parte, maxNombre))
+    .filter(Boolean)
+    .join(' - ');
 };
 
 /**

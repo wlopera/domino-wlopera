@@ -418,3 +418,141 @@
 .rr-meta-limit b {
   color: #ffd166;
 }
+
+/* Escalado legible en celular: ResponsiveStage aplica scale(--k) (~0.45-0.55)
+   sobre el lienzo 1440x820 (y rotación 90° en vertical), por lo que en móvil
+   la modal debe usar % del stage (no vw/dvh) y tipografía ampliada. */
+.es-movil .rr-modal {
+  width: 1040px;
+  max-width: 94%;
+  max-height: 92%;
+  border-radius: 22px;
+}
+
+.es-movil .rr-header {
+  padding: 20px 28px 16px;
+}
+
+.es-movil .rr-header h2,
+.es-movil .rr-header-title {
+  font-size: 30px;
+  gap: 10px;
+}
+
+.es-movil .rr-close {
+  width: 48px;
+  height: 48px;
+  font-size: 24px;
+  border-radius: 12px;
+}
+
+.es-movil .rr-ultima-round {
+  margin: 8px 28px 12px;
+  padding: 12px 18px;
+  border-radius: 12px;
+}
+
+.es-movil .rr-ultima-text {
+  font-size: 23px;
+}
+
+.es-movil .rr-ultima-reason {
+  font-size: 18px;
+  padding: 5px 14px;
+  border-radius: 10px;
+}
+
+.es-movil .rr-totales {
+  gap: 24px;
+  padding: 18px 28px;
+}
+
+.es-movil .rr-team-total {
+  padding: 14px 26px;
+  min-width: 280px;
+  border-radius: 14px;
+  gap: 6px;
+}
+
+.es-movil .rr-team-label {
+  font-size: 22px;
+  text-align: center;
+}
+
+.es-movil .rr-score {
+  font-size: 46px;
+}
+
+.es-movil .rr-vs {
+  font-size: 22px;
+}
+
+.es-movil .rr-meta-limit {
+  font-size: 18px;
+  margin: 4px 28px 10px;
+}
+
+.es-movil .rr-rondas-scroll {
+  padding: 14px 28px;
+  max-height: 320px;
+}
+
+.es-movil .rr-rondas-scroll:not(.expandido) {
+  max-height: 300px;
+}
+
+.es-movil .rr-ronda-card {
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+}
+
+.es-movil .rr-ronda-head {
+  margin-bottom: 8px;
+}
+
+.es-movil .rr-ronda-num {
+  font-size: 21px;
+}
+
+.es-movil .rr-ronda-reason {
+  font-size: 17px;
+  padding: 4px 12px;
+}
+
+.es-movil .rr-ronda-body {
+  font-size: 20px;
+}
+
+.es-movil .rr-ronda-pips {
+  gap: 12px;
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+}
+
+.es-movil .rr-ronda-acum {
+  font-size: 18px;
+}
+
+.es-movil .rr-expand-btn {
+  padding: 12px 16px;
+  font-size: 19px;
+  border-radius: 10px;
+}
+
+.es-movil .rr-empty {
+  font-size: 20px;
+}
+
+.es-movil .rr-footer {
+  padding: 16px 28px;
+  gap: 14px;
+}
+
+.es-movil .rr-btn-close,
+.es-movil .rr-btn-next,
+.es-movil .rr-btn-lab {
+  padding: 14px 36px;
+  font-size: 22px;
+  border-radius: 12px;
+}

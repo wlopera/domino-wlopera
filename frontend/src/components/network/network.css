@@ -474,16 +474,15 @@
   top: 8px;
   left: 8px;
   z-index: 900;
-  min-width: min(360px, 26%);
-  max-width: min(480px, 28%);
-  padding: 14px 20px;
+  min-width: min(340px, 25%);
+  max-width: min(460px, 28%);
+  padding: 13px 18px;
   border-radius: 12px;
-  background-color: rgba(18, 30, 40, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-left: 5px solid #ffd166;
-  color: #fff;
+  background-color: rgba(14, 28, 38, 0.9);
+  border: 1.5px solid rgba(212, 175, 55, 0.5);
+  color: #f4f7fa;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
@@ -577,52 +576,106 @@
   pointer-events: none !important;
 }
 
-/* Mensaje dinámico de última jugada:
-   - Web: tipografía clara
-   - Celulares: ampliada para lectura cómoda bajo escala --k */
+/* Mensaje dinámico de última jugada: cápsula minimalista estilo cristal */
 .red-ultima-jugada {
   position: fixed;
-  bottom: 8px;
-  left: 8px;
+  bottom: 10px;
+  left: 10px;
   z-index: 950;
-  min-width: min(391px, 28%);
-  max-width: min(506px, 30%);
-  padding: 12px 21px;
-  border-radius: 12px;
-  background: rgba(10, 20, 30, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-left: 5px solid #00e676;
-  color: #fff;
-  font-size: 20px;
-  font-weight: 600;
-  font-family: 'Consolas', 'Courier New', monospace;
-  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.5);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-width: 0;
+  max-width: min(460px, 34%);
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(11, 24, 34, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(52, 211, 153, 0.45);
+  color: #f1f5f9;
+  font-size: 17px;
+  font-weight: 500;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  letter-spacing: 0.2px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   pointer-events: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  animation: red-ulj-pop 0.25s ease-out;
+  animation: red-ulj-pop 0.22s ease-out;
   transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
-.red-ultima-jugada.pase {
-  border-left-color: #ffd166;
-  color: #ffd166;
+.red-ulj-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
 }
 
-/* Celulares Multijugador: jugada actual arriba-izquierda con texto ampliado */
+.red-ulj-texto {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.red-ulj-texto strong {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.red-ultima-jugada.pase {
+  background: linear-gradient(135deg, rgba(46, 20, 26, 0.92) 0%, rgba(22, 16, 28, 0.94) 100%);
+  border-color: rgba(251, 191, 36, 0.62);
+  color: #fde68a;
+  box-shadow:
+    0 6px 22px rgba(0, 0, 0, 0.48),
+    0 0 14px rgba(251, 191, 36, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.red-ultima-jugada.pase .red-ulj-dot {
+  background: #fbbf24;
+  box-shadow: 0 0 9px rgba(251, 191, 36, 0.9);
+}
+
+.red-ultima-jugada.pase .red-ulj-texto strong {
+  color: #fef3c7;
+}
+
+.red-ultima-jugada.inicio {
+  border-color: rgba(56, 189, 248, 0.52);
+  color: #e0f2fe;
+}
+
+.red-ultima-jugada.inicio .red-ulj-dot {
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
+}
+
+/* Celulares Multijugador: jugada actual arriba-izquierda elegante y legible */
 .tactil-device .red-ultima-jugada,
 .es-movil .red-ultima-jugada {
-  top: 8px;
+  top: 10px;
   bottom: auto;
-  left: 8px;
-  min-width: min(330px, 28%);
-  max-width: min(470px, 35%);
-  padding: 10px 16px;
-  border-radius: 12px;
-  border-left-width: 5px;
-  font-size: 26px;
-  font-weight: 800;
+  left: 10px;
+  width: fit-content;
+  min-width: 0;
+  max-width: min(460px, 44%);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.tactil-device .red-ulj-dot,
+.es-movil .red-ulj-dot {
+  width: 11px;
+  height: 11px;
 }
 
 /* Celulares: en vista ampliada (botón Maximizar seguro) ocultar paneles secundarios */
@@ -1124,9 +1177,12 @@
   align-items: center;
 }
 
-/* 2. La Caja de Información de la Mesa en el centro exacto */
+/* 2. La Caja de Información de la Mesa en el centro exacto (escritorio) */
 .info-mesa-central {
   position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   z-index: 5;
   margin: 0;
 }
@@ -1867,9 +1923,41 @@
 }
 
 /* Mesa de espera (MesaEspera) en vertical: el `.lobby-core` de 440x440 con las
-   sillas laterales a -48px no entra. Se achica la orbita y se recolan las
-   sillas dentro del circulo para que no se salgan del tapete. */
+   sillas laterales a -48px no entra. Se achica la orbita, se recolan las
+   sillas dentro del circulo y el mensaje informativo baja DEBAJO del asiento
+   inferior (anfitrión) para no tapar nunca las sillas izquierda/derecha. */
 @media (max-width: 860px) {
+  .green-game-mat.mesa-espera-mat {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 14px 16px;
+    min-height: auto;
+    box-sizing: border-box;
+  }
+
+  .mesa-espera-mat .lobby-core {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: min(82vw, 36dvh);
+    height: min(82vw, 36dvh);
+    flex-shrink: 0;
+  }
+
+  .mesa-espera-mat .info-mesa-central {
+    position: static;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-width: 340px;
+    box-sizing: border-box;
+    padding: 10px 14px;
+  }
+
   .lobby-core {
     width: min(82vw, 40dvh);
     height: min(82vw, 40dvh);

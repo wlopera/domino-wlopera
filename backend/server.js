@@ -197,6 +197,7 @@ function crearAplicacionV2({ dbPath = null, socketFloodMax = null, socketFloodWi
         id_usuario: socket.id_usuario,
         nombre_usuario: socket.nombre_usuario,
         nombre_sala,
+        mostrarGuiaJugada: payload && payload.mostrarGuiaJugada !== undefined ? Boolean(payload.mostrarGuiaJugada) : true,
       });
       salasRed.vincularSocketASala(socket, sala.id_sala);
       salasRed.broadcastResumen(sala, io);

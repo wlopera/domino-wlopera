@@ -3,7 +3,7 @@ import { LogOut, Play, Trophy, Volume2, VolumeX } from 'lucide-react';
 import { useRed } from '../../context/NetworkContext';
 import useSonidosJuego from '../../hooks/useSonidosJuego';
 import { toggleSonido, setSonidoActivado } from '../../utils/audioEngine';
-import { obtenerNombreSalidor } from '../../utils/nombre';
+import { obtenerNombreSalidor, formatearEquipoTotales, nombreCamelCase } from '../../utils/nombre';
 import PlayerHand from '../PlayerHand';
 import Table from '../Table';
 import RoundResultsModal from '../RoundResultsModal';
@@ -57,11 +57,14 @@ const NetworkGame = ({ onVolver }) => {
     }
   }, [salaState && salaState.gameOver, finPartida]);
 
-  // Cuando se inicia la siguiente ronda (gameOver pasa a false), apagar confetti.
+  // Cuando se inicia la siguiente ronda (gameOver pasa a false), apagar confetti
+  // y cerrar automáticamente los modales de la ronda anterior en TODOS los dispositivos.
   useEffect(() => {
     if (salaState && !salaState.gameOver) {
       prevGameOver.current = false;
       setShowConfetti(false);
+      setShowResults(false);
+      setShowChampion(false);
     }
   }, [salaState && salaState.gameOver]);
 
@@ -115,6 +118,7 @@ const NetworkGame = ({ onVolver }) => {
       restartRound: NOOP,
       roundResult: finPartida,
       egoId: (miSesion && miSesion.id) || null,
+      mostrarGuiaJugada: salaState.mostrarGuiaJugada !== false,
       barajandoActivo,
       barajandoFase,
     };
@@ -160,8 +164,8 @@ const NetworkGame = ({ onVolver }) => {
       {/* Panel informativo */}
       <div className="red-equipos-panel">
         <div className="red-equipos-titulo">🀄 {sala ? sala.nombre_sala : 'Partida'}</div>
-        <div className="red-equipo-linea"><span className="red-pto-dot r1" />{equiposNombre.team1.name} — <b>{marcador.team1 ?? 0}</b></div>
-        <div className="red-equipo-linea"><span className="red-pto-dot r2" />{equiposNombre.team2.name} — <b>{marcador.team2 ?? 0}</b></div>
+        <div className="red-equipo-linea"><span className="red-pto-dot r1" />{formatearEquipoTotales(equiposNombre.team1.name)} — <b>{marcador.team1 ?? 0}</b></div>
+        <div className="red-equipo-linea"><span className="red-pto-dot r2" />{formatearEquipoTotales(equiposNombre.team2.name)} — <b>{marcador.team2 ?? 0}</b></div>
       </div>
 
       {/* Iconos de mesa (lucide, mismo orden pedido y colores de los bots):
@@ -195,12 +199,18 @@ const NetworkGame = ({ onVolver }) => {
       {/* Última jugada (o quién inicia antes de jugarse la primera ficha) */}
       {salaState.ultimaJugada ? (
         <div className={`red-ultima-jugada ${salaState.ultimaJugada.accion === 'PASO' ? 'pase' : 'jugada'}`}>
-          🀄 {salaState.ultimaJugada.nombre}
-          {salaState.ultimaJugada.accion === 'PASO' ? ' pasó' : ` jugó ${salaState.ultimaJugada.ficha}`}
+          <span className="red-ulj-dot" aria-hidden="true" />
+          <span className="red-ulj-texto">
+            <strong>{nombreCamelCase(salaState.ultimaJugada.nombre, true)}</strong>
+            {salaState.ultimaJugada.accion === 'PASO' ? ' pasó' : ` jugó ${salaState.ultimaJugada.ficha}`}
+          </span>
         </div>
       ) : (!barajandoActivo && !salaState.barajando && (salaState.board || []).length === 0 && obtenerNombreSalidor(salaState)) ? (
         <div className="red-ultima-jugada inicio">
-          🀄 Inicia: {obtenerNombreSalidor(salaState)}
+          <span className="red-ulj-dot" aria-hidden="true" />
+          <span className="red-ulj-texto">
+            Inicia <strong>{obtenerNombreSalidor(salaState)}</strong>
+          </span>
         </div>
       ) : null}
 

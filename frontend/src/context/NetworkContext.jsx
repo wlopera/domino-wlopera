@@ -187,7 +187,12 @@ export const NetworkProvider = ({ children }) => {
         setFinPartida((prev) => prev || { terminada_por: est.motivo_fin || 'finalizada' });
       }
     });
-    s.on('sala_gameState', (st) => setSalaState(st));
+    s.on('sala_gameState', (st) => {
+      setSalaState(st);
+      if (st && !st.gameOver) {
+        setFinPartida(null);
+      }
+    });
     s.on('sala_gameOver', (res) => setFinPartida(res));
     s.on('sala_laboratorio_sync', (info) => setLaboratorioSync(info));
     s.on('sala_eliminada', () => {
@@ -199,32 +204,79 @@ export const NetworkProvider = ({ children }) => {
       setRuta('panel');
       notificar('La partida fue cerrada o eliminada.');
     });
-    s.on('connect', () => {
-      // Restaurar la vista tras una recarga: si estaba en una sala, volver a ella.
+
+    const sincronizarSalaActiva = () => {
       const ses = sesionRef.current;
-      if (ses && ses.sala_id) {
-        s.emit('obtener_sala', { sala_id: ses.sala_id }, (res) => {
-          if (res && res.ok && res.sala) {
-            setSala(res.sala);
-            if (res.sala.estado === 'INICIADA') {
-              setRuta('juego');
-              s.emit('sala_obtener_estado', {}, (r2) => {
-                if (r2 && r2.ok) setSalaState(r2.state);
-              });
-            } else if (res.sala.estado === 'EN_ESPERA') {
-              setRuta('mesa');
-            } else {
-              setRuta('panel');
-            }
-          } else {
-            setRuta('menu');
-          }
-        });
-      } else {
-        setRuta('menu');
+      if (!ses || !ses.sala_id) {
+        if (!rutaRef.current) setRuta('menu');
+        return;
       }
+      s.emit('obtener_sala', { sala_id: ses.sala_id }, (res) => {
+        if (res && res.ok && res.sala) {
+          const jugadoresSala = res.sala.jugadores || [];
+          const sigoEnMesa = jugadoresSala.some((j) => j.tipo === 'HUMANO' && j.id === ses.id);
+          if (!sigoEnMesa && res.sala.estado === 'INICIADA') {
+            // Expiró la ventana de gracia y un bot ocupó la silla: evitar pantalla congelada
+            setSala(null);
+            setSalaState(null);
+            setFinPartida(null);
+            guardarSesion({ ...sesionRef.current, sala_id: null });
+            setRuta('panel');
+            notificar('Tu silla fue tomada por un bot por inactividad.');
+            return;
+          }
+          setSala(res.sala);
+          if (res.sala.estado === 'INICIADA') {
+            setRuta('juego');
+            s.emit('sala_obtener_estado', {}, (r2) => {
+              if (r2 && r2.ok && r2.state) {
+                setSalaState(r2.state);
+                if (!r2.state.gameOver) setFinPartida(null);
+              }
+            });
+          } else if (res.sala.estado === 'EN_ESPERA') {
+            setRuta('mesa');
+          } else {
+            setRuta('panel');
+          }
+        } else {
+          setSala(null);
+          setSalaState(null);
+          setFinPartida(null);
+          guardarSesion({ ...sesionRef.current, sala_id: null });
+          setRuta('menu');
+        }
+      });
+    };
+
+    s.on('connect', () => {
+      // Restaurar y resincronizar la vista tras recarga o reconexión
+      sincronizarSalaActiva();
     });
-    return () => s.close();
+
+    // En celulares, al volver de pantalla bloqueada o segundo plano el socket
+    // puede haber quedado pausado o desincronizado: reconectar/resincronizar.
+    const alVolverPrimerPlano = () => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+      if (!s.connected) {
+        s.connect();
+        return;
+      }
+      if (rutaRef.current === 'juego' || rutaRef.current === 'mesa') {
+        sincronizarSalaActiva();
+      }
+    };
+
+    document.addEventListener('visibilitychange', alVolverPrimerPlano);
+    window.addEventListener('pageshow', alVolverPrimerPlano);
+    window.addEventListener('online', alVolverPrimerPlano);
+
+    return () => {
+      document.removeEventListener('visibilitychange', alVolverPrimerPlano);
+      window.removeEventListener('pageshow', alVolverPrimerPlano);
+      window.removeEventListener('online', alVolverPrimerPlano);
+      s.close();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [miSesion && miSesion.token, salirSesion]);
 
@@ -240,7 +292,11 @@ export const NetworkProvider = ({ children }) => {
     setRuta('menu');
   }, [guardarSesion]);
 
-  const crearPartida = useCallback((nombreSala, claveAdmin) => emitAck(socket, 'crear_partida', { nombre_sala: nombreSala, clave_admin: claveAdmin })
+  const crearPartida = useCallback((nombreSala, claveAdmin, mostrarGuiaJugada = true) => emitAck(socket, 'crear_partida', {
+    nombre_sala: nombreSala,
+    clave_admin: claveAdmin,
+    mostrarGuiaJugada: Boolean(mostrarGuiaJugada),
+  })
     .then((res) => {
       if (!res || !res.ok) throw new Error((res && res.error) || 'No se pudo crear la partida');
       guardarSesion({ ...sesionRef.current, sala_id: res.sala.id_sala });

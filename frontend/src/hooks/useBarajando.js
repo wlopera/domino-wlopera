@@ -51,15 +51,30 @@ export default function useBarajando(state, control = {}) {
     const prevS = prev.current;
     prev.current = state;
 
-    // Una intro ya en marcha no se reinicia (evita dobles disparos).
-    if (activoRef.current) return;
+    const tableroConFichas = (state.board || []).length > 0;
+    const manoFinalizada = Boolean(state.gameOver);
+    const backendNoBaraja = state.barajando === false;
+
+    // Si el backend ya terminó de barajar o ya hay fichas en mesa (ej. el celular
+    // volvió de segundo plano con timers pausados), abortar la intro de inmediato
+    // para que no congele ni tape la partida en curso.
+    if (activoRef.current) {
+      if (tableroConFichas || manoFinalizada || backendNoBaraja) {
+        timersRef.current.forEach(clearTimeout);
+        timersRef.current = [];
+        if (audioRef.current) {
+          try { audioRef.current.pause(); } catch (e) { /* noop */ }
+          audioRef.current = null;
+        }
+        activoRef.current = false;
+        setActivo(false);
+      }
+      return;
+    }
 
     // Nunca disparar el barajo si la mano ya tiene fichas en mesa, ya terminó,
     // o el backend indica explícitamente que NO está barajando (evita disparos
     // falsos en medio de un partido tras reconexiones o remontajes).
-    const tableroConFichas = (state.board || []).length > 0;
-    const manoFinalizada = Boolean(state.gameOver);
-    const backendNoBaraja = state.barajando === false;
     if (tableroConFichas || manoFinalizada || backendNoBaraja) return;
 
     const esPrimera = !prevS;

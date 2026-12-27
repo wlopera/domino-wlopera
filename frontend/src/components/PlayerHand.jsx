@@ -209,18 +209,18 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
     return null;
   };
 
-  // ¿La ficha es jugable en general (en alguno de los dos extremos)?
-  const isPlayable = (tile) => {
+  // Devuelve los extremos válidos para una ficha (['CENTER'] en salida, o subconjunto de ['LEFT', 'RIGHT']).
+  const getValidExtremes = (tile) => {
     const board = gameState.board || [];
 
     // PRIMERA JUGADA: tablero vacío. Solo el salidor (starter) puede salir.
     if (board.length === 0) {
-      if (player.id !== gameState.starter) return false;
+      if (player.id !== gameState.starter) return [];
       // Si el juego exige el Doble 6 en la salida, solo esa ficha es válida.
       if (gameState.requireDoubleSix) {
-        return tile.left === 6 && tile.right === 6;
+        return tile.left === 6 && tile.right === 6 ? ['CENTER'] : [];
       }
-      return true;
+      return ['CENTER'];
     }
 
     const extremes = gameState.extremes || {};
@@ -238,14 +238,43 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
       if (rLast && rLast.tile.left === rLast.tile.right) rightOk = false;
     }
 
-    return leftOk || rightOk;
+    const valid = [];
+    if (leftOk) valid.push('LEFT');
+    if (rightOk) valid.push('RIGHT');
+    return valid;
   };
 
+  // ¿La ficha es jugable en general (en alguno de los dos extremos)?
+  const isPlayable = (tile) => getValidExtremes(tile).length > 0;
+
+  // Smart Tap seguro:
+  // - 1.er toque: selecciona la ficha y muestra el/los rectángulos verdes en la mesa.
+  // - 2.º toque en la MISMA ficha: SOLO la juega al instante si es la ÚNICA jugada
+  //   legal disponible en toda la mano (evita jugar por error cuando hay otras fichas
+  //   jugables); en cualquier otro caso, la deselecciona.
   const handleTileClick = (tile) => {
     if (!canSelect) return;
+    const validExtremes = getValidExtremes(tile);
     // En modo ajuste se puede seleccionar CUALQUIER ficha (sin reglas de encaje).
-    if (!adjustMode && !isPlayable(tile)) return; // fichas inválidas no se seleccionan
-    if (selectedTile && selectedTile.left === tile.left && selectedTile.right === tile.right) {
+    if (!adjustMode && validExtremes.length === 0) return;
+    const isSameSelected =
+      selectedTile && selectedTile.left === tile.left && selectedTile.right === tile.right;
+
+    if (isSameSelected) {
+      const totalValidMovesInHand = (hand || []).reduce((acc, h) => {
+        if (!h || h.masked) return acc;
+        return acc + getValidExtremes(h).length;
+      }, 0);
+      if (
+        !adjustMode &&
+        validExtremes.length === 1 &&
+        totalValidMovesInHand === 1 &&
+        typeof ctx.playTile === 'function'
+      ) {
+        ctx.playTile(tile, validExtremes[0]);
+        setSelectedTile(null);
+        return;
+      }
       setSelectedTile(null);
     } else {
       setSelectedTile(tile);
@@ -293,12 +322,7 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
   // No colocar de antemano el salidor antes de terminar de repartir las fichas.
   const esSalidor = !enBarajadoOReparto && (gameState.starter === player.id);
 
-  const nombreCompleto = nombreAjustado.base === nombreNormal ? nombreAjustado.texto : nombreNormal;
-  // En celulares: mostrar solo las 4 primeras letras para permitir tipografía más grande sin solapes
-  // (el nombre completo sigue visible en el marcador y el área de última jugada).
-  const nombre = esModoMovil && nombreNormal.length > 4
-    ? nombreNormal.slice(0, 4)
-    : nombreCompleto;
+  const nombre = nombreAjustado.base === nombreNormal ? nombreAjustado.texto : nombreNormal;
   const esFinRonda = !!gameState.gameOver;
 
   return (
@@ -324,7 +348,13 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
           </span>
         ) : (
           <span ref={namePillRef} className={`player-name${esSalidor ? ' is-starter' : ''}`} title={nombreNormal}>
-            {modoColorActivo && <span ref={gemRef} className={`player-color-gem ${colorJugadorCls}`} />}
+            {modoColorActivo ? (
+              <span ref={gemRef} className={`player-color-gem ${colorJugadorCls}`} />
+            ) : (
+              <span ref={gemRef} className={`player-avatar-badge ${esMiMano ? 'is-me' : 'is-other'}`} aria-hidden="true">
+                {(nombreNormal || 'J').charAt(0).toUpperCase()}
+              </span>
+            )}
             <span ref={nameTextRef} className="player-name-text">{nombre}</span>
           </span>
         )}

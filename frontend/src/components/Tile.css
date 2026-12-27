@@ -445,13 +445,13 @@
    canto apilado hacia abajo-derecha y sombra suave sobre el tapete.
    La cara queda limpia (sin puntos, sin texto, sin costura central). */
 .tile.face-down {
-  border: 1px solid #d4c6b1;
+  border: 1px solid #cfc1aa;
   border-radius: 6px;
 }
 
 .tile.face-down .tile-back,
 .tile-back {
-  background: linear-gradient(145deg, #ffffff 0%, #faf5ea 40%, #eadecc 100%);
+  background: linear-gradient(145deg, #fdfaf0 0%, #f3ead8 48%, #e1d2ba 100%);
   width: 100%;
   height: 100%;
   position: relative;
@@ -460,15 +460,11 @@
 
 .tile.face-down {
   box-shadow:
-    /* Bisel interno: luz reflejada (sup-izq) y sombra interna del relieve (inf-der) */
-    inset 2px 2px 3px rgba(255, 255, 255, 0.95),
-    inset -2px -2px 3px rgba(0, 0, 0, 0.12),
-    /* Canto / grosor de la ficha: extrusión marfil hacia abajo-derecha */
-    1px 1px 0px #eadecc,
-    2px 2px 0px #d4c6b1,
-    3px 3px 0px #baab95,
-    /* Sombra proyectada sobre el tapete */
-    5px 6px 9px rgba(0, 0, 0, 0.35);
+    inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.95),
+    inset -1.5px -1.5px 2.5px rgba(0, 0, 0, 0.14),
+    1px 1px 0px #e5d8c2,
+    2px 2px 0px #c9b99e,
+    3px 4px 8px rgba(0, 0, 0, 0.35);
 }
 
 /* ==========================================================================
@@ -495,19 +491,21 @@
      .mano-bot-vertical             → (no existe en este proyecto)
    ========================================================================== */
 
-/* 1. BANDEJA: bloque ultra oscuro y masivo, base más profunda del mazo.
-      NO se declara `border` para no pisar el anillo verde de turno activo
+/* 1. BANDEJA: azul-pizarra translúcido estilo mesa de club con borde fino.
+      NO se declara `outline` para no pisar el anillo verde de turno activo
       (.player-hand.active-turn .tiles-container). */
 .tiles-container,
 .player-hand.top .tiles-container,
 .player-hand.bottom .tiles-container,
 .player-hand.left .tiles-container,
 .player-hand.right .tiles-container {
-  background: #0b0d10 !important; /* Fondo base masivo, más oscuro que las ranuras */
+  background: rgba(11, 24, 34, 0.76) !important;
+  border: 1px solid rgba(180, 212, 226, 0.22) !important;
   padding: 10px 14px !important;
-  border-radius: 8px !important;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.65),
-    inset 1px 1px 2px rgba(255, 255, 255, 0.03) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.52),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08) !important;
   display: inline-flex !important;
   gap: 8px !important;
   align-items: center !important;
@@ -519,27 +517,17 @@
   flex-direction: column !important;
 }
 
-/* 2. RANURA VACÍA PERFECCIONADA: relieve limpio sobre la bandeja.
-      width/height al 100% reproducen la geometría exacta que fija el wrapper
-      en PlayerHand.jsx: 42x84 en top/bottom (ficha vertical rotada 90°) y
-      84x42 en left/right (ficha horizontal). Fijar 84x42 en px desbordaría
-      el hueco en las manos superior e inferior. */
+/* 2. RANURA VACÍA PERFECCIONADA: relieve limpio sobre la bandeja translúcida. */
 .domino-tile-empty-slot,
 .hand-tile-empty {
   width: 100% !important;
   height: 100% !important;
-  box-sizing: border-box !important; /* el borde no debe hacer crecer el hueco */
+  box-sizing: border-box !important;
   border-radius: 6px !important;
   position: relative !important;
   display: inline-block !important;
-
-  /* Color exacto solicitado por el Diseñador */
-  background: #1A1D21 !important;
-
-  /* Borde único continuo, muy claro y fino (se elimina el dashed) */
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-
-  /* Sombra interna sutil para definir los límites del encaje claro */
+  background: rgba(18, 34, 46, 0.62) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
   box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.4) !important;
 }
 

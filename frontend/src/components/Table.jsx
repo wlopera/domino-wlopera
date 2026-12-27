@@ -7,6 +7,46 @@ import { useGlobalScale } from './ResponsiveStage';
 import BarraColocar from './BarraColocar';
 import './Table.css';
 
+// Cuenta el total de jugadas legales en la mano del jugador activo
+// (coincide con la regla de Smart Tap seguro de PlayerHand.jsx).
+function contarJugadasLegalesMano(gameState, playerId) {
+  if (!gameState || !playerId) return 0;
+  const hand = (gameState.hands && gameState.hands[playerId]) || [];
+  if (!Array.isArray(hand) || hand.length === 0) return 0;
+  const board = gameState.board || [];
+
+  if (board.length === 0) {
+    if (playerId !== gameState.starter) return 0;
+    if (gameState.requireDoubleSix) {
+      return hand.some((t) => t && !t.masked && t.left === 6 && t.right === 6) ? 1 : 0;
+    }
+    return hand.filter((t) => t && !t.masked).length;
+  }
+
+  const extremes = gameState.extremes || {};
+  let lastLeft = null;
+  let lastRight = null;
+  for (let i = board.length - 1; i >= 0; i -= 1) {
+    if (!lastLeft && board[i].extreme === 'LEFT') lastLeft = board[i];
+    if (!lastRight && board[i].extreme === 'RIGHT') lastRight = board[i];
+    if (lastLeft && lastRight) break;
+  }
+  const leftEsDoble = !!(lastLeft && lastLeft.tile && lastLeft.tile.left === lastLeft.tile.right);
+  const rightEsDoble = !!(lastRight && lastRight.tile && lastRight.tile.left === lastRight.tile.right);
+
+  let total = 0;
+  for (let i = 0; i < hand.length; i += 1) {
+    const t = hand[i];
+    if (!t || t.masked) continue;
+    const esDoble = t.left === t.right;
+    const leftOk = (t.left === extremes.leftValue || t.right === extremes.leftValue) && !(esDoble && leftEsDoble);
+    const rightOk = (t.left === extremes.rightValue || t.right === extremes.rightValue) && !(esDoble && rightEsDoble);
+    if (leftOk) total += 1;
+    if (rightOk) total += 1;
+  }
+  return total;
+}
+
 const Table = ({ game, onToggleInspection, isInspectionMode = false, vistaAmpliadaMovil = false }) => {
   const ctx = game || {};
   const { gameState, selectedTile, playTile, setSelectedTile, setTableWidth, adjustMode, paused, togglePause, passTurn } = ctx;
@@ -350,6 +390,47 @@ const Table = ({ game, onToggleInspection, isInspectionMode = false, vistaAmplia
   // La tarjeta solo se muestra mientras el juego está PAUSADO (botón detener).
   const ultimaJugada = paused && gameState && gameState.ia && gameState.ia.ultima_jugada_info;
 
+  const guiaPermitida = ctx.mostrarGuiaJugada !== undefined
+    ? Boolean(ctx.mostrarGuiaJugada)
+    : ((gameState && gameState.roundNumber) || 1) === 1;
+
+  const puedeColocarAhora = Boolean(
+    guiaPermitida &&
+    selectedTile &&
+    gameState &&
+    !gameState.gameOver &&
+    !gameState.turnLocked &&
+    !ctx.barajandoActivo &&
+    !gameState.barajando &&
+    (!ctx.egoId || gameState.currentTurn === ctx.egoId) &&
+    layout.interactiveRectangles.length > 0
+  );
+
+  const guiaJugada = useMemo(() => {
+    if (!puedeColocarAhora || !gameState) return null;
+    const jugadorActivo = ctx.egoId || gameState.currentTurn;
+    const totalJugadas = contarJugadasLegalesMano(gameState, jugadorActivo);
+    const esUnica = totalJugadas === 1 && layout.interactiveRectangles.length === 1;
+
+    if (esUnica) {
+      return {
+        tipo: 'unica',
+        titulo: 'Única jugada',
+        detalle: esModoMovil
+          ? 'Toca otra vez la ficha o el área verde en la mesa'
+          : 'Doble clic en la ficha o clic en el área verde de la mesa',
+      };
+    }
+
+    return {
+      tipo: 'multiple',
+      titulo: 'Varias opciones',
+      detalle: esModoMovil
+        ? 'Toca el área verde en la mesa para ubicar la ficha'
+        : 'Clic en el área verde de la mesa para ubicar la ficha',
+    };
+  }, [puedeColocarAhora, gameState, ctx.egoId, layout.interactiveRectangles.length, esModoMovil]);
+
   const panZoomStyle = {
     transform: `translate(${panOffset.x}px, ${panOffset.y}px) scale(${currentZoom})`,
     transformOrigin: 'center center',
@@ -436,6 +517,19 @@ const Table = ({ game, onToggleInspection, isInspectionMode = false, vistaAmplia
         ))}
         </div>
       </div>
+      {/* Mensaje guía minimalista en esquina inferior derecha al seleccionar una ficha */}
+      {guiaJugada && (
+        <div
+          className={`table-play-hint ${guiaJugada.tipo}`}
+          role="status"
+          aria-live="polite"
+        >
+          <span className="table-play-hint-dot" aria-hidden="true" />
+          <span className="table-play-hint-text">
+            <strong>{guiaJugada.titulo}:</strong> {guiaJugada.detalle}
+          </span>
+        </div>
+      )}
       {/* Botón táctil para pasar turno cuando no hay jugadas válidas disponibles (solo tras abrirse la mesa) */}
       {esModoMovil && !selectedTile && !gameState.turnLocked && (!ctx.egoId || gameState.currentTurn === ctx.egoId) && !gameState.hasValidMoves && (gameState.board || []).length > 0 && !ctx.barajandoActivo && !gameState.barajando && (
         <BarraColocar

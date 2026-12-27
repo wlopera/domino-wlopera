@@ -187,6 +187,7 @@ function crearSesionJuego({
       : (findSixSixOwner(hands) || turnOrder[0]);
     const s = {
       roomConfig: { debugMode: false },
+      mostrarGuiaJugada: sala.mostrarGuiaJugada !== false,
       players: players.map((p) => ({ ...p })),
       turnOrder: turnOrder.slice(),
       teams,

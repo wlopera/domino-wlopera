@@ -25,9 +25,9 @@ const BOT_ROSTER = [
 ];
 
 const salas = new Map();
-// Ventana de gracia (60s) para reconexiones breves (ej. pantalla completa o
-// cambio de orientación en celular) antes de reemplazar al humano por un bot.
-const GRACIA_DESCONEXION_MS = 60 * 1000;
+// Ventana de gracia (15 min) para reconexiones o pausas en celular
+// (pantalla bloqueada, cambio de pestaña u orientación) antes de reemplazar al humano por un bot.
+const GRACIA_DESCONEXION_MS = 15 * 60 * 1000;
 const desconexionesPendientes = new Map();
 
 function cancelarGraciaDesconexion(idUsuario) {
@@ -85,12 +85,13 @@ function recomputarJugadores(sala) {
   };
 }
 
-function construirSala({ id_usuario, nombre_usuario, nombre_sala }) {
+function construirSala({ id_usuario, nombre_usuario, nombre_sala, mostrarGuiaJugada = true }) {
   const sala = {
     id_sala: generarIdSala(),
     nombre_sala,
     creador_id: id_usuario,
     estado: 'EN_ESPERA',
+    mostrarGuiaJugada: mostrarGuiaJugada !== false,
     sillas: [],
     jugadores: [],
     turnOrder: [],
@@ -164,6 +165,7 @@ function resumenSala(sala) {
     marcadorGlobal: { ...sala.marcadorGlobal },
     rounds: (sala.historial || []).length,
     motivo_fin: sala.motivo_fin,
+    mostrarGuiaJugada: sala.mostrarGuiaJugada !== false,
   };
 }
 

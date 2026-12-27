@@ -150,20 +150,8 @@ const MesaEspera = ({ onVolver }) => {
     <div className="red-view">
       <HeaderBanner nombre={miSesion && miSesion.nombre} onVolver={onVolver} />
       <div className="lobby-screen-layout">
-        <div className="green-game-mat">
+        <div className="green-game-mat mesa-espera-mat">
           <div className="lobby-core">
-            <div className="info-mesa-central central-mesh-badge">
-              <h3>🀄 {sala.nombre_sala}</h3>
-              <p>
-                {humanos} humano{humanos !== 1 ? 'es' : ''} · {bots} bot{bots !== 1 ? 's' : ''}
-                {esCreador
-                  ? ' — esperando que inicies la partida'
-                  : !miSilla
-                    ? ' — haz clic en una silla (🤖) para sentarte'
-                    : ' — esperando que el creador inicie'}
-              </p>
-            </div>
-
             {ocupantes.map(({ silla, esHumano, jugador, nombre }) => {
               const soyYo = esHumano && jugador.id === miId;
               const esHost = silla === 0;
@@ -198,6 +186,18 @@ const MesaEspera = ({ onVolver }) => {
                 </div>
               );
             })}
+          </div>
+
+          <div className="info-mesa-central central-mesh-badge">
+            <h3>🀄 {sala.nombre_sala}</h3>
+            <p>
+              {humanos} humano{humanos !== 1 ? 's' : ''} · {bots} bot{bots !== 1 ? 's' : ''}
+              {esCreador
+                ? ' — esperando que inicies la partida'
+                : !miSilla
+                  ? ' — haz clic en una silla (🤖) para sentarte'
+                  : ' — esperando que el creador inicie'}
+            </p>
           </div>
         </div>
 

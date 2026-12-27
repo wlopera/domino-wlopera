@@ -45,7 +45,11 @@ const MAX_NOMBRE = 25;
 function normalizarNombre(nombre) {
   const texto = String(nombre == null ? '' : nombre).replace(/\s+/g, ' ').trim();
   if (!texto) return '';
-  return (texto.charAt(0).toUpperCase() + texto.slice(1).toLowerCase()).slice(0, MAX_NOMBRE);
+  return texto
+    .split(' ')
+    .map((palabra) => (palabra ? palabra.charAt(0).toUpperCase() + palabra.slice(1).toLowerCase() : ''))
+    .join(' ')
+    .slice(0, MAX_NOMBRE);
 }
 
 // Genera { token, id_usuario } para el nombre recibido en el menú de acceso.

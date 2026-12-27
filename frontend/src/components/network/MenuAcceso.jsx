@@ -13,6 +13,7 @@ const MenuAcceso = ({ onVolver, esInvitadoPublico = false }) => {
   const [nombre, setNombre] = useState(miSesion ? miSesion.nombre : '');
   const [nombrePartida, setNombrePartida] = useState('');
   const [claveAdmin, setClaveAdmin] = useState('12345');
+  const [mostrarGuiaJugada, setMostrarGuiaJugada] = useState(true);
   const [modo, setModo] = useState(menuModo || null); // 'crear' | 'conectar'
   const [cargando, setCargando] = useState(false);
 
@@ -70,7 +71,11 @@ const MenuAcceso = ({ onVolver, esInvitadoPublico = false }) => {
 
       const fallback = (miSesion && miSesion.nombre ? miSesion.nombre : nombre.trim()) || 'Mi partida';
 
-      await crearPartida(nombrePartida.trim() || `Partida de ${fallback}`, claveAdmin);
+      await crearPartida(
+        nombrePartida.trim() || `Partida de ${fallback}`,
+        claveAdmin,
+        mostrarGuiaJugada
+      );
     } catch (e) {
       // ❌ LOG DE ERROR: Captura si el fallo vino del fetch o del rechazo del middleware del socket
       console.error("[❌ ERROR CRÍTICO UI] Falló el flujo de alCrear:", e.stack || e.message);
@@ -214,6 +219,29 @@ const MenuAcceso = ({ onVolver, esInvitadoPublico = false }) => {
               onChange={(e) => setClaveAdmin(e.target.value)}
               placeholder="Clave de administrador (12345)"
             />
+
+            <label
+              htmlFor="m-mostrar-guia"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+                margin: '10px 0 6px',
+                cursor: 'pointer',
+                fontSize: 14,
+                color: '#d8e6ee',
+                userSelect: 'none',
+              }}
+            >
+              <input
+                id="m-mostrar-guia"
+                type="checkbox"
+                checked={mostrarGuiaJugada}
+                onChange={(e) => setMostrarGuiaJugada(e.target.checked)}
+                style={{ width: 17, height: 17, accentColor: '#22c55e', cursor: 'pointer' }}
+              />
+              <span>Mostrar guía al seleccionar ficha</span>
+            </label>
 
             {conectando && <p className="form-hint">Conectando al servidor...</p>}
             <button
