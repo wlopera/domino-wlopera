@@ -1,4 +1,4 @@
-export function isFullscreenActive() {
+export function isApiFullscreenActive() {
   return typeof document !== 'undefined' && !!(
     document.fullscreenElement ||
     document.webkitFullscreenElement ||
@@ -7,30 +7,92 @@ export function isFullscreenActive() {
   );
 }
 
-export function togglePantallaCompleta() {
-  if (typeof document === 'undefined') return;
-  if (!isFullscreenActive()) {
-    const el = document.documentElement;
-    if (el.requestFullscreen) {
-      el.requestFullscreen().catch(() => {});
-    } else if (el.webkitRequestFullscreen) {
-      el.webkitRequestFullscreen().catch(() => {});
-    } else if (el.mozRequestFullScreen) {
-      el.mozRequestFullScreen().catch(() => {});
-    } else if (el.msRequestFullscreen) {
-      el.msRequestFullscreen().catch(() => {});
+export function isBrowserFullscreenActive() {
+  if (typeof window === 'undefined') return false;
+  try {
+    if (typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: fullscreen)').matches) {
+      return true;
     }
-  } else {
-    if (document.exitFullscreen) {
-      document.exitFullscreen().catch(() => {});
-    } else if (document.webkitExitFullscreen) {
-      document.webkitExitFullscreen().catch(() => {});
-    } else if (document.mozCancelFullScreen) {
-      document.mozCancelFullScreen().catch(() => {});
-    } else if (document.msExitFullscreen) {
-      document.msExitFullscreen().catch(() => {});
+  } catch {
+    // Algunos navegadores antiguos no soportan display-mode
+  }
+  return false;
+}
+
+export function isFullscreenActive() {
+  return isApiFullscreenActive() || isBrowserFullscreenActive();
+}
+
+function invocarFullscreenSeguro(fn, contexto) {
+  if (typeof fn !== 'function') return Promise.resolve(false);
+  try {
+    const resultado = fn.call(contexto);
+    if (resultado && typeof resultado.then === 'function') {
+      return resultado.then(() => true).catch(() => false);
+    }
+    return Promise.resolve(true);
+  } catch {
+    return Promise.resolve(false);
+  }
+}
+
+export function togglePantallaCompleta() {
+  if (typeof document === 'undefined') return Promise.resolve(false);
+
+  if (isApiFullscreenActive()) {
+    const exitFn =
+      document.exitFullscreen ||
+      document.webkitExitFullscreen ||
+      document.mozCancelFullScreen ||
+      document.msExitFullscreen;
+    return invocarFullscreenSeguro(exitFn, document);
+  }
+
+  // Si la pantalla completa fue activada con F11 del navegador, la API JS
+  // no tiene permiso para cerrarla; evitamos apilar requestFullscreen encima.
+  if (isBrowserFullscreenActive()) {
+    return Promise.resolve('f11');
+  }
+
+  const el = document.documentElement || document.body;
+  if (!el) return Promise.resolve(false);
+  const reqFn =
+    el.requestFullscreen ||
+    el.webkitRequestFullscreen ||
+    el.mozRequestFullScreen ||
+    el.msRequestFullscreen;
+  return invocarFullscreenSeguro(reqFn, el);
+}
+
+export function suscribirCambioFullscreen(callback) {
+  if (typeof document === 'undefined' || typeof window === 'undefined') {
+    return () => {};
+  }
+  const notificar = () => callback(isFullscreenActive());
+  document.addEventListener('fullscreenchange', notificar);
+  document.addEventListener('webkitfullscreenchange', notificar);
+  document.addEventListener('mozfullscreenchange', notificar);
+  document.addEventListener('MSFullscreenChange', notificar);
+  window.addEventListener('resize', notificar);
+
+  let mediaQuery = null;
+  if (typeof window.matchMedia === 'function') {
+    mediaQuery = window.matchMedia('(display-mode: fullscreen)');
+    if (typeof mediaQuery.addEventListener === 'function') {
+      mediaQuery.addEventListener('change', notificar);
     }
   }
+
+  return () => {
+    document.removeEventListener('fullscreenchange', notificar);
+    document.removeEventListener('webkitfullscreenchange', notificar);
+    document.removeEventListener('mozfullscreenchange', notificar);
+    document.removeEventListener('MSFullscreenChange', notificar);
+    window.removeEventListener('resize', notificar);
+    if (mediaQuery && typeof mediaQuery.removeEventListener === 'function') {
+      mediaQuery.removeEventListener('change', notificar);
+    }
+  };
 }
 
 export function isLandscape() {

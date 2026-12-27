@@ -93,6 +93,8 @@ export function useGlobalScale(designH = DESIGN_H, designW = DESIGN_W, rotacionI
     recalcular();
     window.addEventListener('resize', recalcular);
     window.addEventListener('orientationchange', recalcular);
+    document.addEventListener('fullscreenchange', recalcular);
+    document.addEventListener('webkitfullscreenchange', recalcular);
 
     const vv = window.visualViewport;
     if (vv) {
@@ -102,6 +104,8 @@ export function useGlobalScale(designH = DESIGN_H, designW = DESIGN_W, rotacionI
     return () => {
       window.removeEventListener('resize', recalcular);
       window.removeEventListener('orientationchange', recalcular);
+      document.removeEventListener('fullscreenchange', recalcular);
+      document.removeEventListener('webkitfullscreenchange', recalcular);
       if (vv) {
         vv.removeEventListener('resize', onViewport);
         vv.removeEventListener('scroll', onViewport);

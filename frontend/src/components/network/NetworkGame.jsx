@@ -1,9 +1,9 @@
 import React, { useMemo, useRef, useState, useEffect, useCallback } from 'react';
-import { BarChart3, LogOut, Play, Trophy, Volume2, VolumeX, Maximize, Minimize } from 'lucide-react';
+import { LogOut, Play, Trophy, Volume2, VolumeX, Maximize, Minimize } from 'lucide-react';
 import { useRed } from '../../context/NetworkContext';
 import useSonidosJuego from '../../hooks/useSonidosJuego';
 import { toggleSonido, setSonidoActivado } from '../../utils/audioEngine';
-import { togglePantallaCompleta, isFullscreenActive } from '../../utils/pantallaCompleta';
+import { togglePantallaCompleta, isFullscreenActive, suscribirCambioFullscreen } from '../../utils/pantallaCompleta';
 import { obtenerNombreSalidor } from '../../utils/nombre';
 import PlayerHand from '../PlayerHand';
 import Table from '../Table';
@@ -12,7 +12,6 @@ import ChampionModal from '../ChampionModal';
 import ConfettiOverlay from '../ConfettiOverlay';
 import BarajandoOverlay from '../BarajandoOverlay';
 import useBarajando from '../../hooks/useBarajando';
-import PanelAyudaEstrategica from './PanelAyudaEstrategica';
 
 const POS = ['bottom', 'right', 'top', 'left'];
 const posDe = (silla, sillaHumano) => POS[((silla - sillaHumano) % 4 + 4) % 4];
@@ -25,16 +24,10 @@ const NetworkGame = ({ onVolver }) => {
   const [showResults, setShowResults] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
   const [showChampion, setShowChampion] = useState(false);
-  // Ayuda estratégica de novatos (plan/Ayuda Flotante.md + plan/Cierre
-  // Inteligente.md). Solo existe en el multijugador local y la abre el botón
-  // que PlayerHand pinta en la mano del humano durante su propio turno.
-  const [ayudaAbierta, setAyudaAbierta] = useState(false);
-  const abrirAyuda = useCallback(() => setAyudaAbierta(true), []);
-  const cerrarAyuda = useCallback(() => setAyudaAbierta(false), []);
-  // Sonido maestro (efectos + mp3 de eventos). Activado por defecto.
-  const [sonidoOn, setSonidoOn] = useState(true);
+  // Sonido maestro (efectos + mp3 de eventos). Desactivado por defecto.
+  const [sonidoOn, setSonidoOn] = useState(false);
   useEffect(() => {
-    setSonidoActivado(true);
+    setSonidoActivado(false);
   }, []);
   const handleToggleSonido = () => setSonidoOn(toggleSonido());
 
@@ -50,10 +43,6 @@ const NetworkGame = ({ onVolver }) => {
     if (salaState && salaState.currentTurn !== prevTurn.current) {
       prevTurn.current = salaState.currentTurn;
       setSelectedTile(null);
-      // Cierre 3 de la ayuda (los otros dos son X y clic fuera, dentro del
-      // propio panel): la tabla se cierra al cambiar el turno para no
-      // dejarla abierta leyendo el turno de otro.
-      setAyudaAbierta(false);
     }
   }, [salaState && salaState.currentTurn]);
 
@@ -91,34 +80,30 @@ const NetworkGame = ({ onVolver }) => {
       if (e.key !== 'Escape' || e.repeat) return;
       setIsInspectionMode(false);
       setShowResults(false);
-      setShowDebug(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const [colorPipsActivo, setColorPipsActivo] = useState(false);
   // Modo Inspección Táctico (Zoom de Mesa): estado puramente local frontend
   const [isInspectionMode, setIsInspectionMode] = useState(false);
   const toggleInspectionMode = useCallback(() => {
     setIsInspectionMode((prev) => !prev);
   }, []);
 
-  // Estado y sincronización de pantalla completa
-  const [esFullscreen, setEsFullscreen] = useState(isFullscreenActive());
-  useEffect(() => {
-    const handleFS = () => setEsFullscreen(isFullscreenActive());
-    document.addEventListener('fullscreenchange', handleFS);
-    document.addEventListener('webkitfullscreenchange', handleFS);
-    return () => {
-      document.removeEventListener('fullscreenchange', handleFS);
-      document.removeEventListener('webkitfullscreenchange', handleFS);
-    };
-  }, []);
+  // Estado y sincronización de pantalla completa (API + F11 del navegador)
+  const [esFullscreen, setEsFullscreen] = useState(isFullscreenActive);
+  useEffect(() => suscribirCambioFullscreen(setEsFullscreen), []);
+
+  const handleToggleFullscreen = useCallback(async () => {
+    const resultado = await togglePantallaCompleta();
+    if (resultado === 'f11' && typeof notificar === 'function') {
+      notificar('Presiona F11 para salir de la pantalla completa del navegador.');
+    }
+  }, [notificar]);
 
 
   const terminada = !!(sala && sala.estado === 'FINALIZADA');
-  const partidaFinalizada = !!(salaState && salaState.gameOver) || terminada;
 
   const facade = useMemo(() => {
     if (!salaState) return null;
@@ -134,7 +119,7 @@ const NetworkGame = ({ onVolver }) => {
       setTableWidth: NOOP,
       tableWidth: 800,
       marcarDev: false,
-      colorPips: partidaFinalizada && colorPipsActivo,
+      colorPips: false,
       startGame: NOOP,
       restartRound: NOOP,
       roundResult: finPartida,
@@ -142,11 +127,10 @@ const NetworkGame = ({ onVolver }) => {
       barajandoActivo,
       barajandoFase,
     };
-  }, [salaState, selectedTile, jugar, pasar, finPartida, miSesion, partidaFinalizada, colorPipsActivo, barajandoActivo, barajandoFase]);
+  }, [salaState, selectedTile, jugar, pasar, finPartida, miSesion, barajandoActivo, barajandoFase]);
 
   const handleNextGame = useCallback(() => {
     setShowResults(false);
-    setColorPipsActivo(false);
     nuevaRonda();
   }, [nuevaRonda]);
 
@@ -198,7 +182,7 @@ const NetworkGame = ({ onVolver }) => {
       <button
         type="button"
         className="btn-pantalla-completa-superior red-fs-btn"
-        onClick={togglePantallaCompleta}
+        onClick={handleToggleFullscreen}
         title={esFullscreen ? 'Salir de pantalla completa' : 'Pantalla Completa (Ocultar barra de URL)'}
         aria-label="Alternar pantalla completa"
       >
@@ -228,18 +212,6 @@ const NetworkGame = ({ onVolver }) => {
           {sonidoOn ? <Volume2 size={20} /> : <VolumeX size={20} />}
         </button>
         <button className="red-mesa-icon-btn trophy-ico" onClick={() => setShowResults(true)} title="Ver resultados del torneo" aria-label="Ver resultados del torneo"><Trophy size={20} /></button>
-        {/* 3º Análisis (público, solo al terminar la partida): lo usa todo el
-            mundo, no aplica la restricción de turno del HUD. */}
-        {partidaFinalizada && (
-          <button
-            className="red-mesa-icon-btn analysis-ico"
-            onClick={abrirAyuda}
-            title="Ver el análisis de la partida"
-            aria-label="Ver el análisis de la partida"
-          >
-            <BarChart3 size={20} />
-          </button>
-        )}
         {puedeSiguiente && (
           <button className="red-mesa-icon-btn next-game" onClick={handleNextGame} title="Siguiente partida" aria-label="Siguiente partida"><Play size={20} /></button>
         )}
@@ -265,36 +237,22 @@ const NetworkGame = ({ onVolver }) => {
         </div>
       ) : null}
 
-      {/* Tabla de análisis para novatos: se renderiza antes del tapete para que
-          quede por encima en el orden de apilado. Se alimenta solo de salaState
-          (morf del observador + board + dealtHands), sin pedir nada al backend. */}
-      {ayudaAbierta && (
-        <PanelAyudaEstrategica
-          salaState={salaState}
-          egoId={miId}
-          onClose={cerrarAyuda}
-          colorPipsActivo={colorPipsActivo}
-          onToggleColorPips={() => setColorPipsActivo((prev) => !prev)}
-          partidaFinalizada={partidaFinalizada}
-        />
-      )}
-
       <div className="green-game-mat red-game-mat">
         <div className="red-game-board">
           <div className="area-top">
-            {porPos.top && <PlayerHand player={porPos.top} position="top" lastPassedId={salaState.lastPassedId} jugarBots={false} adjustMode={false} game={facade} egoId={miId} onAbrirAyuda={partidaFinalizada ? null : abrirAyuda} isInspectionMode={isInspectionMode} barajandoActivo={barajandoActivo} barajandoFase={barajandoFase} />}
+            {porPos.top && <PlayerHand player={porPos.top} position="top" lastPassedId={salaState.lastPassedId} jugarBots={false} adjustMode={false} game={facade} egoId={miId} isInspectionMode={isInspectionMode} barajandoActivo={barajandoActivo} barajandoFase={barajandoFase} />}
           </div>
           <div className="area-middle">
             <div className="area-left">
-              {porPos.left && <PlayerHand player={porPos.left} position="left" lastPassedId={salaState.lastPassedId} jugarBots={false} adjustMode={false} game={facade} egoId={miId} onAbrirAyuda={partidaFinalizada ? null : abrirAyuda} isInspectionMode={isInspectionMode} barajandoActivo={barajandoActivo} barajandoFase={barajandoFase} />}
+              {porPos.left && <PlayerHand player={porPos.left} position="left" lastPassedId={salaState.lastPassedId} jugarBots={false} adjustMode={false} game={facade} egoId={miId} isInspectionMode={isInspectionMode} barajandoActivo={barajandoActivo} barajandoFase={barajandoFase} />}
             </div>
             <Table game={facade} onToggleInspection={toggleInspectionMode} isInspectionMode={isInspectionMode} />
             <div className="area-right">
-              {porPos.right && <PlayerHand player={porPos.right} position="right" lastPassedId={salaState.lastPassedId} jugarBots={false} adjustMode={false} game={facade} egoId={miId} onAbrirAyuda={partidaFinalizada ? null : abrirAyuda} isInspectionMode={isInspectionMode} barajandoActivo={barajandoActivo} barajandoFase={barajandoFase} />}
+              {porPos.right && <PlayerHand player={porPos.right} position="right" lastPassedId={salaState.lastPassedId} jugarBots={false} adjustMode={false} game={facade} egoId={miId} isInspectionMode={isInspectionMode} barajandoActivo={barajandoActivo} barajandoFase={barajandoFase} />}
             </div>
           </div>
           <div className="area-bottom">
-            {porPos.bottom && <PlayerHand player={porPos.bottom} position="bottom" lastPassedId={salaState.lastPassedId} jugarBots={false} adjustMode={false} game={facade} egoId={miId} onAbrirAyuda={partidaFinalizada ? null : abrirAyuda} isInspectionMode={isInspectionMode} barajandoActivo={barajandoActivo} barajandoFase={barajandoFase} />}
+            {porPos.bottom && <PlayerHand player={porPos.bottom} position="bottom" lastPassedId={salaState.lastPassedId} jugarBots={false} adjustMode={false} game={facade} egoId={miId} isInspectionMode={isInspectionMode} barajandoActivo={barajandoActivo} barajandoFase={barajandoFase} />}
           </div>
         </div>
       </div>
