@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Tile from './Tile';
 import { calculateLayout } from '../utils/geometryUtils';
 import { devColorKey } from '../utils/devColors';
@@ -7,72 +7,37 @@ import { useGlobalScale } from './ResponsiveStage';
 import BarraColocar from './BarraColocar';
 import './Table.css';
 
-const Table = ({ game, onToggleInspection, isInspectionMode = false }) => {
+const Table = ({ game, onToggleInspection, isInspectionMode = false, vistaAmpliadaMovil = false }) => {
   const ctx = game || {};
   const { gameState, selectedTile, playTile, setSelectedTile, setTableWidth, adjustMode, paused, togglePause, passTurn } = ctx;
   const tableRef = useRef(null);
   const containerRef = useRef(null);
   const [layout, setLayout] = useState({ renderedTiles: [], interactiveRectangles: [] });
+  const [mesaSize, setMesaSize] = useState({ width: 0, height: 0 });
   const [cardPos, setCardPos] = useState({ x: 20, y: 20 });
   const dragRef = useRef(null);
 
   // Escala y rotación del stage para cálculos precisos de arrastre
   const { k, rotacionDeg = 0 } = useGlobalScale();
-  const [zoomOffset, setZoomOffset] = useState({ x: 0, y: 0 });
-  const isDraggingBadgeRef = useRef(false);
-  const dragBadgeStartRef = useRef({ startX: 0, startY: 0, initialX: 0, initialY: 0 });
 
-  // Arrastre libre de los controles de zoom al tocar o hacer clic en la lupa/número
-  const handleBadgePointerDown = (e) => {
-    if (e.button !== undefined && e.button !== 0) return;
-    e.stopPropagation();
-    isDraggingBadgeRef.current = true;
-    dragBadgeStartRef.current = {
-      startX: e.clientX,
-      startY: e.clientY,
-      initialX: zoomOffset.x,
-      initialY: zoomOffset.y,
-    };
-    if (e.currentTarget && e.currentTarget.setPointerCapture) {
-      try {
-        e.currentTarget.setPointerCapture(e.pointerId);
-      } catch (_) {}
-    }
-  };
+  // Estado local de zoom (fallback si el padre no controla isInspectionMode)
+  const [localZoomed, setLocalZoomed] = useState(false);
+  const isZoomed = onToggleInspection ? !!isInspectionMode : localZoomed;
+  const ZOOM_IN_LEVEL = 1.55;
+  const currentZoom = isZoomed ? ZOOM_IN_LEVEL : 1;
 
-  const handleBadgePointerMove = (e) => {
-    if (!isDraggingBadgeRef.current) return;
-    e.stopPropagation();
-    const dxReal = e.clientX - dragBadgeStartRef.current.startX;
-    const dyReal = e.clientY - dragBadgeStartRef.current.startY;
-
-    // Convertir desplazamiento de pantalla al sistema de coordenadas del stage
-    // teniendo en cuenta la rotación de 90° o -90° si el móvil está en vertical
-    const rad = -((rotacionDeg || 0) * Math.PI) / 180;
-    const factorK = k || 1;
-    const logicalDx = (dxReal * Math.cos(rad) - dyReal * Math.sin(rad)) / factorK;
-    const logicalDy = (dxReal * Math.sin(rad) + dyReal * Math.cos(rad)) / factorK;
-
-    setZoomOffset({
-      x: dragBadgeStartRef.current.initialX + logicalDx,
-      y: dragBadgeStartRef.current.initialY + logicalDy,
-    });
-  };
-
-  const handleBadgePointerUp = (e) => {
-    if (isDraggingBadgeRef.current) {
-      isDraggingBadgeRef.current = false;
-      if (e.currentTarget && e.currentTarget.releasePointerCapture) {
-        try {
-          e.currentTarget.releasePointerCapture(e.pointerId);
-        } catch (_) {}
-      }
-    }
-  };
-
-  // Estados y referencias para Pan/Drag y navegación libre
+  // Pan/Drag libre (disponible siempre, con o sin zoom) mediante transform
+  const [panOffset, setPanOffset] = useState({ x: 0, y: 0 });
   const isDraggingRef = useRef(false);
-  const dragStartRef = useRef({ startX: 0, startY: 0, scrollLeft: 0, scrollTop: 0 });
+  const dragStartRef = useRef({
+    startX: 0,
+    startY: 0,
+    initialPanX: 0,
+    initialPanY: 0,
+    moved: false,
+    pointerId: null,
+  });
+  const lastTapRef = useRef({ time: 0, x: 0, y: 0 });
   const [isPanning, setIsPanning] = useState(false);
 
   // En tactil las zonas del tablero son de 40x20 px reales y separadas por 0.7,
@@ -81,140 +46,67 @@ const Table = ({ game, onToggleInspection, isInspectionMode = false }) => {
   const { esTactil, esPantallaCorta } = useMovil();
   const esModoMovil = esTactil || esPantallaCorta;
 
-  // Nivel de zoom dinámico en Modo Inspección (1.10x a 3.60x, default en 1.40x)
-  const [zoomLevel, setZoomLevel] = useState(1.40);
-
-  // Restablecer zoom inicial al activar la inspección en escala óptima (1.40x)
-  useEffect(() => {
-    if (isInspectionMode) {
-      setZoomLevel(1.40);
+  // Al salir de zoom (por doble clic o tecla Escape), re-centrar siempre la mesa
+  const [prevZoomed, setPrevZoomed] = useState(isZoomed);
+  if (prevZoomed !== isZoomed) {
+    setPrevZoomed(isZoomed);
+    if (!isZoomed) {
+      setPanOffset({ x: 0, y: 0 });
     }
-  }, [isInspectionMode]);
+  }
 
-  // Zoom In / Zoom Out con la rueda del mouse en modo inspección (límites 1.10x - 2.10x)
+  // Al iniciar una nueva mano (tablero vacío), centrar la mesa sin desplazamiento
+  const boardLen = (gameState && gameState.board) ? gameState.board.length : 0;
+  const [prevBoardLen, setPrevBoardLen] = useState(boardLen);
+  if (prevBoardLen !== boardLen) {
+    setPrevBoardLen(boardLen);
+    if (boardLen === 0 && (panOffset.x !== 0 || panOffset.y !== 0)) {
+      setPanOffset({ x: 0, y: 0 });
+    }
+  }
+
+  // Alternar zoom in / zoom out (invocado por doble clic / doble toque)
+  const toggleZoom = () => {
+    if (isZoomed) {
+      setPanOffset({ x: 0, y: 0 });
+    }
+    if (onToggleInspection) {
+      onToggleInspection();
+    } else {
+      setLocalZoomed((prev) => !prev);
+    }
+  };
+
+  // Navegación con flechas del teclado para mover la mesa
   useEffect(() => {
-    if (!isInspectionMode) return;
-    const container = containerRef.current;
-    if (!container) return;
-
-    const handleWheel = (e) => {
-      e.preventDefault();
-      const ZOOM_STEP = 0.12;
-      const MIN_ZOOM = 1.10;
-      const MAX_ZOOM = 3.60;
-
-      setZoomLevel((prev) => {
-        const delta = e.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP;
-        const next = prev + delta;
-        return Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, parseFloat(next.toFixed(2))));
-      });
-    };
-
-    container.addEventListener('wheel', handleWheel, { passive: false });
-    return () => container.removeEventListener('wheel', handleWheel);
-  }, [isInspectionMode]);
-
-  // Gesto de pellizco (Pinch to Zoom) táctil en celulares (2 dedos)
-  useEffect(() => {
-    if (!isInspectionMode) return undefined;
-    const container = containerRef.current;
-    if (!container) return undefined;
-
-    let initialDist = 0;
-    let initialZoom = 1.40;
-
-    const onTouchStart = (e) => {
-      if (e.touches && e.touches.length === 2) {
-        const dx = e.touches[0].clientX - e.touches[1].clientX;
-        const dy = e.touches[0].clientY - e.touches[1].clientY;
-        initialDist = Math.hypot(dx, dy);
-        initialZoom = zoomLevel;
-      }
-    };
-
-    const onTouchMove = (e) => {
-      if (e.touches && e.touches.length === 2 && initialDist > 0) {
-        if (e.cancelable) e.preventDefault();
-        const dx = e.touches[0].clientX - e.touches[1].clientX;
-        const dy = e.touches[0].clientY - e.touches[1].clientY;
-        const currentDist = Math.hypot(dx, dy);
-        const factor = currentDist / initialDist;
-        const next = Math.min(3.60, Math.max(1.10, parseFloat((initialZoom * factor).toFixed(2))));
-        setZoomLevel(next);
-      }
-    };
-
-    const onTouchEnd = (e) => {
-      if (!e.touches || e.touches.length < 2) {
-        initialDist = 0;
-      }
-    };
-
-    container.addEventListener('touchstart', onTouchStart, { passive: true });
-    container.addEventListener('touchmove', onTouchMove, { passive: false });
-    container.addEventListener('touchend', onTouchEnd, { passive: true });
-
-    return () => {
-      container.removeEventListener('touchstart', onTouchStart);
-      container.removeEventListener('touchmove', onTouchMove);
-      container.removeEventListener('touchend', onTouchEnd);
-    };
-  }, [isInspectionMode, zoomLevel]);
-
-  // Auto-centrar la mesa en el viewport al activar el modo inspección
-  useEffect(() => {
-    if (!isInspectionMode) return;
-    const container = containerRef.current;
-    if (!container) return;
-
-    // Timeout breve para permitir que el DOM procese las dimensiones del lienzo expandido
-    const timer = setTimeout(() => {
-      const targetLeft = Math.max(0, (container.scrollWidth - container.clientWidth) / 2);
-      const targetTop = Math.max(0, (container.scrollHeight - container.clientHeight) / 2);
-      container.scrollLeft = targetLeft;
-      container.scrollTop = targetTop;
-    }, 50);
-
-    return () => clearTimeout(timer);
-  }, [isInspectionMode]);
-
-  // Navegación con flechas del teclado en modo inspección
-  useEffect(() => {
-    if (!isInspectionMode) return;
     const handleKeyDown = (e) => {
-      const container = containerRef.current;
-      if (!container) return;
-      const STEP = 80;
+      const t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      const STEP = 70;
+      const maxX = isZoomed ? 760 : 420;
+      const maxY = isZoomed ? 520 : 280;
 
-      switch (e.key) {
-        case 'ArrowUp':
-          e.preventDefault();
-          container.scrollTop -= STEP;
-          break;
-        case 'ArrowDown':
-          e.preventDefault();
-          container.scrollTop += STEP;
-          break;
-        case 'ArrowLeft':
-          e.preventDefault();
-          container.scrollLeft -= STEP;
-          break;
-        case 'ArrowRight':
-          e.preventDefault();
-          container.scrollLeft += STEP;
-          break;
-        default:
-          break;
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setPanOffset((prev) => ({ ...prev, y: Math.min(maxY, prev.y + STEP) }));
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setPanOffset((prev) => ({ ...prev, y: Math.max(-maxY, prev.y - STEP) }));
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setPanOffset((prev) => ({ ...prev, x: Math.min(maxX, prev.x + STEP) }));
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setPanOffset((prev) => ({ ...prev, x: Math.max(-maxX, prev.x - STEP) }));
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isInspectionMode]);
+  }, [isZoomed]);
 
-  // Desplazamiento libre (Pan/Drag) con click sostenido o toque táctil
+  // Desplazamiento libre (Pan/Drag) y doble clic / doble toque para zoom
   const handlePointerDown = (e) => {
-    if (!isInspectionMode) return;
     if (e.button !== undefined && e.button !== 0) return;
     if (
       e.target.closest('.interactive-rect') ||
@@ -225,17 +117,14 @@ const Table = ({ game, onToggleInspection, isInspectionMode = false }) => {
       return;
     }
 
-    const container = containerRef.current;
-    if (!container) return;
-
     isDraggingRef.current = true;
-    setIsPanning(true);
     dragStartRef.current = {
       startX: e.clientX,
       startY: e.clientY,
-      scrollLeft: container.scrollLeft,
-      scrollTop: container.scrollTop,
-      pointerId: e.pointerId
+      initialPanX: panOffset.x,
+      initialPanY: panOffset.y,
+      moved: false,
+      pointerId: e.pointerId,
     };
 
     try {
@@ -245,30 +134,56 @@ const Table = ({ game, onToggleInspection, isInspectionMode = false }) => {
 
   const handlePointerMove = (e) => {
     if (!isDraggingRef.current) return;
-    const container = containerRef.current;
-    if (!container) return;
+    if (dragStartRef.current.pointerId !== null && e.pointerId !== dragStartRef.current.pointerId) return;
 
     const dxReal = e.clientX - dragStartRef.current.startX;
     const dyReal = e.clientY - dragStartRef.current.startY;
 
+    if (!dragStartRef.current.moved && Math.hypot(dxReal, dyReal) < 6) {
+      return;
+    }
+
+    if (!dragStartRef.current.moved) {
+      dragStartRef.current.moved = true;
+      setIsPanning(true);
+    }
+
     // Compensar la rotación del lienzo (90° / -90° en móviles) y la escala global k
-    // para mantener el bloqueo 1:1 bajo la yema del dedo
+    // para mantener el arrastre 1:1 bajo el dedo o el cursor
     const rad = -((rotacionDeg || 0) * Math.PI) / 180;
     const factorK = k || 1;
     const logicalDx = (dxReal * Math.cos(rad) - dyReal * Math.sin(rad)) / factorK;
     const logicalDy = (dxReal * Math.sin(rad) + dyReal * Math.cos(rad)) / factorK;
 
-    container.scrollLeft = dragStartRef.current.scrollLeft - logicalDx;
-    container.scrollTop = dragStartRef.current.scrollTop - logicalDy;
+    const maxX = isZoomed ? 760 : 420;
+    const maxY = isZoomed ? 520 : 280;
+    const nextX = Math.max(-maxX, Math.min(maxX, dragStartRef.current.initialPanX + logicalDx));
+    const nextY = Math.max(-maxY, Math.min(maxY, dragStartRef.current.initialPanY + logicalDy));
+
+    setPanOffset({ x: nextX, y: nextY });
   };
 
   const handlePointerUp = (e) => {
     if (!isDraggingRef.current) return;
+    const wasMoved = dragStartRef.current.moved;
     isDraggingRef.current = false;
     setIsPanning(false);
     try {
       e.currentTarget.releasePointerCapture(e.pointerId);
     } catch (_) {}
+
+    // Doble toque / doble clic sin arrastre: alterna Zoom In / Zoom Out
+    if (!wasMoved) {
+      const now = Date.now();
+      const dt = now - lastTapRef.current.time;
+      const dist = Math.hypot(e.clientX - lastTapRef.current.x, e.clientY - lastTapRef.current.y);
+      if (dt > 0 && dt < 320 && dist < 44) {
+        lastTapRef.current = { time: 0, x: 0, y: 0 };
+        toggleZoom();
+      } else {
+        lastTapRef.current = { time: now, x: e.clientX, y: e.clientY };
+      }
+    }
   };
 
   // Arrastre libre de la tarjeta "Última Jugada Analizada".
@@ -340,6 +255,11 @@ const Table = ({ game, onToggleInspection, isInspectionMode = false }) => {
       if (!el || !gameState) return;
       const { clientWidth, clientHeight } = el;
       if (!clientWidth || !clientHeight) return;
+      setMesaSize((prev) =>
+        prev.width === clientWidth && prev.height === clientHeight
+          ? prev
+          : { width: clientWidth, height: clientHeight }
+      );
       setTableWidth(clientWidth);
       const isBotsGame = !game;
       const limitsOverride = isBotsGame ? { LEFT: 190, RIGHT: 1250 } : null;
@@ -360,25 +280,86 @@ const Table = ({ game, onToggleInspection, isInspectionMode = false }) => {
     return () => ro.disconnect();
   }, [gameState, selectedTile, game]);
 
+  // Auto-escalado visual (auto-fit) de la mesa SOLO en celulares cuando no está
+  // activo el modo inspección manual: aprovecha el espacio liberado por los
+  // atriles rivales compactos sin alterar geometryUtils.js ni la vista web.
+  const mobileFitStyle = useMemo(() => {
+    if (!esModoMovil || isInspectionMode) return undefined;
+    const { width: tableW, height: tableH } = mesaSize;
+    if (!tableW || !tableH) return undefined;
+
+    const tiles = layout.renderedTiles || [];
+    const rects = selectedTile ? (layout.interactiveRectangles || []) : [];
+    const items = [...tiles, ...rects];
+    if (items.length === 0) return undefined;
+
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+
+    for (let i = 0; i < items.length; i += 1) {
+      const st = items[i]?.style;
+      if (!st) continue;
+      const cx = parseFloat(st.left);
+      const cy = parseFloat(st.top);
+      const w = parseFloat(st.width) || 84;
+      const h = parseFloat(st.height) || 42;
+      if (!Number.isFinite(cx) || !Number.isFinite(cy)) continue;
+      const rotMatch = typeof st.transform === 'string' && st.transform.match(/rotate\(([-\d.]+)deg\)/);
+      const deg = rotMatch ? Math.abs(parseFloat(rotMatch[1])) % 180 : 0;
+      const vertical = deg > 45 && deg < 135;
+      const halfW = (vertical ? h : w) / 2;
+      const halfH = (vertical ? w : h) / 2;
+      if (cx - halfW < minX) minX = cx - halfW;
+      if (cx + halfW > maxX) maxX = cx + halfW;
+      if (cy - halfH < minY) minY = cy - halfH;
+      if (cy + halfH > maxY) maxY = cy + halfH;
+    }
+
+    if (!Number.isFinite(minX) || !Number.isFinite(minY)) return undefined;
+
+    const marginLeft = vistaAmpliadaMovil ? 44 : 58;
+    const marginRight = vistaAmpliadaMovil ? 44 : 58;
+    const marginTop = vistaAmpliadaMovil ? 44 : 58;
+    const marginBottom = vistaAmpliadaMovil ? 104 : 112;
+    const safeW = Math.max(240, tableW - marginLeft - marginRight);
+    const safeH = Math.max(180, tableH - marginTop - marginBottom);
+
+    const bboxW = Math.max(84, maxX - minX);
+    const bboxH = Math.max(84, maxY - minY);
+    const maxScale = vistaAmpliadaMovil ? 1.65 : 1.45;
+    const fitScale = Math.min(safeW / (bboxW + 48), safeH / (bboxH + 48));
+    const scale = Math.max(0.92, Math.min(maxScale, parseFloat(fitScale.toFixed(3))));
+
+    const bboxCX = (minX + maxX) / 2;
+    const bboxCY = (minY + maxY) / 2;
+    const targetCX = (marginLeft + (tableW - marginRight)) / 2;
+    const targetCY = (marginTop + (tableH - marginBottom)) / 2;
+
+    const tx = parseFloat((targetCX - tableW / 2 - (bboxCX - tableW / 2) * scale).toFixed(1));
+    const ty = parseFloat((targetCY - tableH / 2 - (bboxCY - tableH / 2) * scale).toFixed(1));
+
+    return {
+      transform: `translate(${tx}px, ${ty}px) scale(${scale})`,
+      transformOrigin: 'center center',
+    };
+  }, [esModoMovil, isInspectionMode, vistaAmpliadaMovil, mesaSize, layout, selectedTile]);
+
   // Información de la última jugada inyectada por el motor dinámico.
   // La tarjeta solo se muestra mientras el juego está PAUSADO (botón detener).
   const ultimaJugada = paused && gameState && gameState.ia && gameState.ia.ultima_jugada_info;
 
-  const handleTableDoubleClick = (e) => {
-    // Evitar que el doble clic se dispare si se toca una ficha interactiva, botón o tarjeta de jugada
-    if (e.target.closest('.interactive-rect') || e.target.closest('.barra-colocar') || e.target.closest('button') || e.target.closest('.ultima-jugada-container')) {
-      return;
-    }
-    if (onToggleInspection) {
-      onToggleInspection();
-    }
+  const panZoomStyle = {
+    transform: `translate(${panOffset.x}px, ${panOffset.y}px) scale(${currentZoom})`,
+    transformOrigin: 'center center',
+    transition: isPanning ? 'none' : 'transform 0.22s cubic-bezier(0.25, 1, 0.5, 1)',
   };
 
   return (
     <div
       ref={containerRef}
-      className={`table-container${isPanning ? ' is-panning' : ''}`}
-      onDoubleClick={handleTableDoubleClick}
+      className={`table-container${isPanning ? ' is-panning' : ''}${isZoomed ? ' is-zoomed' : ''}`}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -405,91 +386,11 @@ const Table = ({ game, onToggleInspection, isInspectionMode = false }) => {
           </div>
         </div>
       )}
-      {(isInspectionMode || esModoMovil) && (
-        <div 
-          className="zoom-controls-floating" 
-          style={zoomOffset.x !== 0 || zoomOffset.y !== 0 ? { transform: `translate(${zoomOffset.x}px, ${zoomOffset.y}px)` } : undefined}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <button
-            type="button"
-            className="zoom-control-btn zoom-btn-in"
-            onClick={(e) => {
-              e.stopPropagation();
-              if (!isInspectionMode && onToggleInspection) {
-                onToggleInspection();
-                setZoomLevel(1.40);
-                return;
-              }
-              setZoomLevel((prev) => Math.min(3.60, parseFloat((prev + 0.30).toFixed(2))));
-            }}
-            title="Acercar (Zoom In)"
-            aria-label="Acercar zoom"
-          >
-            ＋
-          </button>
-          <div 
-            className="zoom-level-badge"
-            onPointerDown={handleBadgePointerDown}
-            onPointerMove={handleBadgePointerMove}
-            onPointerUp={handleBadgePointerUp}
-            onPointerCancel={handleBadgePointerUp}
-            title="Mantén presionado y arrastra para mover de posición"
-            aria-label="Nivel de zoom y control de arrastre"
-          >
-            🔍 {Math.round(zoomLevel * 100)}%
-          </div>
-          <button
-            type="button"
-            className="zoom-control-btn zoom-btn-out"
-            onClick={(e) => {
-              e.stopPropagation();
-              const next = Math.max(1.10, parseFloat((zoomLevel - 0.30).toFixed(2)));
-              setZoomLevel(next);
-            }}
-            title="Alejar (Zoom Out)"
-            aria-label="Alejar zoom"
-          >
-            －
-          </button>
-          <button
-            type="button"
-            className="zoom-control-btn zoom-btn-reset"
-            onClick={(e) => {
-              e.stopPropagation();
-              setZoomLevel(1.40);
-              const container = containerRef.current;
-              if (container) {
-                container.scrollLeft = Math.max(0, (container.scrollWidth - container.clientWidth) / 2);
-                container.scrollTop = Math.max(0, (container.scrollHeight - container.clientHeight) / 2);
-              }
-            }}
-            title="Centrar mesa (1.40x)"
-            aria-label="Centrar mesa"
-          >
-            ⊙
-          </button>
-          {isInspectionMode && (
-            <button
-              type="button"
-              className="zoom-control-btn zoom-btn-close"
-              onClick={(e) => {
-                e.stopPropagation();
-                if (onToggleInspection) onToggleInspection();
-                setZoomLevel(1.40);
-              }}
-              title="Salir de zoom / Volver a vista normal"
-              aria-label="Salir de zoom"
-            >
-              ✕
-            </button>
-          )}
-        </div>
-      )}
-      <div className="table-scroll-canvas" style={isInspectionMode ? { '--zoom-mesa': zoomLevel } : undefined}>
+      <div className="table-scroll-canvas" style={panZoomStyle}>
         <div 
           className="mesa-fichas" 
           ref={tableRef}
+          style={mobileFitStyle}
         >
           {adjustMode && (
             <div className="adjust-mode-badge">MODO LIBRE (tecla A)</div>

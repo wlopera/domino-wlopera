@@ -252,11 +252,22 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
     }
   };
 
-  // La ficha base SIEMPRE es horizontal: width: 72px, height: 36px (proporción 2:1).
-  // Wlopera (bottom) y Tigre (top) usan fichas verticales,
-  // y Halcón (left) y Huracán (right) usan fichas horizontales.
-  const TILE_W = 84, TILE_H = 42;
-  const isVertical = position === 'top' || position === 'bottom';
+  const esMiMano = egoId ? player.id === egoId : (player.type === 'human' || player.id === 'HUMANO_WLOPERA');
+  const isHuman = player.type === 'human' || esMiMano;
+
+  // Solo en celulares: compactar las fichas boca abajo de los otros 3 jugadores
+  // (tanto bots como humanos rivales/compañero) pegadas al borde para liberar
+  // área útil a la mesa (web queda intacto; al revelarse al final vuelven a
+  // tamaño normal).
+  const esRivalCompactoMovil = esModoMovil && !esMiMano && !gameState.gameOver && !ctx.showBots;
+
+  // La ficha base SIEMPRE es horizontal: width: 84px, height: 42px (proporción 2:1).
+  // En celular compacto para rivales boca abajo: 46x22px acostadas contra su borde.
+  const TILE_W = esRivalCompactoMovil ? 46 : 84;
+  const TILE_H = esRivalCompactoMovil ? 22 : 42;
+  const isVertical = esRivalCompactoMovil
+    ? (position === 'left' || position === 'right')
+    : (position === 'top' || position === 'bottom');
   // En top/bottom el nombre va a la IZQUIERDA de las fichas (ganamos altura vertical).
   const nameLeft = position === 'top' || position === 'bottom';
   const colorJugadorCls = devColorKey(player);
@@ -272,22 +283,26 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
     }, 2500);
   };
 
-  const isHuman = player.type === 'human' || (egoId ? player.id === egoId : player.id === 'HUMANO_WLOPERA');
-
   // El acceso solo con turno propio y sin pausa didáctica del semáforo.
   // NO se condiciona a que el rótulo siga siendo el nombre: aunque mute a
   // "Pasar Turno" (turno sin jugadas válidas) el icono se mantiene, porque el
   // análisis es justo lo que se necesita para decidir si pasar o no.
-  const puedePedirAyuda = !!onAbrirAyuda && isHuman && isMyTurn && !turnBlocked;
+  const puedePedirAyuda = !!onAbrirAyuda && esMiMano && isMyTurn && !turnBlocked;
 
   // SALIDOR de ronda (la mano): señal permanente por estilo de cápsula (.player-name.is-starter).
   // No colocar de antemano el salidor antes de terminar de repartir las fichas.
   const esSalidor = !enBarajadoOReparto && (gameState.starter === player.id);
 
-  const nombre = nombreAjustado.base === nombreNormal ? nombreAjustado.texto : nombreNormal;
+  const nombreCompleto = nombreAjustado.base === nombreNormal ? nombreAjustado.texto : nombreNormal;
+  // En celulares: mostrar solo las 4 primeras letras para permitir tipografía más grande sin solapes
+  // (el nombre completo sigue visible en el marcador y el área de última jugada).
+  const nombre = esModoMovil && nombreNormal.length > 4
+    ? nombreNormal.slice(0, 4)
+    : nombreCompleto;
+  const esFinRonda = !!gameState.gameOver;
 
   return (
-    <div className={`player-hand ${position} ${nameLeft ? 'name-left' : ''} ${isHuman ? 'human-hand atril-jugador-humano' : 'bot-hand'} ${isMyTurn ? 'active-turn' : 'inactive-turn'}`}>
+    <div className={`player-hand ${position} ${nameLeft ? 'name-left' : ''} ${esMiMano ? 'human-hand atril-jugador-humano' : 'bot-hand'} ${esRivalCompactoMovil ? 'rival-compacto-movil' : ''} ${esFinRonda ? 'is-game-over' : ''} ${isMyTurn ? 'active-turn' : 'inactive-turn'}`}>
       <div ref={playerInfoRef} className={`player-info${marcarCls}`}>
         {/* Pipeline visual de Paso: si no hay jugadas válidas (y ya se abrió la mesa), el nombre muta a botón/texto Paso */}
         {canInteract && !gameState.hasValidMoves && (gameState.board || []).length > 0 ? (

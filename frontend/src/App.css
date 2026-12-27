@@ -849,17 +849,19 @@
   }
 }
 
-/* Celulares Multijugador: Botón lupa subido 60%, 40px más a la izquierda y más grande */
+/* Celulares Multijugador: Botón lupa alineado limpio a la izquierda del ícono de pantalla completa */
 .tactil-device .red-view .btn-lupa-zoom,
 .es-movil .red-view .btn-lupa-zoom {
-  top: 22%;
-  right: 56px;
+  top: 14px;
+  right: 68px;
   left: auto;
-  transform: translateY(-50%);
-  padding: 14px 28px;
-  font-size: 20px;
-  border-radius: 30px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  transform: none;
+  height: 44px;
+  width: auto !important;
+  padding: 0 16px !important;
+  font-size: 16px;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
 }
 
 /* Transiciones base de elementos periféricos para ocultamiento suave */
@@ -970,60 +972,14 @@
   z-index: 20 !important;
 }
 
-/* 2. Contenedor deslizable en horizontal y vertical sobre el paño verde esmeralda */
+/* 2. Contenedor limpio con pan/zoom por transform (sin scrollbars ni cambios de dimensión) */
 .modo-inspeccion .table-container {
   background: transparent !important;
   background-color: transparent !important;
-  overflow-x: auto !important;
-  overflow-y: auto !important;
-  -webkit-overflow-scrolling: touch;
+  overflow: hidden !important;
   touch-action: none;
   padding: 0;
-}
-
-/* Barra de scroll de gran espesor (28px) y máxima accesibilidad táctil */
-.modo-inspeccion .table-container::-webkit-scrollbar {
-  height: 28px !important;
-  width: 28px !important;
-}
-
-.modo-inspeccion .table-container::-webkit-scrollbar-track {
-  background: rgba(10, 25, 20, 0.9);
-  border-radius: 14px;
-  margin: 0 20px;
-  border: 1px solid rgba(77, 208, 225, 0.25);
-}
-
-.modo-inspeccion .table-container::-webkit-scrollbar-thumb {
-  background: rgba(77, 208, 225, 0.75);
-  border: 3px solid rgba(5, 26, 16, 0.95);
-  border-radius: 14px;
-}
-
-.modo-inspeccion .table-container::-webkit-scrollbar-thumb:hover {
-  background: rgba(77, 208, 225, 1);
-}
-
-.modo-inspeccion .table-container {
-  scrollbar-width: auto;
-  scrollbar-color: rgba(77, 208, 225, 0.75) rgba(10, 25, 20, 0.9);
-}
-
-/* Modo Inspección (Lupa) Homologado para Multijugador Web y Bots Web:
-   - Escala exacta 1.40 con soporte dinámico de zoom con rueda (--zoom-mesa)
-   - Área de colocación de fichas (geometría y layout) 100% preservada intacta
-   - Scroll real en X e Y mediante lienzo virtual de gran formato (2400px x 1500px)
-   - Ficha inicial y mesa centradas en el viewport (sin sesgos laterales)
-   - Desplazamiento libre por Pan/Drag (Pointer Events) y teclado (flechas) */
-.red-view.modo-inspeccion .table-container,
-.game-layout.modo-inspeccion .table-container {
-  overflow-x: auto !important;
-  overflow-y: auto !important;
-  -webkit-overflow-scrolling: touch;
-  touch-action: none;
-  padding: 0 !important;
-  margin: 0 !important;
-  display: block !important;
+  margin: 0;
   cursor: grab;
   user-select: none;
 }
@@ -1031,29 +987,6 @@
 .red-view.modo-inspeccion .table-container.is-panning,
 .game-layout.modo-inspeccion .table-container.is-panning {
   cursor: grabbing !important;
-}
-
-.red-view.modo-inspeccion .table-scroll-canvas,
-.game-layout.modo-inspeccion .table-scroll-canvas {
-  width: 4200px !important;
-  height: 2600px !important;
-  min-width: 4200px !important;
-  min-height: 2600px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  box-sizing: border-box !important;
-}
-
-.red-view.modo-inspeccion .mesa-fichas,
-.game-layout.modo-inspeccion .mesa-fichas {
-  width: 1400px !important;
-  height: 700px !important;
-  transform: scale(var(--zoom-mesa, 1.40)) !important;
-  transform-origin: center center !important;
-  transition: transform 0.12s ease-out;
-  flex: 0 0 auto !important;
-  position: relative !important;
 }
 
 /* Botonera flotante táctil e indicador de zoom: pegada arriba a la derecha */
@@ -1193,35 +1126,34 @@
 }
 
 /* Nombres de jugadores en celulares y dispositivos táctiles:
-   Grandes, largos y de alta legibilidad, compensando la escala 0.7x del atril del bot */
+   Abreviados a 4 letras en PlayerHand.jsx para permitir tipografía más grande y legible */
 .tactil-device .player-name,
 .responsive-app.es-movil .player-name,
 .es-movil .player-name {
-  font-size: 22px !important;
-  padding: 6px 10px !important;
+  font-size: 28px !important;
+  padding: 6px 12px !important;
   border-radius: 8px !important;
   gap: 8px !important;
   font-weight: 700 !important;
 }
 
 /* En celulares, rivales laterales (izquierda y derecha):
-   font-size 22px con scale(0.7) se ve a ~15.5px reales (grande y legible),
-   y max-width 135px al 70% mide ~95px reales sin invadir el tapete */
+   font-size 30px con scale(0.7) se ve a ~21px lógicos (grande y claro en 4 letras) */
 .tactil-device .area-left .player-info,
 .tactil-device .area-right .player-info,
 .responsive-app.es-movil .area-left .player-info,
 .responsive-app.es-movil .area-right .player-info {
   width: auto !important;
-  max-width: 140px !important;
+  max-width: 160px !important;
 }
 
 .tactil-device .area-left .player-name,
 .tactil-device .area-right .player-name,
 .responsive-app.es-movil .area-left .player-name,
 .responsive-app.es-movil .area-right .player-name {
-  font-size: 22px !important;
-  padding: 5px 10px !important;
-  max-width: 135px !important;
+  font-size: 30px !important;
+  padding: 6px 12px !important;
+  max-width: 155px !important;
   border-radius: 8px !important;
   font-weight: 700 !important;
 }
@@ -1229,8 +1161,8 @@
 .tactil-device .area-top .player-name,
 .responsive-app.es-movil .area-top .player-name,
 .es-movil .area-top .player-name {
-  font-size: 24px !important;
-  padding: 6px 12px !important;
+  font-size: 30px !important;
+  padding: 6px 14px !important;
   max-width: none !important;
   width: auto !important;
 }
@@ -1245,7 +1177,7 @@
 .tactil-device .area-bottom .player-name,
 .responsive-app.es-movil .area-bottom .player-name,
 .es-movil .area-bottom .player-name {
-  font-size: 22px !important;
+  font-size: 26px !important;
   padding: 7px 14px !important;
   max-width: none !important;
   width: auto !important;
@@ -1330,11 +1262,4 @@
   position: relative;
   z-index: 100;
   pointer-events: auto !important;
-}
-
-/* En celulares multijugador: aumentar aún más el tamaño de las fichas del jugador en zoom */
-.tactil-device .red-view.modo-inspeccion .area-bottom,
-.es-movil .red-view.modo-inspeccion .area-bottom {
-  transform: scale(1.30);
-  transform-origin: bottom center;
 }

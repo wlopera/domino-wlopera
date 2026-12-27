@@ -25,6 +25,29 @@ const BOT_ROSTER = [
 ];
 
 const salas = new Map();
+// Ventana de gracia (60s) para reconexiones breves (ej. pantalla completa o
+// cambio de orientación en celular) antes de reemplazar al humano por un bot.
+const GRACIA_DESCONEXION_MS = 60 * 1000;
+const desconexionesPendientes = new Map();
+
+function cancelarGraciaDesconexion(idUsuario) {
+  if (!idUsuario) return false;
+  const entry = desconexionesPendientes.get(idUsuario);
+  if (!entry) return false;
+  clearTimeout(entry.timer);
+  desconexionesPendientes.delete(idUsuario);
+  return true;
+}
+
+function limpiarGraciasDeSala(salaId) {
+  if (!salaId) return;
+  for (const [idUsuario, entry] of desconexionesPendientes.entries()) {
+    if (entry.salaId === salaId) {
+      clearTimeout(entry.timer);
+      desconexionesPendientes.delete(idUsuario);
+    }
+  }
+}
 
 function generarIdSala() {
   let id;
@@ -278,6 +301,7 @@ function iniciarSala(sala, io) {
 }
 
 function finalizarSala(sala, io, motivo) {
+  limpiarGraciasDeSala(sala.id_sala);
   if (sala.sesion) {
     try { sala.sesion.stop(); } catch (e) { /* noop */ }
     sala.sesion = null;
@@ -324,6 +348,7 @@ function continuarSala(sala, io) {
 // 4. Elimina la sala del Map en memoria.
 // 5. Emite la lista actualizada de salas al lobby general.
 function destruirSalaCompleta(salaId, io, motivo = 'cerrada') {
+  limpiarGraciasDeSala(salaId);
   const sala = salas.get(salaId);
   if (!sala) return;
 
@@ -362,28 +387,22 @@ function destruirSalaCompleta(salaId, io, motivo = 'cerrada') {
   }
 }
 
-// Tolerancia cero: si un humano se desconecta:
+// Ejecuta la expulsión definitiva al vencer la ventana de gracia de desconexión:
 //   - Si es el creador  -> se cierra y elimina la sala por completo, borrando la partida.
 //   - Si es un invitado -> se cancela su invitación permanentemente y se coloca un bot en su lugar.
-function manejarDesconexionHumano(socket, io) {
-  if (!socket || socket.tipo !== 'HUMANO' || !socket.id_usuario) return;
-  const salaId = socket.sala_id;
-  if (!salaId) return;
-
+function ejecutarDesconexionDefinitiva(salaId, idUsuario, socketId, io) {
   const sala = salas.get(salaId);
-  if (!sala) { desvincularSocket(socket); return; }
+  if (!sala || sala.estado === 'FINALIZADA') return;
 
-  if (socket.id_usuario === sala.creador_id) {
-    // El creador se desconectó: eliminar la sala por completo de forma ordenada
+  if (idUsuario === sala.creador_id) {
     destruirSalaCompleta(salaId, io, 'creador_desconectado');
-    desvincularSocket(socket);
     return;
   }
 
   // Invitado: cancelar su ticket de invitación definitivamente
   if (sala.tickets) {
     for (const [code, tInfo] of sala.tickets.entries()) {
-      if (tInfo.socketId === socket.id || tInfo.id_usuario === socket.id_usuario) {
+      if (tInfo.socketId === socketId || tInfo.id_usuario === idUsuario) {
         tInfo.estado = 'CANCELADO';
         sala.tickets.delete(code);
       }
@@ -392,7 +411,7 @@ function manejarDesconexionHumano(socket, io) {
 
   const sillaIdx = sala.sillas.findIndex((s) => {
     const sId = (s.jugador && s.jugador.id) || s.id;
-    return sId === socket.id_usuario;
+    return sId === idUsuario;
   });
 
   if (sillaIdx !== -1 && sillaIdx !== 0) {
@@ -422,12 +441,76 @@ function manejarDesconexionHumano(socket, io) {
 
   if (sala.estado === 'INICIADA' && sala.sesion && typeof sala.sesion.reemplazarPorBot === 'function') {
     const defaultBot = (sillaIdx !== -1 && sillaIdx !== 0 && BOT_ROSTER[sillaIdx - 1]) ? BOT_ROSTER[sillaIdx - 1].name : undefined;
-    sala.sesion.reemplazarPorBot(socket.id_usuario, defaultBot);
+    sala.sesion.reemplazarPorBot(idUsuario, defaultBot);
   }
 
   broadcastResumen(sala, io);
   emitirListas(io);
+}
+
+// Ventana de gracia (60s): ante una desconexión involuntaria (pantalla completa
+// en celular, cambio de orientación o micro-corte de red) conserva la silla y
+// el ticket para que el jugador pueda reconectarse sin que entre un bot.
+function manejarDesconexionHumano(socket, io) {
+  if (!socket || socket.tipo !== 'HUMANO' || !socket.id_usuario) return;
+  const salaId = socket.sala_id;
+  if (!salaId) return;
+
+  const sala = salas.get(salaId);
+  if (!sala || sala.estado === 'FINALIZADA') {
+    desvincularSocket(socket);
+    return;
+  }
+
+  const idUsuario = socket.id_usuario;
+  const socketId = socket.id;
+
+  // Liberar el socketId del ticket mientras dure la gracia para permitir reconexión
+  if (sala.tickets) {
+    for (const tInfo of sala.tickets.values()) {
+      if (tInfo.socketId === socketId || tInfo.id_usuario === idUsuario) {
+        tInfo.socketId = null;
+      }
+    }
+  }
+
+  cancelarGraciaDesconexion(idUsuario);
+  const timer = setTimeout(() => {
+    desconexionesPendientes.delete(idUsuario);
+    ejecutarDesconexionDefinitiva(salaId, idUsuario, socketId, io);
+  }, GRACIA_DESCONEXION_MS);
+
+  desconexionesPendientes.set(idUsuario, { salaId, timer, socketId });
   desvincularSocket(socket);
+}
+
+// Reincorpora al humano si reconecta dentro de la ventana de gracia o si ya
+// ocupa una silla activa en alguna sala en curso.
+function reincorporarHumanoSiExiste(socket, io) {
+  if (!socket || socket.tipo !== 'HUMANO' || !socket.id_usuario) return null;
+  const idUsuario = socket.id_usuario;
+  const pendiente = desconexionesPendientes.get(idUsuario);
+  const sala = (pendiente && salas.get(pendiente.salaId)) || obtenerSalaPorHumano(idUsuario);
+
+  cancelarGraciaDesconexion(idUsuario);
+  if (!sala || sala.estado === 'FINALIZADA') return null;
+
+  vincularSocketASala(socket, sala.id_sala);
+
+  if (sala.tickets) {
+    for (const tInfo of sala.tickets.values()) {
+      if (tInfo.id_usuario === idUsuario) {
+        tInfo.socketId = socket.id;
+        tInfo.estado = 'EN_USO';
+        socket.ticket = tInfo.codigo;
+      }
+    }
+  }
+
+  if (io) {
+    broadcastResumen(sala, io);
+  }
+  return sala;
 }
 
 function eliminarSalaCerrada(salaId) {
@@ -444,6 +527,7 @@ function eliminarSalaCerrada(salaId) {
 //   - Invitado: cancela su ticket y coloca un bot en su lugar.
 function abandonarSala(socket, io) {
   if (!socket || !socket.id_usuario) return;
+  cancelarGraciaDesconexion(socket.id_usuario);
   const sala = salas.get(socket.sala_id);
 
   if (!sala) {
@@ -630,6 +714,7 @@ module.exports = {
   continuarSala,
   destruirSalaCompleta,
   manejarDesconexionHumano,
+  reincorporarHumanoSiExiste,
   eliminarSalaCerrada,
   abandonarSala,
   abandonarEnEspera: abandonarSala,

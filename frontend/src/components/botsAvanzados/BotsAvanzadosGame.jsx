@@ -7,8 +7,6 @@ import {
   Trophy,
   Volume2,
   VolumeX,
-  Maximize,
-  Minimize,
   Settings,
   Eye,
   EyeOff,
@@ -18,7 +16,6 @@ import {
 import { useBotsAvanzados } from '../../context/BotsAvanzadosContext';
 import useSonidosJuego from '../../hooks/useSonidosJuego';
 import { toggleSonido, setSonidoActivado } from '../../utils/audioEngine';
-import { togglePantallaCompleta, isFullscreenActive } from '../../utils/pantallaCompleta';
 import { obtenerNombreSalidor } from '../../utils/nombre';
 import PlayerHand from '../PlayerHand';
 import Table from '../Table';
@@ -54,20 +51,9 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
   const [showConfetti, setShowConfetti] = useState(false);
   const [isInspectionMode, setIsInspectionMode] = useState(false);
   const [sonidoOn, setSonidoOn] = useState(true);
-  const [esFullscreen, setEsFullscreen] = useState(isFullscreenActive);
 
   useEffect(() => {
     setSonidoActivado(true);
-  }, []);
-
-  useEffect(() => {
-    const onFs = () => setEsFullscreen(isFullscreenActive());
-    document.addEventListener('fullscreenchange', onFs);
-    document.addEventListener('webkitfullscreenchange', onFs);
-    return () => {
-      document.removeEventListener('fullscreenchange', onFs);
-      document.removeEventListener('webkitfullscreenchange', onFs);
-    };
   }, []);
 
   useSonidosJuego(gameState);
@@ -278,8 +264,10 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
     : '';
   const perdedorScore = matchWinnerTeamId ? (marcador[perdedorKey] || 0) : 0;
 
+  const esMiTurno = !barajandoActivo && !gameState.barajando && !gameOver && gameState.currentTurn === humanPlayerId;
+
   return (
-    <div className={`red-view bots-ia-view ${isInspectionMode ? 'modo-inspeccion' : ''}`}>
+    <div className={`red-view bots-ia-view ${isInspectionMode ? 'modo-inspeccion' : ''} ${esMiTurno ? 'mi-turno-movil' : ''}`}>
       {/* Marcador de equipos + estado del motor Bots IA + control de fichas */}
       <div className="red-equipos-panel bots-ia-score-panel">
         <div className="red-equipos-titulo">
@@ -349,26 +337,6 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
       {/* Barra superior derecha en 2 filas compactas (libre del atril superior de Tigre) */}
       <div className="bots-ia-top-controls">
         <div className="bots-ia-top-row">
-          {!isInspectionMode && (
-            <button
-              type="button"
-              className="bots-ia-top-pill bots-ia-zoom-btn"
-              onClick={toggleInspectionMode}
-              title="Modo Inspección: Zoom de Mesa"
-              aria-label="Zoom de mesa"
-            >
-              🔍 Zoom
-            </button>
-          )}
-          <button
-            type="button"
-            className="bots-ia-top-btn"
-            onClick={togglePantallaCompleta}
-            title={esFullscreen ? 'Salir de pantalla completa' : 'Pantalla Completa'}
-            aria-label="Alternar pantalla completa"
-          >
-            {esFullscreen ? <Minimize size={17} /> : <Maximize size={17} />}
-          </button>
           <button
             type="button"
             className="bots-ia-top-btn"

@@ -164,6 +164,16 @@ function crearAplicacionV2({ dbPath = null, socketFloodMax = null, socketFloodWi
     }
 
     // ---- RED LOCAL: partidas con humanos (sockets autenticados) ------------
+    if (socket.tipo === 'HUMANO' && socket.id_usuario) {
+      const salaReincorporada = salasRed.reincorporarHumanoSiExiste(socket, io);
+      if (salaReincorporada && salaReincorporada.estado === 'INICIADA' && salaReincorporada.sesion) {
+        try {
+          socket.emit('sala_estado', salasRed.resumenSala(salaReincorporada));
+          socket.emit('sala_gameState', salaReincorporada.sesion.estadoPara(socket));
+        } catch { /* noop */ }
+      }
+    }
+
     const respond = (cb, data) => {
       if (typeof cb === 'function') cb(data);
     };
@@ -208,6 +218,12 @@ function crearAplicacionV2({ dbPath = null, socketFloodMax = null, socketFloodWi
         return respond(cb, { ok: false, error: 'Sesión requerida' });
       }
       const sala = payload && salasRed.obtenerSala(payload.sala_id);
+      if (sala) {
+        const esMiembro = sala.jugadores.some((j) => j.id === socket.id_usuario);
+        if (esMiembro) {
+          salasRed.reincorporarHumanoSiExiste(socket, io);
+        }
+      }
       respond(cb, { ok: !!sala, sala: sala ? salasRed.resumenSala(sala) : null });
     });
 

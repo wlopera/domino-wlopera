@@ -1,12 +1,11 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { io } from 'socket.io-client';
-import { Volume2, VolumeX, Maximize, Minimize, LogOut, Trophy, Play } from 'lucide-react';
+import { Volume2, VolumeX, LogOut, Trophy, Play } from 'lucide-react';
 import { BACKEND_URL } from '../../utils/backendUrl';
 import { useAuth } from '../../context/AuthContext';
 import useSonidosJuego from '../../hooks/useSonidosJuego';
 import useBarajando from '../../hooks/useBarajando';
 import { toggleSonido, setSonidoActivado } from '../../utils/audioEngine';
-import { togglePantallaCompleta, isFullscreenActive } from '../../utils/pantallaCompleta';
 import { obtenerNombreSalidor } from '../../utils/nombre';
 import PlayerHand from '../PlayerHand';
 import Table from '../Table';
@@ -35,7 +34,6 @@ const GuestBotsGame = ({ initialMatch, onSalirMesa }) => {
   const [showConfetti, setShowConfetti] = useState(false);
   const [isInspectionMode, setIsInspectionMode] = useState(false);
   const [sonidoOn, setSonidoOn] = useState(true);
-  const [esFullscreen, setEsFullscreen] = useState(isFullscreenActive);
   const [confirmandoSalida, setConfirmandoSalida] = useState(false);
   const [iniciandoOtra, setIniciandoOtra] = useState(false);
   const [mensajeError, setMensajeError] = useState('');
@@ -84,16 +82,6 @@ const GuestBotsGame = ({ initialMatch, onSalirMesa }) => {
 
   useEffect(() => {
     setSonidoActivado(true);
-  }, []);
-
-  useEffect(() => {
-    const onFs = () => setEsFullscreen(isFullscreenActive());
-    document.addEventListener('fullscreenchange', onFs);
-    document.addEventListener('webkitfullscreenchange', onFs);
-    return () => {
-      document.removeEventListener('fullscreenchange', onFs);
-      document.removeEventListener('webkitfullscreenchange', onFs);
-    };
   }, []);
 
   // Conexión Socket.IO aislada para GUEST con reconexión automática dentro de los 5 min de gracia
@@ -428,8 +416,10 @@ const GuestBotsGame = ({ initialMatch, onSalirMesa }) => {
   const ganoHumano = matchWinnerTeamId === 'team1';
   const esZapatero = matchWinnerTeamId && (ganoHumano ? marcador.team2 === 0 : marcador.team1 === 0);
 
+  const esMiTurno = !barajandoActivo && !gameState.barajando && !gameOver && gameState.currentTurn === humanPlayerId;
+
   return (
-    <div className={`red-view v2-guest-view ${isInspectionMode ? 'modo-inspeccion' : ''}`}>
+    <div className={`red-view v2-guest-view ${isInspectionMode ? 'modo-inspeccion' : ''} ${esMiTurno ? 'mi-turno-movil' : ''}`}>
       {/* HUD minimalista superior izquierdo: Nosotros vs Ellos + Partidas X/5 */}
       <div className="red-equipos-panel v2-guest-hud">
         <div className="red-equipos-titulo">
@@ -452,26 +442,6 @@ const GuestBotsGame = ({ initialMatch, onSalirMesa }) => {
 
       {/* Controles minimalistas superiores derechos (sin Analizador IA ni depuración) */}
       <div className="v2-guest-top-controls">
-        {!isInspectionMode && (
-          <button
-            type="button"
-            className="v2-guest-pill-btn"
-            onClick={() => setIsInspectionMode(true)}
-            title="Zoom de mesa"
-            aria-label="Zoom de mesa"
-          >
-            🔍 Zoom
-          </button>
-        )}
-        <button
-          type="button"
-          className="v2-guest-icon-btn"
-          onClick={togglePantallaCompleta}
-          title={esFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
-          aria-label="Alternar pantalla completa"
-        >
-          {esFullscreen ? <Minimize size={18} /> : <Maximize size={18} />}
-        </button>
         <button
           type="button"
           className={`v2-guest-icon-btn ${sonidoOn ? 'on' : 'off'}`}

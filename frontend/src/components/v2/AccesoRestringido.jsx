@@ -4,8 +4,8 @@ import { useAuth } from '../../context/AuthContext';
 const AccesoRestringido = () => {
   const { loginAdmin, publicAccessEnabled } = useAuth();
   const [mostrarLogin, setMostrarLogin] = useState(false);
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
+  const [username, setUsername] = useState('superadmin');
+  const [password, setPassword] = useState('12345');
   const [error, setError] = useState('');
   const [enviando, setEnviando] = useState(false);
 

@@ -505,7 +505,7 @@
 }
 
 .red-equipos-titulo {
-  font-size: 18px;
+  font-size: 20px;
   text-transform: uppercase;
   letter-spacing: 1px;
   color: #ffd166;
@@ -518,7 +518,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 700;
   padding: 3px 0;
 }
@@ -531,39 +531,55 @@
   color: #cfe3ec;
 }
 
-/* Celulares: Área de resultados al +50% con tipografía de alto impacto */
+/* Celulares: marcador abajo-izquierda más compacto y oculto durante el turno propio */
 .tactil-device .red-equipos-panel,
 .es-movil .red-equipos-panel {
-  min-width: min(450px, 35%);
-  max-width: min(600px, 38%);
-  padding: 19px 26px;
-  border-radius: 14px;
-  border-left-width: 6px;
+  top: auto;
+  bottom: 8px;
+  left: 8px;
+  min-width: min(290px, 25%);
+  max-width: min(390px, 30%);
+  padding: 9px 13px;
+  border-radius: 10px;
+  border-left-width: 4px;
 }
 
 .tactil-device .red-equipos-titulo,
 .es-movil .red-equipos-titulo {
-  font-size: 28px;
+  font-size: 20px;
   font-weight: 800;
-  letter-spacing: 1.2px;
+  letter-spacing: 0.6px;
+  margin-bottom: 5px;
+  padding-right: 0;
 }
 
 .tactil-device .red-equipo-linea,
 .es-movil .red-equipo-linea {
-  font-size: 26px;
-  font-weight: 800;
-  gap: 14px;
+  font-size: 19px;
+  font-weight: 700;
+  gap: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .tactil-device .red-pto-dot,
 .es-movil .red-pto-dot {
-  width: 20px;
-  height: 20px;
+  width: 12px;
+  height: 12px;
+}
+
+/* Celulares: ocultar marcador mientras juega el humano inferior para no interferir con sus fichas */
+.tactil-device .red-view.mi-turno-movil .red-equipos-panel,
+.es-movil .red-view.mi-turno-movil .red-equipos-panel {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 /* Mensaje dinámico de última jugada:
-   - Web: +15%
-   - Celulares: +60% */
+   - Web: tipografía clara
+   - Celulares: ampliada para lectura cómoda bajo escala --k */
 .red-ultima-jugada {
   position: fixed;
   bottom: 8px;
@@ -577,7 +593,7 @@
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-left: 5px solid #00e676;
   color: #fff;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 600;
   font-family: 'Consolas', 'Courier New', monospace;
   box-shadow: 0 5px 16px rgba(0, 0, 0, 0.5);
@@ -594,16 +610,27 @@
   color: #ffd166;
 }
 
-/* Celulares Multijugador: Área de última jugada reducida un 40% en contenedor pero letra más grande */
+/* Celulares Multijugador: jugada actual arriba-izquierda con texto ampliado */
 .tactil-device .red-ultima-jugada,
 .es-movil .red-ultima-jugada {
-  min-width: min(320px, 24%);
-  max-width: min(420px, 27%);
-  padding: 8px 16px;
+  top: 8px;
+  bottom: auto;
+  left: 8px;
+  min-width: min(330px, 28%);
+  max-width: min(470px, 35%);
+  padding: 10px 16px;
   border-radius: 12px;
-  border-left-width: 6px;
+  border-left-width: 5px;
   font-size: 26px;
   font-weight: 800;
+}
+
+/* Celulares: en vista ampliada (botón Maximizar seguro) ocultar paneles secundarios */
+.red-view.vista-ampliada-movil .red-equipos-panel,
+.red-view.vista-ampliada-movil .red-ultima-jugada {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 @keyframes red-ulj-pop {

@@ -596,19 +596,19 @@
 /* ==========================================================================
    ERGONOMÍA DE FICHAS GRANDES EN MÓVIL (Efecto Lupa & Elevación)
    ========================================================================== */
-/* Fuera de turno (reposo): tamaño compacto estándar para máxima visibilidad */
+/* Fuera de turno (reposo): tamaño ampliado en celulares para lectura cómoda */
 .responsive-app.es-movil .atril-jugador-humano.inactive-turn,
 .tactil-device .atril-jugador-humano.inactive-turn {
-  transform: scale(1.0);
+  transform: scale(1.22);
   transform-origin: bottom center;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   transition: transform 0.22s ease-out;
 }
 
 /* En tu turno activo: las fichas aumentan de tamaño suavemente para facilitar el toque */
 .responsive-app.es-movil .atril-jugador-humano.active-turn,
 .tactil-device .atril-jugador-humano.active-turn {
-  transform: scale(1.35);
+  transform: scale(1.42);
   transform-origin: bottom center;
   margin-bottom: 12px;
   z-index: 60;
@@ -625,10 +625,11 @@
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
 }
 
-/* Reducción al 70% de atriles de Bots (Halcón, Tigre, Huracán) y solapamiento de fichas */
+/* Reducción al 70% de atriles rivales durante la partida */
 .responsive-app.es-movil .player-hand.bot-hand,
 .tactil-device .player-hand.bot-hand {
   transform: scale(0.7);
+  transition: transform 0.25s ease-out;
 }
 
 .responsive-app.es-movil .player-hand.bot-hand.left,
@@ -646,28 +647,42 @@
   transform-origin: top center;
 }
 
-.responsive-app.es-movil .player-hand.bot-hand .tiles-container.left .hand-tile-wrapper + .hand-tile-wrapper,
-.responsive-app.es-movil .player-hand.bot-hand .tiles-container.right .hand-tile-wrapper + .hand-tile-wrapper,
-.tactil-device .player-hand.bot-hand .tiles-container.left .hand-tile-wrapper + .hand-tile-wrapper,
-.tactil-device .player-hand.bot-hand .tiles-container.right .hand-tile-wrapper + .hand-tile-wrapper {
+.responsive-app.es-movil .player-hand.bot-hand:not(.is-game-over):not(.rival-compacto-movil) .tiles-container.left .hand-tile-wrapper + .hand-tile-wrapper,
+.responsive-app.es-movil .player-hand.bot-hand:not(.is-game-over):not(.rival-compacto-movil) .tiles-container.right .hand-tile-wrapper + .hand-tile-wrapper,
+.tactil-device .player-hand.bot-hand:not(.is-game-over):not(.rival-compacto-movil) .tiles-container.left .hand-tile-wrapper + .hand-tile-wrapper,
+.tactil-device .player-hand.bot-hand:not(.is-game-over):not(.rival-compacto-movil) .tiles-container.right .hand-tile-wrapper + .hand-tile-wrapper {
   margin-top: -12px;
 }
 
-.responsive-app.es-movil .player-hand.bot-hand .tiles-container.top .hand-tile-wrapper + .hand-tile-wrapper,
-.tactil-device .player-hand.bot-hand .tiles-container.top .hand-tile-wrapper + .hand-tile-wrapper {
+.responsive-app.es-movil .player-hand.bot-hand:not(.is-game-over):not(.rival-compacto-movil) .tiles-container.top .hand-tile-wrapper + .hand-tile-wrapper,
+.tactil-device .player-hand.bot-hand:not(.is-game-over):not(.rival-compacto-movil) .tiles-container.top .hand-tile-wrapper + .hand-tile-wrapper {
   margin-left: -10px;
+}
+
+/* Solo en celulares: al finalizar la partida, ampliar todas las fichas restantes para revisar cómodamente */
+.responsive-app.es-movil .player-hand.bot-hand.is-game-over,
+.tactil-device .player-hand.bot-hand.is-game-over {
+  transform: scale(1.15);
+  z-index: 65;
+}
+
+.responsive-app.es-movil .atril-jugador-humano.is-game-over,
+.tactil-device .atril-jugador-humano.is-game-over {
+  transform: scale(1.35);
+  transform-origin: bottom center;
+  z-index: 65;
 }
 
 @media (max-width: 1024px) and (orientation: landscape) {
   .atril-jugador-humano.inactive-turn {
-    transform: scale(1.0);
+    transform: scale(1.22);
     transform-origin: bottom center;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     transition: transform 0.22s ease-out;
   }
 
   .atril-jugador-humano.active-turn {
-    transform: scale(1.35);
+    transform: scale(1.42);
     transform-origin: bottom center;
     margin-bottom: 12px;
     z-index: 60;
@@ -684,27 +699,39 @@
 
   .player-hand.bot-hand {
     transform: scale(0.7);
+    transition: transform 0.25s ease-out;
   }
 
   .player-hand.bot-hand.left { transform-origin: center left; }
   .player-hand.bot-hand.right { transform-origin: center right; }
   .player-hand.bot-hand.top { transform-origin: top center; }
 
-  .player-hand.bot-hand .tiles-container.left .hand-tile-wrapper + .hand-tile-wrapper,
-  .player-hand.bot-hand .tiles-container.right .hand-tile-wrapper + .hand-tile-wrapper {
+  .player-hand.bot-hand:not(.is-game-over):not(.rival-compacto-movil) .tiles-container.left .hand-tile-wrapper + .hand-tile-wrapper,
+  .player-hand.bot-hand:not(.is-game-over):not(.rival-compacto-movil) .tiles-container.right .hand-tile-wrapper + .hand-tile-wrapper {
     margin-top: -12px;
   }
 
-  .player-hand.bot-hand .tiles-container.top .hand-tile-wrapper + .hand-tile-wrapper {
+  .player-hand.bot-hand:not(.is-game-over):not(.rival-compacto-movil) .tiles-container.top .hand-tile-wrapper + .hand-tile-wrapper {
     margin-left: -10px;
+  }
+
+  .player-hand.bot-hand.is-game-over {
+    transform: scale(1.15);
+    z-index: 65;
+  }
+
+  .atril-jugador-humano.is-game-over {
+    transform: scale(1.35);
+    transform-origin: bottom center;
+    z-index: 65;
   }
 }
 
 /* Ficha seleccionada en la mano:
-   - Web: Elevación moderada con zoom sutil 1.15x para no invadir la mesa ni solapar elementos
-   - Celulares: Efecto Lupa Dinámico 1.5x con elevación para máxima legibilidad táctil */
+   - Web: elevación moderada (1.12x)
+   - Celulares: zoom claro al seleccionar (1.24x) sin desbordar sobre fichas vecinas */
 .hand-tile-wrapper.is-selected {
-  transform: translateY(-14px) scale(1.15);
+  transform: translateY(-14px) scale(1.12);
   transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
   z-index: 70;
 }
@@ -712,16 +739,48 @@
 .tactil-device .hand-tile-wrapper.is-selected,
 .responsive-app.es-movil .hand-tile-wrapper.is-selected,
 .es-movil .hand-tile-wrapper.is-selected {
-  transform: translateY(-24px) scale(1.5);
+  transform: translateY(-18px) scale(1.24);
 }
 
-/* Celulares Multijugador: Ficha seleccionada aún más grande (1.80x) */
 .tactil-device .red-view .hand-tile-wrapper.is-selected,
 .responsive-app.es-movil .red-view .hand-tile-wrapper.is-selected,
 .es-movil .red-view .hand-tile-wrapper.is-selected {
-  transform: translateY(-30px) scale(1.80) !important;
+  transform: translateY(-18px) scale(1.24) !important;
 }
 
 .hand-tile-wrapper.is-selected .tile {
   box-shadow: 0 0 20px 6px #ffd54f, 0 12px 24px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Celulares: atriles compactos de los 3 rivales boca abajo con separación clara entre fichas */
+.player-hand.rival-compacto-movil {
+  gap: 4px;
+}
+
+.player-hand.rival-compacto-movil .tiles-container {
+  padding: 5px 6px !important;
+  gap: 7px !important;
+  border-radius: 8px;
+}
+
+.player-hand.rival-compacto-movil .hand-tile-wrapper {
+  margin: 0 !important;
+}
+
+.player-hand.rival-compacto-movil .tile.face-down {
+  border: 1.5px solid #2b3036;
+}
+
+.player-hand.rival-compacto-movil.top .tiles-container {
+  flex-direction: row;
+}
+
+.player-hand.rival-compacto-movil.left .tiles-container,
+.player-hand.rival-compacto-movil.right .tiles-container {
+  flex-direction: column;
+}
+
+.player-hand.rival-compacto-movil .player-name {
+  padding: 4px 8px;
+  font-size: 13px !important;
 }

@@ -7,6 +7,13 @@
   height: 100%;
   overflow: hidden;
   position: relative;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.table-container.is-panning {
+  cursor: grabbing;
 }
 
 .table-scroll-canvas {
@@ -16,6 +23,7 @@
   align-items: center;
   justify-content: center;
   flex: 1;
+  will-change: transform;
 }
 
 .mesa-fichas {

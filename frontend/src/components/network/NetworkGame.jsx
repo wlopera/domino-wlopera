@@ -1,9 +1,8 @@
 import React, { useMemo, useRef, useState, useEffect, useCallback } from 'react';
-import { LogOut, Play, Trophy, Volume2, VolumeX, Maximize, Minimize } from 'lucide-react';
+import { LogOut, Play, Trophy, Volume2, VolumeX } from 'lucide-react';
 import { useRed } from '../../context/NetworkContext';
 import useSonidosJuego from '../../hooks/useSonidosJuego';
 import { toggleSonido, setSonidoActivado } from '../../utils/audioEngine';
-import { togglePantallaCompleta, isFullscreenActive, suscribirCambioFullscreen } from '../../utils/pantallaCompleta';
 import { obtenerNombreSalidor } from '../../utils/nombre';
 import PlayerHand from '../PlayerHand';
 import Table from '../Table';
@@ -19,7 +18,7 @@ const posDe = (silla, sillaHumano) => POS[((silla - sillaHumano) % 4 + 4) % 4];
 const NOOP = () => {};
 
 const NetworkGame = ({ onVolver }) => {
-  const { salaState, finPartida, sala, miSesion, jugar, pasar, nuevaRonda, cerrarPartida, irAlPanel, notificar } = useRed();
+  const { salaState, finPartida, sala, miSesion, jugar, pasar, nuevaRonda, cerrarPartida, irAlPanel } = useRed();
   const [selectedTile, setSelectedTile] = useState(null);
   const [showResults, setShowResults] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
@@ -46,13 +45,13 @@ const NetworkGame = ({ onVolver }) => {
     }
   }, [salaState && salaState.currentTurn]);
 
-  // Al finalizar una ronda: mostrar confetti, revelar manos (backend ya lo hace)
-  // y abrir AUTOMÁTICAMENTE la modal de resultados para que NADIE se quede colgado.
+  // Al finalizar una ronda: revelar manos (backend ya lo hace) y abrir
+  // AUTOMÁTICAMENTE la modal de resultados (sin papelillos durante la partida;
+  // los papelillos solo salen al haber campeón por 30 s).
   const prevGameOver = useRef(salaState && !!salaState.gameOver);
   useEffect(() => {
     if (salaState && salaState.gameOver && !prevGameOver.current) {
       prevGameOver.current = true;
-      setShowConfetti(true);
       const hayCampeon = finPartida && finPartida.matchWinnerTeamId;
       if (!hayCampeon) setShowResults(true);
     }
@@ -66,12 +65,16 @@ const NetworkGame = ({ onVolver }) => {
     }
   }, [salaState && salaState.gameOver]);
 
-  // Cuando alguien llega a 100: mostrar la modal del campeón (sobre los resultados).
+  // Cuando alguien llega a 100 (campeón): mostrar modal de campeón y papelillos por 30 s.
   useEffect(() => {
     if (finPartida && finPartida.matchWinnerTeamId) {
       setShowChampion(true);
       setShowResults(false);
+      setShowConfetti(true);
+      const timer = setTimeout(() => setShowConfetti(false), 30000);
+      return () => clearTimeout(timer);
     }
+    return undefined;
   }, [finPartida]);
 
   // Cerrar modales con la tecla Escape.
@@ -85,23 +88,11 @@ const NetworkGame = ({ onVolver }) => {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  // Modo Inspección Táctico (Zoom de Mesa): estado puramente local frontend
+  // Modo Inspección Táctico (Zoom de Mesa por doble clic / doble toque): estado puramente local frontend
   const [isInspectionMode, setIsInspectionMode] = useState(false);
   const toggleInspectionMode = useCallback(() => {
     setIsInspectionMode((prev) => !prev);
   }, []);
-
-  // Estado y sincronización de pantalla completa (API + F11 del navegador)
-  const [esFullscreen, setEsFullscreen] = useState(isFullscreenActive);
-  useEffect(() => suscribirCambioFullscreen(setEsFullscreen), []);
-
-  const handleToggleFullscreen = useCallback(async () => {
-    const resultado = await togglePantallaCompleta();
-    if (resultado === 'f11' && typeof notificar === 'function') {
-      notificar('Presiona F11 para salir de la pantalla completa del navegador.');
-    }
-  }, [notificar]);
-
 
   const terminada = !!(sala && sala.estado === 'FINALIZADA');
 
@@ -162,34 +153,10 @@ const NetworkGame = ({ onVolver }) => {
   const gameWinner = finPartida && finPartida.matchWinnerTeamId;
   const jugarAcabo = !!gameWinner;
   const puedeSiguiente = esCreador && !jugarAcabo && !!salaState.gameOver;
+  const esMiTurno = !barajandoActivo && !salaState.barajando && !salaState.gameOver && salaState.currentTurn === miId;
 
   return (
-    <div className={`red-view ${isInspectionMode ? 'modo-inspeccion' : ''}`}>
-      {/* Botón flotante: Zoom Mesa (al activarse, el zoom se controla y cierra con la botonera [✕]) */}
-      {!isInspectionMode && (
-        <button
-          type="button"
-          className="btn-lupa-zoom"
-          onClick={toggleInspectionMode}
-          title="Modo Inspección: Zoom de Mesa"
-          aria-label="Zoom de mesa"
-        >
-          🔍 Zoom Mesa
-        </button>
-      )}
-
-      {/* Botón flotante de Pantalla Completa para ganar espacio ocultando la barra de URL */}
-      <button
-        type="button"
-        className="btn-pantalla-completa-superior red-fs-btn"
-        onClick={handleToggleFullscreen}
-        title={esFullscreen ? 'Salir de pantalla completa' : 'Pantalla Completa (Ocultar barra de URL)'}
-        aria-label="Alternar pantalla completa"
-      >
-        {esFullscreen ? <Minimize size={18} /> : <Maximize size={18} />}
-      </button>
-
-
+    <div className={`red-view ${isInspectionMode ? 'modo-inspeccion' : ''} ${esMiTurno ? 'mi-turno-movil' : ''}`}>
       {/* Panel informativo */}
       <div className="red-equipos-panel">
         <div className="red-equipos-titulo">🀄 {sala ? sala.nombre_sala : 'Partida'}</div>
@@ -275,11 +242,11 @@ const NetworkGame = ({ onVolver }) => {
         </div>
       )}
 
-      {/* Confetti al finalizar ronda (o celebración ampliada si hubo campeón) */}
-      {showConfetti && (
+      {/* Confetti únicamente al haber un campeón del torneo (30 s) */}
+      {showConfetti && jugarAcabo && (
         <ConfettiOverlay
-          magnitud={jugarAcabo ? 'partida' : 'ronda'}
-          durMs={jugarAcabo ? 16000 : null}
+          magnitud="partida"
+          durMs={30000}
         />
       )}
 
