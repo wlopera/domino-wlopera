@@ -1,202 +1,118 @@
-# Especificación de los Módulos Actuales (`archivos.md`) — Dominó WLOPERA
+# Especificación de los Módulos Actuales (`archivos.md`) — Dominó WLOPERA v2
 
-> **Propósito:** Inventario técnico completo y verificado archivo por archivo del repositorio actual (`backend/`, `frontend/` y raíz). Úsalo como mapa de ruteo para localizar responsabilidades, exportaciones, dependencias y nivel de criticidad antes de abrir o editar cualquier archivo.
+> **Propósito:** Inventario técnico exacto 1 a 1 de los archivos activos del repositorio `c:\2026\domino-wlopera` tras la consolidación v2 y la limpieza de archivos obsoletos.
 
-**Niveles de criticidad:**
-- **Caja Negra (Core):** Motores matemáticos, reglas y deducción. Prohibido tocar por temas de UI o sockets.
-- **Red / Transporte:** Orquestación de salas, sesiones, JWT, Socket.IO y contextos de transporte.
-- **Analista / Estudio:** Herramientas de auditoría, replay y docencia (no deben mutar partidas vivas).
-- **UI Compartida / Estudio / Red:** Componentes React, hooks y utilidades visuales.
-- **Config / Test / Huérfano:** Configuración JSON/build, scripts de verificación y archivos legacy o sin uso.
+**Niveles de criticidad:** **Caja Negra** (reglas puras) · **Bot Engine** (IA N1–N4 y auditoría) · **Seguridad / SQLite** (Zero Trust, invitaciones, `GeminiGuard`, Kill Switch) · **Red / Transporte** · **Torneo IA** · **UI Compartida / Modo** · **Config / Test**.
 
 ---
 
-## 1. Raíz del Repositorio y Documentación
+## 1. Raíz, Documentación y Skills
 
-| Archivo | Criticidad | Propósito | Notas / Dependencias |
-| :--- | :--- | :--- | :--- |
-| `AGENTS.md` | Gobernanza | Reglas obligatorias cargadas automáticamente por Antigravity/OpenCode | Resume `rules.md` e indexa la documentación |
-| `GEMINI.md` | Gobernanza | Alias nativo para agentes Gemini | Apunta a `AGENTS.md` y `rules.md` |
-| `rules.md` | Gobernanza | Constitución técnica e invariantes inviolables de ingeniería | Fuente maestra de reglas |
-| `agente.md` | Gobernanza | Sistema multi-agente, roles, matriz RACI y protocolos de delegación | Basado en las 4 capas del proyecto |
-| `antigravity.md` | Gobernanza | Plano maestro de plataforma, flujos, contratos y hallazgos de auditoría | Reemplaza `ARCHITECTURE.md` y `docs/MAPA.md` |
-| `archivos.md` | Gobernanza | Este inventario verificado de todos los módulos del proyecto | Índice de consulta quirúrgica |
-| `.agents/skills/*/SKILL.md` | Habilidades | 11 procedimientos estandarizados autodescubiertos por Antigravity | `engine-mathematics`, `morf-cognitive`, `mode-isolation-audit`, `backend-surgical-change`, `frontend-ui-geometry`, `torneo-orchestrator`, `bots-avanzados-engine`, `torneo-ia-orchestrator`, `bot-analisis-lab`, `entrenamiento-trainer`, `v2-security-invites` |
-| `plan/domino_v2_aprobada.md` | Respaldo / Diseño | Especificación aprobada y hoja de ruta en 7 etapas de Dominó WLOPERA v2 (3 modos 100% Bots Avanzados, `:3001` unificado, SQLite WAL, invitaciones VIP `5` partidas/`4h`/gracia `5 min`, `GeminiGuard` 2 plazas, 6 capas de seguridad y Kill Switch en 2 niveles) | Fuente maestra para la ejecución v2 |
-| `plan/bot_avanzado_analisis.md` | Respaldo / Diseño | Especificación aprobada y hoja de ruta del módulo Bots Avanzados (N1/N2/N3, salida, MC, Gemini y Modal Analizador) | Referencia de diseño previo a código |
-| `plan/bots-avanzado.nivel-4.md` | Respaldo / Diseño | Especificación y fases aprobadas del Bot Avanzado Nivel 4 (orquestador de 4 pasos, consenso estricto `>= 3`, desempate `MC% + Bloqueo`, Gemini solo en ambigüedad y ritmo 4–5 s en Bots Avanzados) | Extensión aislada sobre `backend/bot-engine/` |
-| `plan/torneo_avanzado.md` | Respaldo / Diseño | Especificación aprobada y fases del Modo Torneo Bots IA (aislamiento quíntuple, 100 pts, `N1` headless / `N2` visible 4–5 s / `N4` humano 6–8 s con cupo 21 Gemini/mano, limpieza de `MemoriaPublica` y quitar papelillos) | Referencia de diseño previo a código |
-| `plan/bot_analisis.md` | Respaldo / Diseño | Especificación aprobada y fases del Modo Análisis de Bots (aislamiento séxtuple REST *stateless*, aperturas siempre libres, partidas con 4 manos descubiertas + `Undo` + exportar/importar avanzado, comparativa Clásico vs. Avanzado `N1–N4` con compuerta Gemini y Chat dual con máx. 3 reintentos) | Referencia de diseño previo a código |
-| `plan/bots-avanzado.apertura.md` | Respaldo / Diseño | Especificación aprobada y fases de la Apertura Dinámica por puntaje (`backend/bot-engine/aperturaDinamica.js`), con evaluación experimental en Análisis de Bots (Aperturas) antes de decidir su adopción en Bots Avanzados | Referencia de diseño previo a código |
-| `plan/entrenamiento_interactivo.md` | Respaldo / Diseño | Especificación aprobada y fases del Módulo de Entrenamiento Interactivo (`Domino Trainer`: aislamiento séptuple, 3 bots `N4`, preguntas deterministas 100% públicas + constante `168` pts, modal movible/minimizable con controles estructurados, 4 comodines, toggle de colores por jugador, resumen post-mano y JSON multi-intento en `backend/entrenamiento_saves/`) | Referencia de diseño previo a código |
-| `plan/UI_TURNO_Y_FICHAS_SPEC.md` | Respaldo / Diseño | Especificación aprobada y fases (1–5) de jerarquía visual de turnos (`#00ff66` `5px` sin *layout shift* + `#111b27`), segundo plano (`en-espera`), contrato `esAsientoInteractivo`, control estricto de cursor y compatibilidad móvil global en todas las mesas en vivo | Referencia de diseño previo a código (excluye `LaboratorioEstudio` y `AperturaLabView`) |
-| `plan/VUELO DE FICHA EN MESA.md` | Respaldo / Diseño | Especificación aprobada y fases (1–5) de interacción en **2 clics estrictos** (sin doble clic rápido), vuelo de ficha confirmado por estado (`board.length + 1`) en espacio único `1440×820` (`ResponsiveStage`), ocultamiento temporal `opacity: 0`, origen descubierto vs. enmascarado, audio al aterrizaje (`delta === 1`) y corrección OFF→ON en `audioEngine.js` | Referencia de diseño previo a código (excluye `LaboratorioEstudio` y `AperturaLabView`) |
-| `docs/templates/*.md` | Plantillas | Plantillas reutilizables de diagnóstico y solicitudes quirúrgicas | `DIAGNOSTICO_GENERICO_ERRORES.md`, `SOLUCION_QUIRURGICA.md`, `request_analisis.md`, `request_diagnostico.md` |
-| `run.bat` | Operación | Script Windows de arranque rápido (backend + frontend + bash) | Invoca `npm start` en `backend/` y `npm run dev` en `frontend/` |
+| Ruta | Tipo | Propósito |
+| :--- | :--- | :--- |
+| `AGENTS.md` | Gobernanza | Directrices compactas cargadas automáticamente en cada sesión |
+| `GEMINI.md` | Gobernanza | Punto de entrada rápido para agentes Gemini |
+| `rules.md` | Gobernanza | Constitución técnica e invariantes inviolables v2 |
+| `agente.md` | Gobernanza | Roles multi-agente, matriz RACI y protocolo QA v2 |
+| `antigravity.md` | Gobernanza | Plano maestro v2 (flujos, contratos REST/Socket, UI/vuelo) |
+| `archivos.md` | Gobernanza | Este inventario verificado 1 a 1 |
+| `run.bat` | Operación | Script Windows para levantar backend (`:3001`) y dev frontend (`:5173`) |
+| `plan/resumen.md` | Plan Vivo | Requerimiento actual y resumen ejecutivo de lo desarrollado |
+| `plan/GEMINI_WEB_CONTEXTO.md` | Referencia | Contexto compacto y completo diseñado para pasar a Gemini Web |
+| `plan/guia.md` | Operación | Guía de trabajo por fases y prompts para optimizar tokens |
+| `plan/domino_v2_aprobada.md` | Referencia | Especificación v2 aprobada e implementada (7/7 etapas) |
+| `docs/CLOUDFLARE_TUNNEL.md` | Operación | Guía paso a paso para exponer `:3001` con `cloudflared` |
+| `docs/archivo/*.md` | Archivo | 13 specs históricos/cerrados + `docs/archivo/templates/*.md` (4 plantillas v1) |
+| `.agents/skills/*/SKILL.md` | Skills (7) | `backend-surgical-change`, `bots-avanzados-engine`, `engine-mathematics`, `frontend-ui-geometry`, `mode-isolation-audit`, `torneo-ia-orchestrator`, `v2-security-invites` |
+| `torneos/*.json` | Datos usuario | 2 snapshots exportados de Torneo Bots IA |
 
 ---
 
 ## 2. Backend (`backend/`)
 
-### 2.1 Entrada y Configuración Base
-
-| Archivo | Criticidad | Propósito | Exportaciones | Dependencias Clave |
-| :--- | :--- | :--- | :--- | :--- |
-| `backend/server.js` | Red / Transporte | Entrypoint Express 5 + Socket.IO v4 (puerto `3001`); limpia `repartos/*.json` al inicio; monta rutas REST; gestiona auth middleware, `sesionesEstudio` y eventos Socket.IO de ambos modos | Ninguna (ejecutable) | `identidad`, `salas`, `sesionEstudio`, `analista`, `rutasNativo`, `games_config.json` |
-| `backend/package.json` | Config | Manifiesto CommonJS (`express 5.2.1`, `socket.io 4.8.3`, `jsonwebtoken 9.0.3`, `cors`, `dotenv`, `nodemon`) | N/A | `"main": "server.js"`, scripts `start` y `dev` |
-| `backend/.env.example` | Config | Plantilla de entorno (`PORT`, `GEMINI_API_KEY`, límites analista, `CLAVE_ADMIN_SALA`, `CLAVE_MODO_BOTS`) | N/A | `GEMINI_MODEL` se lee en `geminiService.js` aunque no figura en la plantilla |
-
-### 2.2 Motores Core — Caja Negra
-
-| Archivo | Criticidad | Propósito | Exportaciones Principales | Dependencias Clave |
-| :--- | :--- | :--- | :--- | :--- |
-| `backend/game-engine/index.js` | **Caja Negra** | Fuente de verdad de validez (`isJugadaValida`, `listarJugadasValidas`, `tieneJugadasValidas`), rotación de turnos (`nextTurn`, `turnOrderDe`, `teamsDe`), equilibrio en puntas iguales, `decidirJugada` e `interpretarJugada` | `createGameEngine`, `TURN_ORDER`, `nextTurn`, `turnOrderDe`, `teamsDe`, `isJugadaValida`, `listarJugadasValidas`, `tieneJugadasValidas`, `TEAMS` | `analysis-engine`, `statistics-engine`, `knowledge-engine` |
-| `backend/statistics-engine/index.js` | **Caja Negra** | Conteo lineal de pintas (`pintasGlobal[0..6]`, dobles cuentan 1 vez), `faltantes = 7 - pintasGlobal`, `pintasMuertas`, `mapaCalor`, historial, fallas y exportador de dataset | `StatisticsEngine`, `TOTAL_FICHAS_POR_PINTA` (`7`) | Ninguna (JS puro) |
-| `backend/knowledge-engine/index.js` | **Caja Negra** | Conocimiento relativo al observador (`construirConocimiento`): MRH consolidada, deducción 100% cierta (`deducirFichasCuadre`), `probabilidadTrancaGanada` (logística), extremos tácticos, pinta de salida y recálculo total de MORF (`refrescarMorfFichas`) | `construirConocimiento`, `deducirFichasCuadre`, `probabilidadTrancaGanada`, `extremoTactico`, `pintaSalidaDeJugador`, `morfDe`, `refrescarMorfFichas`, `morfEngine`, `tileKey`, `universoPinta`, `DEFAULT_IDS`, `DEFAULT_TEAMS` | `./morf.js` |
-| `backend/knowledge-engine/morf.js` | **Caja Negra** | Matriz Cognitiva Asimétrica por observador (MORF): roles relativos (`rolDe`), creación (`crearMorf`) y mutaciones (`aplicarJugada`, `aplicarPaso`, `aplicarFallaConfirmada`, `aplicarPintaMuerta`) | `crearMorf`, `rolDe`, `aplicarJugada`, `aplicarPaso`, `aplicarFallaConfirmada`, `aplicarPintaMuerta`, `tileKey` | Ninguna (JS puro) |
-| `backend/analysis-engine/index.js` | **Caja Negra** | Fachada y clase `AnalysisEngine`: ruteo por fase (`opening`, `second`, `remaining` con CAPA 0/1/2/3), interpretación de jugadas humanas y puntuación solo-lectura (`evaluarOpciones`) | `AnalysisEngine`, `LiveInformationMatrix`, `decidirJugadaDinamica`, `decidirJugadaRoles`, `decidirJugadaPorPesos`, `interpretarJugada`, `evaluarOpciones`, utilidades re-exportadas | `./modules/*` |
-| `backend/analysis-engine/modules/astEngine.js` | **Caja Negra** | Tokenizer, parser recursivo y evaluador AST seguro (sin `eval`) para condiciones JSON y `delay_type` ternarios | `tokenizar`, `crearParser`, `evaluarNodo`, `evaluarCondicion`, `evaluarExpresionString`, `resolverDelayType` | Ninguna |
-| `backend/analysis-engine/modules/contextBuilder.js` | **Caja Negra** | Métricas de mano (`metricasDeMano`), matriz probabilística `LiveInformationMatrix` (MIV) y construcción del objeto `ctx` para el AST (`hand`, `mesa`, `mrh`, `miv`, `morf`, `statistics`, roles y predicados) | `metricasDeMano`, `LiveInformationMatrix`, `construirContexto` | `./helpers` |
-| `backend/analysis-engine/modules/actionRegistry.js` | **Caja Negra** | Registro de ~42 acciones nombradas para las 3 fases + doctrina de extremos (`preferirExtremoDoctrina`, rescate "pinta dueña" 7/7) y ranking por pips/respaldo | `ejecutarAccion`, `preferirExtremoDoctrina`, `rankPorPips`, `rankPorRespaldoNuevaPunta`, `filtrarPorFicha`, `sinDupesExtremo` | `./helpers`, `./astEngine` |
-| `backend/analysis-engine/modules/evaluadorCasos.js` | **Caja Negra** | Normaliza prioridades (`P1`→`1`, `P1_A`→`1.1`), define `TRANCE_PRE_GATE_ROLES` y aplana el primer `CASE_*` aplicable en `rule_remaining_tiles.json` | `normalizarPrioridad`, `TRANCE_PRE_GATE_ROLES`, `aplanarArbolRoles` | `./astEngine` |
-| `backend/analysis-engine/modules/prevalidadorGlobal.js` | **Caja Negra** | Interceptores globales CAPA 0/1 y CAPA 2 (`evaluarTranca7Mesa`, `evaluarTrancaSegura`, `aplicarVetoAutoAhorqueMonopolio`, `abrirPintaMonopolio`, `verificarPotencialTrancaEstrategica`, `verificarMayoriaAbsoluta`) | Las 6 funciones interceptoras | `./helpers`, `./astEngine`, `./actionRegistry`, `./evaluadorCasos` |
-| `backend/analysis-engine/modules/selectorJugadas.js` | **Caja Negra** | Evaluación de árboles planos (`decidirConArbol`), arbitraje multi-candidato (`aplicarArbitraje`: anti-ahorque, descarte rival ≥60, prioridad mínima, asistencia al compañero mano, desempate) y modo legado por pesos | `mejorTrafficOf`, `aplicarArbitraje`, `decidirJugadaPorPesos`, `decidirConArbol` | `./helpers`, `./astEngine`, `./contextBuilder`, `./actionRegistry` |
-| `backend/analysis-engine/modules/helpers.js` | **Caja Negra** | Utilidades puras de fichas/dobles/tablero, detección de fase (`faseDeLaMesa`), cálculo de tiempos humanizados (`calcularDelayMs`) y carga JSON en caliente desde disco sin caché | `esDoble`, `tieneCara`, `sumarPips`, `tileKey`, `MAZO_DOMINO`, `faseDeLaMesa`, `calcularDelayMs`, `cargarCfgPorFase`, `cargarArbolPorFase`, `arbolFallback` y helpers tácticos | `fs`, `path`, `backend/config/*.json` |
-
-### 2.3 Configuración JSON del Motor (`backend/config/`)
+### 2.1 Entrypoint, Config y Core Puro
 
 | Archivo | Criticidad | Propósito |
 | :--- | :--- | :--- |
-| `backend/config/games_config.json` | Config | Roster y equipos por defecto del Modo Estudio (`HUMANO_WLOPERA` + `BOT_CARLOS` vs `BOT_MARIA` + `BOT_VIOLETA`). |
-| `backend/config/rule_opening.json` | Config Core | Árbol activo de salida (`board.length === 0`, 14 reglas `P1–P14`) + `configuracion_tiempos` (`2s/3s/4s/5..8s`). |
-| `backend/config/rule_second_tile.json` | Config Core | Árbol activo de segunda ficha (`board.length === 1`, 9 reglas `P1–P9`) + tiempos. |
-| `backend/config/rule_remaining_tiles.json` | Config Core | Estrategia v3.2.0 por roles (`board.length >= 2`, `CASE_1`..`CASE_4`, 24 sub-reglas) + tiempos. |
-| `backend/config/games_rules_config.json` | Config Legacy | Doctrina v1.0.0 usada solo como respaldo de `opening` si falla `rule_opening.json`. |
+| `backend/server.js` | Red / Seguridad | Servidor unificado `:3001`: Express 5 + Socket.IO v4 + `frontend/dist`, SQLite WAL, 6 capas de seguridad, JWT obligatorio y ruteo de los 5 canales |
+| `backend/package.json` | Config | Dependencias CommonJS y script `test` con las 9 suites v2 |
+| `backend/.env.example` | Config | Plantilla v2 de variables de entorno (Auth, SQLite/Admin, Claves, Gemini, Túnel, Telegram) |
+| `backend/core/reglasDomino.js` | **Caja Negra** | Motor puro de reglas del Dominó Venezolano (mazo, validez, doble-6, equilibrio de extremos, inventario lineal `doble=1`, `168` pts, re-barajado 4-dobles, cierres y `WIN_SCORE=100`) |
 
-### 2.4 Capa de Red, Sesiones y Estudio (`backend/network/`, `backend/study-dashboard/`)
+### 2.2 Base de Datos, Servicios y Rutas v2
 
-| Archivo | Criticidad | Propósito | Exportaciones Principales | Dependencias Clave |
-| :--- | :--- | :--- | :--- | :--- |
-| `backend/network/identidad.js` | Red / Transporte | JWT HS256 efímero (12h), `normalizarNombre` (máx. 25), handler `POST /api/token` y middleware `autenticarSocket` (`HUMANO` vs `OBSERVADOR` + `CLAVE_MODO_BOTS`) | `generarToken`, `rutaToken`, `autenticarSocket`, `normalizarNombre`, `MAX_NOMBRE` | `crypto`, `jsonwebtoken` |
-| `backend/network/salas.js` | Red / Transporte | Gestión en memoria de salas Red Local (`EN_ESPERA`/`INICIADA`/`FINALIZADA`), sillas `0..3`, `BOT_ROSTER`, tickets de invitación/reconexión, desalojo, abandono y destrucción limpia | `salas`, `BOT_ROSTER`, `crearSala`, `obtenerSala`, `resumenSala`, `listarAgrupadas`, `desalojarYOcuparSilla`, `iniciarSala`, `finalizarSala`, `continuarSala`, `destruirSalaCompleta`, `manejarDesconexionHumano`, `abandonarSala`, `generarTicketInvitacion`, `validarYConsumirTicket` | `crypto`, `./sesionJuego` |
-| `backend/network/sesionEstudio.js` | Red / Estudio | Fábrica de sesiones aisladas por `sessionId` para Modo Estudio: instancias privadas de motores, `reparto_<sessionId>.json`, `rondas_<sessionId>.json`, re-barajado 4-dobles, semáforo, MRH/MORF, controles dev y `stop()` | `crearSesionEstudio` | 4 motores core, `studyEngine`, `morf.js` |
-| `backend/network/sesionJuego.js` | Red / Transporte | Fábrica de sesiones aisladas para Red Local: `turnOrder`/`teams` parametrizados, emisión personalizada (`estadoPara`), watchdog anti-cuelgue (8s), `reemplazarPorBot` y volcados diagnósticos `morf_<salaId>.json` | `crearSesionJuego` | 4 motores core, `morf.js` |
-| `backend/study-dashboard/studyEngine.js` | Analista / Estudio | Genera el snapshot didáctico `gameState.estudio` (`partida` + vista `MORF` por observador) para Modo Estudio y `analisisNativo.js` | `generarEstudio` | `knowledge-engine/morf.js` |
+| Archivo | Criticidad | Propósito |
+| :--- | :--- | :--- |
+| `backend/db/sqlite.js` | Seguridad / SQLite | Driver nativo **`node:sqlite`** (`DatabaseSync`) en modo WAL (`backend/data/domino_v2.db`); tablas `users`, `invites`, `match_attempts`, `blocked_ips`, `security_events`, `app_settings` |
+| `backend/data/domino_v2.db` | Datos runtime | Base SQLite WAL local (excluir de pruebas destructivas) |
+| `backend/services/authService.js` | Seguridad / Auth | Seed `SUPER_ADMIN` (`.env`), hash `scrypt` para `ADMIN`, CRUD de usuarios, JWT HS256 con `role` y middlewares HTTP/Socket |
+| `backend/services/inviteService.js` | Invitaciones | Tokens `48 hex`, defaults `5` usos / `4h`, sanitización de apodo (`<= 20`), consumo atómico SQLite, registro de intentos y depuración |
+| `backend/services/geminiGuard.js` | Cuota IA | Cupo rotativo de `2` plazas `GUEST` simultáneas, promoción automática FIFO, corte global `HTTP 429` y toggle manual `SUPER_ADMIN` |
+| `backend/services/securityService.js` | Seguridad | `trust proxy` (`CF-Connecting-IP`/`X-Forwarded-For`), `blocked_ips`, cabeceras HTTP, CORS estricto, tope `16` sockets, anti-flood, alertas en vivo y Kill Switch en 2 niveles |
+| `backend/routes/rutasAuth.js` | Red / Auth | `/api/auth`: `GET /public-status`, `POST /login`, `GET /me`, `POST /logout` |
+| `backend/routes/rutasInvitaciones.js` | Red / Guest | `/api/invite`: `GET /validar/:token`, `POST /ingresar`, `POST /iniciar-partida`, `POST /crear`, `GET /listar` |
+| `backend/routes/rutasAdmin.js` | Red / Admin | `/api/admin` (`SUPER_ADMIN`): `/overview`, CRUD `/invites`, CRUD `/users`, `/gemini`, `/security/status`, `/blocked-ips`, `/security-events`, `/db/purge`, `/kill-switch` |
 
-### 2.5 Analistas, Persistencia y Pruebas (`backend/network/analista*`, `repartos/`, `test/`)
+### 2.3 Multijugador en Red (`backend/network/`)
 
-| Archivo | Criticidad | Propósito | Exportaciones Principales | Dependencias Clave |
-| :--- | :--- | :--- | :--- | :--- |
-| `backend/network/analista/analista.js` | Analista | Router Express `POST /preguntar` (montado en `/api/analista/preguntar`) | `rutasAnalista` | `express`, `./middleware`, `./geminiService` |
-| `backend/network/analista/geminiService.js` | Analista | Cliente `fetch` (20s timeout) hacia Google Generative Language `v1beta` (`GEMINI_MODEL \|\| gemini-3.6-flash`, temp `0.1`, máx `900` tokens) | `crearServicio`, `MODELO` | `./prompt` |
-| `backend/network/analista/middleware.js` | Analista | Validación de sesión, cuerpo (≤100 KB, pregunta ≤1000 chars) y rate-limit global en memoria (`5/min`, `300/día` UTC) | `validarSesion`, `validarCuerpo`, `limitePreguntas`, `MAX_BODY`, `MAX_PREGUNTA` | Ninguna |
-| `backend/network/analista/prompt.js` | Analista | System prompt táctico en español para el auditor Gemini (CAPA 0/1/2/3, esquema `contextoAnalitico`, alias y formato Markdown) | `systemPrompt` | Ninguna |
-| `backend/network/analista-nativo/rutasNativo.js` | Analista | Routers Express para `/api/analista-nativo` (`GET /salud`, `POST /preguntar`) y `/api/analisis-nativo` (`POST`) | `rutasNativo`, `rutasAnalisisNativo` | `express`, `./interpreteNativo`, `./analisisNativo` |
-| `backend/network/analista-nativo/interpreteNativo.js` | Analista | Intérprete NLP determinista sin IA sobre `contextoAnalitico` (bots, alias visuales, fichas, trancas, manos, MORF, comparativas) | `responder` | Ninguna |
-| `backend/network/analista-nativo/analisisNativo.js` | Analista | Replay determinista sin mutar la sesión viva y evaluación jugada-a-jugada comparando ejecución real vs. óptima | `analizar`, `evaluarOpciones`, `replayarRonda` | 4 motores core, `studyEngine` |
-| `backend/repartos/*.json` | Efímero / Diagnóstico | Directorio efímero vaciado al arrancar `server.js` (`reparto_<sessionId>.json`, `rondas_<sessionId>.json`, `morf_<salaId>.json`) | N/A | Actualmente solo contiene residual `morf_sala_hqd103gp.json` |
-| `backend/test/casos_remaining.js` | Test | Script CLI de aserciones para `rule_remaining_tiles.json` v3.2.0 (CAPA 0/1/2/3 y MORF) | Ninguna (CLI) | `analysis-engine/index.js` |
-| `backend/test.js` | Huérfano | Archivo vacío (0 bytes) sin uso | Ninguna | Ninguna |
+| Archivo | Criticidad | Propósito |
+| :--- | :--- | :--- |
+| `backend/network/identidad.js` | Red / Transporte | Emisión JWT HS256 (`POST /api/token`, `12h`), normalización de nombre (`MAX_NOMBRE=25`) y middleware `autenticarSocket` v2 |
+| `backend/network/salas.js` | Red / Transporte | Gestión en memoria de salas (`EN_ESPERA`/`INICIADA`/`FINALIZADA`), sillas `0..3`, tickets de invitación/reconexión, desalojo y destrucción limpia |
+| `backend/network/sesionJuego.js` | Red / Transporte | Sesión aislada por sala con **reemplazo 100% por Bot Avanzado `N4`** (`BotDecisionService` + `MemoriaPublica` por sala/mano, sin consumir plazas Gemini `GUEST`) y enmascaramiento estricto |
 
-### 2.6 Módulo de Torneo (Planificado — Aislado en `backend/torneo/`)
+### 2.4 Motor de Bots Avanzados y Guest VIP (`backend/bot-engine/`)
 
-| Archivo | Criticidad | Propósito | Exportaciones Principales | Dependencias Clave |
-| :--- | :--- | :--- | :--- | :--- |
-| `backend/torneo/data/initial_teams.json` | Config | Equipo base del usuario (**Venezuela**: 1 humano + 1 bot fijos) y metadatos base | JSON | Ninguna |
-| `backend/torneo/data/fallback_teams.json` | Config | Respaldo local determinista con 15 selecciones × 2 bots realistas cuando Gemini falla o hace timeout | JSON | Ninguna |
-| `backend/torneo/equiposService.js` | Torneo | Construye las 16 selecciones (2 jugadores fijos c/u) combinando `initial_teams.json`, Gemini API (`GEMINI_API_KEY`/`GEMINI_MODEL`) y respaldo obligatorio `fallback_teams.json` | `generarEquiposTorneo`, `validarEsquemaEquipos` | `fs`, `path`, `initial_teams.json`, `fallback_teams.json` |
-| `backend/torneo/persistenciaService.js` | Torneo | Serializa/valida JSON Maestro, guarda autoguardados por cierre de ronda (`torneo_{nombre}_{id}_fase{X}_ronda{Y}_completa.json`) en `backend/torneos_saves/`, lista y limpia archivos del servidor | `sanitizarNombre`, `guardarSnapshotRonda`, `validarSnapshotTorneo`, `listarSaves`, `limpiarSaves`, `TORNEOS_SAVES_DIR` | `fs`, `path` |
-| `backend/torneo/torneoEngine.js` | Torneo | Máquina de estados del torneo: Round Robin (3 rondas/grupo), bloqueo estricto de rondas, tablas (`PJ/PG/PP/PF/PC/DIF`), desempates (doble/triple y juego extra en empate total), cruces Fase 1→2 (`E`/`F`) → Mesa Final y disparo de autoguardado | `crearTorneo`, `registrarResultadoPartido`, `verificarYAplicarDesempates`, `avanzarRondaOFase`, `obtenerResumenGrupo`, `obtenerHistorialEquipo` | `./persistenciaService` |
-| `backend/torneo/runnerHeadless.js` | Torneo | Simulador `BOTS_HEADLESS` secuencial (uno tras otro, `delay = 0ms`, `setImmediate`, límites explícitos de bucle) a 100 pts que retorna `{ matchId, winnerTeamId, scoreA, scoreB, gameLog }` | `simularPartidoHeadless`, `simularLoteSecuencial` | 4 motores core (solo consumo) |
-| `backend/torneo/sesionTorneo.js` | Red / Torneo | Sesión aislada en vivo para partidos `HUMAN_VS_BOTS` (manos ajenas enmascaradas) y `BOTS_VISIBLE` (4 manos descubiertas), con callback de resultado hacia `torneoEngine` y `stop()` limpio | `crearSesionTorneo` | 4 motores core (solo consumo) |
-| `backend/torneo/rutasTorneo.js` | Red / Torneo | Router Express (`/api/torneo/*`) protegido con `CLAVE_MODO_BOTS` + gestor en memoria de torneos activos y registro de handlers Socket.IO `torneo_*` | `rutasTorneo`, `registrarSocketTorneo`, `torneosActivos` | `express`, `./equiposService`, `./torneoEngine`, `./runnerHeadless`, `./sesionTorneo`, `./persistenciaService` |
-| `backend/torneos_saves/*.json` | Persistencia | Respaldos automáticos de cierre de ronda por torneo (`torneo_{nombre}_{id}_fase{X}_ronda{Y}_completa.json`), independientes de `backend/repartos/` y depurables vía `DELETE /api/torneo/saves` | N/A | `persistenciaService.js` |
-| `backend/test/torneo_engine.js` | Test | Suite CLI de pruebas unitarias para fixture Round Robin, bloqueo de rondas, desempates (`2,2,1,1`, `2,2,2,0`, `3,1,1,1`, empate total) y cruces de fase | Ninguna (CLI) | `torneoEngine.js`, `persistenciaService.js` |
+| Archivo | Criticidad | Propósito |
+| :--- | :--- | :--- |
+| `backend/bot-engine/config/bots_avanzados_config.json` | Config | Defaults de niveles, playouts (`40`/`80`/`150`), timeouts, umbrales Gemini (`8%` N3 / `10%` N4), Solver (`<= 7`), creencias Capa B, pesos de fase N4 y ritmo `4–5 s` |
+| `backend/bot-engine/memoriaPublica.js` | Bot Engine | Notario público en memoria por sesión/partido en formato nativo `{ left, right }` |
+| `backend/bot-engine/modeloCreencias.js` | Bot Engine | Inferencia en 2 capas: Capa A (100% certeza) y Capa B (probabilidades puras del tablero) |
+| `backend/bot-engine/contextoBot.js` | Bot Engine | Cruce privado (`memoriaPublica` + mano): `oxigenoOculto`, `rolMano`, `alertaRivalUnaFicha`, deduplicación de espejos y veto de tranca 100% |
+| `backend/bot-engine/reglasSalida.js` | Bot Engine | Doctrina de salida libre venezolana (prioridad `6-6 > 5-5 > 4-4`) |
+| `backend/bot-engine/heuristicaNivel1.js` | Bot Engine | Evaluador rápido `< 5 ms` para N1, fallback y política rápida de playouts |
+| `backend/bot-engine/determinizador.js` | Bot Engine | Determinizador con restricciones Capa A, pesos Capa B y tope `50` reintentos |
+| `backend/bot-engine/monteCarlo.js` | Bot Engine | Simulador MC acotado (`<= 60` turnos/playout, lotes con `setImmediate`) |
+| `backend/bot-engine/solverFinales.js` | Bot Engine | Detector `0 ms` de auto-dominó en 2 fichas + Solver Exacto Double-Dummy Alpha-Beta (`<= 7` ocultas) |
+| `backend/bot-engine/geminiStrategist.js` | Bot Engine | Cliente Gemini `v1beta` independiente de MC (`N3`, `N4`, Coach, Resumen Post-Mano y preguntas en caliente) |
+| `backend/bot-engine/evaluadorNivel4.js` | Bot Engine | Paso 1 (estadística básica) y Paso 4 (heurística cooperativa sobre Capa A) exclusivos de N4 |
+| `backend/bot-engine/orquestadorNivel4.js` | Bot Engine | Orquestador N4: consenso `>= 3` votos o Utilidad Normalizada por Fase (`inicio`/`desarrollo`/`final`) |
+| `backend/bot-engine/botDecisionService.js` | Bot Engine | Fachada agnóstica (`getMove`, `evaluarTurnoHumanoMC`, telemetría) reutilizada por los 4 contextos |
+| `backend/bot-engine/persistenciaBots.js` | Bot Engine | Persistencia de partidas completas (1 JSON por partida) en `backend/bots_ia_saves/` con sanitización de IDs |
+| `backend/bot-engine/auditorPartida.js` | Bot Engine | Reconstructor determinista y auditor Monte Carlo post-ronda (`setImmediate`, sin ver el futuro) |
+| `backend/bot-engine/sesionBotsAvanzados.js` | Red / Bots IA | Sesión aislada Admin (ritmo `4–5 s`, pausa/reanudación, anti-spoiler, persistencia y auditoría) |
+| `backend/bot-engine/rutasBotsAvanzados.js` | Red / Bots IA | Router `/api/bots-ia/*` (11 endpoints) y handlers Socket.IO `bots_ia_*` |
+| `backend/bot-engine/sesionGuest.js` | Red / Guest | Sesión aislada `GUEST` (1 humano vs 3 bots `N4`, enlace `GeminiGuard`, gracia de reconexión `5 min`, actualización `match_attempts`) |
+| `backend/bots_ia_saves/*.json` | Persistencia | Partidas guardadas del modo Bots Avanzados |
 
-### 2.7 Módulo de Bots Avanzados (Aislado en `backend/bot-engine/`)
+### 2.5 Torneo Bots IA (`backend/torneo-ia/`)
 
-| Archivo | Criticidad | Propósito | Exportaciones Principales | Dependencias Clave |
-| :--- | :--- | :--- | :--- | :--- |
-| `backend/bot-engine/config/bots_avanzados_config.json` | Config | Defaults del modo Bots Avanzados: niveles por bot (`N1/N2/N3/N4`), playouts (`40`/`80`/`150`), timeouts, umbrales de duda (`8%` N3 / `10%` N4), tope Gemini, parámetros de `solverFinales` (`maxFichasOcultas: 7`, topes de mundos/nodos/tiempo), factores de `creencias` (Capa B), `nivel4.pesosFase` (`inicio`/`desarrollo`/`final`) y ritmo visual de turno (`4000–5000 ms`) | JSON | Ninguna |
-| `backend/bot-engine/memoriaPublica.js` | Bots IA | Notario autocontenido por sesión en memoria (formato nativo `{ left, right }`, sin I/O de disco por turno): eventos `INICIO_DE_MANO`, `ALGUIEN_JUGO`, `ALGUIEN_PASO`, `inventarioPintas` (doble = 1), `fallasConfirmadas` 100% y `historialCompleto` | `crearMemoriaPublica`, `registrarInicioMano`, `registrarJugada`, `registrarPaso`, `obtenerResumenPublico` | Ninguna (JS puro) |
-| `backend/bot-engine/modeloCreencias.js` | Bots IA *(Planificado)* | Motor de inferencia estrictamente asimétrico en 2 capas (sin tiempos de jugada): **Capa A (100%)** propagación de restricciones (*Arc Consistency*) para `fichasDetectadas100` y `fallasExtendidas100`; **Capa B (probabilística pura del tablero)** pesos blandos por salida libre, dobles no acostados, pintas evitadas/propuestas y tapar al compañero | `construirModeloCreencias`, `deducirCapaExacta`, `FACTORES_DEFECTO` | `./memoriaPublica` |
-| `backend/bot-engine/solverFinales.js` | Bots IA *(Planificado)* | Evaluador exacto de finales cortos: detector `0 ms` de **auto-dominó forzado en 2 fichas** (`evaluarFinalDosFichas`) y **Solver Exacto Double-Dummy Alpha-Beta cooperativo** (`evaluarSolverFinales`) para `<= 7` fichas ocultas ponderado por creencias, optimizando victoria, `difPuntos` y cierre a `100` pts | `evaluarFinalDosFichas`, `evaluarSolverFinales`, `enumerarMundosExactos`, `resolverMundoAlphaBeta` | `./memoriaPublica`, `./determinizador` |
-| `backend/bot-engine/contextoBot.js` | Bots IA | Cruce privado (`memoriaPublica` + mano del jugador/bot): calcula `oxigenoOculto`, `rolMano` (salidor/pie), `alertaRivalUnaFicha`, `creencias` (`modeloCreencias`), deduplica jugadas espejo en extremos iguales, detecta pinches a `fallasConfirmadas` y evalúa tranca 100% ganadora | `construirContextoBot`, `deduplicarJugadasEspejo`, `evaluarTranca100Segura`, `filtrarTrancasNoSeguras` | `./memoriaPublica`, `./modeloCreencias` |
-| `backend/bot-engine/reglasSalida.js` | Bots IA | Doctrina mejorada de salida libre compartida por N1/N2/N3/N4: prioridad #1 dobles en pelo altos (`6-6 > 5-5 > 4-4`), monopolio 7, violines 5–6, mayoría 4, dobles protegidos, dobles chicos y mixta de 2 pintas fuertes | `evaluarSalidaLibre`, `generarCandidatasSalida` | Ninguna (JS puro) |
-| `backend/bot-engine/aperturaDinamica.js` | Bots IA (Experimental) | Evaluador puro dinámico por puntaje para salida (`[6\|6]` obligado, dobles altos en pelo prioridad absoluta, dominio de juego `>=4`/dobles altos acompañados, dobles bajos en pelo condicionados a `pipsRestantes <= 32`, modo defensivo selectivo por fallas y desempate por doble/pinta mayor); aún no conectado a `botDecisionService.js` | `analizarManoAperturaDinamica`, `evaluarAperturaDinamica` | `./memoriaPublica` |
-| `backend/bot-engine/heuristicaNivel1.js` | Bots IA | Evaluador rápido local (`< 5 ms`) para Nivel 1, fallback final y política rápida de playouts Monte Carlo (sin cambios para N4) | `decidirNivel1`, `puntuarJugadaRapida` | `./contextoBot`, `./reglasSalida` |
-| `backend/bot-engine/determinizador.js` | Bots IA | Repartidor de fichas ocultas con restricciones estrictas de Capa A (`fallasConfirmadas` y tamaños exactos de mano), soporte opcional de muestreo ponderado por Capa B (`pesosPorJugador` → `pesoMundo`), tope máximo de reintentos y fallback acotado | `generarDeterminizacion`, `jugadorPuedeRecibirFicha` | Ninguna (JS puro) |
-| `backend/bot-engine/monteCarlo.js` | Bots IA | Simulador Monte Carlo acotado en backend con determinizador ponderado por creencias, playouts cooperativos rápidos, `setImmediate` entre lotes, límite de turnos (`<= 60`) y presupuesto parametrizable | `evaluarOpcionesMonteCarlo`, `simularPlayout`, `elegirJugadaPlayoutRapida` | `./determinizador`, `./contextoBot`, `./memoriaPublica` |
-| `backend/bot-engine/geminiStrategist.js` | Bots IA | Adaptador Gemini `v1beta` **100% independiente de MC** (serializa a `"6-4"` solo en frontera, sin rankings/porcentajes MC): desempate táctico N3 (`consultarGeminiBot`), estratega independiente N4 (`consultarGeminiNivel4`, enriquecido con `rolMano`, `alertaRivalUnaFicha` e `inferenciasTablero`), Coach Humano y Resumen Post-Mano | `consultarGeminiBot`, `consultarGeminiNivel4`, `consultarCoachGemini`, `generarResumenPostMano` | `fetch` nativo, `GEMINI_API_KEY`, `GEMINI_MODEL` |
-| `backend/bot-engine/evaluadorNivel4.js` | Bots IA | Evaluadores deterministas exclusivos de Nivel 4: **Paso 1** (estadística básica de frecuencias/salida + alineación 2 fichas) y **Paso 4** (heurística cooperativa sobre Capa A 100%: bloqueo estratégico, `rolMano`, `alertaRivalUnaFicha`, protección al compañero y control de tantos) | `evaluarEstadisticaBasicaN4`, `evaluarHeuristicaCooperativaN4`, `calcularBonoBloqueoN4` | `./memoriaPublica` |
-| `backend/bot-engine/orquestadorNivel4.js` | Bots IA | Orquestador asíncrono exclusivo de Nivel 4: corre Pasos 1, 2 (**Solver Exacto α-β** en `<= 7` ocultas o MC ponderado) y 4, evalúa compuerta de ambigüedad para invocar Paso 3 (`consultarGeminiNivel4`, independiente de MC), y resuelve con **Matriz de Decisión Final** (consenso `>= 3` con salvaguarda de `difPuntosProm`, o **Utilidad Normalizada por Fase**) | `decidirNivel4`, `resolverMatrizDecisionN4`, `requiereGeminiNivel4` | `./evaluadorNivel4`, `./monteCarlo`, `./solverFinales`, `./geminiStrategist` |
-| `backend/bot-engine/botDecisionService.js` | Bots IA | Servicio agnóstico (sin Express/Socket.IO, consumido por Bots Avanzados, Torneo Bots IA y Análisis de Bots) que orquesta `obligada → tranca 100% → auto_domino_2_fichas → salida / N1 / N2 / N3 / N4` (con `solverFinales` en finales `<= 7` ocultas) y emite telemetría enriquecida en `decisionMeta` | `crearBotDecisionService`, `getMove`, `evaluarTurnoHumanoMC` | `./contextoBot`, `./reglasSalida`, `./heuristicaNivel1`, `./monteCarlo`, `./solverFinales`, `./geminiStrategist`, `./orquestadorNivel4`, `./config/bots_avanzados_config.json` |
-| `backend/bot-engine/sesionBotsAvanzados.js` | Red / Bots IA | Sesión aislada por `sessionId` (humano + 3 bots configurables `N1..N4`), ritmo visual mínimo de `4000–5000 ms` por jugada descontando tiempo de cálculo, pausa/reanudación limpia para Modal Analizador, `historialDecisiones[]` con filtro anti-spoiler (incluyendo `matrizNivel4`, `solverFinales` y `creenciasResumen`) y enmascaramiento de manos | `crearSesionBotsAvanzados` | `game-engine` (solo validez/turnos), `./memoriaPublica`, `./botDecisionService` |
-| `backend/bot-engine/rutasBotsAvanzados.js` | Red / Bots IA | Router Express (`/api/bots-ia/*` protegido con `CLAVE_MODO_BOTS`) + registro de handlers Socket.IO `bots_ia_*` y Map en memoria de sesiones activas | `rutasBotsAvanzados`, `registrarSocketBotsAvanzados`, `sesionesBotsAvanzados` | `express`, `./sesionBotsAvanzados`, `./geminiStrategist` |
-| `backend/test/bot_engine.js` | Test | Suite CLI de pruebas unitarias y regresión para `MemoriaPublica`, `modeloCreencias`, `solverFinales` (incluyendo casos reales R2 T23 y R6 T27), prioridad dobles en pelo `4/5/6`, tranca 100%, determinizador ponderado, MC, N1–N3 y Nivel 4 (Utilidad Normalizada por Fase, independencia Gemini y anti-spoiler) | Ninguna (CLI) | `backend/bot-engine/*` |
-| `backend/test/apertura_dinamica.js` | Test | Suite CLI de pruebas unitarias y calibración estadística (tasa de modo defensivo) para `backend/bot-engine/aperturaDinamica.js` | Ninguna (CLI) | `backend/bot-engine/aperturaDinamica.js` |
+| Archivo | Criticidad | Propósito |
+| :--- | :--- | :--- |
+| `backend/torneo-ia/config/torneo_ia_config.json` | Config | Defaults: `tipoTorneo: "BOTS_AVANZADOS"`, meta `100` pts, niveles/ritmos/cupos Gemini (`N1`/`N2`/`N4`) |
+| `backend/torneo-ia/data/initial_teams.json` | Config | Equipo base Venezuela (humano + bot fijos) |
+| `backend/torneo-ia/data/fallback_teams.json` | Config | Respaldo local de 15 selecciones × 2 bots |
+| `backend/torneo-ia/equiposService.js` | Torneo IA | Generación de 16×2 equipos vía Gemini con fallback determinista |
+| `backend/torneo-ia/persistenciaService.js` | Torneo IA | Snapshots por ronda en `backend/torneos_ia_saves/` y validación estricta de `tipoTorneo` |
+| `backend/torneo-ia/torneoEngine.js` | Torneo IA | Máquina de estados: 3 fases Round Robin ida y vuelta, bloqueo de rondas y desempates Ronda 7 |
+| `backend/torneo-ia/runnerHeadlessIA.js` | Torneo IA | Simulador secuencial `BOTS_HEADLESS` (`N1`, `0 ms`, sin Gemini, `setImmediate`) |
+| `backend/torneo-ia/sesionTorneoIA.js` | Red / Torneo IA | Sesiones en vivo `BOTS_VISIBLE` (`N2`, `4–5 s`/`3 s`) y `HUMAN_VS_BOTS` (`N4`, `6–8 s`/`4 s`, `21` Gemini/mano) |
+| `backend/torneo-ia/rutasTorneoIA.js` | Red / Torneo IA | Router `/api/torneo-ia/*` y handlers Socket.IO `torneo_ia_*` |
+| `backend/torneos_ia_saves/*.json` | Persistencia | Autoguardados de cierre de ronda de Torneo Bots IA |
 
-### 2.8 Módulo de Torneo Bots IA (Implementado — Aislado en `backend/torneo-ia/`)
+### 2.6 Suites de Prueba (`backend/test/` — 9 suites)
 
-| Archivo | Criticidad | Propósito | Exportaciones Principales | Dependencias Clave |
-| :--- | :--- | :--- | :--- | :--- |
-| `backend/torneo-ia/config/torneo_ia_config.json` | Config | Parámetros del Modo Torneo Bots IA: `tipoTorneo: "BOTS_AVANZADOS"`, `puntosMeta: 100`, niveles (`N1` headless / `N2` visible / `N4` humano), tiempos (`0 ms`, `4–5 s / 3 s` pase, `6–8 s / 4 s` pase), cupo Gemini (`0` / `0` / `21` por mano) y guardias headless | JSON | Ninguna |
-| `backend/torneo-ia/data/initial_teams.json` | Config | Equipo base del usuario (**Venezuela**: 1 humano + 1 bot fijos) y metadatos base del Torneo Bots IA | JSON | Ninguna |
-| `backend/torneo-ia/data/fallback_teams.json` | Config | Respaldo local determinista con 15 selecciones × 2 bots realistas cuando Gemini falla o hace timeout | JSON | Ninguna |
-| `backend/torneo-ia/equiposService.js` | Torneo IA | Construye las 16 selecciones (2 jugadores fijos c/u) combinando `initial_teams.json`, Gemini API (`GEMINI_API_KEY`/`GEMINI_MODEL`) y respaldo obligatorio `fallback_teams.json` | `generarEquiposTorneoIA`, `validarEsquemaEquiposIA` | `fs`, `path`, `initial_teams.json`, `fallback_teams.json` |
-| `backend/torneo-ia/persistenciaService.js` | Torneo IA | Serializa/valida JSON Maestro exigiendo `tipoTorneo === "BOTS_AVANZADOS"`, guarda autoguardados por cierre de ronda (`torneo_ia_{nombre}_{id}_fase{X}_ronda{Y}_completa.json`) en `backend/torneos_ia_saves/`, lista y limpia archivos del servidor | `sanitizarNombre`, `guardarSnapshotRondaIA`, `validarSnapshotTorneoIA`, `listarSavesIA`, `limpiarSavesIA`, `TORNEOS_IA_SAVES_DIR` | `fs`, `path` |
-| `backend/torneo-ia/torneoEngine.js` | Torneo IA | Máquina de estados del Torneo Bots IA: 16×2, 3 fases Round Robin ida y vuelta (6 rondas/fase), bloqueo estricto de rondas, tablas (`PJ/PG/PP/PF/PC/DIF`), desempates Ronda 7, cruces Fase 1→2 (`E`/`F`)→Mesa Final, 100 pts fijos y autoguardado | `crearTorneoIA`, `registrarResultadoPartidoIA`, `verificarYAplicarDesempatesIA`, `avanzarRondaOFaseIA`, `obtenerResumenGrupoIA`, `obtenerHistorialEquipoIA` | `./persistenciaService`, `./config/torneo_ia_config.json` |
-| `backend/torneo-ia/runnerHeadlessIA.js` | Torneo IA | Simulador `BOTS_HEADLESS` secuencial `async/await` con bots **N1** (`delay = 0 ms`, sin MC ni Gemini, `setImmediate`, límites explícitos de bucle, `MemoriaPublica` por partido destruida al finalizar) a 100 pts; retorna `{ matchId, winnerTeamId, scoreA, scoreB, gameLog }` | `simularPartidoHeadlessIA`, `simularLoteSecuencialIA` | `game-engine` (solo validez/turnos), `bot-engine/botDecisionService`, `bot-engine/memoriaPublica` |
-| `backend/torneo-ia/sesionTorneoIA.js` | Red / Torneo IA | Sesión aislada en vivo: `HUMAN_VS_BOTS` (**N4**, cupo `21` Gemini/mano, manos ajenas enmascaradas, `6–8 s` jugada / `4 s` pase) y `BOTS_VISIBLE` (**N2**, sin Gemini, 4 manos descubiertas, `4–5 s` jugada / `3 s` pase); `MemoriaPublica` liberada al cierre/`stop()` | `crearSesionTorneoIA` | `game-engine` (solo validez/turnos), `bot-engine/botDecisionService`, `bot-engine/memoriaPublica`, `./config/torneo_ia_config.json` |
-| `backend/torneo-ia/rutasTorneoIA.js` | Red / Torneo IA | Router Express (`/api/torneo-ia/*`) protegido con `CLAVE_MODO_BOTS` + gestor en memoria de torneos activos y registro de handlers Socket.IO `torneo_ia_*` | `rutasTorneoIA`, `registrarSocketTorneoIA`, `torneosIAActivos` | `express`, `./equiposService`, `./torneoEngine`, `./runnerHeadlessIA`, `./sesionTorneoIA`, `./persistenciaService` |
-| `backend/torneos_ia_saves/*.json` | Persistencia | Respaldos automáticos de cierre de ronda del Torneo Bots IA (`torneo_ia_{nombre}_{id}_fase{X}_ronda{Y}_completa.json`), independientes de `backend/repartos/` y `backend/torneos_saves/`, depurables vía `DELETE /api/torneo-ia/saves` | N/A | `backend/torneo-ia/persistenciaService.js` |
-| `backend/test/torneo_ia_engine.js` | Test | Suite CLI de pruebas para fixture 6 rondas, bloqueo, desempates Ronda 7, validación `tipoTorneo: "BOTS_AVANZADOS"`, limpieza en `torneos_ia_saves/` y smoke test `BOTS_HEADLESS` N1 + liberación de `MemoriaPublica` | Ninguna (CLI) | `backend/torneo-ia/*` |
-
-### 2.9 Módulo de Análisis de Bots (Planificado — Aislado en `backend/bot-analisis/`)
-
-| Archivo | Criticidad | Propósito | Exportaciones Principales | Dependencias Clave |
-| :--- | :--- | :--- | :--- | :--- |
-| `backend/bot-analisis/config/bot_analisis_config.json` | Config | Parámetros del módulo Análisis Bots: `nivelDefault: "N4"`, `maxReintentosGemini: 3`, límites del chat, presupuesto MC bajo demanda en apertura y tope de eventos por mano (`<= 60`) | JSON | Ninguna |
-| `backend/bot-analisis/esquemaService.js` | Análisis Bots | Valida/normaliza 7 fichas únicas de apertura y JSON Maestro de partida (`tipo: "BOT_ANALISIS_PARTIDA"`, `version: 1` + retrocompatibilidad `fichas_iniciales`) y serializa snapshots exportables | `validarManoApertura`, `validarYNormalizarPartida`, `construirExportPartida` | Ninguna (JS puro) |
-| `backend/bot-analisis/reconstructorService.js` | Análisis Bots | Replay determinista *stateless* (en memoria por request, sin sesiones ni mutación) que reconstruye tablero, manos, turno, `StatisticsEngine`, `MORF`/`MRH` y `MemoriaPublica` preservando asimetría por observador | `reconstruirEstadoPartida`, `construirEstadoApertura` | 4 motores core (solo consumo), `bot-engine/memoriaPublica` |
-| `backend/bot-analisis/comparadorService.js` | Análisis Bots | Comparador dual **Bot Clásico vs. Bot Avanzado (`N1–N4`)** para apertura (siempre libre, sin MC automático, más bloque experimental `aperturaDinamica` en solo lectura) y turno en curso, respetando la compuerta real de Gemini en `N3`/`N4`, exponiendo `telemetriaAvanzada` (`rolMano`, `alertaRivalUnaFicha`, `creencias`, `solverFinales`, `autoDomino2Fichas`, Utilidad Normalizada N4) y consultas bajo demanda de caminos (`HEURISTICA`, `MC`, `N4`, `SOLVER_FINAL`, `GEMINI_PRUEBA`) | `evaluarAperturaComparativa`, `evaluarTurnoComparativo`, `consultarCaminoAvanzado` | `./reconstructorService`, `analysis-engine` (solo consumo), `bot-engine/*` (solo consumo, incl. `aperturaDinamica`, `modeloCreencias`, `solverFinales`) |
-| `backend/bot-analisis/chatAnalisisService.js` | Análisis Bots | Servicio de profundización dual: respuestas deterministas del backend (`MORF`, `CAPA`, `MemoriaPublica`, MC, Solver Exacto α-β, Creencias Capa A/B, rol mano/pie, alerta 1 ficha, Utilidad Normalizada N4 y `aperturaDinamica`) + cliente Gemini dedicado con prompt propio en `backend/bot-analisis/` y validación de tope `intento <= 3` | `responderChatBackend`, `responderChatGemini` | `fetch` nativo, `GEMINI_API_KEY`, `GEMINI_MODEL`, `./config/bot_analisis_config.json` |
-| `backend/bot-analisis/rutasBotAnalisis.js` | Red / Análisis Bots | Router Express `/api/bot-analisis/*` protegido con `CLAVE_MODO_BOTS` (100% REST *stateless*, sin Socket.IO ni mapas de sesión en memoria) | `rutasBotAnalisis` | `express`, `./esquemaService`, `./reconstructorService`, `./comparadorService`, `./chatAnalisisService` |
-| `backend/test/bot_analisis.js` | Test | Suite CLI de pruebas unitarias para validación JSON, reconstrucción determinista `MORF` + `MemoriaPublica`, asimetría de información, apertura libre, fidelidad `N1–N4` + compuerta Gemini, tope `3` reintentos y ciclo exportar/reimportar avanzado | Ninguna (CLI) | `backend/bot-analisis/*` |
-
-### 2.10 Módulo de Entrenamiento Interactivo (Implementado — Aislado en `backend/entrenamiento/`)
-
-| Archivo | Criticidad | Propósito | Exportaciones Principales | Dependencias Clave |
-| :--- | :--- | :--- | :--- | :--- |
-| `backend/entrenamiento/config/entrenamiento_config.json` | Config | Defaults del modo Entrenamiento Interactivo: bots `N4`, ritmo visual (`4000–5000 ms`), cupo Gemini por mano, comodines, niveles (`Básico/Intermedio/Avanzado/Adaptativo`), ejes, modos de tiempo (`Relajado/Medición/Cronometrado`) y parámetros de `comparativaTacticaN4` | JSON | Ninguna |
-| `backend/entrenamiento/preguntas/registroPreguntas.js` | Entrenamiento | Registro modular extensible de generadores por eje + selección adaptativa, respaldo temprano garantizado, antirrepetición y verificación anti-azar | `generarPreguntaTurno`, `listarEjesDisponibles`, `registrarGenerador` | `./generadoresMemoria`, `./generadoresConteo`, `./generadoresDeduccion` |
-| `backend/entrenamiento/preguntas/generadoresMemoria.js` | Entrenamiento | Generadores deterministas de memoria de eventos (quién jugó `[a\|b]`, quién abrió la punta `N`, ficha de salida y pases recientes) | `generarPreguntasMemoria` | `bot-engine/memoriaPublica` (solo lectura) |
-| `backend/entrenamiento/preguntas/generadoresConteo.js` | Entrenamiento | Generadores deterministas de conteo de tantos (mesa, faltantes sobre `168` pts, peso de mano) y pintas (fichas faltantes de una pinta, vivas y muertas) | `generarPreguntasConteo` | `bot-engine/memoriaPublica` (solo lectura) |
-| `backend/entrenamiento/preguntas/generadoresDeduccion.js` | Entrenamiento | Generadores deterministas de fallas confirmadas por bot, imposibilidad tras pases, deducción 100% Capa A y preguntas de **Cierre / Tranca** y lectura táctica (evaluación de tranca 100% segura/incierta/perdedora, ficha que cierra, umbral de puntos vivos para cierre, castigo a la derecha y extremo más cerrado) | `generarPreguntasDeduccion`, `calcularFichasOcultasPublicas` | `bot-engine/memoriaPublica`, `bot-engine/modeloCreencias`, `bot-engine/contextoBot` (solo lectura) |
-| `backend/entrenamiento/validadorPreguntas.js` | Entrenamiento | Valida respuestas estructuradas (única, multiselección, fichas, asientos), resuelve comodines (`50/50`, `pista`, `lupa`, `bitacora_pases`) y construye explicaciones paso a paso en fallos | `validarRespuesta`, `aplicarComodin`, `construirExplicacion` | Ninguna (JS puro) |
-| `backend/entrenamiento/adaptativoService.js` | Entrenamiento | Calcula radar de 6 ejes, tiempos promedio, acierto puro vs. asistido y ajuste gradual de dificultad/enfoque sin estrés | `actualizarMetricasPerfil`, `calcularRadarHabilidades`, `recomendarEjeYNivel` | `./config/entrenamiento_config.json` |
-| `backend/entrenamiento/comparativaTacticaService.js` | Entrenamiento | Auditoría táctica post-mano del humano frente a Bot `N4` usando exclusivamente información pública reconstruida (`MemoriaPublica`) + mano del humano (doctrina de salida, tranca 100%, veto de cierre arriesgado, auto-dominó 2 fichas, Solver Exacto α-β y heurística cooperativa N4, sin gastar Gemini ni leer manos ocultas) | `evaluarComparativaTacticaN4`, `formatearJugadaTexto` | `bot-engine/memoriaPublica`, `bot-engine/contextoBot`, `bot-engine/reglasSalida`, `bot-engine/solverFinales`, `bot-engine/evaluadorNivel4` (solo lectura) |
-| `backend/entrenamiento/persistenciaService.js` | Entrenamiento | Lee/escribe/valida/exporta/importa/limpia `perfil_<usuario>.json` y partidas multi-intento `entrenamiento_<usuario>_<id>.json` (`tipo: "ENTRENAMIENTO_DOMINO"`, `version: 1`) en `backend/entrenamiento_saves/` | `cargarPerfil`, `guardarPerfil`, `guardarPartidaEntrenamiento`, `validarPartidaEntrenamiento`, `listarSavesEntrenamiento`, `limpiarSavesEntrenamiento`, `ENTRENAMIENTO_SAVES_DIR` | `fs`, `path` |
-| `backend/entrenamiento/sesionEntrenamiento.js` | Red / Entrenamiento | Sesión aislada contra 3 bots `N4`: manos enmascaradas, disparo en cada turno humano (incluido pase, salvo 1.ª ficha si es salidor), soporte de repetición sobre reparto guardado (`intentos[]`), resumen post-mano con comparativa táctica N4 pública y limpieza de timers/RAM tras `5 s` de gracia | `crearSesionEntrenamiento` | `game-engine` (solo validez/turnos), `bot-engine/*` (solo lectura), `./preguntas/registroPreguntas`, `./validadorPreguntas`, `./adaptativoService`, `./comparativaTacticaService`, `./persistenciaService` |
-| `backend/entrenamiento/rutasEntrenamiento.js` | Red / Entrenamiento | Router Express `/api/entrenamiento/*` protegido con `CLAVE_MODO_BOTS` + registro de handlers Socket.IO `entrenamiento_*` y gestor en memoria de sesiones activas | `rutasEntrenamiento`, `registrarSocketEntrenamiento`, `sesionesEntrenamiento` | `express`, `./sesionEntrenamiento`, `./persistenciaService`, `./adaptativoService` |
-| `backend/entrenamiento_saves/*.json` | Persistencia | Perfiles acumulados (`perfil_*.json`) y partidas portables multi-intento (`entrenamiento_*.json`), independientes de `repartos/`, `torneos_saves/` y `torneos_ia_saves/`, depurables vía `DELETE /api/entrenamiento/saves` | N/A | `backend/entrenamiento/persistenciaService.js` |
-| `backend/test/entrenamiento_engine.js` | Test | Suite CLI de pruebas para generadores (certeza 100%, constante `168` pts, respaldo temprano, anti-azar, Cierre/Tranca, cero spoilers), validador, 4 comodines, radar puro vs. asistido, comparativa táctica N4 pública y persistencia multi-intento | Ninguna (CLI) | `backend/entrenamiento/*` |
-
-### 2.11 Módulos v2 Aprobados (Planificados — Core Puro, SQLite, Seguridad Activa, Invitaciones VIP y `GeminiGuard`)
-
-| Archivo | Criticidad | Propósito | Exportaciones Principales | Dependencias Clave |
-| :--- | :--- | :--- | :--- | :--- |
-| `backend/core/reglasDomino.js` | **Caja Negra (v2)** | Extracción pura de reglas del Dominó Venezolano sin `analysis-engine` ni `knowledge-engine` (validez legal, doble-6, prohibición doble sobre doble, equilibrio en puntas iguales, re-barajado 4-dobles, turnos, equipos y cierres) | `TURN_ORDER`, `TEAMS`, `nextTurn`, `turnOrderDe`, `teamsDe`, `isJugadaValida`, `listarJugadasValidas`, `tieneJugadasValidas`, `contarDobles`, `evaluarCierre` | Ninguna (JS puro) |
-| `backend/db/sqlite.js` | Persistencia (v2) | Inicialización SQLite en modo `WAL` (`backend/data/domino_v2.db`), migración de tablas (`users`, `invites`, `match_attempts`, `blocked_ips`, `security_events`, `app_settings`) y cierre seguro `cerrarDB()` | `obtenerDB`, `inicializarEsquema`, `cerrarDB`, `DB_PATH` | `better-sqlite3` o `node:sqlite`, `fs`, `path` |
-| `backend/services/authService.js` | Seguridad (v2) | Seed único de `SUPER_ADMIN` (`.env`), hash `crypto.scryptSync` para `ADMIN`, emisión/verificación JWT HS256 con `role` (`SUPER_ADMIN \| ADMIN \| GUEST`) y middlewares REST/Socket (`io.use`) | `inicializarSuperAdmin`, `autenticarCredenciales`, `firmarTokenRol`, `verificarTokenRol`, `requerirRol`, `autenticarSocketV2` | `crypto`, `jsonwebtoken`, `backend/db/sqlite` |
-| `backend/services/inviteService.js` | Invitaciones (v2) | Creación de tokens `48 hex` (`max_uses=5`, `expires_at=+4h`), validación de estado (`ACTIVE/EXHAUSTED/EXPIRED/REVOKED`), consumo atómico `used_count + 1`, registro de `match_attempts` y depuración/reseteo SQLite | `crearInvitacion`, `validarInvitacion`, `consumirUsoAtomico`, `registrarFinIntento`, `listarInvitacionesConIntentos`, `actualizarODepurarInvitacion` | `crypto`, `backend/db/sqlite` |
-| `backend/services/geminiGuard.js` | Cuota IA (v2) | Cupo rotativo de **2 plazas Gemini** para mesas `GUEST` activas, reasignación automática al bajar `< 2` con notificación a mesa, corte global por `HTTP 429`/`RESOURCE_EXHAUSTED` y toggle manual `SUPER_ADMIN` | `solicitarPlazaGemini`, `liberarPlazaGemini`, `reportarErrorCuota429`, `setGeminiManual`, `obtenerEstadoGeminiGuard` | `backend/db/sqlite` |
-| `backend/services/securityService.js` | Seguridad (v2) | Extracción de IP real (`trust proxy` + `CF-Connecting-IP`/`X-Forwarded-For`), rate limiting + auto-blacklist en `blocked_ips` (`>= 5` fallos Admin / `>= 10` tokens inválidos), anti-flood Socket.IO, detector de anomalías (`admin_security_alert`) y Kill Switch en 2 niveles | `extraerIpReal`, `middlewareBloqueoIp`, `registrarIntentoFallido`, `validarAntiFloodSocket`, `activarBloqueoPublico`, `ejecutarApagadoLimpio`, `obtenerEstadoSeguridad` | `backend/db/sqlite` |
-| `backend/bot-engine/sesionGuest.js` | Red / Guest (v2) | Sesión aislada `1 humano vs 3 bots N4` para `GUEST`: manos enmascaradas, enlace con `GeminiGuard`, temporizador de **gracia de `5 min`** ante desconexión (`ABANDONED_TIMEOUT`) y actualización de `match_attempts` | `crearSesionGuest`, `sesionesGuest` | `backend/core/reglasDomino`, `bot-engine/*`, `inviteService`, `geminiGuard` |
-| `backend/routes/rutasAuth.js` | Red / Auth (v2) | Router `/api/auth/*` (`POST /login`, `GET /me`) protegido por rate limit y `blocked_ips` | `rutasAuth` | `express`, `authService`, `securityService` |
-| `backend/routes/rutasInvitaciones.js` | Red / Guest (v2) | Router `/api/invite/*` (`GET /validar/:token`, `POST /ingresar`) con sanitización de apodo y emisión de JWT `GUEST` | `rutasInvitaciones` | `express`, `inviteService`, `authService`, `securityService` |
-| `backend/routes/rutasAdmin.js` | Red / Admin (v2) | Router `/api/admin/*` exclusivo `SUPER_ADMIN`: CRUD/depuración SQLite de invitaciones e intentos, `blocked_ips`, `security_events`, switch `GeminiGuard` y `POST /kill-switch` | `rutasAdmin` | `express`, `authService`, `inviteService`, `securityService`, `geminiGuard` |
-| `backend/test/{core_reglas,multijugador_n4,sqlite_invites,guest_session,gemini_guard,security_layers,e2e_admin_panel}.js` | Test (v2) | 7 suites CLI automatizadas (una por etapa) cubriendo invariantes core, Multijugador `N4`, concurrencia SQLite `5/5` y `4h`, gracia `5 min`, `GeminiGuard` 2 plazas/`429`, 6 capas de seguridad y CRUD `SUPER_ADMIN` | Ninguna (CLI) | Módulos v2 correspondientes |
+| Archivo | Cobertura |
+| :--- | :--- |
+| `backend/test/core_reglas.js` | Invariantes de `backend/core/reglasDomino.js` |
+| `backend/test/bot_engine.js` | Memoria, creencias, Solver Exacto, MC, N1–N4, `persistenciaBots` y `auditorPartida` |
+| `backend/test/torneo_ia_engine.js` | Fixture 6 rondas, bloqueo, desempates, saves y headless `N1` |
+| `backend/test/multijugador_n4.js` | Partida completa, reemplazo `N4` al desconectar y enmascaramiento |
+| `backend/test/sqlite_invites.js` | Ciclo SQLite WAL, concurrencia atómica `5/5`, expiración `4h`, revocación y sanitización |
+| `backend/test/guest_session.js` | Enmascaramiento `GUEST`, reconexión sin doble cobro, timeout `5 min` y bloqueo de rutas |
+| `backend/test/gemini_guard.js` | 5 mesas simultáneas, 2 plazas rotativas, promoción FIFO y corte `HTTP 429` |
+| `backend/test/security_layers.js` | `io.use`, socket #17 rechazado, `blocked_ips`, payload gigante, anti-flood y Kill Switch |
+| `backend/test/e2e_admin_panel.js` | CRUD `SUPER_ADMIN`, depuración SQLite, toggle Gemini y alertas |
 
 ---
 
@@ -204,160 +120,55 @@
 
 ### 3.1 Build, Entradas y Contextos
 
-| Archivo | Criticidad | Propósito | Exportaciones | CSS / Notas |
-| :--- | :--- | :--- | :--- | :--- |
-| `frontend/vite.config.js` | Config | Vite 8 + `@vitejs/plugin-react`; `host: true`, `port: 5173`, `strictPort: true` | default config | — |
-| `frontend/.oxlintrc.json` | Config | Reglas Oxlint (`react/rules-of-hooks: error`, `react/only-export-components: warn`) | N/A | — |
-| `frontend/index.html` | Config | HTML `notranslate`, PWA manifest, bloqueo pinch-zoom del navegador | N/A | Carga `/src/main.jsx` |
-| `frontend/src/main.jsx` | UI Compartida | Monta `<StrictMode><App /></StrictMode>` + parches de seguridad en `Node.prototype.removeChild/insertBefore` contra traductores automáticos | Ninguna | `index.css` |
-| `frontend/src/App.jsx` | UI Compartida | Enrutamiento por estado (`selector`/`estudio`/`red`), deep-link de invitación URL, `GameLayout` (atajos `D/O/P/N/M/C/S/R/H/Esc`) y `RedLayout` | default `App` | `App.css`, `network/network.css` |
-| `frontend/src/context/GameContext.jsx` | Red / Estudio | Socket.IO de Modo Estudio (`sessionId`, `claveBots`, `nombreJugador`) y estado UI/dev completo | `GameProvider`, `useGame` | Exclusivo Modo Estudio |
-| `frontend/src/context/NetworkContext.jsx` | Red / Transporte | JWT en `localStorage['domino_red_sesion']`, Socket.IO `HUMANO`, `emitAck` con ventana de gracia, ciclo de salas, invitaciones y sincronía del laboratorio | `NetworkProvider`, `useRed` | Exclusivo Red Local |
+| Archivo | Propósito |
+| :--- | :--- |
+| `frontend/vite.config.js`, `frontend/.oxlintrc.json`, `frontend/index.html`, `frontend/package.json` | Configuración Vite 8, Oxlint, HTML PWA y dependencias React 19 |
+| `frontend/src/main.jsx` | Montaje `<StrictMode><App /></StrictMode>` y parches contra traductores automáticos |
+| `frontend/src/App.jsx` / `App.css` / `index.css` | Enrutador Zero Trust por estado (`AccesoRestringido`, `?salaId=&ticket=`, `?invite=`, `Inicio`, `bots_ia`, `red`, `torneo_ia`, `super_admin`) |
+| `frontend/src/context/AuthContext.jsx` | JWT v2 (`SUPER_ADMIN`/`ADMIN`/`GUEST`), detección `?invite=`, monitor `SUPER_ADMIN_MONITOR`, alertas y Kill Switch |
+| `frontend/src/context/BotsAvanzadosContext.jsx` | Estado, REST `/api/bots-ia/*` y Socket.IO `bots_ia_*` (Coach, auditoría, replay, consultas Gemini) |
+| `frontend/src/context/NetworkContext.jsx` | JWT Red Local, Socket.IO `HUMANO`, ciclo de salas, tickets y reconexión |
+| `frontend/src/context/TorneoIAContext.jsx` | Estado, REST `/api/torneo-ia/*`, Socket.IO `torneo_ia_*`, import/export y limpieza de saves |
 
-### 3.2 Componentes Compartidos y de Estudio (`frontend/src/components/`)
+### 3.2 Componentes Compartidos (`frontend/src/components/`)
 
-| Archivo | Criticidad | Propósito | Exportaciones | CSS Compañero |
-| :--- | :--- | :--- | :--- | :--- |
-| `Inicio.jsx` | UI Compartida | Pantalla de bienvenida (selector Bots/Multijugador, modal clave bots y acceso a `GuiaJuegoModal`) | default `Inicio` | `App.css` |
-| `ResponsiveStage.jsx` | UI Compartida | Lienzo lógico `1440×820`, cálculo de `--k`, rotación automática `90°` en móvil vertical y bloqueo horizontal | default `ResponsiveStage`, `useGlobalScale`, `DESIGN_W`, `DESIGN_H`, `DISENO_MOVIL_H` | `App.css` |
-| `Table.jsx` | UI Compartida | Render del tablero vía `calculateLayout`, modo Inspección/Zoom (`1.10x–3.60x` con pan/pinch/rueda), tarjeta pausada arrastrable y zonas interactivas. Soporta Estudio (`useGame`) y Red (`game` fachada). Preserva cursores `pointer` en `.interactive-rect` (`projectNext`) y `grab/grabbing` en pan/zoom; `cursor: default` en `.tile-slot` (ver `plan/UI_TURNO_Y_FICHAS_SPEC.md`). *(Planificado en `plan/VUELO DE FICHA EN MESA.md`: guía actualizada sin doble clic, captura de origen en clic 2, limpieza de `selectedTile` en estados no activos, `opacity: 0` temporal en última `.tile-slot` durante vuelo y montaje de `FichaVoladoraOverlay`.)* | default `Table` | `Table.css` |
-| `PlayerHand.jsx` | UI Compartida | Atril fijo de 7 posiciones, enmascaramiento, validación visual de jugabilidad, confirmación doble toque de paso (`2.5s`), botón de ayuda estratégica en Red y contrato visual Web/Móvil (`estaJugando`, `turno-activo`, `en-espera`, `esAsientoInteractivo`, nombres permanentes y bloqueo solo en `.hand-tile-wrapper` inactivos). *(Planificado en `plan/VUELO DE FICHA EN MESA.md`: 2 clics estrictos retirando Smart Tap y atributos `data-player-id` / `data-tile-key` para origen de vuelo.)* | default `PlayerHand` | `PlayerHand.css` |
-| `FichaVoladoraOverlay.jsx` | UI Compartida *(Planificado)* | Capa overlay montada por `createPortal` en `.responsive-stage` (`1440×820`, `pointer-events: none`) para animar el clon volador con elevación, sombra y ángulo final exacto respetando `--k`, rotación móvil y `prefers-reduced-motion` | default `FichaVoladoraOverlay` | `FichaVoladoraOverlay.css` |
-| `Tile.jsx` | UI Compartida | Componente visual puro de ficha de dominó (caras, selección, jugabilidad con clase `es-jugable` y colores por jugador); `cursor: default` base y `pointer` solo cuando es interactiva/jugable | default `Tile` | `Tile.css` |
-| `BarraColocar.jsx` | UI Compartida | Barra superior derecha de colocación (`LEFT`/`CENTER`/`RIGHT`) y `BotonPasar` (actualmente usada por `Table.jsx` solo para pasar en móvil) | default `BarraColocar` | `BarraColocar.css` |
-| `BarajandoOverlay.jsx` | UI Compartida | Animación de 28 fichas boca abajo (`shuffle → deal → espera → ocultar`) midiendo centros de `.area-{top,left,right,bottom}` | default `BarajandoOverlay` | `BarajandoOverlay.css` |
-| `ConfettiOverlay.jsx` | UI Compartida | Canvas 2D por portal para confeti de ronda y gran fiesta de torneo | default `ConfettiOverlay` | Ninguno |
-| `RoundResultsModal.jsx` | UI Compartida | Modal de resultados de ronda y acumulado a 100 pts, historial colapsable y acceso a `LaboratorioEstudio` | default `RoundResultsModal` | `RoundResultsModal.css` |
-| `ChampionModal.jsx` | UI Compartida | Celebración de campeón de torneo / Zapatero (`loserScore === 0`) con fuegos artificiales en Canvas 2D | default `ChampionModal` | `ChampionModal.css` |
-| `GuiaJuegoModal.jsx` | UI Compartida | Manual interactivo de 7 pestañas (`bots`, `red`, `torneos`, `botsAvanzados`, `entrenamiento`, `reglas`, `ventanas`) | default `GuiaJuegoModal` | `GuiaJuegoModal.css` |
-| `ErrorBoundary.jsx` | UI Compartida | Límite de errores React con botón de reintento | default `ErrorBoundary` | Ninguno |
-| `MesaInfo.jsx` | UI Estudio | HUD de ronda actual y marcador de equipos en Modo Estudio | default `MesaInfo` | `MesaInfo.css` |
-| `Semaforo.jsx` | UI Estudio | Banner táctico `GREEN`/`YELLOW`/`RED` de la última jugada | default `Semaforo` | `Semaforo.css` |
-| `StudyDashboard.jsx` | Analista / Estudio | Modal en vivo con auditoría `analisis_turno`, tabla MORF por observador, historial y exportación JSON | default `StudyDashboard` | `StudyDashboard.css` |
-| `DevConsole.jsx` | UI Estudio | Consola de desarrollador (`C`) con trazas en vivo, autocompletado Tab y 7 comandos (`/help`, `/autoplaySpeed`, `/playTime`, `/colorPiece`, `/showBots`, etc.) | default `DevConsole` | `DevConsole.css` |
-| `RepartoModal.jsx` | UI Estudio | Editor/cargador JSON de repartos para Modo Estudio (valida `fichas_iniciales`) | default `RepartoModal` | `RepartoModal.css` |
-| `SettingsModal.jsx` | UI Estudio | Configuración de Estudio: nombres, `jugarBots`, `vocesCriollas`, toggle `mostrarAnalistaIA` e historial | default `SettingsModal` | `SettingsModal.css` |
-| `HelpModal.jsx` | UI Estudio | Referencia de atajos de teclado de Estudio (`D,O,P,N,M,C,S,R,H,A`) | default `HelpModal` | `HelpModal.css` |
-| `DialogoBurbujaBot.jsx` | UI Estudio | Globo de diálogo sobre el bot parlante suscrito a `vozDominoEngine` | default `DialogoBurbujaBot` | `DialogoBurbujaBot.css` |
-| `RoundOver.jsx` | Huérfano | Modal legado de fin de ronda sin importaciones activas | default `RoundOver` | `RoundOver.css` |
-| `AntiRotar.jsx` | Huérfano | Bloqueador vertical desactivado (retorna `null`) | default `AntiRotar` | `AntiRotar.css` |
+| Archivo (+ CSS) | Propósito |
+| :--- | :--- |
+| `Inicio.jsx` | Selector de 3 modos (`Bots Avanzados`, `Multijugador`, `Torneo Bots IA`), modal de clave y botón `Panel Super Admin` |
+| `ResponsiveStage.jsx` | Lienzo lógico `1440×820`, factor `--k` y rotación automática `90°` en móvil vertical |
+| `Table.jsx` / `Table.css` | Tablero vía `calculateLayout`, zoom/pan (`1.10x–3.60x`), 2 clics estrictos en `.interactive-rect`, ocultamiento temporal durante vuelo y portal `FichaVoladoraOverlay` |
+| `PlayerHand.jsx` / `PlayerHand.css` | Atril fijo de 7 ranuras, `estaJugando`, `turno-activo` (`#00ff66` `5px` + `#111b27`), `en-espera`, `esAsientoInteractivo`, cursor estricto, 2 clics (sin Smart Tap) y `data-player-id`/`data-tile-key` |
+| `Tile.jsx` / `Tile.css` | Ficha pura (`cursor: default` base, `es-jugable` y colores por jugador) |
+| `FichaVoladoraOverlay.jsx` / `FichaVoladoraOverlay.css` | Clon volador montado por `createPortal` dentro de `.responsive-stage` (`transform` + `opacity`, respeta `prefers-reduced-motion`) |
+| `BarraColocar.jsx` / `BarraColocar.css` | Controles de colocación/paso en móvil y táctil |
+| `BarajandoOverlay.jsx` / `BarajandoOverlay.css` | Animación de barajado y reparto de 28 fichas |
+| `RoundResultsModal.jsx` / `RoundResultsModal.css` | Resultados de ronda y acumulado a `100` pts |
+| `ChampionModal.jsx` / `ChampionModal.css` | Celebración de campeón / zapatero |
+| `ConfettiOverlay.jsx` | Confeti en Canvas 2D por portal en `document.body` |
+| `GuiaJuegoModal.jsx` / `GuiaJuegoModal.css` | Manual interactivo de 3 pestañas (`botsAvanzados`, `red`, `torneoIA`) |
+| `ErrorBoundary.jsx` | Captura de errores React con botón de reintento |
 
-### 3.3 Laboratorio de Estudio y Analistas (`components/estudio/`, `components/chatAnalista*`)
+### 3.3 Componentes por Modo
 
-| Archivo | Criticidad | Propósito | Exportaciones | CSS Compañero |
-| :--- | :--- | :--- | :--- | :--- |
-| `estudio/LaboratorioEstudio.jsx` | Analista / Estudio | Modal omnisciente de replay paso a paso por portal; carga/drag-and-drop JSON, atajos de teclado, rotación de sillas y sincronización anfitrión/espectador en Red | default `LaboratorioEstudio` | `LaboratorioEstudio.css` |
-| `estudio/MesaEstudio.jsx` | Analista / Estudio | Lienzo del tablero en replay con `calculateLayout`, zoom (`0.50x–2.60x`) y pan | default `MesaEstudio` | `MesaEstudio.css` |
-| `estudio/AtrilEstudio.jsx` | Analista / Estudio | Atril omnisciente de 7 fichas (`56×28px`) diferenciando fichas en mano vs. ya jugadas | default `AtrilEstudio` | `AtrilEstudio.css` |
-| `estudio/BarraReproductor.jsx` | Analista / Estudio | Barra de transporte del replay (scrubber, pasos, play/pausa, `1x/2x/3x`, importar/exportar JSON, modo solo lectura) | default `BarraReproductor` | `BarraReproductor.css` |
-| `chatAnalista/ChatAnalista.jsx` | Analista / Estudio | Chat IA (Gemini) arrastrable/redimensionable por portal, auto-pausa Estudio y gestiona cooldown HTTP `429` | default `ChatAnalista` | `chat.css` |
-| `chatAnalista/contextoAnalitico.js` | Analista / Estudio | Serializa `gameState` en JSON táctico estructurado para los analistas | `construirContexto` (named & default) | — |
-| `chatAnalista/markdown.js` | Analista / Estudio | Formateador seguro que escapa HTML y resalta fichas `[a|b]` y códigos de regla (`CASE_*`, `P1-P8`, `VETO_*`) | `renderizarMarcado` (named & default) | — |
-| `chatAnalistaNativo/ChatAnalistaNativo.jsx` | Analista / Estudio | Interfaz flotante (`540×720`) para Q&A determinista (`/api/analista-nativo/preguntar`) e inspección de árbol (`/api/analisis-nativo`) con copiado de JSON/MORF | default `ChatAnalistaNativo` | `chatNativo.css` |
+| Carpeta | Archivos | Propósito |
+| :--- | :--- | :--- |
+| `components/botsAvanzados/` | `BotsAvanzadosConfigModal.jsx`, `BotsAvanzadosGame.jsx`, `AnalizadorIAModal.jsx`, `ConsultorJugadaGemini.jsx`, `botsAvanzados.css` | Configuración `N1–N4`, mesa fachada, Modal Analizador IA (Coach MC/Solver/Gemini, historial anti-spoiler, auditoría MC post-ronda, Resumen Post-Mano) y consultor en caliente |
+| `components/network/` | `MenuAcceso.jsx`, `PanelPartidas.jsx`, `MapaDesalojo.jsx`, `MesaEspera.jsx`, `NetworkGame.jsx`, `network.css` | Acceso/invitación pública por ticket, listado de salas, selección de silla, sala de espera y mesa fachada `N4` |
+| `components/torneoIA/` | `TorneoIADashboard.jsx`, `TorneoIAGame.jsx`, `EquipoIAModal.jsx`, `GrupoIAModal.jsx`, `torneoIA.css` | Dashboard de 3 fases, mesa fachada (`N2`/`N4`), modales de equipo/grupo y control local de confeti |
+| `components/v2/` | `AccesoRestringido.jsx`, `InvitacionGuestView.jsx`, `GuestBotsGame.jsx`, `SuperAdminPanel.jsx`, `AlertaSeguridadModal.jsx`, `v2.css` | Zero Trust, onboarding VIP (`5/5`, `4h`), mesa `GUEST` ultra-limpia (`N4` + `GeminiGuard`), Panel Super Admin y modal de alertas en vivo |
 
-### 3.4 Componentes de Red Local (`frontend/src/components/network/`)
+### 3.4 Hooks, Utilidades y Config
 
-| Archivo | Criticidad | Propósito | Exportaciones | CSS Compañero |
-| :--- | :--- | :--- | :--- | :--- |
-| `network/MenuAcceso.jsx` | UI Red | Acceso multijugador: canje de invitación, creación de sala (clave admin) o conexión al panel | default `MenuAcceso`, `HeaderBanner` | `network.css` |
-| `network/PanelPartidas.jsx` | UI Red | Listado de salas agrupadas (`en_espera`, `iniciadas`, `terminadas`) con `PartidaCard` | default `PanelPartidas` | `network.css` |
-| `network/MapaDesalojo.jsx` | UI Red | Selector visual de sillas (`0..3`) para ocupar un puesto robot (`1..3`) al entrar | default `MapaDesalojo` | `network.css` |
-| `network/MesaEspera.jsx` | UI Red | Sala de espera rotada al jugador; iniciar partida, generar/copiar URL de invitación o tomar silla libre | default `MesaEspera` | `network.css` |
-| `network/NetworkGame.jsx` | UI Red | Vista principal de partida en red; construye objeto `facade` para `Table`/`PlayerHand`, integra audio, barajado, resultados, `PanelAyudaEstrategica` y `LaboratorioEstudio` sincronizado | default `NetworkGame` | `network.css` |
-| `network/PanelAyudaEstrategica.jsx` | UI Red | Ventana flotante arrastrable/redimensionable (compensada por `--k`) para jugadores en Red: fallas, pintas vivas, MORF descubierto e historial público | default `PanelAyudaEstrategica` | `panelAyuda.css` |
-
-### 3.5 Hooks, Utilidades y Configuración (`src/hooks/`, `src/utils/`, `src/config/`)
-
-| Archivo | Criticidad | Propósito | Exportaciones Principales |
-| :--- | :--- | :--- | :--- |
-| `hooks/useBarajando.js` | Hook | Ciclo de animación de barajado (`shuffle → deal → espera → ocultar`) y pausa temporal en Estudio | default `useBarajando` |
-| `hooks/useBotPlayers.js` | Hook | Muestra insignia `"Paso"` durante `3200ms` para bots de Estudio | `useBotPlayers` (named & default) |
-| `hooks/useEsc.js` | Hook | Listener limpio de tecla `Escape` para cierre de modales | `useEsc` (named & default) |
-| `hooks/useMovil.js` | Hook | Detecta dimensiones, `visualViewport`, táctil, verticalidad y pantalla corta (`<= 500px`) | `useMovil` (named & default) |
-| `hooks/useReproductor.js` | Analista / Estudio | Motor puro frontend de replay determinista: normaliza 3 formatos JSON, calcula `estadoPaso` por índice, autoplay (`1x/2x/3x`) y exportación minimalista | default `useReproductor`, `normalizarFicha`, `fichaClave`, `resolverJugadorId`, `normalizarPartida` |
-| `hooks/useSonidosJuego.js` | Hook | Dispara `golpe`, `pase` y MP3 de eventos observando cambios de estado. *(Planificado en `plan/VUELO DE FICHA EN MESA.md`: coordinar `golpe` al aterrizaje del vuelo con guardia `delta === 1` y silencio en `Undo`/reconexión/carga.)* | default `useSonidosJuego` |
-| `hooks/useVueloFicha.js` | Hook *(Planificado)* | Orquesta el vuelo confirmado por estado (`board.length === prev + 1`), ocultamiento temporal de destino, bus ligero de aterrizaje hacia audio, cancelación instantánea ante interrupciones y *timeout* de respaldo | default `useVueloFicha` |
-| `hooks/useVozBots.js` | Hook | Detecta eventos criollos en Estudio (salida cochina, pase olímpico, zapatero, tranca, ahorcar doble, etc.) y dispara `hablarFraseBot` | default `useVozBots` |
-| `utils/geometryUtils.js` | UI Compartida | Motor geométrico de serpiente/espiral (8 fases, `84×42px`, `FICHA_GAP = 1.5px`) y proyector `projectNext` de objetivos interactivos | `LIMITS`, `calculateLayout` |
-| `utils/vueloCoordenadas.js` | UI Compartida *(Planificado)* | Conversión pura de origen/destino al espacio lógico `1440×820` de `.responsive-stage` (compensando `--k`, `rotacionDeg`, zoom/pan y `mobileFitStyle`) y captura de origen (`data-tile-key` vs. centro `.tiles-container` con `data-player-id`) | Helpers puros de coordenadas de vuelo |
-| `utils/geometryRegression.mjs` | Test | Suite CLI Node ESM (48,000 tableros sintéticos) que valida solapes, columnas, bandas, preview y auditoría de esquinas (`--estricto`) | Ninguna (CLI) |
-| `utils/__probeCorner.mjs` | Diagnóstico | Script standalone de diagnóstico para brechas en esquinas de `90°` | Ninguna (CLI) |
-| `utils/audioEngine.js` | UI Compartida | Síntesis Web Audio API (`golpe`, `pase`) + reproductor HTMLAudio MP3. *(Planificado en `plan/VUELO DE FICHA EN MESA.md`: mute/unmute con `audio.muted` en `mp3Activos` y `masterGain` en Web Audio para preservar pistas activas al alternar OFF→ON.)* | default `tocarAudio`, `setSonidoActivado`, `toggleSonido`, `playMp3`, `desbloquear` |
-| `utils/vozDominoEngine.js` | UI Estudio | Motor Web Speech API (`es-ES`) por perfil de bot + pub-sub para burbujas (`3.6s`) | `PERFILES_BOTS`, `getVocesActivas`, `setVocesActivas`, `toggleVocesActivas`, `subscribeDialogo`, `hablarFraseBot` |
-| `utils/backendUrl.js` | Red / Transporte | Resuelve `VITE_BACKEND_URL` o `${protocol}//${hostname}:3001` para acceso LAN móvil | `BACKEND_URL` (named & default) |
-| `utils/devColors.js` | UI Compartida | Mapea puestos/IDs/nombres a las 4 clases CSS de color de pintas | `DEV_COLOR_BY_PLAYER`, `PLAYER_VISUAL_NAME`, `devColorKey` |
-| `utils/nombre.js` | UI Compartida | Normalización CamelCase y límite de 25 caracteres para nombres | `MAX_NOMBRE`, `nombreCamelCase`, `normalizarNombre` |
-| `utils/pantallaCompleta.js` | UI Compartida | Helpers multi-navegador de Fullscreen API y bloqueo de orientación horizontal | `isFullscreenActive`, `togglePantallaCompleta`, `isLandscape`, `toggleOrientacionHorizontal` |
-| `config/config.json` | Config | Versión visible de la aplicación (`"1.101026-9"`) | JSON |
-| `config/console_commands.json` | Config | Catálogo de comandos y ayuda (v1.5.0) para `DevConsole.jsx` | JSON |
-| `config/frases_domino.json` | Config | 11 categorías de frases criollas en español para `vozDominoEngine.js` | JSON |
-
-### 3.6 Módulo de Torneo (Planificado — Aislado en `frontend/src/components/torneo/`)
-
-| Archivo | Criticidad | Propósito | Exportaciones | CSS / Notas |
-| :--- | :--- | :--- | :--- | :--- |
-| `context/TorneoContext.jsx` | Red / Torneo | Estado de torneo, llamadas REST `/api/torneo/*`, Socket.IO `torneo_*`, progreso de simulaciones secuenciales, carga/descarga JSON y limpieza de saves en servidor | `TorneoProvider`, `useTorneo` | Exclusivo Modo Torneo (reutiliza clave `CLAVE_MODO_BOTS`) |
-| `components/torneo/TorneoDashboard.jsx` | UI Torneo | Pantalla principal del torneo: pestañas (*Fase 1*, *Fase 2*, *Mesa Final*), tablas de posiciones en tiempo real, panel de ronda (*Jugar*, *Ver*, *Simular*, *Simular Grupo*, *Simular Ronda*), *Descargar JSON*, *Cargar JSON* y *Limpiar JSONs servidor* | default `TorneoDashboard` | `torneo.css` (mismos estilos y paleta actual) |
-| `components/torneo/TorneoGame.jsx` | UI Torneo | Mesa en vivo (`HUMAN_VS_BOTS` y `BOTS_VISIBLE`) con objeto `facade` compatible con `Table.jsx` y `PlayerHand.jsx`, audio/barajado y retorno automático al Dashboard al finalizar el partido | default `TorneoGame` | `torneo.css` (reutiliza `Table.jsx`, `PlayerHand.jsx`, `ResponsiveStage.jsx`) |
-| `components/torneo/EquipoModal.jsx` | UI Torneo | Modal de detalle de país: pareja fija de 2 jugadores, estadísticas acumuladas (`PJ/PG/PP/PF/PC/DIF`) e historial completo de partidos con marcadores | default `EquipoModal` | `torneo.css` |
-| `components/torneo/GrupoModal.jsx` | UI Torneo | Modal de detalle de grupo: calendario de las 3 rondas y desempates con botón para abrir repetición del partido en `LaboratorioEstudio.jsx` | default `GrupoModal` | `torneo.css` |
-| `components/torneo/torneo.css` | UI Torneo | Estilos propios encapsulados (`.torneo-*`) heredando exactamente la paleta de colores y tipografía existente sin alterar `App.css` ni `network.css` | N/A | Sin impacto en Estudio ni Red Local |
-
-### 3.7 Módulo de Bots Avanzados (Aislado en `frontend/src/components/botsAvanzados/`)
-
-| Archivo | Criticidad | Propósito | Exportaciones | CSS / Notas |
-| :--- | :--- | :--- | :--- | :--- |
-| `context/BotsAvanzadosContext.jsx` | Red / Bots IA | Estado de sesión aislada, REST `/api/bots-ia/*`, Socket.IO `bots_ia_*`, pausa automática, llamadas a Coach MC/Gemini, Resumen Post-Mano y toggle de Modo Entrenamiento | `BotsAvanzadosProvider`, `useBotsAvanzados` | Exclusivo Modo Bots Avanzados (`CLAVE_MODO_BOTS`) |
-| `components/botsAvanzados/BotsAvanzadosConfigModal.jsx` | UI Bots IA | Modal pre-partida precargado con defaults del JSON del servidor para elegir nivel (`N1 / N2 / N3 / N4`) de cada uno de los 3 bots antes de iniciar | default `BotsAvanzadosConfigModal` | `botsAvanzados.css` |
-| `components/botsAvanzados/BotsAvanzadosGame.jsx` | UI Bots IA | Mesa en vivo con objeto `facade` compatible con `Table.jsx` y `PlayerHand.jsx`, botón "Analizar / Coach", indicadores de nivel por bot (`N1..N4`) y barra de estado de pausa | default `BotsAvanzadosGame` | `botsAvanzados.css` (reutiliza `Table.jsx`, `PlayerHand.jsx`, `ResponsiveStage.jsx`, `BarajandoOverlay.jsx`, `RoundResultsModal.jsx`) |
-| `components/botsAvanzados/AnalizadorIAModal.jsx` | UI Bots IA | Modal con pausa automática de 3 pestañas: (1) Mi Turno (Coach MC/Solver + Gemini con idea tentativa), (2) Historial de Decisiones (anti-spoiler + switch Modo Entrenamiento + desglose de pasos, Utilidad Normalizada N4, Solver Exacto α-β, rol mano/pie y creencias del tablero), (3) Resumen Post-Mano | default `AnalizadorIAModal` | `botsAvanzados.css` |
-| `components/botsAvanzados/botsAvanzados.css` | UI Bots IA | Estilos encapsulados (`.bots-ia-*`) heredando la paleta y tipografía existente sin afectar Estudio, Red Local ni Torneo | N/A | Sin impacto en otros modos |
-
-### 3.8 Módulo de Torneo Bots IA (Implementado — Aislado en `frontend/src/components/torneoIA/`)
-
-| Archivo | Criticidad | Propósito | Exportaciones | CSS / Notas |
-| :--- | :--- | :--- | :--- | :--- |
-| `context/TorneoIAContext.jsx` | Red / Torneo IA | Estado del Torneo Bots IA, llamadas REST `/api/torneo-ia/*`, Socket.IO `torneo_ia_*`, progreso de simulaciones secuenciales, carga/descarga JSON y limpieza de saves en `backend/torneos_ia_saves/` | `TorneoIAProvider`, `useTorneoIA` | Exclusivo Modo Torneo Bots IA (reutiliza `CLAVE_MODO_BOTS`) |
-| `components/torneoIA/TorneoIADashboard.jsx` | UI Torneo IA | Pantalla principal del Torneo Bots IA: pestañas (*Fase 1*, *Fase 2*, *Mesa Final*), tablas de posiciones, panel de ronda (*Jugar*, *Ver*, *Simular*, *Simular Grupo*, *Simular Ronda*), *Descargar JSON*, *Cargar JSON*, *Limpiar JSONs servidor* y control para ocultar papelillos en celebración | default `TorneoIADashboard` | `torneoIA.css` (hereda paleta y tipografía actual) |
-| `components/torneoIA/TorneoIAGame.jsx` | UI Torneo IA | Mesa en vivo (`HUMAN_VS_BOTS` en N4 y `BOTS_VISIBLE` en N2) con objeto `facade` compatible con `Table.jsx` y `PlayerHand.jsx`, mismos íconos y opciones del Torneo Clásico (sin Analizador/Coach), botón local para **quitar papelillos** (`ConfettiOverlay`), audio/barajado y retorno al Dashboard | default `TorneoIAGame` | `torneoIA.css` (reutiliza `Table.jsx`, `PlayerHand.jsx`, `ResponsiveStage.jsx` sin modificarlos) |
-| `components/torneoIA/EquipoIAModal.jsx` | UI Torneo IA | Modal de detalle de país: pareja fija de 2 jugadores, estadísticas acumuladas (`PJ/PG/PP/PF/PC/DIF`) e historial de partidos | default `EquipoIAModal` | `torneoIA.css` |
-| `components/torneoIA/GrupoIAModal.jsx` | UI Torneo IA | Modal de detalle de grupo: calendario de las 6 rondas y desempates con botón para abrir repetición del partido en `LaboratorioEstudio.jsx` | default `GrupoIAModal` | `torneoIA.css` |
-| `components/torneoIA/torneoIA.css` | UI Torneo IA | Estilos propios encapsulados (`.torneo-ia-*`) heredando exactamente la paleta de colores y tipografía existente sin alterar `App.css`, `network.css`, `torneo.css` ni `botsAvanzados.css` | N/A | Sin impacto en otros modos |
-
-### 3.9 Módulo de Análisis de Bots (Planificado — Aislado en `frontend/src/components/botAnalisis/`)
-
-| Archivo | Criticidad | Propósito | Exportaciones | CSS / Notas |
-| :--- | :--- | :--- | :--- | :--- |
-| `context/BotAnalisisContext.jsx` | Análisis Bots | Estado local React (sin Socket.IO): modalidad activa (`aperturas \| partidas`), 7 fichas de apertura, escenario de partida (`dealtHands`, `starter`, `historialJugadas[]`, `Undo`, jugar/pasar), nivel `N1–N4`, peticiones REST `/api/bot-analisis/*`, contador de reintentos Gemini (`0..3`) y chat del turno | `BotAnalisisProvider`, `useBotAnalisis` | Exclusivo Modo Análisis Bots (`CLAVE_MODO_BOTS`) |
-| `components/botAnalisis/BotAnalisisLayout.jsx` | UI Análisis Bots | Contenedor del 6.º ambiente con cambio entre *Análisis de Aperturas* y *Análisis de Partidas*, selector de nivel `N1–N4` y retorno a `Inicio.jsx` | default `BotAnalisisLayout` | `botAnalisis.css` |
-| `components/botAnalisis/AperturaLabView.jsx` | UI Análisis Bots | Modalidad 1: vista enfocada solo en el puesto inferior (7 fichas visibles, salida siempre libre), acceso a `CargarAperturaModal` y botón de análisis comparativo | default `AperturaLabView` | `botAnalisis.css` |
-| `components/botAnalisis/CargarAperturaModal.jsx` | UI Análisis Bots | Modal dual para definir las 7 fichas de apertura: selector visual interactivo de las 28 fichas + pegado/carga de JSON | default `CargarAperturaModal` | `botAnalisis.css` |
-| `components/botAnalisis/PartidaLabView.jsx` | UI Análisis Bots | Modalidad 2: mesa interactiva con `facade` compatible con `Table.jsx` y `PlayerHand.jsx`, 4 manos siempre descubiertas, control manual de los 4 turnos, `Undo`, importar/exportar JSON avanzado y botón de análisis | default `PartidaLabView` | `botAnalisis.css` (reutiliza `Table.jsx`, `PlayerHand.jsx`, `ResponsiveStage.jsx` sin modificarlos) |
-| `components/botAnalisis/ImportarPartidaModal.jsx` | UI Análisis Bots | Modal de carga/pegado JSON (`BOT_ANALISIS_PARTIDA` v1 o `fichas_iniciales`), selector de `starter` para partidas nuevas y validación contra `/api/bot-analisis/validar-importacion` | default `ImportarPartidaModal` | `botAnalisis.css` |
-| `components/botAnalisis/ComparadorBotsModal.jsx` | UI Análisis Bots | Modal comparativa reutilizable (Clásico vs. Avanzado `N1–N4`, más tarjeta experimental **Apertura Dinámica (Prueba)** en aperturas): caminos Heurística/MC/N4/Solver/Gemini, estado de compuerta Gemini, prueba manual controlada, tope de 3 reintentos, telemetría avanzada (**Rol Mano/Pie**, **Alerta 1 ficha**, **Auto-dominó 2 fichas**, **Solver Exacto α-β**, **Utilidad Normalizada N4** y **Creencias Capa A/B**), botones "Aplicar jugada" y Chat dual (`Backend` / `Gemini`) | default `ComparadorBotsModal` | `botAnalisis.css` |
-| `components/botAnalisis/botAnalisis.css` | UI Análisis Bots | Estilos propios encapsulados (`.bot-analisis-*`) heredando paleta y tipografía actuales sin alterar `App.css` ni CSS de los otros 5 modos | N/A | Sin impacto en otros modos |
-
-### 3.10 Módulo de Entrenamiento Interactivo (Implementado — Aislado en `frontend/src/components/entrenamiento/`)
-
-| Archivo | Criticidad | Propósito | Exportaciones | CSS / Notas |
-| :--- | :--- | :--- | :--- | :--- |
-| `context/EntrenamientoContext.jsx` | Red / Entrenamiento | Estado de sesión aislada, REST `/api/entrenamiento/*`, Socket.IO `entrenamiento_*`, estado de modal (visible/minimizada/posición), toggle de colores por jugador, lupa en mesa y carga de perfil/repeticiones | `EntrenamientoProvider`, `useEntrenamiento` | Exclusivo Modo Entrenamiento (`CLAVE_MODO_BOTS`) |
-| `components/entrenamiento/EntrenamientoLayout.jsx` | UI Entrenamiento | Contenedor del 7.º ambiente: pantalla de bienvenida/configuración, mesa en vivo, panel de progreso/repeticiones y retorno a `Inicio.jsx` | default `EntrenamientoLayout` | `entrenamiento.css` |
-| `components/entrenamiento/EntrenamientoConfigModal.jsx` | UI Entrenamiento | Modal pre-partida / entre manos con opciones cero estrés: nivel (`Básico/Intermedio/Avanzado/Adaptativo`), modo enfoque por ejes, manejo de tiempos (`Relajado/Medición/Cronometrado`), colores y comodines | default `EntrenamientoConfigModal` | `entrenamiento.css` |
-| `components/entrenamiento/EntrenamientoGame.jsx` | UI Entrenamiento | Mesa en vivo contra 3 bots `N4` con objeto `facade` compatible con `Table.jsx` y `PlayerHand.jsx`, botón fijo para reabrir pregunta pendiente, toggle de colores de fichas por jugador (`devColors.js`), resaltado visual *Lupa* y acceso a `LaboratorioEstudio` | default `EntrenamientoGame` | `entrenamiento.css` (reutiliza `Table.jsx`, `PlayerHand.jsx`, `ResponsiveStage.jsx` sin modificarlos) |
-| `components/entrenamiento/PreguntaTrainerModal.jsx` | UI Entrenamiento | Modal arrastrable (movible) y minimizable/cerrable con selectores 100% estructurados (múltiple, multiselección, selector visual de fichas y asientos), 4 comodines (`50/50`, pista, lupa, bitácora de pases), botón *Saltar* y opción *"Ver respuesta y explicación"* en fallos | default `PreguntaTrainerModal` | `entrenamiento.css` |
-| `components/entrenamiento/ResumenManoTrainerModal.jsx` | UI Entrenamiento | Resumen corto post-mano con precisión (*puro vs. asistido*), tiempos, listado de preguntas falladas/saltadas con explicación, **comparativa táctica frente a Bot N4** (tasa de coincidencia, jugada humana vs. N4 y veredicto usando solo información pública) y acceso a `LaboratorioEstudio` | default `ResumenManoTrainerModal` | `entrenamiento.css` |
-| `components/entrenamiento/PanelProgresoTrainer.jsx` | UI Entrenamiento | Panel de control del usuario: radar de 6 micro-habilidades, evolución de tiempos, historial visualizable, comparativa entre intentos (`#1 vs #N`) y gestor de JSONs en `backend/entrenamiento_saves/` (repetir partida, exportar, importar y limpiar) | default `PanelProgresoTrainer` | `entrenamiento.css` |
-| `components/entrenamiento/entrenamiento.css` | UI Entrenamiento | Estilos encapsulados (`.trainer-*`) heredando exactamente la paleta y tipografía actuales sin alterar `App.css` ni CSS de los otros 6 modos | N/A | Sin impacto en otros modos |
-
-### 3.11 Módulos Frontend v2 Aprobados (Planificados — Zero Trust, Invitado VIP y Panel Super Admin)
-
-| Archivo | Criticidad | Propósito | Exportaciones | CSS / Notas |
-| :--- | :--- | :--- | :--- | :--- |
-| `context/AuthContext.jsx` | Red / Auth (v2) | Gestiona JWT de rol (`SUPER_ADMIN \| ADMIN \| GUEST`), detección de `?invite=TOKEN`, estado de bloqueo público (`public_access_locked`) y alertas de seguridad para `SUPER_ADMIN` | `AuthProvider`, `useAuth` | Exclusivo capa de identidad v2 |
-| `components/v2/AccesoRestringido.jsx` | UI Seguridad (v2) | Pantalla mínima Zero Trust en raíz (sin inicializar Socket.IO) con botón discreto de acceso Admin y aviso de estado si el servidor está en Bloqueo Público (`503`) | default `AccesoRestringido` | `v2.css` |
-| `components/v2/InvitacionGuestView.jsx` | UI Guest (v2) | Pantalla móvil de bienvenida VIP: muestra saldo (`X/5`), cuenta regresiva de expiración (`4h`), campo obligatorio de apodo sanitizado y botón *"Iniciar Nueva Partida"* (o pantalla final si `EXHAUSTED`/`EXPIRED`) | default `InvitacionGuestView` | `v2.css` |
-| `components/v2/GuestBotsGame.jsx` | UI Guest (v2) | Mesa ultra-limpia para `GUEST` (1 humano vs 3 bots `N4`) vía patrón `facade` sobre `Table.jsx` y `PlayerHand.jsx`, sin Modal Analizador IA, con HUD minimalista (`Partidas: X/5`), *Smart Tap*, aviso `GeminiGuard` y reconexión dentro de `5 min` | default `GuestBotsGame` | `v2.css` (reutiliza `Table.jsx`, `PlayerHand.jsx`, `ResponsiveStage.jsx`) |
-| `components/v2/SuperAdminPanel.jsx` | UI Admin (v2) | Panel exclusivo `SUPER_ADMIN`: generador/copiador de enlaces VIP (usos y horas), auditoría completa de invitaciones e intentos (`1..5`), depuración/limpieza/borrado SQLite, visor/desbloqueo de `blocked_ips`, `security_events`, switch `GeminiGuard` y Kill Switch (Niveles A y B) | default `SuperAdminPanel` | `v2.css` |
-| `components/v2/AlertaSeguridadModal.jsx` | UI Seguridad (v2) | Modal emergente en vivo para `SUPER_ADMIN` disparado por `admin_security_alert` con detalle de anomalía/ataque y botón rápido para activar Bloqueo Público o Apagado Total | default `AlertaSeguridadModal` | `v2.css` |
-| `components/v2/v2.css` | UI v2 | Estilos Mobile-First encapsulados (`.v2-*`) heredando paleta y tipografía del proyecto | N/A | Sin impacto en geometría `1440×820` |
+| Archivo | Propósito |
+| :--- | :--- |
+| `hooks/useVueloFicha.js` | Ciclo de vida del vuelo (`delta === 1`), ocultamiento temporal, aterrizaje hacia audio y cancelación por interrupciones |
+| `hooks/useSonidosJuego.js` | Coordina `golpe` al aterrizaje del vuelo (`delta === 1`), `pase` y MP3 |
+| `hooks/useBarajando.js` | Temporización de la animación de barajado/reparto |
+| `hooks/useEsc.js`, `hooks/useMovil.js` | Cierre por `Escape` y detección móvil/táctil/`visualViewport` |
+| `utils/geometryUtils.js` | Motor geométrico de 8 fases (`84×42px`, `FICHA_GAP=1.5px`) + `projectNext` |
+| `utils/geometryRegression.mjs` | Suite CLI de regresión geométrica sobre tableros sintéticos |
+| `utils/vueloCoordenadas.js` | Proyección pura de origen/destino al espacio lógico `1440×820` |
+| `utils/audioEngine.js` | Web Audio (`masterGain`) + MP3 con `audio.muted` (corrige OFF→ON) |
+| `utils/backendUrl.js` | Resolución de `VITE_BACKEND_URL` o mismo origen/puerto `:3001` |
+| `utils/devColors.js`, `utils/nombre.js`, `utils/pantallaCompleta.js` | Colores por jugador, normalización CamelCase (`MAX_NOMBRE=25`), Fullscreen y orientación |
+| `config/config.json` | Versión de la app (`"1.101026-9"`) |

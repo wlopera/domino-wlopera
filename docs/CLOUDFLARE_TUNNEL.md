@@ -91,7 +91,7 @@ Asegúrate de incluir `TUNNEL_ORIGIN=https://tu-subdominio.tudominio.com` en `ba
 4. Verifica en el celular:
    - Raíz sin `?invite=...` muestra **Acceso Restringido**.
    - Con `?invite=...` muestra el saldo `5/5`, el tiempo restante y el campo de apodo.
-   - Al pulsar **Iniciar Nueva Partida**, entra directo a **1 humano vs 3 bots N4** con vista móvil limpia y *Smart Tap*.
+   - Al pulsar **Iniciar Nueva Partida**, entra directo a **1 humano vs 3 bots N4** con vista móvil limpia, interacción en **2 clics estrictos** y vuelo animado de ficha.
    - Recargar (`F5`) o cambiar a WhatsApp por `< 5 min` reconecta sin descontar un segundo uso.
 5. Verifica en el **Panel Super Admin**:
    - En **Invitaciones VIP → Intentos**, aparece la IP real del celular (extraída vía `trust proxy` + `CF-Connecting-IP`), apodo, marcador y uso de Gemini/Local.

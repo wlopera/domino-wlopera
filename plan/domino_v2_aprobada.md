@@ -1,7 +1,12 @@
 # Especificación Aprobada y Hoja de Ruta — Dominó WLOPERA v2 (`plan/domino_v2_aprobada.md`)
 
-> **Estado:** APROBADA (lista para ejecución etapa por etapa)  
-> **Repositorio objetivo:** `domino-wlopera` (reingeniería directa sobre esta copia; el proyecto original permanece intacto en su propio repositorio).  
+> **Estado:** IMPLEMENTADA (7/7 etapas completadas y verificadas en código y pruebas automatizadas).  
+> **Nota de actualización post-implementación:**  
+> - El driver SQLite seleccionado y en producción es **`node:sqlite`** nativo (`DatabaseSync`, Node.js 22+).  
+> - La interacción táctil *Smart Tap* fue reemplazada por **2 clics estrictos + vuelo animado de ficha** (`vueloCoordenadas.js`, `useVueloFicha.js`, `FichaVoladoraOverlay.jsx`) junto con jerarquía visual de turnos y cursor estricto.  
+> - Bots Avanzados incorporó además persistencia por partida (`backend/bots_ia_saves/`), auditoría Monte Carlo post-ronda (`auditorPartida.js`) y consultas en caliente a Gemini (`ConsultorJugadaGemini.jsx`).  
+> - El Multijugador soporta invitación directa por URL (`?salaId=<id>&ticket=<ticket>`) mientras el acceso público esté habilitado.  
+> **Repositorio objetivo:** `domino-wlopera` (puerto único unificado `:3001`).  
 > **Stack:** Backend Node.js CommonJS (Express 5 + Socket.IO v4 + JWT + SQLite en modo WAL) · Frontend React 19 + Vite 8 + Oxlint.  
 > **Despliegue:** Proceso único unificado en `:3001` (API REST + WebSockets + `frontend/dist`) ejecutado bajo demanda desde la laptop del propietario y expuesto temporalmente por **Cloudflare Tunnel** (`cloudflared`).
 
@@ -60,7 +65,7 @@
 - **Agotamiento (`5/5`):** Al completar/consumir los `5` usos, la invitación cambia a `EXHAUSTED` y se muestra pantalla de agradecimiento.
 
 ### 2.3 UX / UI Adaptativa Mobile-First
-- **Vista `GUEST`:** Sin selector de modos, sin Modal Analizador IA, sin botones de depuración/replay. HUD minimalista (`Nosotros vs Ellos`, `Partidas: X/5`, sonido, salir), mejoras táctiles (*Smart Tap* cuando la ficha solo entra por un extremo) y pantalla de fin de partida con *"Jugar otra partida (quedan X/5)"*.
+- **Vista `GUEST`:** Sin selector de modos, sin Modal Analizador IA, sin botones de depuración/replay. HUD minimalista (`Nosotros vs Ellos`, `Partidas: X/5`, sonido, salir), **2 clics estrictos con vuelo animado de ficha** *(sustituyó al Smart Tap inicial)* y pantalla de fin de partida con *"Jugar otra partida (quedan X/5)"*.
 - **Vista `ADMIN` / `SUPER_ADMIN`:** Selector de los 3 modos, Modal Analizador IA en Bots Avanzados, selector `N1–N4` y (solo `SUPER_ADMIN`) botón **Panel Super Admin**.
 
 ---
@@ -100,7 +105,7 @@ Controlador centralizado en `backend/services/geminiGuard.js`:
 
 ## 5. Persistencia SQLite (`backend/data/domino_v2.db`)
 
-Modo `PRAGMA journal_mode = WAL` (driver seleccionado tras verificar `node -v` en Etapa 1: `better-sqlite3` precompilado o `node:sqlite` nativo). Tablas principales:
+Modo `PRAGMA journal_mode = WAL` usando el módulo nativo **`node:sqlite`** (`DatabaseSync`, Node.js 22+). Tablas principales:
 - `users`: `id`, `username` (único), `password_hash`, `role` (`SUPER_ADMIN | ADMIN`), `active`, `created_at`.
 - `invites`: `id`, `token` (48 hex único), `label`, `max_uses` (default `5`), `used_count` (default `0`), `status` (`ACTIVE | EXHAUSTED | EXPIRED | REVOKED`), `expires_at` (default `+4h`), `created_at`, `last_used_at`.
 - `match_attempts`: `id`, `invite_id` (FK), `attempt_number` (`1..5`), `guest_nickname`, `client_ip`, `status` (`IN_PROGRESS | COMPLETED | ABANDONED_TIMEOUT | ABANDONED`), `score_human`, `score_bots`, `winner`, `used_gemini`, `started_at`, `ended_at`.

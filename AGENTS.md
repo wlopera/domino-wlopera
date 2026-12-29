@@ -1,39 +1,41 @@
-# AGENTS.md — Directrices Obligatorias para Agentes (Dominó WLOPERA)
+# AGENTS.md — Directrices Obligatorias para Agentes (Dominó WLOPERA v2)
 
 > **Mapa documental del proyecto:**
 > - Reglas completas: [rules.md](./rules.md)
 > - Sistema multi-agente: [agente.md](./agente.md)
-> - Plano maestro de la plataforma: [antigravity.md](./antigravity.md)
+> - Plano maestro v2: [antigravity.md](./antigravity.md)
 > - Especificación de módulos: [archivos.md](./archivos.md)
-> - Habilidades estandarizadas (carga bajo demanda): `.agents/skills/*/SKILL.md`
+> - Resumen ejecutivo (requerimiento y estado): [plan/resumen.md](./plan/resumen.md)
+> - Contexto compacto para Gemini Web: [plan/GEMINI_WEB_CONTEXTO.md](./plan/GEMINI_WEB_CONTEXTO.md)
+> - Guía de trabajo por fases: [plan/guia.md](./plan/guia.md)
+> - Habilidades bajo demanda (7 activas): `.agents/skills/*/SKILL.md`
 
 ---
 
-## 1. Stack y Estándar
-- **Frontend:** React 19 (`react 19.2.8`) + Vite 8 + Oxlint (`frontend/`).
-- **Backend:** Node.js (CommonJS) + Express 5 + Socket.IO v4 + JWT (`backend/server.js`, puerto `3001`).
+## 1. Stack y Despliegue Unificado
+- **Frontend:** React 19 (`19.2.8`) + Vite 8 + Oxlint (`frontend/`, lienzo `1440×820` con rotación `90°` móvil).
+- **Backend:** Node.js 22+ (CommonJS) + Express 5 + Socket.IO v4 + JWT + **`node:sqlite` WAL** (`backend/server.js`, puerto único `:3001` sirviendo API REST, WebSockets y `frontend/dist` para Cloudflare Tunnel).
 - **Código legible:** Priorizar siempre legibilidad y modularidad sobre brevedad críptica.
 
-## 2. Líneas Rojas Inviolables
-1. **Aislamiento Estricto de Modos:**
-   - **Modo Estudio** (`backend/network/sesionEstudio.js`, sockets `OBSERVADOR` por `sessionId`, `GameContext.jsx`) y **Red Local** (`backend/network/salas.js` + `sesionJuego.js`, sockets `HUMANO` con JWT por `sala_id`, `NetworkContext.jsx`) **nunca deben cruzarse**.
-   - `Table.jsx` y `PlayerHand.jsx` no deben acoplarse a `NetworkContext`; consumen el objeto fachada de `NetworkGame.jsx`.
-2. **Motores Core como Caja Negra:**
-   - Prohibido modificar `backend/game-engine/`, `backend/analysis-engine/`, `backend/knowledge-engine/` o `backend/statistics-engine/` para resolver problemas de UI, CSS, geometría o Sockets.
-3. **Contratos Inmutables:**
-   - Respetar `state.board[]`, `state.hands` (manos ajenas enmascaradas `{ left: null, right: null, masked: true }` en Red Local mientras `gameOver === false`), `state.extremes`, `state.mrh`, `state.morf` y nombres de eventos Socket.IO / endpoints REST.
+## 2. Líneas Rojas Inviolables (v2)
+1. **Aislamiento Estricto de Canales y Modos:**
+   - **3 modos Admin:** Bots Avanzados (`BOTS_IA`, `N1–N4`), Multijugador en Red (`HUMANO`, sillas robot/desconectadas en `N4` + invitación pública `?salaId=&ticket=`) y Torneo Bots IA (`TORNEO_IA`, `N1`/`N2`/`N4`).
+   - **Canal Invitado VIP (`GUEST`):** solo `?invite=<token_48_hex>`, 1 humano vs 3 bots `N4`, UI ultra-limpia, sin Analizador IA ni selector de modos.
+   - **Monitor `SUPER_ADMIN_MONITOR`:** exclusivo `SUPER_ADMIN`.
+   - `Table.jsx` y `PlayerHand.jsx` **no deben acoplarse** a contextos de modo; consumen siempre el objeto fachada (`game` prop).
+2. **Core Puro como Caja Negra:**
+   - Prohibido modificar `backend/core/reglasDomino.js` para resolver problemas de UI, CSS, geometría, SQLite o sockets.
+3. **Seguridad Zero Trust y Enmascaramiento:**
+   - JWT obligatorio en `io.use`, tope global de `16` sockets, `trust proxy` + `blocked_ips`, `GeminiGuard` (máx. `2` mesas `GUEST` simultáneas + corte `429`), Kill Switch en 2 niveles.
+   - Mientras `gameOver === false`, manos ajenas y `dealtHands` rivales viajan como `{ left: null, right: null, masked: true }`.
+4. **Invariantes de Dominó y UI:**
+   - Dobles cuentan **1 sola vez** en pintas; `faltantes[p] = 7 - jugadas[p]`; constante `168` pts; prohibido doble sobre doble; re-barajado máx. `1` vez con `>= 4` dobles; meta `WIN_SCORE = 100`.
+   - Mesa en vivo: jerarquía de turno (`#00ff66` `5px` sin *layout shift* + `#111b27`), cursor estricto, **2 clics estrictos** (sin Smart Tap), **vuelo animado de ficha** confirmado por estado (`delta === 1`) y audio sincronizado al aterrizaje.
 
-## 3. Invariantes Críticas del Dominó
-- Dobles suman **1 sola vez** en `pintasGlobal` (`statistics-engine/index.js`).
-- `faltantes[p] = 7 - pintasGlobal[p]`; al llegar a `0`, entra en `pintasMuertas[]`.
-- Prohibido colocar doble sobre doble; `fichas_descubiertas` se recalcula con `deducirFichasCuadre` (`knowledge-engine/index.js`), nunca por edición manual arbitraria.
-- Cero `eval()` en `analysis-engine/modules/astEngine.js`.
+## 3. Validación Obligatoria
+- Sintaxis backend: `node --check <archivo_modificado>`
+- Suite backend v2 (9 suites): `npm --prefix backend test`
+- Geometría: `node frontend/src/utils/geometryRegression.mjs`
+- Frontend: `npm --prefix frontend run lint` y `npm --prefix frontend run build`
 
-## 4. Operación Quirúrgica y Validación
-- **Sin exploración masiva** ni refactorizaciones no solicitadas; trabajar solo en el archivo relevante.
-- **Protección de bucles:** Todo bucle sobre fichas/manos/geometría debe tener condición de corte explícita.
-- **Validación obligatoria:**
-  - Backend Node.js: `node --check <archivo_modificado>`
-  - Geometría: `node frontend/src/utils/geometryRegression.mjs`
-  - Frontend: `npm run lint` (en `frontend/`)
-- **Habilidades nativas:** Consultar la habilidad correspondiente en `.agents/skills/` antes de tocar motores matemáticos, MORF, red/aislamiento, backend o UI/geometría.
+Consulta siempre la skill correspondiente en `.agents/skills/` antes de editar (`engine-mathematics`, `v2-security-invites`, `bots-avanzados-engine`, `torneo-ia-orchestrator`, `mode-isolation-audit`, `backend-surgical-change`, `frontend-ui-geometry`).

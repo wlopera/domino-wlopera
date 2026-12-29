@@ -1,83 +1,82 @@
-# Reglas Inviolables de Ingeniería (`rules.md`) — Dominó WLOPERA
+# Reglas Inviolables de Ingeniería (`rules.md`) — Dominó WLOPERA v2
 
-> **Autoridad:** Este documento constituye la norma técnica maestra del repositorio `c:\2026\Juego Domino`. Su resumen ejecutivo se carga automáticamente en cada sesión mediante [AGENTS.md](./AGENTS.md) y [GEMINI.md](./GEMINI.md). Ningún agente, subagente o refactorización puede infringir estas reglas sin autorización explícita del propietario del proyecto.
+> **Autoridad:** Constitución técnica maestra del repositorio `c:\2026\domino-wlopera`. Su resumen ejecutivo se carga automáticamente en cada sesión mediante [AGENTS.md](./AGENTS.md) y [GEMINI.md](./GEMINI.md). Ningún agente o refactorización puede infringir estas reglas sin autorización explícita del propietario.
 
 ---
 
 ## 1. Stack Tecnológico y Estándar de Código
 
-1. **Frontend obligatorio:** **React 19** (`react 19.2.8`) con **Vite 8** (`vite 8.2.2`), JavaScript ESM y componentes puros/modulares. Linter oficial: **Oxlint** (`npm run lint` en `frontend/`).
-2. **Backend obligatorio:** **Node.js (CommonJS)** con **Express 5** (`express 5.2.1`), **Socket.IO v4** (`socket.io 4.8.3`) y **JWT** (`jsonwebtoken 9.0.3`). Entrypoint único: `backend/server.js` (puerto por defecto `3001`).
-3. **Legibilidad sobre brevedad:** Priorizar siempre código **legible, explícito y modular** por encima de expresiones crípticas, ternarios anidados o micro-optimizaciones ilegibles.
-4. **Cero dependencias innecesarias:** No introducir librerías externas ni frameworks de routing/estado (el frontend opera con enrutamiento por estado y React Context nativo).
+1. **Frontend obligatorio:** **React 19** (`react 19.2.8`) + **Vite 8** (`vite 8.2.2`), JavaScript ESM y componentes modulares. Linter oficial: **Oxlint** (`npm --prefix frontend run lint`).
+2. **Backend obligatorio:** **Node.js 22+ (CommonJS)** + **Express 5** (`express 5.2.1`) + **Socket.IO v4** (`socket.io 4.8.3`) + **JWT** (`jsonwebtoken 9.0.3`) + **`node:sqlite` WAL** (`DatabaseSync`). Entrypoint único: `backend/server.js` (puerto `:3001` sirviendo API REST, WebSockets y `frontend/dist`).
+3. **Legibilidad sobre brevedad:** Priorizar siempre código **legible, explícito y modular** por encima de expresiones crípticas o ternarios anidados.
+4. **Cero dependencias innecesarias:** No añadir routers externos ni librerías de estado global (enrutamiento por estado en `App.jsx` con React Context nativo).
 
 ---
 
-## 2. Líneas Rojas de Arquitectura
+## 2. Líneas Rojas de Arquitectura (v2)
 
-### 2.1 Aislamiento Estricto de Modos
-El sistema opera dos mundos completamente desacoplados que **jamás deben mezclar estado, eventos, autenticación ni persistencia**:
+### 2.1 Aislamiento Estricto de Canales y Modos
+El servidor v2 separa estrictamente **5 canales Socket.IO** que jamás deben mezclar estado, eventos, autenticación ni persistencia:
 
-| Dimensión | Modo Estudio (Bots / Docencia) | Red Local (Multijugador) |
-| :--- | :--- | :--- |
-| **Tipo de socket** | `OBSERVADOR` (sin JWT; opcionalmente validado con `CLAVE_MODO_BOTS`) | `HUMANO` (JWT HS256 efímero de 12h emitido por `POST /api/token`) |
-| **Sala / Agrupación** | `sessionId` por pestaña (`study_<ts>_<rand>`) en `Map sesionesEstudio` | `sala_id` gestionado en `Map salas` (`EN_ESPERA` → `INICIADA` → `FINALIZADA`) |
-| **Orquestador Backend** | `backend/network/sesionEstudio.js` | `backend/network/salas.js` + `backend/network/sesionJuego.js` |
-| **Contexto Frontend** | `frontend/src/context/GameContext.jsx` | `frontend/src/context/NetworkContext.jsx` + fachada en `NetworkGame.jsx` |
-| **Eventos Socket.IO** | `playTile`, `passTurn`, `startGame`, `gameState`, `gameOver`, etc. | Prefijo `sala_*`, `crear_partida`, `iniciar_juego`, `desalojar_y_ocupar_silla`, etc. |
-| **Visibilidad de manos** | Omnisciente (herramientas de estudio, `estudio`, `miv`, `DevConsole`, analistas) | Manos ajenas estrictamente ocultas hasta `gameOver === true` |
+| Canal | Autenticación | Orquestador Backend | Consumidor Frontend | Prefijo de Eventos |
+| :--- | :--- | :--- | :--- | :--- |
+| **Bots Avanzados (`BOTS_IA`)** | JWT `ADMIN`/`SUPER_ADMIN` + `CLAVE_MODO_BOTS` | `backend/bot-engine/rutasBotsAvanzados.js` + `sesionBotsAvanzados.js` | `BotsAvanzadosContext.jsx` + `BotsAvanzadosGame.jsx` | `bots_ia_*` |
+| **Multijugador N4 (`HUMANO`)** | JWT (`POST /api/token` o invitación `?salaId=&ticket=`) | `backend/network/salas.js` + `sesionJuego.js` | `NetworkContext.jsx` + `NetworkGame.jsx` | `sala_*`, `crear_partida`, `obtener_partidas_locales`, `desalojar_y_ocupar_silla`, `iniciar_juego`, `request_invite_ticket` |
+| **Torneo Bots IA (`TORNEO_IA`)** | JWT `ADMIN`/`SUPER_ADMIN` + `CLAVE_MODO_BOTS` | `backend/torneo-ia/rutasTorneoIA.js` + `sesionTorneoIA.js` | `TorneoIAContext.jsx` + `TorneoIAGame.jsx` | `torneo_ia_*` |
+| **Invitado VIP (`GUEST`)** | JWT `GUEST` (vía `?invite=<token_48_hex>`) | `backend/bot-engine/sesionGuest.js` | `InvitacionGuestView.jsx` + `GuestBotsGame.jsx` | `guest_*`, `gemini_guard_status` |
+| **Monitor Seguridad (`SUPER_ADMIN_MONITOR`)** | JWT `SUPER_ADMIN` | `backend/server.js` + `services/securityService.js` | `AuthContext.jsx` + `AlertaSeguridadModal.jsx` | `public_access_status`, `public_access_locked`, `admin_security_alert` |
 
-**Prohibición:** Nunca acoplar `Table.jsx` ni `PlayerHand.jsx` directamente a `NetworkContext`; Red Local debe seguir alimentándolos mediante el objeto fachada (`game` prop) construido en `NetworkGame.jsx`.
+**Prohibición:** Nunca acoplar `Table.jsx` ni `PlayerHand.jsx` directamente a ningún Context de modo; cada vista de mesa en vivo debe construir un objeto fachada (`game` prop).
 
-### 2.2 Motores Core como Caja Negra
-Los siguientes directorios conforman el núcleo matemático, estratégico y deductivo del dominó:
-- `backend/game-engine/` — Única fuente de verdad de validez (`isJugadaValida`), rotación de turnos (`nextTurn`) y orquestación táctica (`decidirJugada`).
-- `backend/analysis-engine/` — Evaluación AST sin `eval`, prevalidadores globales (CAPA 0/1/2), árbol de roles (CAPA 3) y registro de acciones.
-- `backend/knowledge-engine/` — Deducción 100% cierta (`deducirFichasCuadre`), MRH y matriz cognitiva asimétrica (`morf.js`).
-- `backend/statistics-engine/` — Conteo lineal de pintas (`pintasGlobal`), `faltantes`, `pintasMuertas` y `mapaCalor`.
+### 2.2 Core Puro como Caja Negra (`backend/core/reglasDomino.js`)
+- `backend/core/reglasDomino.js` es la única fuente de verdad para mazo, validez legal (`isJugadaValida`), rotación de turnos (`nextTurn`), equilibrio en puntas iguales (`elegirExtremoEquilibrado`), inventario de pintas (`calcularInventarioPintas`) y cierres (`evaluarCierre`).
+- Prohibido modificarlo por temas de UI, CSS, geometría, SQLite o sockets.
+- Prohibido añadirle dependencias hacia Express, Socket.IO, SQLite, Gemini o `bot-engine`.
 
-**Regla inviolable:** Queda **prohibido** modificar cualquiera de estos 4 motores para resolver problemas de UI, CSS, geometría, transporte Socket.IO, salas o chat. Toda intervención en un motor core requiere solicitud directa del usuario y activación de las habilidades [engine-mathematics](./.agents/skills/engine-mathematics/SKILL.md) y/o [morf-cognitive](./.agents/skills/morf-cognitive/SKILL.md).
-
-### 2.3 Contratos Inmutables de Datos y Transporte
-Cualquier cambio en red o interfaz debe preservar exactamente estas estructuras:
-1. **`state.board[]`:** Arreglo ordenado de jugadas `{ tile: { left, right }, extreme: 'CENTER'|'LEFT'|'RIGHT', playedBy }` con metadatos analíticos opcionales (`ruleId`, `priority`, `delayType`, `label`, etc.).
-2. **`state.hands`:** Diccionario indexado por `playerId`. En **Red Local** mientras `gameOver === false`, toda mano ajena debe llegar enmascarada como `{ left: null, right: null, masked: true }` (nunca filtrar valores reales de fichas rivales en tránsito).
-3. **`state.extremes`:** `{ leftValue: number|null, rightValue: number|null }`.
-4. **`state.mrh`:** Registro público por jugador con `{ pintas_castigadas, pintas_propuestas, cuadres_realizados, fallas_confirmadas }`.
-5. **`state.morf`:** Diccionario indexado por `observadorId` con `registro_jugadores[pid]` (`rol_mesa`, `fallas`, `fichas_descubiertas`, `pintas_jugadas`).
-6. **Nombres de eventos Socket.IO y rutas REST:** Prohibido renombrar eventos o endpoints existentes sin actualizar de forma atómica backend y frontend y contar con aprobación explícita.
-7. **Persistencia efímera en `backend/repartos/`:** `reparto_<sessionId>.json` y `rondas_<sessionId>.json` son exclusivos de Modo Estudio y se limpian al cerrar sesión y al reiniciar el servidor; el formato mínimo de reparto (`{ fichas_iniciales, tablero, starter, requireDoubleSix, proximo_turno }`) debe mantenerse compatible con `RepartoModal.jsx` y `useReproductor.js`.
-
----
-
-## 3. Invariantes Matemáticas y Cognitivas del Dominó
-
-1. **Conteo lineal de pintas (`statistics-engine/index.js`):**
-   - Cada ficha mixta `[a|b]` suma `1` a `pintasGlobal[a]` y `1` a `pintasGlobal[b]`.
-   - Un **doble** `[p|p]` suma **una sola vez** a `pintasGlobal[p]`, nunca dos veces.
-2. **Faltantes y pintas muertas:**
-   - `faltantes[p] = 7 - pintasGlobal[p]` (`TOTAL_FICHAS_POR_PINTA = 7`).
-   - Cuando `faltantes[p] === 0`, la pinta entra en `pintasMuertas[]` y queda prohibida en cualquier predicción o estructura MORF activa.
-3. **Validez y reglas de mesa (`game-engine/index.js`):**
-   - Tablero vacío: solo `extreme === 'CENTER'`, turno de `state.starter` y `[6|6]` obligatorio si `requireDoubleSix === true`.
-   - Tablero activo: coincidencia numérica con `extremes.leftValue` (`LEFT`) o `extremes.rightValue` (`RIGHT`), y **prohibido colocar un doble pegado a otro doble** en el mismo extremo.
-   - Re-barajado: si un jugador recibe `>= 4` dobles, se re-baraja **como máximo una vez**.
-   - Cierre de ronda: `empty_hand`, `auto_deadlock` (7 fichas de la misma pinta en mesa y ambas puntas en esa pinta) o `deadlock` (`consecutivePasses >= 4`). Meta de torneo: `WIN_SCORE = 100`.
-4. **Deducción cognitiva pura (`knowledge-engine/index.js` + `morf.js`):**
-   - `fichas_descubiertas` se recalcula integralmente mediante `refrescarMorfFichas()` → `deducirFichasCuadre()`, nunca inyectando deducciones manuales ad-hoc.
-   - Al registrarse paso o falla confirmada, el motor purga la pinta inconsistente y jamás debe emitir certezas sobre pintas muertas.
-5. **Evaluación AST segura (`analysis-engine/modules/astEngine.js`):**
-   - Prohibido introducir `eval()` o `new Function()` para evaluar condiciones de reglas JSON.
+### 2.3 Contratos Inmutables de Datos, Persistencia y Seguridad
+1. **Enmascaramiento estricto:** Mientras `gameOver === false`, en Multijugador, Bots Avanzados (con Juego Limpio), Torneo Bots IA (`HUMAN_VS_BOTS`) y Guest VIP, toda mano ajena (`hands[pid]`) y `dealtHands[pid]` debe viajar como `{ left: null, right: null, masked: true }`.
+2. **Separación de persistencia:**
+   - **SQLite WAL:** `backend/data/domino_v2.db` (tablas `users`, `invites`, `match_attempts`, `blocked_ips`, `security_events`, `app_settings`). En pruebas automatizadas usar siempre rutas temporales de BD para no ensuciar datos reales.
+   - **Bots Avanzados:** `backend/bots_ia_saves/` (1 JSON por partida).
+   - **Torneo Bots IA:** `backend/torneos_ia_saves/` (`tipoTorneo: "BOTS_AVANZADOS"` obligatorio en importación).
+   - Prohibido mezclar directorios o omitir sanitización contra *path traversal*.
+3. **Invitaciones VIP (`inviteService.js`):**
+   - Defaults: `max_uses = 5` partidas completas a `100` pts, `expires_at = +4h`, gracia de reconexión **`5 min`** (`ABANDONED_TIMEOUT` / `ABANDONED`).
+   - Descuento atómico en SQLite (`UPDATE ... WHERE token = ? AND status = 'ACTIVE' AND used_count < max_uses AND expires_at > CURRENT_TIMESTAMP`) solo al iniciar partida.
+4. **`GeminiGuard` (`services/geminiGuard.js`):**
+   - Máximo **`2` mesas `GUEST` simultáneas** con plaza Gemini; excedentes juegan `N4` local con aviso y promoción automática al liberarse plaza `< 2`.
+   - Ante `HTTP 429` / `RESOURCE_EXHAUSTED`, apaga Gemini globalmente, registra evento y alerta al `SUPER_ADMIN`.
+   - Los bots de reemplazo `N4` en Multijugador **no consumen** plazas `GUEST`.
+5. **Seguridad Activa en 6 capas (`services/securityService.js`):**
+   - Raíz Zero Trust (`AccesoRestringido.jsx` sin Socket.IO).
+   - `io.use` con JWT obligatorio y tope global de **`16` sockets**.
+   - `app.set('trust proxy', 1)` (`CF-Connecting-IP` → `X-Forwarded-For` → `req.ip`) + `blocked_ips` automático (`>= 5` fallos Admin / `>= 10` tokens inválidos).
+   - `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, CORS estricto, límite de payload (`<= 32 KB` público/guest) y anti-flood Socket.IO.
+   - Detector de anomalías (`admin_security_alert`) + Kill Switch en 2 niveles (`lock_public` Nivel A / `shutdown` Nivel B).
 
 ---
 
-## 4. Disciplina Operativa y Eficiencia de Contexto
+## 3. Invariantes Matemáticas y de Bots Avanzados
 
-1. **Enfoque quirúrgico:** Trabajar exclusivamente sobre los archivos pertinentes a la solicitud. Prohibido explorar masivamente el repositorio salvo que el usuario solicite una auditoría general.
-2. **Cero refactorizaciones oportunistas:** No reescribir archivos completos ni aplicar "mejoras de estilo" fuera del alcance pedido. Preferir diffs mínimos y verificables.
-3. **Protección de bucles:** Todo ciclo o algoritmo iterativo sobre fichas, manos, extremos o geometría (`geometryUtils.js`, `actionRegistry.js`, `useReproductor.js`) debe incluir condiciones de corte explícitas (`break` o tope de iteraciones) que impidan bucles infinitos.
-4. **Respeto al layout lógico:** Toda interacción de arrastre o posicionamiento dentro de `ResponsiveStage` (`1440×820`) debe compensar el factor de escala `--k` (y la rotación de `90°` en móvil vertical cuando aplique).
-5. **Consultar antes de expandir alcance:** Si una tarea requiere modificar un módulo protegido o cruzar capas, detenerse y pedir confirmación al usuario.
+1. **Conteo lineal de pintas:** cada ficha mixta `[a|b]` suma `1` a `a` y `1` a `b`; cada **doble** `[p|p]` suma **una sola vez**.
+2. **Constantes:** `TOTAL_FICHAS_POR_PINTA = 7`, `faltantes[p] = 7 - jugadas[p]`, `TOTAL_PIPS_MAZO = 168`, `WIN_SCORE = 100`, `MAX_REBARAJADOS_DOBLES = 1`.
+3. **Reglas de mesa:** salida `[6|6]` obligada cuando `requireDoubleSix === true`; prohibido colocar doble sobre doble; cierre por `empty_hand`, `auto_deadlock` o `deadlock` (`consecutivePasses >= 4`).
+4. **Separación de creencias (`modeloCreencias.js`):**
+   - **Capa A (100% certeza matemática):** única válida para legalidad y veto de tranca.
+   - **Capa B (probabilística pura del tablero, sin tiempos de jugada):** solo para ponderar Monte Carlo, Solver Exacto y contexto de Gemini.
+5. **Protección de bucles y Event Loop:**
+   - Determinizador con tope de reintentos (`50`), playouts MC `<= 60` turnos, `setImmediate` en lotes y simulaciones headless.
+   - `MemoriaPublica` instanciada por sesión/partido y liberada explícitamente al finalizar o `stop()`.
+
+---
+
+## 4. Invariantes de UI, Geometría, 2 Clics y Vuelo de Ficha
+
+1. **`ResponsiveStage` (`1440×820`):** escala uniforme `--k` y rotación automática `90°` en móvil vertical. Toda medición de vuelo usa `vueloCoordenadas.js`.
+2. **Paridad geométrica (`geometryUtils.js`):** cualquier cambio en la máquina de estados de 8 fases debe replicarse en `projectNext`.
+3. **Jerarquía de turnos y cursor estricto:** atril activo `#00ff66` `5px` (`box-sizing: border-box`, `0px` *layout shift*) + fondo `#111b27`; espera `opacity: 0.58`; `cursor: pointer` exclusivamente en fichas jugables propias en turno y en `.interactive-rect` con ficha seleccionada.
+4. **2 clics estrictos (sin Smart Tap) + vuelo confirmado:** clic 1 selecciona (re-clic deselecciona), clic 2 en `.interactive-rect` envía la jugada; vuelo disparado únicamente cuando `board.length === prev + 1` (`delta === 1`), destino oculto temporalmente (`opacity: 0`) durante ~300–350 ms (respaldo ~450 ms) y cancelación inmediata ante interrupciones.
+5. **Audio:** `audioEngine.js` usa `audio.muted` (sin pausar ni borrar `mp3Activos`) + `masterGain` Web Audio; `useSonidosJuego.js` dispara `golpe` al aterrizaje (`delta === 1`).
 
 ---
 
@@ -85,17 +84,17 @@ Cualquier cambio en red o interfaz debe preservar exactamente estas estructuras:
 
 | Tipo de cambio | Validación mínima obligatoria |
 | :--- | :--- |
-| **Cualquier archivo `.js` del backend** | `node --check <ruta_del_archivo>` |
-| **Reglas o lógica de `analysis-engine` / `backend/config/rule_*.json`** | `node --check` sobre los módulos afectados + `node backend/test/casos_remaining.js` |
-| **Geometría de tablero (`frontend/src/utils/geometryUtils.js`)** | `node frontend/src/utils/geometryRegression.mjs` (y revisar paridad entre loop principal y `projectNext`) |
-| **Componentes/hooks del frontend React** | `npm run lint` (Oxlint) y, ante cambios estructurales, `npm run build` dentro de `frontend/` |
+| **Cualquier `.js` del backend** | `node --check <archivo_modificado>` |
+| **Core, Bots, Torneo IA, Red, SQLite, Guest, GeminiGuard, Seguridad o Admin** | `npm --prefix backend test` (9 suites) o la suite específica afectada |
+| **Geometría (`frontend/src/utils/geometryUtils.js`)** | `node frontend/src/utils/geometryRegression.mjs` |
+| **Componentes/hooks/CSS del frontend React** | `npm --prefix frontend run lint` y (en cambios estructurales) `npm --prefix frontend run build` |
 
 ---
 
 ## 6. Formato de Reporte para Cambios de Código
 
-Al ejecutar correcciones o cambios puntuales de código, cerrar siempre con síntesis ejecutiva:
+Al cerrar correcciones o ajustes puntuales de código, incluir:
 - **Causa raíz:** 1 oración precisa.
-- **Archivos modificados:** Rutas exactas con enlace clicable.
-- **Cambio realizado:** Resumen o diff conciso del ajuste quirúrgico.
-- **Validación realizada:** Comando ejecutado y resultado real observado.
+- **Archivos modificados:** rutas exactas con enlace clicable.
+- **Cambio realizado:** resumen conciso del ajuste quirúrgico.
+- **Validación realizada:** comando ejecutado y resultado real observado.

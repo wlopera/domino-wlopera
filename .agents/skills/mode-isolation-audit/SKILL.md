@@ -1,55 +1,57 @@
 ---
 name: mode-isolation-audit
 description: >-
-  Verifies strict isolation between Modo Estudio (OBSERVADOR) and Red Local
-  (HUMANO + JWT), hand masking, Socket.IO event contracts, and room lifecycle
-  safety. Use when editing or auditing backend/server.js, backend/network/*,
-  frontend/src/context/GameContext.jsx, or frontend/src/context/NetworkContext.jsx.
+  Verifies strict v2 isolation across Bots Avanzados (BOTS_IA), Multijugador N4
+  (HUMANO), Torneo Bots IA (TORNEO_IA), Guest VIP (GUEST), and Super Admin
+  monitor (SUPER_ADMIN_MONITOR), mandatory JWT auth + 16-socket cap, strict
+  hand/dealtHands masking, Socket.IO event contracts, and facade decoupling.
+  Use when editing or auditing backend/server.js, backend/network/*,
+  backend/bot-engine/sesionGuest.js, or frontend/src/context/*.
 ---
 
-# Mode Isolation & Network Security Audit Procedure
+# Mode Isolation & Socket Security Audit Procedure (v2)
 
-Use this skill before and after modifying any networking, authentication, room management, or frontend context file.
+Use this skill before and after modifying `backend/server.js`, `backend/network/*`, session orchestrators, or any frontend context.
 
-## 1. Strict Boundary Checklist
+## 1. Strict 5-Channel Socket Boundary Checklist
 
-Confirm that no change blurs the boundary between the two operational modes:
-
-| Aspect | Modo Estudio (`OBSERVADOR`) | Red Local (`HUMANO` + JWT) |
-| :--- | :--- | :--- |
-| **Auth** | No JWT; optional `CLAVE_MODO_BOTS` | Ephemeral HS256 JWT (`POST /api/token`, 12h) |
-| **Room Key** | `sessionId` (`study_<ts>_<rand>`) | `sala_id` (`salas` Map) |
-| **Backend Files** | `sesionEstudio.js`, `studyEngine.js`, `analista*` | `identidad.js`, `salas.js`, `sesionJuego.js` |
-| **Frontend Context** | `GameContext.jsx` | `NetworkContext.jsx` + `NetworkGame.jsx` facade |
-| **Socket Namespace / Prefix** | `playTile`, `passTurn`, `startGame`, `gameState`, `gameOver`, `repartoJson` | `sala_*`, `crear_partida`, `obtener_partidas_locales`, `desalojar_y_ocupar_silla`, `iniciar_juego`, `request_invite_ticket` |
+| Channel (`socket.handshake.auth.modo` / `role`) | Auth Gate | Backend Orchestrator | Frontend Consumer | Event Prefix |
+| :--- | :--- | :--- | :--- | :--- |
+| **`BOTS_IA`** | Valid JWT (`ADMIN`/`SUPER_ADMIN`) + `CLAVE_MODO_BOTS` | `backend/bot-engine/rutasBotsAvanzados.js` + `sesionBotsAvanzados.js` | `BotsAvanzadosContext.jsx` | `bots_ia_*` |
+| **`HUMANO` (Multijugador N4)** | JWT (`POST /api/token` or Admin/ticket flow) | `backend/network/salas.js` + `sesionJuego.js` | `NetworkContext.jsx` + `NetworkGame.jsx` facade | `sala_*`, `crear_partida`, `obtener_partidas_locales`, `desalojar_y_ocupar_silla`, `iniciar_juego`, `request_invite_ticket` |
+| **`TORNEO_IA`** | Valid JWT (`ADMIN`/`SUPER_ADMIN`) + `CLAVE_MODO_BOTS` | `backend/torneo-ia/rutasTorneoIA.js` + `sesionTorneoIA.js` | `TorneoIAContext.jsx` | `torneo_ia_*` |
+| **`GUEST` (Invitado VIP)** | Signed JWT (`role: 'GUEST'`, from `/api/invite/ingresar`) | `backend/bot-engine/sesionGuest.js` | `GuestBotsGame.jsx` facade | `guest_*`, `gemini_guard_status` |
+| **`SUPER_ADMIN_MONITOR`** | Signed JWT (`role: 'SUPER_ADMIN'`) | `backend/server.js` + `securityService.js` | `AuthContext.jsx` + `AlertaSeguridadModal.jsx` | `public_access_status`, `public_access_locked`, `admin_security_alert` |
 
 ## 2. Mandatory Guard Checks
 
-1. **Socket Role Guards (`backend/server.js`):**
-   - Every Modo Estudio handler must guard with `if (!socket.sesionEstudio) return;`.
-   - Every Red Local handler mutating or reading private room data must verify `socket.tipo === 'HUMANO'` (and creator identity for `iniciar_juego`, `sala_continuar`, `sala_nueva_ronda`, `sala_cerrar_partida`, `request_invite_ticket`).
-   - Use `socket.nombre_usuario` (set by `identidad.js`), never `socket.nombre`.
-2. **Hand Masking Contract (`backend/network/sesionJuego.js:estadoPara`):**
-   - While `state.gameOver === false`, for every `pid !== socket.id_usuario`:
-     - `hands[pid]` MUST be `{ left: null, right: null, masked: true }[]`.
-     - Audit `dealtHands[pid]` as well so real `{ left, right }` pip values of opponent tiles are never transmitted over the wire during active play.
-   - Reveal hands only when `state.gameOver === true`.
-3. **Frontend Facade Preservation:**
-   - Never import `useRed` / `NetworkContext` inside `Table.jsx` or `PlayerHand.jsx`.
-   - Any new prop needed by `Table.jsx` or `PlayerHand.jsx` must be supplied symmetrically by `GameContext` (Estudio) and the `facade` object in `NetworkGame.jsx` (Red Local).
-4. **Ephemeral Persistence (`backend/repartos/`):**
-   - `reparto_<sessionId>.json` and `rondas_<sessionId>.json` belong strictly to `sesionEstudio.js` and must be cleaned in `stop()`.
-   - Red Local never reads/writes `reparto_actual.json`.
+1. **Pre-Handler Socket Gates (`backend/server.js`):**
+   - `validarConexionSocketCapas` checks `blocked_ips` and global cap (`16` sockets).
+   - `autenticarSocket` requires valid JWT before registering any handler.
+   - `instalarAntiFloodSocket` attaches rate-flood protection (`security_flood_disconnect`).
+   - `SUPER_ADMIN_MONITOR`, `GUEST`, `BOTS_IA`, and `TORNEO_IA` each `return` immediately after registering their own handlers so they never fall through into Red Local handlers.
+2. **Role & Ownership Guards:**
+   - Every Red Local handler requires `socket.tipo === 'HUMANO' && socket.id_usuario` (and creator check for `iniciar_juego`, `sala_continuar`, `sala_nueva_ronda`, `sala_cerrar_partida`, `request_invite_ticket`).
+   - Always use `socket.nombre_usuario` normalized by `identidad.js`.
+3. **Hand & `dealtHands` Masking Contract:**
+   - While `gameOver === false`, in `sesionJuego.js`, `sesionBotsAvanzados.js` (when `verFichasBots` is off), `sesionTorneoIA.js` (`HUMAN_VS_BOTS`), and `sesionGuest.js`:
+     - Opponent `hands[pid]` and `dealtHands[pid]` MUST be `{ left: null, right: null, masked: true }[]`.
+     - Reveal opponent hands only when `gameOver === true` (or explicit spectator/debug flags in allowed Admin modes).
+4. **Frontend Facade Preservation:**
+   - Never import `NetworkContext`, `BotsAvanzadosContext`, `TorneoIAContext`, or `AuthContext` inside `Table.jsx` or `PlayerHand.jsx`.
+   - Every shared mesa view (`NetworkGame.jsx`, `BotsAvanzadosGame.jsx`, `TorneoIAGame.jsx`, `GuestBotsGame.jsx`) passes a symmetric `facade` prop.
+5. **Memory & Timer Cleanup:**
+   - Every session (`sesionJuego`, `sesionBotsAvanzados`, `sesionTorneoIA`, `sesionGuest`) must clear timers and release `MemoriaPublica` on match end, abandonment, or `stop()`.
 
 ## 3. Verification Steps
 
-1. Run syntax checks on every touched backend network file:
-   ```powershell
-   node --check backend/server.js
-   node --check backend/network/identidad.js
-   node --check backend/network/salas.js
-   node --check backend/network/sesionJuego.js
-   node --check backend/network/sesionEstudio.js
-   ```
-2. Verify Socket.IO event name parity between `backend/server.js` / `sesion*.js` and `frontend/src/context/{GameContext,NetworkContext}.jsx`.
-3. Run `npm run lint` in `frontend/` if any frontend context or component changed.
+```powershell
+node --check backend/server.js
+node --check backend/network/identidad.js
+node --check backend/network/salas.js
+node --check backend/network/sesionJuego.js
+node backend/test/multijugador_n4.js
+node backend/test/guest_session.js
+node backend/test/security_layers.js
+npm --prefix frontend run lint
+```
