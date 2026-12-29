@@ -33,7 +33,7 @@ const GuestBotsGame = ({ initialMatch, onSalirMesa }) => {
   const [showResults, setShowResults] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
   const [isInspectionMode, setIsInspectionMode] = useState(false);
-  const [sonidoOn, setSonidoOn] = useState(true);
+  const [sonidoOn, setSonidoOn] = useState(false);
   const [confirmandoSalida, setConfirmandoSalida] = useState(false);
   const [iniciandoOtra, setIniciandoOtra] = useState(false);
   const [mensajeError, setMensajeError] = useState('');
@@ -81,7 +81,7 @@ const GuestBotsGame = ({ initialMatch, onSalirMesa }) => {
   }, []);
 
   useEffect(() => {
-    setSonidoActivado(true);
+    setSonidoActivado(false);
   }, []);
 
   // Conexión Socket.IO aislada para GUEST con reconexión automática dentro de los 5 min de gracia

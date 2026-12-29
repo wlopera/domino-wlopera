@@ -3,17 +3,14 @@ import './GuiaJuegoModal.css';
 
 /**
  * Modal interactiva de Guía de Ayuda para Domino WLOPERA.
- * Explica detalladamente:
- * - Modo Bots (Estudio): funcionamiento, ventanas, jugabilidad y herramientas.
- * - Modo Multijugador: flujo de salas, roles, sincronización en red local y ayuda estratégica.
- * - Modo Torneos: campeonato de 16 selecciones, fases, desempates, simulación y guardado JSON.
- * - Modo Bots Avanzados IA: niveles N1/N2/N3/N4, Coach MC/Gemini, ritmo 4–5 s, ojo en vivo y Repetición & Auditoría.
- * - Modo Entrenamiento Interactivo (Domino Trainer): partidas contra 3 bots N4, preguntas deterministas 100% públicas,
- *   comodines, toggle de colores por jugador, comparativa táctica N4 y repetición multi-intento JSON.
+ * Documenta exclusivamente los 3 módulos vigentes:
+ * - Bots Avanzados IA (N1–N4, Monte Carlo, Solver Exacto α-β, Gemini selectivo y Analizador/Coach).
+ * - Multijugador (salas privadas en tiempo real, JWT, relevo por bot y anti-trampa).
+ * - Torneo Bots IA (16 selecciones, 3 fases ida y vuelta, matriz N1/N2/N4 y respaldos JSON).
  * - Reglas generales del juego y sistema de puntuación oficial.
- * - Glosario de todas las ventanas y modales del sistema con sus atajos.
+ * - Glosario de pantallas y modales vigentes con sus atajos.
  */
-const GuiaJuegoModal = ({ onClose, initialTab = 'bots' }) => {
+const GuiaJuegoModal = ({ onClose, initialTab = 'botsAvanzados' }) => {
   const [tabActiva, setTabActiva] = useState(initialTab);
 
   // Cerrar con tecla Escape
@@ -36,7 +33,7 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'bots' }) => {
             <div className="guia-header-icon" aria-hidden="true">📖</div>
             <div>
               <h2 id="guia-titulo" className="guia-title">Guía de Ayuda y Manual de Juego</h2>
-              <p className="guia-subtitle">Domino WLOPERA — Reglas, modalidades de juego, puntuación y pantallas explicadas</p>
+              <p className="guia-subtitle">Domino WLOPERA — Reglas, modalidades vigentes, puntuación y pantallas explicadas</p>
             </div>
           </div>
           <button
@@ -52,11 +49,11 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'bots' }) => {
         {/* Barra de pestañas */}
         <nav className="guia-tabs" aria-label="Secciones de la guía">
           <button
-            className={`guia-tab-btn ${tabActiva === 'bots' ? 'activa' : ''}`}
-            onClick={() => setTabActiva('bots')}
+            className={`guia-tab-btn ${tabActiva === 'botsAvanzados' ? 'activa' : ''}`}
+            onClick={() => setTabActiva('botsAvanzados')}
           >
-            <span className="guia-tab-icon">🤖</span>
-            <span>Modo Estudio</span>
+            <span className="guia-tab-icon">🧠</span>
+            <span>Bots Avanzados IA</span>
           </button>
           <button
             className={`guia-tab-btn ${tabActiva === 'red' ? 'activa' : ''}`}
@@ -66,25 +63,11 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'bots' }) => {
             <span>Multijugador</span>
           </button>
           <button
-            className={`guia-tab-btn ${tabActiva === 'torneos' ? 'activa' : ''}`}
-            onClick={() => setTabActiva('torneos')}
+            className={`guia-tab-btn ${tabActiva === 'torneoIA' ? 'activa' : ''}`}
+            onClick={() => setTabActiva('torneoIA')}
           >
-            <span className="guia-tab-icon">🏆</span>
-            <span>Torneos</span>
-          </button>
-          <button
-            className={`guia-tab-btn ${tabActiva === 'botsAvanzados' ? 'activa' : ''}`}
-            onClick={() => setTabActiva('botsAvanzados')}
-          >
-            <span className="guia-tab-icon">🧠</span>
-            <span>Bots Avanzados IA</span>
-          </button>
-          <button
-            className={`guia-tab-btn ${tabActiva === 'entrenamiento' ? 'activa' : ''}`}
-            onClick={() => setTabActiva('entrenamiento')}
-          >
-            <span className="guia-tab-icon">🎓</span>
-            <span>Entrenamiento</span>
+            <span className="guia-tab-icon">🥇</span>
+            <span>Torneo Bots IA</span>
           </button>
           <button
             className={`guia-tab-btn ${tabActiva === 'reglas' ? 'activa' : ''}`}
@@ -105,293 +88,7 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'bots' }) => {
         {/* Cuerpo con contenido según pestaña */}
         <div className="guia-body">
           {/* ====================================================
-              PESTAÑA 1: MODO BOTS (ESTUDIO)
-              ==================================================== */}
-          {tabActiva === 'bots' && (
-            <div className="guia-seccion">
-              <div className="guia-banner-intro">
-                <div className="guia-banner-badge">🤖</div>
-                <div className="guia-banner-content">
-                  <h3>¿Qué es el Modo Estudio (Bots Clásicos)?</h3>
-                  <p>
-                    Es la modalidad individual de docencia y entrenamiento con motor determinista de reglas
-                    (CAPA 0/1/2/3) y matriz cognitiva MORF. Juegas por parejas contra 3 bots con personalidades
-                    tácticas: <strong>Tú y Tigre</strong> (Norte) forman la Pareja 1 frente a{' '}
-                    <strong>Huracán</strong> (Este) y <strong>Halcón</strong> (Oeste) como Pareja 2.
-                  </p>
-                </div>
-              </div>
-
-              <div className="guia-grid-2">
-                <div className="guia-card-info">
-                  <div className="guia-card-header">
-                    <span className="guia-card-icon">🎮</span>
-                    <h4 className="guia-card-title">¿Cómo se juega en Modo Estudio?</h4>
-                  </div>
-                  <div className="guia-card-body">
-                    <ul>
-                      <li>
-                        <strong>Acceso:</strong> Introduce tu nombre y la clave de acceso para iniciar tu sesión privada.
-                      </li>
-                      <li>
-                        <strong>Barajado inicial:</strong> Animación de barajado y reparto de 7 fichas por jugador (si alguien recibe 4 o más dobles se re-baraja automáticamente una vez).
-                      </li>
-                      <li>
-                        <strong>Tu turno:</strong> Tus fichas legales se resaltan abajo. Selecciona una ficha y haz clic sobre el extremo deseado (<strong>Izquierdo</strong>, <strong>Derecho</strong> o <strong>Centro</strong> en la salida).
-                      </li>
-                      <li>
-                        <strong>Paso y diálogos:</strong> Si no tienes jugada legal, tu rótulo cambia al botón <strong>Pasar</strong> (con confirmación visual de 2.5 s). Los bots acompañan la partida con voces criollas y burbujas de diálogo.
-                      </li>
-                      <li>
-                        <strong>Modo Inspección (Zoom):</strong> Permite acercar la mesa (`1.10x–3.60x`) y desplazarla para revisar con detalle cadenas largas.
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="guia-card-info">
-                  <div className="guia-card-header">
-                    <span className="guia-card-icon">🏆</span>
-                    <h4 className="guia-card-title">Puntuación y Campeonato</h4>
-                  </div>
-                  <div className="guia-card-body">
-                    <ul>
-                      <li>
-                        <strong>Ganar una mano:</strong> Gana la pareja que agota primero sus 7 fichas (<em>Dominó</em>) o la que acumule estrictamente menos puntos restantes en caso de tranca o auto-tranca.
-                      </li>
-                      <li>
-                        <strong>Cómputo de puntos:</strong> La pareja ganadora suma los puntos de las fichas que quedaron en manos de los rivales (en empate de tranca se otorgan 0 puntos).
-                      </li>
-                      <li>
-                        <strong>Meta de 100 puntos:</strong> Se juegan rondas sucesivas hasta alcanzar 100 puntos, con pantalla de <strong>Campeón</strong>, confeti y mención especial de <strong>Zapatero</strong> si el rival queda en 0.
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
-              <div className="guia-card-info">
-                <div className="guia-card-header">
-                  <span className="guia-card-icon">🧠</span>
-                  <h4 className="guia-card-title">Herramientas y Paneles Exclusivos del Modo Estudio</h4>
-                </div>
-                <div className="guia-card-body">
-                  <div className="guia-grid-3">
-                    <div>
-                      <strong>🚦 Semáforo Táctico:</strong>
-                      <p style={{ margin: '4px 0', fontSize: '13px' }}>
-                        Evalúa en tiempo real la última jugada ejecutada (verde = óptima, amarillo = neutra, rojo = riesgosa).
-                      </p>
-                    </div>
-                    <div>
-                      <strong>📊 Panel de Estudio (Tecla P):</strong>
-                      <p style={{ margin: '4px 0', fontSize: '13px' }}>
-                        Visualiza pintas vivas/muertas, análisis del turno y deducciones 100% ciertas del motor cognitivo MORF.
-                      </p>
-                    </div>
-                    <div>
-                      <strong>🀄 Reparto Inicial (Tecla M):</strong>
-                      <p style={{ margin: '4px 0', fontSize: '13px' }}>
-                        Consulta o carga repartos JSON personalizados para reproducir manos específicas y estudiar aperturas.
-                      </p>
-                    </div>
-                    <div>
-                      <strong>🎬 Laboratorio (Replay):</strong>
-                      <p style={{ margin: '4px 0', fontSize: '13px' }}>
-                        Reproductor omnisciente paso a paso (1x/2x/3x) para importar/exportar JSON y estudiar cada decisión.
-                      </p>
-                    </div>
-                    <div>
-                      <strong>⚙️ Ajustes (Tecla O):</strong>
-                      <p style={{ margin: '4px 0', fontSize: '13px' }}>
-                        Configura nombres, control manual de bots, voces criollas, sonido y visibilidad de analistas.
-                      </p>
-                    </div>
-                    <div>
-                      <strong>💬 Analista IA y Analista Nativo:</strong>
-                      <p style={{ margin: '4px 0', fontSize: '13px' }}>
-                        Consulta al auditor Gemini (con auto-pausa) o al intérprete determinista local sin IA para inspeccionar reglas CAPA 0/1/2/3.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* ====================================================
-              PESTAÑA 2: MODO MULTIJUGADOR
-              ==================================================== */}
-          {tabActiva === 'red' && (
-            <div className="guia-seccion">
-              <div className="guia-banner-intro">
-                <div className="guia-banner-badge">🌐</div>
-                <div className="guia-banner-content">
-                  <h3>¿Qué es el Modo Multijugador (Red Local)?</h3>
-                  <p>
-                    Permite conectar de <strong>1 a 4 jugadores humanos</strong> en tiempo real a través de tu
-                    red local (Wi-Fi de casa, oficina o hotspot) con sesiones JWT efímeras y enmascaramiento estricto
-                    en servidor. Los asientos sin humanos son cubiertos automáticamente por bots de apoyo.
-                  </p>
-                </div>
-              </div>
-
-              <h4 style={{ margin: '6px 0 0', color: '#ffffff', fontSize: '16px' }}>
-                Flujo de Pantallas y Herramientas del Multijugador:
-              </h4>
-
-              <div className="guia-pasos-lista">
-                <div className="guia-paso-item">
-                  <div className="guia-paso-num">1</div>
-                  <div className="guia-paso-info">
-                    <h5 className="guia-paso-titulo">Menú de Acceso y Panel de Salas</h5>
-                    <p className="guia-paso-desc">
-                      Identifícate con tu nombre. Puedes <strong>Crear Partida</strong> (con clave de administrador),
-                      canjear un <strong>enlace de invitación</strong> o conectarte al <strong>Panel de Salas</strong>{' '}
-                      para ver mesas en espera, iniciadas y terminadas en tu red local.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="guia-paso-item">
-                  <div className="guia-paso-num">2</div>
-                  <div className="guia-paso-info">
-                    <h5 className="guia-paso-titulo">Mapa de Desalojo y Mesa de Espera</h5>
-                    <p className="guia-paso-desc">
-                      Al entrar a una sala eliges qué silla robot ocupar (Norte, Sur, Este u Oeste). Las parejas se
-                      forman por posiciones enfrentadas (<strong>Norte-Sur</strong> vs <strong>Este-Oeste</strong>).
-                      Desde la Mesa de Espera el anfitrión puede copiar enlaces de invitación e iniciar el juego.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="guia-paso-item">
-                  <div className="guia-paso-num">3</div>
-                  <div className="guia-paso-info">
-                    <h5 className="guia-paso-titulo">Mesa en Vivo (Anti-Trampa + Ayuda Estratégica)</h5>
-                    <p className="guia-paso-desc">
-                      El servidor jamás envía las fichas ajenas mientras la ronda sigue activa. Durante tu turno cuentas
-                      con el icono de <strong>Ayuda Estratégica flotante</strong> (fallas confirmadas, pintas vivas/muertas,
-                      deducciones públicas MORF e historial). Si un humano se desconecta, un bot toma su lugar para que
-                      la mesa no se detenga.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="guia-paso-item">
-                  <div className="guia-paso-num">4</div>
-                  <div className="guia-paso-info">
-                    <h5 className="guia-paso-titulo">Resultados y Laboratorio Sincronizado</h5>
-                    <p className="guia-paso-desc">
-                      Al finalizar cada mano a 100 puntos se revelan todas las manos y el anfitrión puede abrir el{' '}
-                      <strong>Laboratorio de Estudio sincronizado</strong>: el resto de jugadores conectados ven en
-                      tiempo real los pasos que reproduce el anfitrión.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* ====================================================
-              PESTAÑA 3: MODO TORNEOS
-              ==================================================== */}
-          {tabActiva === 'torneos' && (
-            <div className="guia-seccion">
-              <div className="guia-banner-intro">
-                <div className="guia-banner-badge">🏆</div>
-                <div className="guia-banner-content">
-                  <h3>¿Qué es el Modo Torneos?</h3>
-                  <p>
-                    Es un campeonato internacional aislado de <strong>16 selecciones</strong> (2 jugadores fijos por
-                    país). Tú representas a <strong>Venezuela</strong> junto a tu compañero bot fijo frente a 15
-                    selecciones rivales con identidades generadas con IA (o respaldo local determinista), compitiendo
-                    en partidos oficiales a <strong>100 puntos</strong>.
-                  </p>
-                </div>
-              </div>
-
-              <div className="guia-grid-2">
-                <div className="guia-card-info">
-                  <div className="guia-card-header">
-                    <span className="guia-card-icon">📋</span>
-                    <h4 className="guia-card-title">Formato, Fases y Desempates</h4>
-                  </div>
-                  <div className="guia-card-body">
-                    <ul>
-                      <li>
-                        <strong>Fase 1 (Grupos A, B, C y D):</strong> 4 grupos de 4 selecciones en sistema{' '}
-                        <em>Round Robin</em> (3 rondas por grupo, todos contra todos).
-                      </li>
-                      <li>
-                        <strong>Bloqueo estricto de rondas:</strong> No se desbloquea la Ronda 2 ni la Ronda 3 hasta
-                        completar todos los partidos de la ronda en curso.
-                      </li>
-                      <li>
-                        <strong>Tablas y desempates:</strong> Se registra <code>PJ / PG / PP / PF / PC / DIF</code>.
-                        Ante empates dobles o triples se aplican criterios oficiales y, si persiste empate total, se
-                        genera un <strong>partido extra de desempate</strong>.
-                      </li>
-                      <li>
-                        <strong>Fase 2 (Grupos E y F) → Mesa Final:</strong> Los 2 mejores de cada grupo avanzan a
-                        dos grupos semifinales cruzados y los ganadores disputan la <strong>Gran Mesa Final</strong>.
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="guia-card-info">
-                  <div className="guia-card-header">
-                    <span className="guia-card-icon">⚡</span>
-                    <h4 className="guia-card-title">Formas de Jugar, Ver o Simular</h4>
-                  </div>
-                  <div className="guia-card-body">
-                    <ul>
-                      <li>
-                        <strong>Jugar en vivo (Venezuela):</strong> Entras a la mesa oficial con tus manos visibles y
-                        las ajenas enmascaradas hasta finalizar cada mano.
-                      </li>
-                      <li>
-                        <strong>Ver partido en vivo:</strong> Permite observar en mesa cualquier cruce entre bots con
-                        las <strong>4 manos descubiertas</strong>.
-                      </li>
-                      <li>
-                        <strong>Simular Partido / Grupo / Ronda:</strong> Ejecuta simulaciones secuenciales rápidas en
-                        backend (a 100 pts) con barra de progreso en tiempo real sin bloquear la interfaz.
-                      </li>
-                      <li>
-                        <strong>Detalle de Equipo y Grupo:</strong> Haz clic en cualquier país o grupo para revisar
-                        su pareja fija, historial de marcadores y abrir repeticiones en el Laboratorio.
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
-              <div className="guia-card-info">
-                <div className="guia-card-header">
-                  <span className="guia-card-icon">💾</span>
-                  <h4 className="guia-card-title">Autoguardado y Gestión de Archivos JSON</h4>
-                </div>
-                <div className="guia-card-body">
-                  <ul>
-                    <li>
-                      <strong>Respaldo automático por ronda:</strong> Al completarse cada ronda del torneo se guarda un
-                      snapshot JSON en el servidor (<code>backend/torneos_saves/</code>).
-                    </li>
-                    <li>
-                      <strong>Portabilidad total:</strong> Desde el Dashboard puedes <strong>Descargar JSON</strong>{' '}
-                      para respaldar tu torneo, <strong>Cargar JSON</strong> para reanudarlo exactamente donde quedó y{' '}
-                      <strong>Limpiar JSONs servidor</strong> cuando desees depurar respaldos antiguos.
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* ====================================================
-              PESTAÑA 4: MODO BOTS AVANZADOS IA
+              PESTAÑA 1: BOTS AVANZADOS IA
               ==================================================== */}
           {tabActiva === 'botsAvanzados' && (
             <div className="guia-seccion">
@@ -400,11 +97,11 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'bots' }) => {
                 <div className="guia-banner-content">
                   <h3>¿Qué es el Modo Bots Avanzados IA?</h3>
                   <p>
-                    Es un laboratorio competitivo completamente independiente con <strong>4 niveles configurables por bot</strong>{' '}
-                    (Tigre, Huracán y Halcón), memoria pública 100% honesta (solo fallas confirmadas), doctrina mejorada
-                    de salida (prioridad absoluta a dobles altos en pelo <code>6-6 &gt; 5-5 &gt; 4-4</code>),{' '}
-                    <strong>veto matemático de tranca</strong> (no cierra sin 100% de certeza), auditoría por
-                    simulaciones Monte Carlo y consultas tácticas en caliente con <strong>Gemini</strong>.
+                    Partida de <strong>1 humano vs. 3 bots configurables</strong> con niveles independientes por asiento
+                    (N1–N4), memoria pública 100% honesta en dos capas (<strong>Capa A</strong>: certezas confirmadas;{' '}
+                    <strong>Capa B</strong>: probabilidades del tablero), doctrina mejorada de salida (prioridad a
+                    dobles altos en pelo <code>6-6 &gt; 5-5 &gt; 4-4</code>), <strong>veto matemático de tranca</strong>{' '}
+                    (no cierra sin 100% de certeza) y ritmo visual fluido de <strong>4–5 s</strong> por jugada.
                   </p>
                 </div>
               </div>
@@ -419,31 +116,33 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'bots' }) => {
                     <div>
                       <strong>Nivel 1 — Heurístico:</strong>
                       <p style={{ margin: '4px 0', fontSize: '13px' }}>
-                        Doctrina de salida + evaluación rápida local (&lt; 5 ms) usando oxígeno, pinches confirmados y
-                        descarga de puntos. Sin Monte Carlo ni Gemini.
+                        Doctrina de salida + evaluación táctica rápida local (&lt; 5 ms) con oxígeno, pinches
+                        confirmados y descarga de puntos. Sin Monte Carlo ni Gemini.
                       </p>
                     </div>
                     <div>
-                      <strong>Nivel 2 — Monte Carlo:</strong>
+                      <strong>Nivel 2 — Monte Carlo / Solver Exacto:</strong>
                       <p style={{ margin: '4px 0', fontSize: '13px' }}>
-                        Simula partidas completas en backend (40 playouts por opción) respetando únicamente fallas 100%
-                        confirmadas y el tamaño exacto de cada mano.
+                        Simula partidas completas en backend (<strong>40 playouts</strong> por opción) o aplica el{' '}
+                        <strong>Solver Exacto α-β</strong> en finales de <code>&lt;= 7</code> fichas ocultas,
+                        respetando únicamente fallas 100% confirmadas.
                       </p>
                     </div>
                     <div>
-                      <strong>Nivel 3 — MC + Gemini:</strong>
+                      <strong>Nivel 3 — MC + Gemini Selectivo:</strong>
                       <p style={{ margin: '4px 0', fontSize: '13px' }}>
-                        Monte Carlo profundo (80 playouts/opción) + desempate táctico con Gemini solo cuando la brecha
-                        entre las 2 mejores opciones es &lt; 8% (máx. 4 llamadas/mano, fallback automático a MC #1).
+                        Monte Carlo profundo (<strong>80 playouts/opción</strong>) o Solver Exacto + desempate táctico
+                        con Gemini solo cuando la brecha entre las 2 mejores opciones es <code>&lt; 8%</code> (máx.{' '}
+                        <strong>4 llamadas/mano</strong>, fallback automático a MC #1).
                       </p>
                     </div>
                     <div>
                       <strong>Nivel 4 — Orquestador Multi-Estrategia:</strong>
                       <p style={{ margin: '4px 0', fontSize: '13px' }}>
-                        Integra 4 pasos: (1) Estadística básica de frecuencias, (2) Monte Carlo (150 playouts/opción),
-                        (3) Gemini API solo ante ambigüedad real (máx. 21 llamadas/mano) y (4) Heurística Cooperativa
-                        (bloqueo sobre fallas 100% confirmadas, protección al compañero y control de tantos). Decide por
-                        consenso estricto (&gt;= 3 votos) o desempate compuesto MC% + Bloqueo, con ritmo visual de 4–5 s por jugada.
+                        Integra 4 pasos: (1) Estadística básica de frecuencias, (2) Monte Carlo (
+                        <strong>150 playouts/opción</strong>) o Solver Exacto α-β, (3) Gemini solo ante ambigüedad real
+                        (máx. <strong>21 llamadas/mano</strong>) y (4) Heurística Cooperativa. Decide por consenso{' '}
+                        <code>&gt;= 3</code> votos o utilidad ponderada por fase de la mano.
                       </p>
                     </div>
                   </div>
@@ -454,27 +153,22 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'bots' }) => {
                 <div className="guia-card-info">
                   <div className="guia-card-header">
                     <span className="guia-card-icon">🔍</span>
-                    <h4 className="guia-card-title">Análisis y Consultas Durante la Partida</h4>
+                    <h4 className="guia-card-title">Herramientas en Mesa y Analizador IA</h4>
                   </div>
                   <div className="guia-card-body">
                     <ul>
                       <li>
                         <strong>👁️ Ver / Ocultar fichas de bots:</strong> Apagado por defecto (<em>Juego Limpio</em>).
-                        Al activarlo ves las manos de los bots en vivo y desbloqueas auditoría/consultas completas.
+                        Al activarlo ves las manos de los bots en vivo durante la ronda.
                       </li>
                       <li>
-                        <strong>💬 Botón Consultar (auto-pausa):</strong> Pausa la mesa y abre <strong>Preguntar Jugada</strong>{' '}
-                        para auditar con Monte Carlo las jugadas hechas hasta el momento y preguntarle en caliente a
-                        Gemini (ej.: <em>&ldquo;¿Por qué jugó [4|2] y no [4|4]?&rdquo;</em>).
+                        <strong>🧠 Botón IA / Coach (Tecla I):</strong> Abre el Analizador IA con{' '}
+                        <strong>auto-pausa</strong> y sus 4 pestañas: <em>Mi Turno (Coach)</em>, <em>Decisiones</em>{' '}
+                        (con filtro anti-spoiler), <em>Preguntar Jugada</em> y <em>Resumen Post-Mano</em>.
                       </li>
                       <li>
-                        <strong>🧠 Botón IA / Coach (Tecla I):</strong> Incluye 4 pestañas con auto-pausa:{' '}
-                        <em>Mi Turno (Coach MC + Gemini con tu idea)</em>, <em>Decisiones</em> (con filtro anti-spoiler),{' '}
-                        <em>Preguntar Jugada</em> y <em>Resumen Post-Mano</em>.
-                      </li>
-                      <li>
-                        <strong>✨ Papelillos:</strong> Cuando aparece confeti al cierre de ronda, puedes detenerlo y
-                        ocultarlo al instante con un clic.
+                        <strong>💬 Botón Consultar:</strong> Pausa la mesa y abre directamente la pestaña{' '}
+                        <em>Preguntar Jugada</em> para auditar y consultar con Gemini sobre las jugadas realizadas.
                       </li>
                     </ul>
                   </div>
@@ -482,27 +176,22 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'bots' }) => {
 
                 <div className="guia-card-info">
                   <div className="guia-card-header">
-                    <span className="guia-card-icon">🎬</span>
-                    <h4 className="guia-card-title">Guardado JSON, Repetición y Auditoría MC</h4>
+                    <span className="guia-card-icon">🎮</span>
+                    <h4 className="guia-card-title">Controles de Partida</h4>
                   </div>
                   <div className="guia-card-body">
                     <ul>
                       <li>
-                        <strong>JSON automático por partida:</strong> Al cerrar cada ronda se guarda/actualiza 1 archivo
-                        JSON por partida en <code>backend/bots_ia_saves/</code> (descargable, importable y limpiable).
+                        <strong>Pausa y reanudación:</strong> Detiene o continúa el reloj de turnos de los bots sin
+                        perder la secuencia de la mano.
                       </li>
                       <li>
-                        <strong>Repetición &amp; Auditoría (icono 🎬):</strong> Reproductor omnisciente con las 4 manos
-                        visibles, selector de rondas y controles paso a paso accesible desde la mesa, resultados o inicio.
+                        <strong>Inspección (Zoom / Paneo):</strong> Acerca y desplaza la mesa para revisar con detalle
+                        cadenas largas.
                       </li>
                       <li>
-                        <strong>Simulaciones de Auditoría MC:</strong> Reconstruye la mesa sin ver el futuro, simula
-                        cada decisión no obligada y clasifica las jugadas en <em>Óptima</em>, <em>Imprecisión</em>,{' '}
-                        <em>Error táctico</em> o <em>Error grave</em> con precisión por jugador.
-                      </li>
-                      <li>
-                        <strong>Gemini en caliente en Replay:</strong> En cualquier paso puedes preguntar por qué se
-                        jugó una ficha y no otra; estas consultas manuales no descuentan del tope de los bots N3/N4.
+                        <strong>Sonido y pantalla completa:</strong> Alterna audio de efectos/música y modo pantalla
+                        completa en cualquier momento.
                       </li>
                     </ul>
                   </div>
@@ -512,20 +201,93 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'bots' }) => {
           )}
 
           {/* ====================================================
-              PESTAÑA 5: MODO ENTRENAMIENTO INTERACTIVO (DOMINO TRAINER)
+              PESTAÑA 2: MULTIJUGADOR
               ==================================================== */}
-          {tabActiva === 'entrenamiento' && (
+          {tabActiva === 'red' && (
             <div className="guia-seccion">
               <div className="guia-banner-intro">
-                <div className="guia-banner-badge">🎓</div>
+                <div className="guia-banner-badge">🌐</div>
                 <div className="guia-banner-content">
-                  <h3>¿Qué es el Modo Entrenamiento Interactivo (Domino Trainer)?</h3>
+                  <h3>¿Qué es el Modo Multijugador?</h3>
                   <p>
-                    Es un ambiente dedicado y <strong>sin estrés</strong> diseñado para entrenar memoria de trabajo,
-                    conteo de tantos (constante <code>168</code> pts), descarte de pintas, rastreo de fallas, deducción
-                    lógica 100% cierta (<strong>Capa A</strong>) y lectura táctica de <strong>Cierre / Tranca</strong>{' '}
-                    mientras juegas partidas reales contra <strong>3 bots avanzados Nivel 4 (N4)</strong> con manos
-                    ajenas estrictamente ocultas.
+                    Salas privadas en tiempo real para conectar de <strong>1 a 4 jugadores humanos</strong> en una misma
+                    mesa mediante sesiones <strong>JWT</strong> y enmascaramiento estricto en servidor. Los puestos
+                    vacíos los completan automáticamente <strong>bots avanzados (Nivel 4)</strong>.
+                  </p>
+                </div>
+              </div>
+
+              <h4 style={{ margin: '6px 0 0', color: '#ffffff', fontSize: '16px' }}>
+                Flujo de Pantallas del Multijugador:
+              </h4>
+
+              <div className="guia-pasos-lista">
+                <div className="guia-paso-item">
+                  <div className="guia-paso-num">1</div>
+                  <div className="guia-paso-info">
+                    <h5 className="guia-paso-titulo">Menú de Acceso y Panel de Salas</h5>
+                    <p className="guia-paso-desc">
+                      Identifícate con tu nombre. Puedes <strong>Crear Partida</strong> (con clave de administrador),
+                      ingresar mediante un <strong>enlace de invitación</strong> o conectarte al{' '}
+                      <strong>Panel de Salas</strong> para ver las mesas activas en espera o en curso.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="guia-paso-item">
+                  <div className="guia-paso-num">2</div>
+                  <div className="guia-paso-info">
+                    <h5 className="guia-paso-titulo">Mapa de Desalojo y Mesa de Espera</h5>
+                    <p className="guia-paso-desc">
+                      Al entrar a una sala eliges qué silla robot ocupar (Norte, Sur, Este u Oeste). Las parejas se
+                      forman por posiciones enfrentadas (<strong>Norte-Sur</strong> vs. <strong>Este-Oeste</strong>).
+                      Desde la Mesa de Espera el anfitrión puede copiar el enlace de invitación e iniciar la partida.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="guia-paso-item">
+                  <div className="guia-paso-num">3</div>
+                  <div className="guia-paso-info">
+                    <h5 className="guia-paso-titulo">Mesa en Vivo (Anti-Trampa y Relevo por Bot)</h5>
+                    <p className="guia-paso-desc">
+                      El servidor jamás envía las fichas ajenas mientras la ronda está activa. Juega con{' '}
+                      <strong>selección en 2 clics</strong> y vuelo suave de ficha hacia la mesa, con zoom/inspección
+                      disponible. Si un humano se desconecta, un <strong>bot toma su lugar automáticamente</strong>{' '}
+                      para que la partida no se detenga.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="guia-paso-item">
+                  <div className="guia-paso-num">4</div>
+                  <div className="guia-paso-info">
+                    <h5 className="guia-paso-titulo">Resultados de Ronda y Campeón (100 pts)</h5>
+                    <p className="guia-paso-desc">
+                      Al cerrar cada ronda se revelan todas las manos en la pantalla de resultados y se actualizan los
+                      marcadores rumbo a <strong>100 puntos</strong>. Al alcanzar la meta se abre la pantalla de{' '}
+                      <strong>Campeón</strong> con confeti (y distinción de <em>Zapatero</em> si el rival queda en 0).
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ====================================================
+              PESTAÑA 3: TORNEO BOTS IA
+              ==================================================== */}
+          {tabActiva === 'torneoIA' && (
+            <div className="guia-seccion">
+              <div className="guia-banner-intro">
+                <div className="guia-banner-badge">🥇</div>
+                <div className="guia-banner-content">
+                  <h3>¿Qué es el Torneo Bots IA?</h3>
+                  <p>
+                    Campeonato internacional de <strong>16 selecciones</strong> (2 jugadores fijos por país). Tú
+                    representas a <strong>Venezuela</strong> junto a tu compañero bot frente a 15 selecciones creadas
+                    con <strong>Gemini</strong> (o respaldo local determinista), en partidos oficiales a{' '}
+                    <strong>100 puntos</strong> impulsados por el motor Bots IA.
                   </p>
                 </div>
               </div>
@@ -533,28 +295,27 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'bots' }) => {
               <div className="guia-grid-2">
                 <div className="guia-card-info">
                   <div className="guia-card-header">
-                    <span className="guia-card-icon">🧩</span>
-                    <h4 className="guia-card-title">Flujo en Mesa y Modal Cero Estrés</h4>
+                    <span className="guia-card-icon">📋</span>
+                    <h4 className="guia-card-title">Formato en 3 Fases y Desempates</h4>
                   </div>
                   <div className="guia-card-body">
                     <ul>
                       <li>
-                        <strong>Disparo controlado:</strong> Se lanza una pregunta determinista en cada turno humano
-                        (incluido cuando debes pasar), excepto en la primera ficha si eres el salidor de la mano.
+                        <strong>Fase 1 (Grupos A–D):</strong> 4 grupos de 4 selecciones en sistema ida y vuelta (
+                        <strong>6 rondas</strong>). Clasifican los 2 mejores de cada grupo (8 equipos).
                       </li>
                       <li>
-                        <strong>Modal movible y minimizable:</strong> Puedes arrastrar, minimizar o cerrar la pregunta
-                        para inspeccionar el tablero y volver a abrirla en cualquier momento con el botón fijo{' '}
-                        <strong>Reabrir pregunta</strong>.
+                        <strong>Fase 2 (Grupos E–F):</strong> 2 grupos semifinales cruzados en ida y vuelta (
+                        <strong>6 rondas</strong>). Clasifican los 2 mejores de cada grupo (4 equipos).
                       </li>
                       <li>
-                        <strong>Controles estructurados (sin texto libre):</strong> Selección única, multiselección,
-                        selector visual de fichas y selector de asientos. Siempre puedes <strong>Saltar</strong> sin
-                        castigo y, ante cualquier fallo, pulsar <strong>Ver respuesta y explicación</strong>.
+                        <strong>Fase 3 (Gran Mesa Final):</strong> 1 grupo final de 4 selecciones en ida y vuelta (
+                        <strong>6 rondas</strong>) para coronar al campeón.
                       </li>
                       <li>
-                        <strong>Colores por jugador (ON/OFF):</strong> Interruptor en mesa para colorear fichas según
-                        quién las jugó durante el aprendizaje y apagarlo cuando quieras simular una mesa real.
+                        <strong>Bloqueo y desempates:</strong> La siguiente ronda se desbloquea solo al completar todos
+                        los partidos y guardar el respaldo. Ante empates se aplican criterios deterministas de{' '}
+                        <code>PG / DIF</code> e incluso <strong>partido extra</strong> en empate total.
                       </li>
                     </ul>
                   </div>
@@ -562,25 +323,28 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'bots' }) => {
 
                 <div className="guia-card-info">
                   <div className="guia-card-header">
-                    <span className="guia-card-icon">🎯</span>
-                    <h4 className="guia-card-title">6 Ejes de Habilidad y 4 Comodines</h4>
+                    <span className="guia-card-icon">⚡</span>
+                    <h4 className="guia-card-title">Matriz Diferenciada del Motor Bots IA</h4>
                   </div>
                   <div className="guia-card-body">
                     <ul>
                       <li>
-                        <strong>6 ejes progresivos:</strong> <em>Memoria de jugadas</em>, <em>Conteo de tantos (168)</em>,{' '}
-                        <em>Conteo de pintas</em>, <em>Rastreo de fallas</em>, <em>Deducción 100% (Capa A)</em> y{' '}
-                        <em>Lectura táctica y Cierre / Tranca</em> (evaluación de tranca 100% segura, ficha que cierra,
-                        umbral de puntos vivos y castigo a la derecha).
+                        <strong>Simular (<code>BOTS_HEADLESS</code> — N1):</strong> Simulación secuencial rápida a 100
+                        pts en backend (<strong>0 ms</strong>, sin Gemini) para partidos, grupos o rondas completas.
                       </li>
                       <li>
-                        <strong>4 comodines pedagógicos:</strong> <code>50/50</code> (descarta opciones incorrectas),{' '}
-                        <code>Pista lógica</code>, <code>Lupa en mesa</code> (resalta fichas/puntas relevantes) y{' '}
-                        <code>Bitácora de pases</code>.
+                        <strong>Ver partido en vivo (<code>BOTS_VISIBLE</code> — N2):</strong> Observa cualquier cruce
+                        entre bots con las <strong>4 manos descubiertas</strong>, ritmo <strong>4–5 s</strong> (3 s en
+                        pase) y sin Gemini.
                       </li>
                       <li>
-                        <strong>Acierto puro vs. asistido:</strong> El perfil distingue tus respuestas sin comodines y
-                        con colores apagados frente a las asistidas, adaptando el nivel suavemente.
+                        <strong>Jugar con Venezuela (<code>HUMAN_VS_BOTS</code> — N4):</strong> Mesa oficial con manos
+                        ajenas enmascaradas, hasta <strong>21 llamadas Gemini/mano</strong> y ritmo{' '}
+                        <strong>6–8 s</strong> (4 s en pase).
+                      </li>
+                      <li>
+                        <strong>Detalle y confeti:</strong> Consulta el detalle de cada <em>Equipo</em> y{' '}
+                        <em>Grupo</em>; incluye botón local para ocultar los papelillos al instante.
                       </li>
                     </ul>
                   </div>
@@ -589,28 +353,19 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'bots' }) => {
 
               <div className="guia-card-info">
                 <div className="guia-card-header">
-                  <span className="guia-card-icon">📈</span>
-                  <h4 className="guia-card-title">Resumen Post-Mano, Comparativa N4 y Repetición Multi-Intento</h4>
+                  <span className="guia-card-icon">💾</span>
+                  <h4 className="guia-card-title">Autoguardado y Respaldos JSON</h4>
                 </div>
                 <div className="guia-card-body">
                   <ul>
                     <li>
-                      <strong>Configuración flexible:</strong> Elige <strong>Nivel</strong> (<em>Básico</em>,{' '}
-                      <em>Intermedio</em>, <em>Avanzado</em> o <em>Adaptativo</em>), <strong>Modo Enfoque</strong>{' '}
-                      (todos los ejes o práctica dirigida) y <strong>Manejo de tiempos</strong> (<em>Relajado</em> por
-                      defecto, <em>Medición visible</em> o <em>Desafío cronometrado</em>).
+                      <strong>Respaldo automático por ronda:</strong> Al completarse cada ronda se guarda un snapshot
+                      JSON en <code>backend/torneos_ia_saves/</code>.
                     </li>
                     <li>
-                      <strong>Resumen Post-Mano + Comparativa N4:</strong> Al finalizar cada mano revisas tus preguntas
-                      falladas/saltadas con explicación paso a paso, una <strong>comparativa táctica frente a Bot N4</strong>{' '}
-                      calculada exclusivamente con información pública (sin ver las manos ocultas de los bots) y acceso
-                      directo al <strong>Laboratorio de Estudio</strong>.
-                    </li>
-                    <li>
-                      <strong>Re-entrenamiento multi-intento (JSON):</strong> Tu perfil y tus partidas se guardan en{' '}
-                      <code>backend/entrenamiento_saves/</code>. Desde el <strong>Panel de Progreso</strong> puedes
-                      exportar, importar, limpiar archivos y <strong>repetir exactamente las mismas manos</strong> en
-                      nuevos intentos (<code>#2, #3...</code>) para medir tu mejora real en precisión, pureza y velocidad.
+                      <strong>Portabilidad:</strong> Desde el Dashboard puedes <strong>Descargar JSON</strong>,{' '}
+                      <strong>Cargar JSON</strong> para reanudar tu torneo exactamente donde quedó y{' '}
+                      <strong>Limpiar JSONs servidor</strong> para depurar respaldos antiguos.
                     </li>
                   </ul>
                 </div>
@@ -619,7 +374,7 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'bots' }) => {
           )}
 
           {/* ====================================================
-              PESTAÑA 6: REGLAS Y PUNTUACIÓN
+              PESTAÑA 4: REGLAS Y PUNTUACIÓN
               ==================================================== */}
           {tabActiva === 'reglas' && (
             <div className="guia-seccion">
@@ -628,9 +383,9 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'bots' }) => {
                 <div className="guia-banner-content">
                   <h3>Reglas Oficiales del Dominó Tradicional</h3>
                   <p>
-                    Se juega con el juego clásico de <strong>28 fichas (Doble-Seis)</strong>, numeradas del 0 al 6
-                    (7 fichas exactas por cada pinta). Participan 4 jugadores organizados en 2 parejas enfrentadas y
-                    se reparten 7 fichas por jugador.
+                    Se juega con el juego clásico de <strong>28 fichas (Doble-Seis)</strong>, numeradas del 0 al 6 (7
+                    fichas exactas por cada pinta). Participan 4 jugadores organizados en 2 parejas enfrentadas y se
+                    reparten 7 fichas por jugador.
                   </p>
                 </div>
               </div>
@@ -662,7 +417,7 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'bots' }) => {
                 <div className="guia-card-info">
                   <div className="guia-card-header">
                     <span className="guia-card-icon">🔄</span>
-                    <h4 className="guia-card-title">Mecánica de Turnos y Colocación</h4>
+                    <h4 className="guia-card-title">Turnos, Interacción en 2 Clics y Colocación</h4>
                   </div>
                   <div className="guia-card-body">
                     <ul>
@@ -670,15 +425,17 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'bots' }) => {
                         <strong>Sentido de juego:</strong> El turno gira en sentido antihorario (hacia la derecha).
                       </li>
                       <li>
-                        <strong>Ficha válida:</strong> Debe coincidir con el número de alguno de los dos extremos abiertos.
+                        <strong>2 clics estrictos + vuelo de ficha:</strong> Haz <strong>primer clic</strong> en tu
+                        ficha jugable para seleccionarla y <strong>segundo clic</strong> sobre el área rectangular
+                        resaltada en la mesa (re-clicar la misma ficha la deselecciona).
                       </li>
                       <li>
                         <strong>Prohibido doble sobre doble:</strong> No se permite colocar un doble pegado directamente
                         a otro doble en el mismo extremo.
                       </li>
                       <li>
-                        <strong>El Paso:</strong> Si no tienes ninguna jugada legal, debes pasar; esto confirma
-                        públicamente tu falla en ambas puntas abiertas.
+                        <strong>El Paso:</strong> Si no tienes ninguna jugada legal, pulsa el botón{' '}
+                        <strong>Pasar</strong>; esto confirma públicamente tu falla en ambas puntas abiertas.
                       </li>
                     </ul>
                   </div>
@@ -735,16 +492,16 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'bots' }) => {
           )}
 
           {/* ====================================================
-              PESTAÑA 6: GLOSARIO DE VENTANAS Y MODALES
+              PESTAÑA 5: GLOSARIO DE VENTANAS Y MODALES
               ==================================================== */}
           {tabActiva === 'ventanas' && (
             <div className="guia-seccion">
               <div className="guia-banner-intro">
                 <div className="guia-banner-badge">🖼️</div>
                 <div className="guia-banner-content">
-                  <h3>Glosario de Pantallas, Modales y Herramientas</h3>
+                  <h3>Glosario de Pantallas y Modales Vigentes</h3>
                   <p>
-                    Conoce cada ventana que compone las modalidades de Domino WLOPERA y cómo acceder a ella:
+                    Resumen rápido de las ventanas que componen los 3 módulos activos de Domino WLOPERA:
                   </p>
                 </div>
               </div>
@@ -753,119 +510,72 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'bots' }) => {
                 <div className="guia-glosario-card">
                   <div className="guia-glosario-head">
                     <span className="guia-glosario-badge">🔐</span>
-                    <h5 className="guia-glosario-nombre">Acceso a Estudio / Torneos / Bots IA</h5>
+                    <h5 className="guia-glosario-nombre">Acceso a Bots Avanzados y Torneo Bots IA</h5>
                   </div>
                   <p className="guia-glosario-desc">
-                    Solicita tu nombre y la clave configurada en el servidor para habilitar las modalidades
-                    de entrenamiento, campeonato internacional y Bots Avanzados IA.
-                  </p>
-                </div>
-
-                <div className="guia-glosario-card verde">
-                  <div className="guia-glosario-head">
-                    <span className="guia-glosario-badge">🚪</span>
-                    <h5 className="guia-glosario-nombre">Lobby, Mapa de Desalojo y Ayuda Red</h5>
-                  </div>
-                  <p className="guia-glosario-desc">
-                    En Red Local permite elegir asiento, invitar por enlace y consultar durante tu turno la{' '}
-                    <strong>Tabla de Ayuda Estratégica</strong> (fallas y pintas públicas).
+                    Solicita tu nombre y la clave configurada en el servidor para habilitar las modalidades{' '}
+                    <strong>Bots Avanzados IA</strong> y <strong>Torneo Bots IA</strong>.
                   </p>
                 </div>
 
                 <div className="guia-glosario-card dorado">
                   <div className="guia-glosario-head">
-                    <span className="guia-glosario-badge">🏆</span>
-                    <h5 className="guia-glosario-nombre">Dashboard y Modales de Torneo</h5>
+                    <span className="guia-glosario-badge">⚙️</span>
+                    <h5 className="guia-glosario-nombre">Configuración y Mesa de Bots Avanzados IA</h5>
                   </div>
                   <p className="guia-glosario-desc">
-                    Gestiona las 16 selecciones (Fases 1, 2 y Mesa Final), tablas, desempates, simulaciones en lote,
-                    detalle de equipos/grupos y carga/descarga/limpieza de JSONs.
+                    Permite elegir los niveles N1–N4 por bot antes de iniciar, y en mesa ofrece controles de pausa,
+                    zoom/inspección, sonido, pantalla completa y el interruptor <em>Ver/Ocultar fichas de bots</em>.
                   </p>
-                  <span className="guia-glosario-atajo">Tarjeta Torneos</span>
+                  <span className="guia-glosario-atajo">Tarjeta Bots Avanzados</span>
                 </div>
 
                 <div className="guia-glosario-card morado">
                   <div className="guia-glosario-head">
                     <span className="guia-glosario-badge">🧠</span>
-                    <h5 className="guia-glosario-nombre">Analizador IA &amp; Coach (Bots IA)</h5>
+                    <h5 className="guia-glosario-nombre">Analizador IA &amp; Coach</h5>
                   </div>
                   <p className="guia-glosario-desc">
-                    Pausa automáticamente la partida y ofrece 4 pestañas: Coach MC + Gemini, Decisiones (anti-spoiler),
-                    Auditoría MC + Preguntar Jugada en vivo y Resumen Post-Mano.
+                    Pausa automáticamente la partida en Bots Avanzados y ofrece 4 pestañas: <em>Mi Turno (Coach)</em>,{' '}
+                    <em>Decisiones</em> (filtro anti-spoiler), <em>Preguntar Jugada</em> y <em>Resumen Post-Mano</em>.
                   </p>
                   <span className="guia-glosario-atajo">Tecla I, botón 🧠 IA o 💬 Consultar</span>
                 </div>
 
-                <div className="guia-glosario-card">
+                <div className="guia-glosario-card verde">
                   <div className="guia-glosario-head">
-                    <span className="guia-glosario-badge">🎬</span>
-                    <h5 className="guia-glosario-nombre">Repetición &amp; Auditoría Bots IA</h5>
+                    <span className="guia-glosario-badge">🚪</span>
+                    <h5 className="guia-glosario-nombre">Acceso, Panel, Desalojo y Mesa de Espera</h5>
                   </div>
                   <p className="guia-glosario-desc">
-                    Visor paso a paso con 4 manos descubiertas, gestor de partidas JSON, simulador de auditoría Monte
-                    Carlo por turno y consultas en caliente a Gemini sobre cualquier jugada.
+                    Pantallas del <strong>Multijugador</strong> para crear o listar salas privadas, elegir silla
+                    robot, copiar enlaces de invitación e iniciar la partida sincronizada.
                   </p>
-                  <span className="guia-glosario-atajo">Icono 🎬 en Bots IA / Resultados</span>
+                  <span className="guia-glosario-atajo">Tarjeta Multijugador</span>
                 </div>
 
                 <div className="guia-glosario-card dorado">
                   <div className="guia-glosario-head">
-                    <span className="guia-glosario-badge">🀄</span>
-                    <h5 className="guia-glosario-nombre">Reparto Inicial y Panel MORF (Estudio)</h5>
+                    <span className="guia-glosario-badge">🥇</span>
+                    <h5 className="guia-glosario-nombre">Dashboard, Equipos y Grupos de Torneo Bots IA</h5>
                   </div>
                   <p className="guia-glosario-desc">
-                    Muestra o carga repartos JSON (Tecla M) y despliega el Panel de Estudio con conteo de pintas y
-                    deducciones cognitivas MORF (Tecla P).
+                    Gestiona las 16 selecciones en 3 fases (A–D, E–F y Gran Mesa Final), simulaciones N1, partidos en
+                    vivo N2/N4, desempates, detalle de equipos/grupos y carga/descarga/limpieza de JSONs.
                   </p>
-                  <span className="guia-glosario-atajo">Teclas M y P</span>
-                </div>
-
-                <div className="guia-glosario-card">
-                  <div className="guia-glosario-head">
-                    <span className="guia-glosario-badge">📽️</span>
-                    <h5 className="guia-glosario-nombre">Laboratorio de Estudio (Replay)</h5>
-                  </div>
-                  <p className="guia-glosario-desc">
-                    Reproductor determinista para Estudio, Red Local (sincronizado) y partidos de Torneo con zoom,
-                    velocidades 1x/2x/3x e importación/exportación JSON.
-                  </p>
-                  <span className="guia-glosario-atajo">Botón 🎬 Analizar en Laboratorio</span>
+                  <span className="guia-glosario-atajo">Tarjeta Torneo Bots IA</span>
                 </div>
 
                 <div className="guia-glosario-card verde">
                   <div className="guia-glosario-head">
                     <span className="guia-glosario-badge">🏁</span>
-                    <h5 className="guia-glosario-nombre">Resultados de Ronda y Campeón</h5>
+                    <h5 className="guia-glosario-nombre">Resultados de Ronda y Pantalla de Campeón</h5>
                   </div>
                   <p className="guia-glosario-desc">
-                    Muestra el desglose por ronda, puntos acumulados a 100 pts, acceso al Laboratorio de repetición
-                    y la celebración de Campeón (o Zapatero) con confeti.
+                    Muestra el desglose de puntos por ronda, el avance hacia 100 pts y la celebración de{' '}
+                    <strong>Campeón</strong> (o <em>Zapatero</em>) con confeti.
                   </p>
-                  <span className="guia-glosario-atajo">Tecla R o icono 🏆</span>
-                </div>
-
-                <div className="guia-glosario-card verde">
-                  <div className="guia-glosario-head">
-                    <span className="guia-glosario-badge">🎓</span>
-                    <h5 className="guia-glosario-nombre">Entrenamiento Interactivo (Domino Trainer)</h5>
-                  </div>
-                  <p className="guia-glosario-desc">
-                    Incluye configuración sin estrés, modal movible/minimizable de preguntas con 4 comodines,
-                    resumen post-mano con comparativa táctica N4 y Panel de Progreso con repetición multi-intento JSON.
-                  </p>
-                  <span className="guia-glosario-atajo">Tarjeta Entrenamiento</span>
-                </div>
-
-                <div className="guia-glosario-card rojo">
-                  <div className="guia-glosario-head">
-                    <span className="guia-glosario-badge">💻</span>
-                    <h5 className="guia-glosario-nombre">Ajustes y Consola Dev (Estudio)</h5>
-                  </div>
-                  <p className="guia-glosario-desc">
-                    Configura voces, velocidad de bots y analistas (Tecla O) o inspecciona trazas y comandos internos
-                    en la Consola de Desarrollo (Tecla C).
-                  </p>
-                  <span className="guia-glosario-atajo">Teclas O y C</span>
+                  <span className="guia-glosario-atajo">Esc para cerrar</span>
                 </div>
               </div>
             </div>

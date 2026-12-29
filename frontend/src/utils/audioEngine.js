@@ -8,11 +8,46 @@
 // ============================================================
 
 let ctx = null;
+let masterGain = null;
 const mp3Activos = new Set();
+const listenersSonido = new Set();
+
+function notificarCambioSonido(activo) {
+  listenersSonido.forEach((listener) => {
+    try {
+      listener(activo);
+    } catch {
+      /* noop */
+    }
+  });
+}
+
+export function suscribirCambioSonido(listener) {
+  if (typeof listener !== 'function') return () => {};
+  listenersSonido.add(listener);
+  return () => {
+    listenersSonido.delete(listener);
+  };
+}
 
 // Sonido MAESTRO global (efectos + mp3 de eventos). DESACTIVADO por
 // defecto al arrancar el juego; se enciende con el botón 🔊 del frontend.
 let sonidoActivado = false;
+
+function actualizarMasterGain(activo) {
+  if (!ctx || ctx.state === 'closed' || !masterGain) return;
+  const valor = activo ? 1 : 0;
+  try {
+    masterGain.gain.cancelScheduledValues(ctx.currentTime);
+    masterGain.gain.setValueAtTime(valor, ctx.currentTime);
+  } catch {
+    try {
+      masterGain.gain.value = valor;
+    } catch {
+      /* noop */
+    }
+  }
+}
 
 export function getSonidoActivado() {
   return sonidoActivado;
@@ -20,18 +55,43 @@ export function getSonidoActivado() {
 
 export function setSonidoActivado(on) {
   sonidoActivado = !!on;
+  actualizarMasterGain(sonidoActivado);
+
   if (sonidoActivado) {
     desbloquear();
+    actualizarMasterGain(true);
+    Array.from(mp3Activos).forEach((audio) => {
+      try {
+        if (audio.ended) {
+          mp3Activos.delete(audio);
+          return;
+        }
+        audio.muted = false;
+        if (audio.paused && !audio.ended) {
+          audio.play().catch(() => {
+            mp3Activos.delete(audio);
+          });
+        }
+      } catch {
+        mp3Activos.delete(audio);
+      }
+    });
+    notificarCambioSonido(true);
     return;
   }
-  mp3Activos.forEach((audio) => {
+
+  Array.from(mp3Activos).forEach((audio) => {
     try {
-      audio.pause();
+      if (audio.ended) {
+        mp3Activos.delete(audio);
+        return;
+      }
+      audio.muted = true;
     } catch {
-      /* noop */
+      mp3Activos.delete(audio);
     }
   });
-  mp3Activos.clear();
+  notificarCambioSonido(false);
 }
 
 // Alterna el sonido maestro y devuelve el nuevo estado (true = encendido).
@@ -46,8 +106,21 @@ function asegurarCtx() {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       ctx = new AC();
+      masterGain = ctx.createGain();
+      masterGain.gain.setValueAtTime(sonidoActivado ? 1 : 0, ctx.currentTime);
+      masterGain.connect(ctx.destination);
     } catch {
+      ctx = null;
+      masterGain = null;
       return null;
+    }
+  } else if (!masterGain) {
+    try {
+      masterGain = ctx.createGain();
+      masterGain.gain.setValueAtTime(sonidoActivado ? 1 : 0, ctx.currentTime);
+      masterGain.connect(ctx.destination);
+    } catch {
+      masterGain = null;
     }
   }
   if (ctx.state !== 'running') {
@@ -105,7 +178,7 @@ function tono(freq, start, dur, type = 'sine', gain = 0.35, attack = 0.01, relea
   g.gain.exponentialRampToValueAtTime(gain, base + start + attack);
   g.gain.exponentialRampToValueAtTime(0.0001, base + start + dur);
   osc.connect(g);
-  g.connect(dest || c.destination);
+  g.connect(dest || masterGain || c.destination);
   osc.start(base + start);
   osc.stop(base + start + dur + release);
 }
@@ -127,7 +200,7 @@ function ruido(start, dur = 0.2, gain = 0.15, filterFreq = 4000, dest = null) {
   g.gain.exponentialRampToValueAtTime(0.0001, base + start + dur);
   src.connect(filter);
   filter.connect(g);
-  g.connect(dest || c.destination);
+  g.connect(dest || masterGain || c.destination);
   src.start(base + start);
 }
 
@@ -197,8 +270,18 @@ const SONIDOS_MP3 = {
   barajar: '/sounds/effect/DOMINO%20Sonido%20Barajando.mp3',
 };
 
-export function playMp3(nombre, volumen = 0.8) {
-  if (!sonidoActivado) return null;
+export function detenerMp3(audio) {
+  if (!audio) return;
+  mp3Activos.delete(audio);
+  try {
+    audio.pause();
+  } catch {
+    /* noop */
+  }
+}
+
+export function playMp3(nombre, volumen = 0.8, { permitirSilenciado = false } = {}) {
+  if (!sonidoActivado && !permitirSilenciado) return null;
   const src = SONIDOS_MP3[nombre];
   if (!src) return null;
   try {
@@ -207,11 +290,16 @@ export function playMp3(nombre, volumen = 0.8) {
       mp3Activos.delete(audio);
     };
     audio.volume = volumen;
+    audio.muted = !sonidoActivado;
     audio.addEventListener('ended', limpiar, { once: true });
     audio.addEventListener('pause', limpiar, { once: true });
     audio.addEventListener('error', limpiar, { once: true });
     mp3Activos.add(audio);
-    audio.play().catch(limpiar);
+    audio.play().catch(() => {
+      if (!permitirSilenciado) {
+        limpiar();
+      }
+    });
     return audio;
   } catch {
     return null;

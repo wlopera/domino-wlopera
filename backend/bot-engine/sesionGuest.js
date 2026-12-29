@@ -220,9 +220,9 @@ function crearSesionGuest({
   function construirJugadores() {
     return [
       { id: HUMAN_GUEST_ID, name: nombreJugador, type: 'human', silla: 0, nivel: null },
-      { id: BOT_ESTE_ID, name: 'Huracán', type: 'bot', silla: 1, nivel: NIVEL_BOTS_GUEST },
-      { id: BOT_COMP_ID, name: 'Tigre', type: 'bot', silla: 2, nivel: NIVEL_BOTS_GUEST },
-      { id: BOT_OESTE_ID, name: 'Halcón', type: 'bot', silla: 3, nivel: NIVEL_BOTS_GUEST },
+      { id: BOT_ESTE_ID, name: 'Huracán del Caribe', type: 'bot', silla: 1, nivel: NIVEL_BOTS_GUEST },
+      { id: BOT_COMP_ID, name: 'Tigre de Carayaca', type: 'bot', silla: 2, nivel: NIVEL_BOTS_GUEST },
+      { id: BOT_OESTE_ID, name: 'Halcón Milenario', type: 'bot', silla: 3, nivel: NIVEL_BOTS_GUEST },
     ];
   }
 

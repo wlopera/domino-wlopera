@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { registrarOrigenVueloHumano } from '../hooks/useVueloFicha';
 import './BarraColocar.css';
 
 // Barra táctica de colocación en la esquina superior derecha:
@@ -12,6 +13,19 @@ const BarraColocar = ({ extremos = [], ficha, extremoSugerido = null, onJugar, o
   const puedeDerecha = extremos.includes('RIGHT');
   const puedeCentro = extremos.includes('CENTER');
 
+  const manejarJugar = (extremo) => {
+    if (ficha) {
+      registrarOrigenVueloHumano({
+        tile: ficha,
+        playerId: null,
+        extreme: extremo,
+      });
+    }
+    if (typeof onJugar === 'function') {
+      onJugar(extremo);
+    }
+  };
+
   return (
     <div className="barra-colocar-top-right" role="group" aria-label="Acciones de turno">
       {conFicha && (
@@ -20,7 +34,7 @@ const BarraColocar = ({ extremos = [], ficha, extremoSugerido = null, onJugar, o
           <button
             type="button"
             disabled={!puedeIzquierda}
-            onClick={() => puedeIzquierda && onJugar('LEFT')}
+            onClick={() => puedeIzquierda && manejarJugar('LEFT')}
             className={`btn-tactico-accion ${!puedeIzquierda ? 'btn-deshabilitado' : 'btn-activo-izq'}${extremoSugerido === 'LEFT' ? ' btn-sugerido-balance' : ''}`}
             aria-label="Colocar a la izquierda"
           >
@@ -31,7 +45,7 @@ const BarraColocar = ({ extremos = [], ficha, extremoSugerido = null, onJugar, o
           {puedeCentro && (
             <button
               type="button"
-              onClick={() => onJugar('CENTER')}
+              onClick={() => manejarJugar('CENTER')}
               className="btn-tactico-accion btn-activo-centro"
               aria-label="Colocar ficha al centro"
             >
@@ -43,7 +57,7 @@ const BarraColocar = ({ extremos = [], ficha, extremoSugerido = null, onJugar, o
           <button
             type="button"
             disabled={!puedeDerecha}
-            onClick={() => puedeDerecha && onJugar('RIGHT')}
+            onClick={() => puedeDerecha && manejarJugar('RIGHT')}
             className={`btn-tactico-accion ${!puedeDerecha ? 'btn-deshabilitado' : 'btn-activo-der'}${extremoSugerido === 'RIGHT' ? ' btn-sugerido-balance' : ''}`}
             aria-label="Colocar a la derecha"
           >

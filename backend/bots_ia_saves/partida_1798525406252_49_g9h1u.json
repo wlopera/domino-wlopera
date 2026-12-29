@@ -1,0 +1,5618 @@
+{
+  "version": 1,
+  "tipo": "bots_avanzados_partida",
+  "partidaId": "partida_1798525406252_49_g9h1u",
+  "creadaEn": "2026-12-29T06:25:28.374Z",
+  "actualizadaEn": "2026-12-29T06:25:28.374Z",
+  "nombreHumano": "Wlopera",
+  "nivelesPorBot": {
+    "BOT_IA_ESTE": 2,
+    "BOT_IA_COMPANERO": 2,
+    "BOT_IA_OESTE": 3
+  },
+  "equipos": {
+    "team1": {
+      "id": "team1",
+      "name": "Wlopera & Tigre",
+      "players": [
+        "HUMANO_IA",
+        "BOT_IA_COMPANERO"
+      ]
+    },
+    "team2": {
+      "id": "team2",
+      "name": "Huracán & Halcón",
+      "players": [
+        "BOT_IA_ESTE",
+        "BOT_IA_OESTE"
+      ]
+    }
+  },
+  "marcador": {
+    "team1": 42,
+    "team2": 0
+  },
+  "finalizada": false,
+  "ganadorPartidoTeamId": null,
+  "rondas": [
+    {
+      "roundNumber": 1,
+      "fecha": "2026-12-29T06:25:28.373Z",
+      "salidorId": "BOT_IA_COMPANERO",
+      "requireDoubleSix": true,
+      "marcadorInicial": {
+        "team1": 0,
+        "team2": 0
+      },
+      "marcadorFinal": {
+        "team1": 42,
+        "team2": 0
+      },
+      "resultado": {
+        "roundNumber": 1,
+        "reason": "empty_hand",
+        "draw": false,
+        "winnerTeamId": "team1",
+        "winnerPlayerId": "BOT_IA_COMPANERO",
+        "winnerName": "Wlopera & Tigre",
+        "pointsAwarded": 42,
+        "pipsTeam1": 6,
+        "pipsTeam2": 42,
+        "team1Pips": 6,
+        "team2Pips": 42,
+        "team1Scores": 42,
+        "team2Scores": 0,
+        "teamScores": {
+          "team1": 42,
+          "team2": 0
+        },
+        "totalPlays": 22
+      },
+      "jugadores": [
+        {
+          "id": "HUMANO_IA",
+          "nombre": "Wlopera",
+          "silla": 0,
+          "equipo": "A",
+          "esBot": false,
+          "nivel": null,
+          "fichasIniciales": [
+            {
+              "left": 1,
+              "right": 0
+            },
+            {
+              "left": 4,
+              "right": 4
+            },
+            {
+              "left": 6,
+              "right": 4
+            },
+            {
+              "left": 6,
+              "right": 2
+            },
+            {
+              "left": 4,
+              "right": 0
+            },
+            {
+              "left": 3,
+              "right": 1
+            },
+            {
+              "left": 3,
+              "right": 3
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_ESTE",
+          "nombre": "Huracán N2",
+          "silla": 1,
+          "equipo": "B",
+          "esBot": true,
+          "nivel": 2,
+          "fichasIniciales": [
+            {
+              "left": 4,
+              "right": 3
+            },
+            {
+              "left": 5,
+              "right": 2
+            },
+            {
+              "left": 2,
+              "right": 1
+            },
+            {
+              "left": 6,
+              "right": 1
+            },
+            {
+              "left": 6,
+              "right": 3
+            },
+            {
+              "left": 5,
+              "right": 4
+            },
+            {
+              "left": 5,
+              "right": 3
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_COMPANERO",
+          "nombre": "Tigre N2",
+          "silla": 2,
+          "equipo": "A",
+          "esBot": true,
+          "nivel": 2,
+          "fichasIniciales": [
+            {
+              "left": 1,
+              "right": 1
+            },
+            {
+              "left": 5,
+              "right": 0
+            },
+            {
+              "left": 4,
+              "right": 2
+            },
+            {
+              "left": 5,
+              "right": 1
+            },
+            {
+              "left": 2,
+              "right": 0
+            },
+            {
+              "left": 3,
+              "right": 0
+            },
+            {
+              "left": 6,
+              "right": 6
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_OESTE",
+          "nombre": "Halcón N3",
+          "silla": 3,
+          "equipo": "B",
+          "esBot": true,
+          "nivel": 3,
+          "fichasIniciales": [
+            {
+              "left": 6,
+              "right": 5
+            },
+            {
+              "left": 6,
+              "right": 0
+            },
+            {
+              "left": 3,
+              "right": 2
+            },
+            {
+              "left": 4,
+              "right": 1
+            },
+            {
+              "left": 2,
+              "right": 2
+            },
+            {
+              "left": 0,
+              "right": 0
+            },
+            {
+              "left": 5,
+              "right": 5
+            }
+          ]
+        }
+      ],
+      "acciones": [
+        {
+          "paso": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 6
+          },
+          "extremo": "CENTER",
+          "origen": "obligada",
+          "motivo": "Salida obligatoria de primera mano con [6|6].",
+          "descripcion": "Tigre N2 jugó [6|6] al centro, abriendo la mesa en 6|6 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 2,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "origen": "monte_carlo",
+          "motivo": "Monte Carlo (80 muestras): [6|0] con 44.4% victoria y -3.7 pts promedio (ganador claro: brecha 9.4% >= 8%, sin llamar a Gemini).",
+          "descripcion": "Halcón N3 jugó [6|0] por la izquierda, cambiando extremos de 6|6 a 0|6 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 3,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 4
+          },
+          "extremo": "RIGHT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [6|4] por la derecha, cambiando extremos de 0|6 a 0|4 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 4,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 3
+          },
+          "extremo": "RIGHT",
+          "origen": "monte_carlo",
+          "motivo": "Monte Carlo (40 muestras): [4|3] con 52.5% victoria y -0.3 pts promedio.",
+          "descripcion": "Huracán N2 jugó [4|3] por la derecha, cambiando extremos de 0|4 a 0|3 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 5,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 3,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "monte_carlo",
+          "motivo": "Monte Carlo (40 muestras): [3|0] con 62.5% victoria y +8 pts promedio.",
+          "descripcion": "Tigre N2 jugó [3|0] por la derecha, cambiando extremos de 0|3 a 0|0, cuadrando a 0 (2/7 en mesa) (le quedan 5 fichas)."
+        },
+        {
+          "paso": 6,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 0,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Halcón N3 jugó [0|0] por la izquierda, cambiando extremos de 0|0 a 0|0, cuadrando a 0 (3/7 en mesa) (le quedan 5 fichas)."
+        },
+        {
+          "paso": 7,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [4|0] por la izquierda, cambiando extremos de 0|0 a 4|0 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 8,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 4
+          },
+          "extremo": "LEFT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Huracán N2 jugó [5|4] por la izquierda, cambiando extremos de 4|0 a 5|0 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 9,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "origen": "monte_carlo",
+          "motivo": "Monte Carlo (40 muestras): [5|1] con 75% victoria y +11.6 pts promedio.",
+          "descripcion": "Tigre N2 jugó [5|1] por la izquierda, cambiando extremos de 5|0 a 1|0 (le quedan 4 fichas)."
+        },
+        {
+          "paso": 10,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Halcón N3 jugó [4|1] por la izquierda, cambiando extremos de 1|0 a 4|0 (le quedan 4 fichas)."
+        },
+        {
+          "paso": 11,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 4
+          },
+          "extremo": "LEFT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [4|4] por la izquierda, cambiando extremos de 4|0 a 4|0 (le quedan 4 fichas)."
+        },
+        {
+          "paso": 12,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 4 y 0).",
+          "descripcion": "Huracán N2 pasó con extremos 4|0 (falla confirmada a 4 y 0); le quedan 5 fichas."
+        },
+        {
+          "paso": 13,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 2,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "monte_carlo",
+          "motivo": "Monte Carlo (40 muestras): [2|0] con 87.5% victoria y +21.6 pts promedio.",
+          "descripcion": "Tigre N2 jugó [2|0] por la derecha, cambiando extremos de 4|0 a 4|2 (le quedan 3 fichas)."
+        },
+        {
+          "paso": 14,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 2,
+            "right": 2
+          },
+          "extremo": "RIGHT",
+          "origen": "fallback_mc",
+          "motivo": "Fallback automático a MC #1 (10% victoria): Timeout Gemini (889 ms).",
+          "descripcion": "Halcón N3 jugó [2|2] por la derecha, cambiando extremos de 4|2 a 4|2 (le quedan 3 fichas)."
+        },
+        {
+          "paso": 15,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 2
+          },
+          "extremo": "RIGHT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [6|2] por la derecha, cambiando extremos de 4|2 a 4|6 (le quedan 3 fichas)."
+        },
+        {
+          "paso": 16,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "origen": "monte_carlo",
+          "motivo": "Monte Carlo (40 muestras): [6|1] con 32.5% victoria y -10.9 pts promedio.",
+          "descripcion": "Huracán N2 jugó [6|1] por la derecha, cambiando extremos de 4|6 a 4|1 (le quedan 4 fichas)."
+        },
+        {
+          "paso": 17,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 1,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "origen": "monte_carlo",
+          "motivo": "Monte Carlo (40 muestras): [1|1] con 97.5% victoria y +24.9 pts promedio.",
+          "descripcion": "Tigre N2 jugó [1|1] por la derecha, cambiando extremos de 4|1 a 4|1 (le quedan 2 fichas)."
+        },
+        {
+          "paso": 18,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 4 y 1).",
+          "descripcion": "Halcón N3 pasó con extremos 4|1 (falla confirmada a 4 y 1); le quedan 3 fichas."
+        },
+        {
+          "paso": 19,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 3,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [3|1] por la derecha, cambiando extremos de 4|1 a 4|3 (le quedan 2 fichas)."
+        },
+        {
+          "paso": 20,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 3
+          },
+          "extremo": "RIGHT",
+          "origen": "solver_exacto",
+          "motivo": "Solver Exacto α-β (60 mundos): [5|3] con 46.9% victoria y -6 pts promedio.",
+          "descripcion": "Huracán N2 jugó [5|3] por la derecha, cambiando extremos de 4|3 a 4|5 (le quedan 3 fichas)."
+        },
+        {
+          "paso": 21,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "monte_carlo",
+          "motivo": "Monte Carlo (40 muestras): [5|0] con 100% victoria y +41.3 pts promedio.",
+          "descripcion": "Tigre N2 jugó [5|0] por la derecha, cambiando extremos de 4|5 a 4|0 (le quedan 1 ficha)."
+        },
+        {
+          "paso": 22,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 4 y 0).",
+          "descripcion": "Halcón N3 pasó con extremos 4|0 (falla confirmada a 4 y 0); le quedan 3 fichas."
+        },
+        {
+          "paso": 23,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 1,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [1|0] por la derecha, cambiando extremos de 4|0 a 4|1 (le quedan 1 ficha)."
+        },
+        {
+          "paso": 24,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 2,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Huracán N2 jugó [2|1] por la derecha, cambiando extremos de 4|1 a 4|2 (le quedan 2 fichas)."
+        },
+        {
+          "paso": 25,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "origen": "obligada",
+          "motivo": "Última ficha en mano: victoria inmediata por dominó.",
+          "descripcion": "Tigre N2 jugó [4|2] por la izquierda, cambiando extremos de 4|2 a 2|2, cuadrando a 2 (5/7 en mesa) — ganó la ronda por dominó."
+        }
+      ],
+      "historialDecisiones": [
+        {
+          "turno": 1,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N2",
+          "esHumano": false,
+          "nivel": 2,
+          "origen": "obligada",
+          "reglaId": "SALIDA_OBLIGADA_6_6",
+          "ficha": {
+            "left": 6,
+            "right": 6
+          },
+          "extremo": "CENTER",
+          "motivo": "Salida obligatoria de primera mano con [6|6].",
+          "tiempoMs": 7,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": null,
+              "rightValue": null
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 6
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": null,
+            "pintasEnMesaPunta": null,
+            "esSalida": true,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Salida"
+            ],
+            "resumenPublico": "Tigre N2 jugó [6|6] al centro, abriendo la mesa en 6|6 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre N2",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": null,
+            "ultimaPintaCompanero": null
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_OESTE": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_OESTE": []
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 7,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_ESTE": {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "fichasEnMano": 7,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_OESTE": {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "fichasEnMano": 7,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                }
+              },
+              "doblesPocoProbables": [],
+              "pintasProbables": [],
+              "pintasEvitadasProbables": [],
+              "eventosAnalizados": 0
+            }
+          }
+        },
+        {
+          "turno": 2,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "monte_carlo",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "motivo": "Monte Carlo (80 muestras): [6|0] con 44.4% victoria y -3.7 pts promedio (ganador claro: brecha 9.4% >= 8%, sin llamar a Gemini).",
+          "tiempoMs": 28,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 160,
+          "brechaMcPct": 9.4,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 6
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 6
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón N3 jugó [6|0] por la izquierda, cambiando extremos de 6|6 a 0|6 (le quedan 6 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 6,
+                "right": 0
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 0,
+              "winRatePct": 44.4,
+              "difPuntosProm": -3.7,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 6,
+                "right": 5
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 5,
+              "winRatePct": 35,
+              "difPuntosProm": -3.6,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": "monte_carlo",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre N2",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": null,
+            "ultimaPintaCompanero": null
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_COMPANERO": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_COMPANERO": []
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 7,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_ESTE": {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "fichasEnMano": 7,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_COMPANERO": {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "fichasEnMano": 6,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                }
+              },
+              "doblesPocoProbables": [],
+              "pintasProbables": [],
+              "pintasEvitadasProbables": [],
+              "eventosAnalizados": 1
+            }
+          }
+        },
+        {
+          "turno": 3,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 4
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 6
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 4
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 4,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [6|4] por la derecha, cambiando extremos de 0|6 a 0|4 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 4,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán N2",
+          "esHumano": false,
+          "nivel": 2,
+          "origen": "monte_carlo",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 3
+          },
+          "extremo": "RIGHT",
+          "motivo": "Monte Carlo (40 muestras): [4|3] con 52.5% victoria y -0.3 pts promedio.",
+          "tiempoMs": 11,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 80,
+          "brechaMcPct": 2.5,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 4
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 3
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 3,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán N2 jugó [4|3] por la derecha, cambiando extremos de 0|4 a 0|3 (le quedan 6 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 4,
+                "right": 3
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 3,
+              "winRatePct": 52.5,
+              "difPuntosProm": -0.3,
+              "playouts": 40,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 5,
+                "right": 4
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 5,
+              "winRatePct": 50,
+              "difPuntosProm": 0.4,
+              "playouts": 40,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": "monte_carlo",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre N2",
+            "posicionRespectoSalidor": 3,
+            "soyMano": false,
+            "soyPie": true,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": true
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 6,
+            "ultimaPintaCompanero": 0
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_COMPANERO": [],
+              "BOT_IA_OESTE": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_COMPANERO": [],
+              "BOT_IA_OESTE": []
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 6,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 1.81,
+                      "probabilidadEstimada": 0.46
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.35
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.35
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 0,
+                        "right": 0
+                      },
+                      "clave": "0-0",
+                      "peso": 0.62,
+                      "probabilidad": 0.19
+                    }
+                  ]
+                },
+                "BOT_IA_COMPANERO": {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "fichasEnMano": 6,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_OESTE": {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "fichasEnMano": 6,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.65,
+                      "probabilidadEstimada": 0.45
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.36
+                    },
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.29
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.36
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                }
+              },
+              "doblesPocoProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "ficha": {
+                    "left": 0,
+                    "right": 0
+                  },
+                  "clave": "0-0",
+                  "peso": 0.62,
+                  "probabilidad": 0.19
+                }
+              ],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 1,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.35
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 2,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.35
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 4,
+                  "pesoPromedio": 1.81,
+                  "probabilidadEstimada": 0.46
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 0,
+                  "pesoPromedio": 1.65,
+                  "probabilidadEstimada": 0.45
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 3,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.36
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 4,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.29
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 5,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.36
+                }
+              ],
+              "pintasEvitadasProbables": [],
+              "eventosAnalizados": 3
+            }
+          }
+        },
+        {
+          "turno": 5,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N2",
+          "esHumano": false,
+          "nivel": 2,
+          "origen": "monte_carlo",
+          "reglaId": null,
+          "ficha": {
+            "left": 3,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Monte Carlo (40 muestras): [3|0] con 62.5% victoria y +8 pts promedio.",
+          "tiempoMs": 15,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 160,
+          "brechaMcPct": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 3
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 0
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 2,
+            "esSalida": false,
+            "esCuadre": true,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Cuadre a 0"
+            ],
+            "resumenPublico": "Tigre N2 jugó [3|0] por la derecha, cambiando extremos de 0|3 a 0|0, cuadrando a 0 (2/7 en mesa) (le quedan 5 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 3,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 0,
+              "winRatePct": 62.5,
+              "difPuntosProm": 8,
+              "playouts": 40,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 5,
+                "right": 0
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 5,
+              "winRatePct": 62.5,
+              "difPuntosProm": 6.3,
+              "playouts": 40,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_3",
+              "tile": {
+                "left": 3,
+                "right": 0
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 3,
+              "winRatePct": 60,
+              "difPuntosProm": 5.6,
+              "playouts": 40,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_4",
+              "tile": {
+                "left": 2,
+                "right": 0
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 2,
+              "winRatePct": 58.8,
+              "difPuntosProm": 5.3,
+              "playouts": 40,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": "monte_carlo",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre N2",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 0,
+            "ultimaPintaCompanero": 4
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_OESTE": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_OESTE": []
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 6,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 1.81,
+                      "probabilidadEstimada": 0.48
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.34
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.35
+                    },
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.15,
+                      "probabilidadEstimada": 0.3
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 0,
+                        "right": 0
+                      },
+                      "clave": "0-0",
+                      "peso": 0.62,
+                      "probabilidad": 0.215
+                    }
+                  ]
+                },
+                "BOT_IA_ESTE": {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "fichasEnMano": 6,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 1.81,
+                      "probabilidadEstimada": 0.48
+                    },
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 1.2,
+                      "probabilidadEstimada": 0.37
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.34
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.36
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.35
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 4,
+                        "right": 4
+                      },
+                      "clave": "4-4",
+                      "peso": 0.35,
+                      "probabilidad": 0.111
+                    },
+                    {
+                      "ficha": {
+                        "left": 0,
+                        "right": 0
+                      },
+                      "clave": "0-0",
+                      "peso": 0.62,
+                      "probabilidad": 0.215
+                    }
+                  ]
+                },
+                "BOT_IA_OESTE": {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "fichasEnMano": 6,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.65,
+                      "probabilidadEstimada": 0.46
+                    },
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.3
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                }
+              },
+              "doblesPocoProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "ficha": {
+                    "left": 0,
+                    "right": 0
+                  },
+                  "clave": "0-0",
+                  "peso": 0.62,
+                  "probabilidad": 0.215
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "ficha": {
+                    "left": 0,
+                    "right": 0
+                  },
+                  "clave": "0-0",
+                  "peso": 0.62,
+                  "probabilidad": 0.215
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "ficha": {
+                    "left": 4,
+                    "right": 4
+                  },
+                  "clave": "4-4",
+                  "peso": 0.35,
+                  "probabilidad": 0.111
+                }
+              ],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 0,
+                  "pesoPromedio": 1.15,
+                  "probabilidadEstimada": 0.3
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 1,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.34
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 4,
+                  "pesoPromedio": 1.81,
+                  "probabilidadEstimada": 0.48
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 5,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.35
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 1,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.34
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 2,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.36
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 3,
+                  "pesoPromedio": 1.81,
+                  "probabilidadEstimada": 0.48
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 5,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.35
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 6,
+                  "pesoPromedio": 1.2,
+                  "probabilidadEstimada": 0.37
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 0,
+                  "pesoPromedio": 1.65,
+                  "probabilidadEstimada": 0.46
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 4,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.3
+                }
+              ],
+              "pintasEvitadasProbables": [],
+              "eventosAnalizados": 4
+            }
+          }
+        },
+        {
+          "turno": 6,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 0,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 1,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 0
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": true,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Cuadre a 0"
+            ],
+            "resumenPublico": "Halcón N3 jugó [0|0] por la izquierda, cambiando extremos de 0|0 a 0|0, cuadrando a 0 (3/7 en mesa) (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre N2",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 4,
+            "ultimaPintaCompanero": 3
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_COMPANERO": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_COMPANERO": []
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 6,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 1.81,
+                      "probabilidadEstimada": 0.5
+                    },
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.2,
+                      "probabilidadEstimada": 0.31
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.37
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.35
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_ESTE": {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "fichasEnMano": 6,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 1.81,
+                      "probabilidadEstimada": 0.51
+                    },
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 1.27,
+                      "probabilidadEstimada": 0.4
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.35
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 4,
+                        "right": 4
+                      },
+                      "clave": "4-4",
+                      "peso": 0.35,
+                      "probabilidad": 0.117
+                    }
+                  ]
+                },
+                "BOT_IA_COMPANERO": {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "fichasEnMano": 5,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.92,
+                      "probabilidadEstimada": 0.42
+                    },
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 1.23,
+                      "probabilidadEstimada": 0.27
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.18,
+                      "probabilidadEstimada": 0.31
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.18,
+                      "probabilidadEstimada": 0.3
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.15,
+                      "probabilidadEstimada": 0.31
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 3,
+                        "right": 3
+                      },
+                      "clave": "3-3",
+                      "peso": 0.62,
+                      "probabilidad": 0.155
+                    }
+                  ]
+                }
+              },
+              "doblesPocoProbables": [
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "ficha": {
+                    "left": 4,
+                    "right": 4
+                  },
+                  "clave": "4-4",
+                  "peso": 0.35,
+                  "probabilidad": 0.117
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "ficha": {
+                    "left": 3,
+                    "right": 3
+                  },
+                  "clave": "3-3",
+                  "peso": 0.62,
+                  "probabilidad": 0.155
+                }
+              ],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 0,
+                  "pesoPromedio": 1.2,
+                  "probabilidadEstimada": 0.31
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 2,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.37
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 4,
+                  "pesoPromedio": 1.81,
+                  "probabilidadEstimada": 0.5
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 5,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.35
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 3,
+                  "pesoPromedio": 1.81,
+                  "probabilidadEstimada": 0.51
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 5,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.35
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 6,
+                  "pesoPromedio": 1.27,
+                  "probabilidadEstimada": 0.4
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 0,
+                  "pesoPromedio": 1.92,
+                  "probabilidadEstimada": 0.42
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 1,
+                  "pesoPromedio": 1.15,
+                  "probabilidadEstimada": 0.31
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 2,
+                  "pesoPromedio": 1.18,
+                  "probabilidadEstimada": 0.31
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 4,
+                  "pesoPromedio": 1.23,
+                  "probabilidadEstimada": 0.27
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 5,
+                  "pesoPromedio": 1.18,
+                  "probabilidadEstimada": 0.3
+                }
+              ],
+              "pintasEvitadasProbables": [],
+              "eventosAnalizados": 5
+            }
+          }
+        },
+        {
+          "turno": 7,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 4,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [4|0] por la izquierda, cambiando extremos de 0|0 a 4|0 (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 8,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán N2",
+          "esHumano": false,
+          "nivel": 2,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 4
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 5,
+              "rightValue": 0
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 5,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán N2 jugó [5|4] por la izquierda, cambiando extremos de 4|0 a 5|0 (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre N2",
+            "posicionRespectoSalidor": 3,
+            "soyMano": false,
+            "soyPie": true,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": true
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 0,
+            "ultimaPintaCompanero": 0
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_COMPANERO": [],
+              "BOT_IA_OESTE": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_COMPANERO": [],
+              "BOT_IA_OESTE": []
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 5,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 3.5,
+                      "probabilidadEstimada": 0.64
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.5,
+                      "probabilidadEstimada": 0.37
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.5,
+                      "probabilidadEstimada": 0.37
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_COMPANERO": {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "fichasEnMano": 5,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.92,
+                      "probabilidadEstimada": 0.42
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.23,
+                      "probabilidadEstimada": 0.35
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.18,
+                      "probabilidadEstimada": 0.32
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.18,
+                      "probabilidadEstimada": 0.32
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 3,
+                        "right": 3
+                      },
+                      "clave": "3-3",
+                      "peso": 0.62,
+                      "probabilidad": 0.237
+                    }
+                  ]
+                },
+                "BOT_IA_OESTE": {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "fichasEnMano": 5,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.65,
+                      "probabilidadEstimada": 0.36
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.34
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                }
+              },
+              "doblesPocoProbables": [
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "ficha": {
+                    "left": 3,
+                    "right": 3
+                  },
+                  "clave": "3-3",
+                  "peso": 0.62,
+                  "probabilidad": 0.237
+                }
+              ],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 1,
+                  "pesoPromedio": 1.5,
+                  "probabilidadEstimada": 0.37
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 2,
+                  "pesoPromedio": 1.5,
+                  "probabilidadEstimada": 0.37
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 4,
+                  "pesoPromedio": 3.5,
+                  "probabilidadEstimada": 0.64
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 0,
+                  "pesoPromedio": 1.92,
+                  "probabilidadEstimada": 0.42
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 1,
+                  "pesoPromedio": 1.18,
+                  "probabilidadEstimada": 0.32
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 2,
+                  "pesoPromedio": 1.18,
+                  "probabilidadEstimada": 0.32
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 5,
+                  "pesoPromedio": 1.23,
+                  "probabilidadEstimada": 0.35
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 0,
+                  "pesoPromedio": 1.65,
+                  "probabilidadEstimada": 0.36
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 5,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.34
+                }
+              ],
+              "pintasEvitadasProbables": [],
+              "eventosAnalizados": 7
+            }
+          }
+        },
+        {
+          "turno": 9,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N2",
+          "esHumano": false,
+          "nivel": 2,
+          "origen": "monte_carlo",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "motivo": "Monte Carlo (40 muestras): [5|1] con 75% victoria y +11.6 pts promedio.",
+          "tiempoMs": 18,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 160,
+          "brechaMcPct": 5,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 5,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 0
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre N2 jugó [5|1] por la izquierda, cambiando extremos de 5|0 a 1|0 (le quedan 4 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 5,
+                "right": 1
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 1,
+              "winRatePct": 75,
+              "difPuntosProm": 11.6,
+              "playouts": 40,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 5,
+                "right": 0
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 0,
+              "winRatePct": 70,
+              "difPuntosProm": 13.3,
+              "playouts": 40,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_3",
+              "tile": {
+                "left": 2,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 2,
+              "winRatePct": 57.5,
+              "difPuntosProm": 1.2,
+              "playouts": 40,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_4",
+              "tile": {
+                "left": 5,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 5,
+              "winRatePct": 50,
+              "difPuntosProm": 0.5,
+              "playouts": 40,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": "monte_carlo",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre N2",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 0,
+            "ultimaPintaCompanero": 4
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_OESTE": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_OESTE": []
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 5,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 3.5,
+                      "probabilidadEstimada": 0.7
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.5,
+                      "probabilidadEstimada": 0.38
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_ESTE": {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "fichasEnMano": 5,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 2.18,
+                      "probabilidadEstimada": 0.51
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 2.11,
+                      "probabilidadEstimada": 0.51
+                    },
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 1.41,
+                      "probabilidadEstimada": 0.4
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.33,
+                      "probabilidadEstimada": 0.39
+                    }
+                  ],
+                  "pintasEvitadasProbables": [
+                    {
+                      "pinta": 0,
+                      "vecesEvitada": 2,
+                      "pesoPromedio": 0.5
+                    },
+                    {
+                      "pinta": 4,
+                      "vecesEvitada": 0,
+                      "pesoPromedio": 0.56
+                    }
+                  ],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 4,
+                        "right": 4
+                      },
+                      "clave": "4-4",
+                      "peso": 0.12,
+                      "probabilidad": 0.027
+                    }
+                  ]
+                },
+                "BOT_IA_OESTE": {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "fichasEnMano": 5,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.65,
+                      "probabilidadEstimada": 0.52
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                }
+              },
+              "doblesPocoProbables": [
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "ficha": {
+                    "left": 4,
+                    "right": 4
+                  },
+                  "clave": "4-4",
+                  "peso": 0.12,
+                  "probabilidad": 0.027
+                }
+              ],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 1,
+                  "pesoPromedio": 1.5,
+                  "probabilidadEstimada": 0.38
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 4,
+                  "pesoPromedio": 3.5,
+                  "probabilidadEstimada": 0.7
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 2,
+                  "pesoPromedio": 1.33,
+                  "probabilidadEstimada": 0.39
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 3,
+                  "pesoPromedio": 2.11,
+                  "probabilidadEstimada": 0.51
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 5,
+                  "pesoPromedio": 2.18,
+                  "probabilidadEstimada": 0.51
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 6,
+                  "pesoPromedio": 1.41,
+                  "probabilidadEstimada": 0.4
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 0,
+                  "pesoPromedio": 1.65,
+                  "probabilidadEstimada": 0.52
+                }
+              ],
+              "pintasEvitadasProbables": [
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 0,
+                  "vecesEvitada": 2,
+                  "pesoPromedio": 0.5
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 4,
+                  "vecesEvitada": 0,
+                  "pesoPromedio": 0.56
+                }
+              ],
+              "eventosAnalizados": 8
+            }
+          }
+        },
+        {
+          "turno": 10,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 1,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 4,
+            "pintasEnMesaPunta": 5,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón N3 jugó [4|1] por la izquierda, cambiando extremos de 1|0 a 4|0 (le quedan 4 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre N2",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 4,
+            "ultimaPintaCompanero": 5
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_COMPANERO": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_COMPANERO": []
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 5,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 3.5,
+                      "probabilidadEstimada": 0.73
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.5,
+                      "probabilidadEstimada": 0.4
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_ESTE": {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "fichasEnMano": 5,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 2.18,
+                      "probabilidadEstimada": 0.53
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 2.01,
+                      "probabilidadEstimada": 0.5
+                    },
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 1.27,
+                      "probabilidadEstimada": 0.38
+                    }
+                  ],
+                  "pintasEvitadasProbables": [
+                    {
+                      "pinta": 4,
+                      "vecesEvitada": 0,
+                      "pesoPromedio": 0.56
+                    },
+                    {
+                      "pinta": 0,
+                      "vecesEvitada": 2,
+                      "pesoPromedio": 0.64
+                    }
+                  ],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 4,
+                        "right": 4
+                      },
+                      "clave": "4-4",
+                      "peso": 0.12,
+                      "probabilidad": 0.028
+                    }
+                  ]
+                },
+                "BOT_IA_COMPANERO": {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "fichasEnMano": 4,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.91,
+                      "probabilidadEstimada": 0.43
+                    },
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 1.31,
+                      "probabilidadEstimada": 0.31
+                    },
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.26,
+                      "probabilidadEstimada": 0.37
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.18,
+                      "probabilidadEstimada": 0.29
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 3,
+                        "right": 3
+                      },
+                      "clave": "3-3",
+                      "peso": 0.62,
+                      "probabilidad": 0.15
+                    }
+                  ]
+                }
+              },
+              "doblesPocoProbables": [
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "ficha": {
+                    "left": 4,
+                    "right": 4
+                  },
+                  "clave": "4-4",
+                  "peso": 0.12,
+                  "probabilidad": 0.028
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "ficha": {
+                    "left": 3,
+                    "right": 3
+                  },
+                  "clave": "3-3",
+                  "peso": 0.62,
+                  "probabilidad": 0.15
+                }
+              ],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 2,
+                  "pesoPromedio": 1.5,
+                  "probabilidadEstimada": 0.4
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 4,
+                  "pesoPromedio": 3.5,
+                  "probabilidadEstimada": 0.73
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 3,
+                  "pesoPromedio": 2.18,
+                  "probabilidadEstimada": 0.53
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 5,
+                  "pesoPromedio": 2.01,
+                  "probabilidadEstimada": 0.5
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 6,
+                  "pesoPromedio": 1.27,
+                  "probabilidadEstimada": 0.38
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 0,
+                  "pesoPromedio": 1.26,
+                  "probabilidadEstimada": 0.37
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 1,
+                  "pesoPromedio": 1.91,
+                  "probabilidadEstimada": 0.43
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 2,
+                  "pesoPromedio": 1.18,
+                  "probabilidadEstimada": 0.29
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 6,
+                  "pesoPromedio": 1.31,
+                  "probabilidadEstimada": 0.31
+                }
+              ],
+              "pintasEvitadasProbables": [
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 0,
+                  "vecesEvitada": 2,
+                  "pesoPromedio": 0.64
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 4,
+                  "vecesEvitada": 0,
+                  "pesoPromedio": 0.56
+                }
+              ],
+              "eventosAnalizados": 9
+            }
+          }
+        },
+        {
+          "turno": 11,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 4
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 4,
+            "pintasEnMesaPunta": 6,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [4|4] por la izquierda, cambiando extremos de 4|0 a 4|0 (le quedan 4 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 12,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán N2",
+          "esHumano": false,
+          "nivel": 2,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 4 y 0).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "fichasRestantes": 5,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 4 y 0"
+            ],
+            "resumenPublico": "Huracán N2 pasó con extremos 4|0 (falla confirmada a 4 y 0); le quedan 5 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 13,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N2",
+          "esHumano": false,
+          "nivel": 2,
+          "origen": "monte_carlo",
+          "reglaId": null,
+          "ficha": {
+            "left": 2,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Monte Carlo (40 muestras): [2|0] con 87.5% victoria y +21.6 pts promedio.",
+          "tiempoMs": 6,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 120,
+          "brechaMcPct": 10,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 2
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 2,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre N2 jugó [2|0] por la derecha, cambiando extremos de 4|0 a 4|2 (le quedan 3 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 2,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 2,
+              "winRatePct": 87.5,
+              "difPuntosProm": 21.6,
+              "playouts": 40,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 5,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 5,
+              "winRatePct": 77.5,
+              "difPuntosProm": 21.8,
+              "playouts": 40,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_3",
+              "tile": {
+                "left": 4,
+                "right": 2
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 2,
+              "winRatePct": 67.5,
+              "difPuntosProm": 13.3,
+              "playouts": 40,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": "monte_carlo",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre N2",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 4,
+            "ultimaPintaCompanero": 4
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_OESTE": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [
+                4
+              ],
+              "BOT_IA_ESTE": [
+                0,
+                4
+              ],
+              "BOT_IA_OESTE": [
+                4
+              ]
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 4,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    4
+                  ],
+                  "pintasProbables": [],
+                  "pintasEvitadasProbables": [
+                    {
+                      "pinta": 0,
+                      "vecesEvitada": 2,
+                      "pesoPromedio": 0.5
+                    }
+                  ],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_ESTE": {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "fichasEnMano": 5,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    0,
+                    4
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 2.18,
+                      "probabilidadEstimada": 0.57
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 2.11,
+                      "probabilidadEstimada": 0.56
+                    },
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 1.41,
+                      "probabilidadEstimada": 0.46
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.33,
+                      "probabilidadEstimada": 0.44
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.27,
+                      "probabilidadEstimada": 0.43
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_OESTE": {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "fichasEnMano": 4,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    4
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.65,
+                      "probabilidadEstimada": 0.77
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.4
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                }
+              },
+              "doblesPocoProbables": [],
+              "pintasProbables": [
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 1,
+                  "pesoPromedio": 1.27,
+                  "probabilidadEstimada": 0.43
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 2,
+                  "pesoPromedio": 1.33,
+                  "probabilidadEstimada": 0.44
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 3,
+                  "pesoPromedio": 2.11,
+                  "probabilidadEstimada": 0.56
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 5,
+                  "pesoPromedio": 2.18,
+                  "probabilidadEstimada": 0.57
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 6,
+                  "pesoPromedio": 1.41,
+                  "probabilidadEstimada": 0.46
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 0,
+                  "pesoPromedio": 1.65,
+                  "probabilidadEstimada": 0.77
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 1,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.4
+                }
+              ],
+              "pintasEvitadasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 0,
+                  "vecesEvitada": 2,
+                  "pesoPromedio": 0.5
+                }
+              ],
+              "eventosAnalizados": 12
+            }
+          }
+        },
+        {
+          "turno": 14,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "fallback_mc",
+          "reglaId": null,
+          "ficha": {
+            "left": 2,
+            "right": 2
+          },
+          "extremo": "RIGHT",
+          "motivo": "Fallback automático a MC #1 (10% victoria): Timeout Gemini (889 ms).",
+          "tiempoMs": 2619,
+          "usoGemini": true,
+          "vetadasTranca": 0,
+          "playoutsTotales": 160,
+          "brechaMcPct": 3.1,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 2
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 2,
+            "pintasEnMesaPunta": 2,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón N3 jugó [2|2] por la derecha, cambiando extremos de 4|2 a 4|2 (le quedan 3 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 2,
+                "right": 2
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 2,
+              "winRatePct": 10,
+              "difPuntosProm": -23,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 3,
+                "right": 2
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 3,
+              "winRatePct": 6.9,
+              "difPuntosProm": -25.9,
+              "playouts": 80,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": "monte_carlo",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre N2",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 4,
+            "ultimaPintaCompanero": 5
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_COMPANERO": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [
+                0,
+                4
+              ],
+              "BOT_IA_COMPANERO": []
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 4,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 3.5,
+                      "probabilidadEstimada": 0.71
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.63,
+                      "probabilidadEstimada": 0.35
+                    }
+                  ],
+                  "pintasEvitadasProbables": [
+                    {
+                      "pinta": 0,
+                      "vecesEvitada": 2,
+                      "pesoPromedio": 0.5
+                    }
+                  ],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_ESTE": {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "fichasEnMano": 5,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    0,
+                    4
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 2.55,
+                      "probabilidadEstimada": 0.59
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 2.18,
+                      "probabilidadEstimada": 0.59
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.27,
+                      "probabilidadEstimada": 0.36
+                    },
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 1.27,
+                      "probabilidadEstimada": 0.41
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.2,
+                      "probabilidadEstimada": 0.35
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_COMPANERO": {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "fichasEnMano": 3,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 2.32,
+                      "probabilidadEstimada": 0.38
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 2.22,
+                      "probabilidadEstimada": 0.47
+                    },
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 1.92,
+                      "probabilidadEstimada": 0.29
+                    },
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 1.62,
+                      "probabilidadEstimada": 0.32
+                    },
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.41,
+                      "probabilidadEstimada": 0.66
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.3,
+                      "probabilidadEstimada": 0.34
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 3,
+                        "right": 3
+                      },
+                      "clave": "3-3",
+                      "peso": 0.62,
+                      "probabilidad": 0.125
+                    }
+                  ]
+                }
+              },
+              "doblesPocoProbables": [
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "ficha": {
+                    "left": 3,
+                    "right": 3
+                  },
+                  "clave": "3-3",
+                  "peso": 0.62,
+                  "probabilidad": 0.125
+                }
+              ],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 2,
+                  "pesoPromedio": 1.63,
+                  "probabilidadEstimada": 0.35
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 4,
+                  "pesoPromedio": 3.5,
+                  "probabilidadEstimada": 0.71
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 1,
+                  "pesoPromedio": 1.2,
+                  "probabilidadEstimada": 0.35
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 2,
+                  "pesoPromedio": 1.27,
+                  "probabilidadEstimada": 0.36
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 3,
+                  "pesoPromedio": 2.18,
+                  "probabilidadEstimada": 0.59
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 5,
+                  "pesoPromedio": 2.55,
+                  "probabilidadEstimada": 0.59
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 6,
+                  "pesoPromedio": 1.27,
+                  "probabilidadEstimada": 0.41
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 0,
+                  "pesoPromedio": 1.41,
+                  "probabilidadEstimada": 0.66
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 1,
+                  "pesoPromedio": 2.22,
+                  "probabilidadEstimada": 0.47
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 2,
+                  "pesoPromedio": 2.32,
+                  "probabilidadEstimada": 0.38
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 4,
+                  "pesoPromedio": 1.92,
+                  "probabilidadEstimada": 0.29
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 5,
+                  "pesoPromedio": 1.3,
+                  "probabilidadEstimada": 0.34
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 6,
+                  "pesoPromedio": 1.62,
+                  "probabilidadEstimada": 0.32
+                }
+              ],
+              "pintasEvitadasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 0,
+                  "vecesEvitada": 2,
+                  "pesoPromedio": 0.5
+                }
+              ],
+              "eventosAnalizados": 13
+            }
+          }
+        },
+        {
+          "turno": 15,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 2
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 6
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 6,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [6|2] por la derecha, cambiando extremos de 4|2 a 4|6 (le quedan 3 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 16,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán N2",
+          "esHumano": false,
+          "nivel": 2,
+          "origen": "monte_carlo",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "motivo": "Monte Carlo (40 muestras): [6|1] con 32.5% victoria y -10.9 pts promedio.",
+          "tiempoMs": 3,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 80,
+          "brechaMcPct": 17.5,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 6
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 1
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán N2 jugó [6|1] por la derecha, cambiando extremos de 4|6 a 4|1 (le quedan 4 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 6,
+                "right": 1
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 1,
+              "winRatePct": 32.5,
+              "difPuntosProm": -10.9,
+              "playouts": 40,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 6,
+                "right": 3
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 3,
+              "winRatePct": 15,
+              "difPuntosProm": -17.2,
+              "playouts": 40,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": "monte_carlo",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre N2",
+            "posicionRespectoSalidor": 3,
+            "soyMano": false,
+            "soyPie": true,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": true
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 2,
+            "ultimaPintaCompanero": 2
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_COMPANERO": [],
+              "BOT_IA_OESTE": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_COMPANERO": [],
+              "BOT_IA_OESTE": []
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 3,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 2.98,
+                      "probabilidadEstimada": 0.41
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.99,
+                      "probabilidadEstimada": 0.33
+                    },
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 1.81,
+                      "probabilidadEstimada": 0.48
+                    }
+                  ],
+                  "pintasEvitadasProbables": [
+                    {
+                      "pinta": 0,
+                      "vecesEvitada": 2,
+                      "pesoPromedio": 0.5
+                    }
+                  ],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_COMPANERO": {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "fichasEnMano": 3,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.92,
+                      "probabilidadEstimada": 0.36
+                    },
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 1.92,
+                      "probabilidadEstimada": 0.27
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.9,
+                      "probabilidadEstimada": 0.5
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 1.49,
+                      "probabilidadEstimada": 0.4
+                    },
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.41,
+                      "probabilidadEstimada": 0.39
+                    }
+                  ],
+                  "pintasEvitadasProbables": [
+                    {
+                      "pinta": 5,
+                      "vecesEvitada": 0,
+                      "pesoPromedio": 0.77
+                    }
+                  ],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 5,
+                        "right": 5
+                      },
+                      "clave": "5-5",
+                      "peso": 0.35,
+                      "probabilidad": 0.149
+                    },
+                    {
+                      "ficha": {
+                        "left": 3,
+                        "right": 3
+                      },
+                      "clave": "3-3",
+                      "peso": 0.62,
+                      "probabilidad": 0.237
+                    }
+                  ]
+                },
+                "BOT_IA_OESTE": {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "fichasEnMano": 3,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 2.27,
+                      "probabilidadEstimada": 0.32
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.76,
+                      "probabilidadEstimada": 0.31
+                    },
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.65,
+                      "probabilidadEstimada": 0.47
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.22,
+                      "probabilidadEstimada": 0.41
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 1,
+                        "right": 1
+                      },
+                      "clave": "1-1",
+                      "peso": 0.62,
+                      "probabilidad": 0.175
+                    }
+                  ]
+                }
+              },
+              "doblesPocoProbables": [
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "ficha": {
+                    "left": 3,
+                    "right": 3
+                  },
+                  "clave": "3-3",
+                  "peso": 0.62,
+                  "probabilidad": 0.237
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "ficha": {
+                    "left": 5,
+                    "right": 5
+                  },
+                  "clave": "5-5",
+                  "peso": 0.35,
+                  "probabilidad": 0.149
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "ficha": {
+                    "left": 1,
+                    "right": 1
+                  },
+                  "clave": "1-1",
+                  "peso": 0.62,
+                  "probabilidad": 0.175
+                }
+              ],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 2,
+                  "pesoPromedio": 1.99,
+                  "probabilidadEstimada": 0.33
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 4,
+                  "pesoPromedio": 2.98,
+                  "probabilidadEstimada": 0.41
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 6,
+                  "pesoPromedio": 1.81,
+                  "probabilidadEstimada": 0.48
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 0,
+                  "pesoPromedio": 1.41,
+                  "probabilidadEstimada": 0.39
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 1,
+                  "pesoPromedio": 1.9,
+                  "probabilidadEstimada": 0.5
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 2,
+                  "pesoPromedio": 1.92,
+                  "probabilidadEstimada": 0.36
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 3,
+                  "pesoPromedio": 1.49,
+                  "probabilidadEstimada": 0.4
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 4,
+                  "pesoPromedio": 1.92,
+                  "probabilidadEstimada": 0.27
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 0,
+                  "pesoPromedio": 1.65,
+                  "probabilidadEstimada": 0.47
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 2,
+                  "pesoPromedio": 1.76,
+                  "probabilidadEstimada": 0.31
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 4,
+                  "pesoPromedio": 2.27,
+                  "probabilidadEstimada": 0.32
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 5,
+                  "pesoPromedio": 1.22,
+                  "probabilidadEstimada": 0.41
+                }
+              ],
+              "pintasEvitadasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 0,
+                  "vecesEvitada": 2,
+                  "pesoPromedio": 0.5
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 5,
+                  "vecesEvitada": 0,
+                  "pesoPromedio": 0.77
+                }
+              ],
+              "eventosAnalizados": 15
+            }
+          }
+        },
+        {
+          "turno": 17,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N2",
+          "esHumano": false,
+          "nivel": 2,
+          "origen": "monte_carlo",
+          "reglaId": null,
+          "ficha": {
+            "left": 1,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "motivo": "Monte Carlo (40 muestras): [1|1] con 97.5% victoria y +24.9 pts promedio.",
+          "tiempoMs": 4,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 80,
+          "brechaMcPct": 27.5,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 1
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 1
+            },
+            "fichasRestantes": 2,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre N2 jugó [1|1] por la derecha, cambiando extremos de 4|1 a 4|1 (le quedan 2 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 1,
+                "right": 1
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 1,
+              "winRatePct": 97.5,
+              "difPuntosProm": 24.9,
+              "playouts": 40,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 4,
+                "right": 2
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 2,
+              "winRatePct": 70,
+              "difPuntosProm": 12.6,
+              "playouts": 40,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": "monte_carlo",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre N2",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 2,
+            "ultimaPintaCompanero": 6
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_OESTE": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [
+                4
+              ],
+              "BOT_IA_ESTE": [
+                0,
+                4
+              ],
+              "BOT_IA_OESTE": [
+                4
+              ]
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 3,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    4
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 1.81,
+                      "probabilidadEstimada": 0.35
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.2,
+                      "probabilidadEstimada": 0.24
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.22
+                    }
+                  ],
+                  "pintasEvitadasProbables": [
+                    {
+                      "pinta": 0,
+                      "vecesEvitada": 2,
+                      "pesoPromedio": 0.5
+                    }
+                  ],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_ESTE": {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "fichasEnMano": 4,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    0,
+                    4
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 2.55,
+                      "probabilidadEstimada": 0.6
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 2.41,
+                      "probabilidadEstimada": 0.58
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 2.18,
+                      "probabilidadEstimada": 0.55
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.82,
+                      "probabilidadEstimada": 0.52
+                    },
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 1.81,
+                      "probabilidadEstimada": 0.46
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_OESTE": {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "fichasEnMano": 3,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    4
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.65,
+                      "probabilidadEstimada": 0.77
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.3,
+                      "probabilidadEstimada": 0.4
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.25,
+                      "probabilidadEstimada": 0.27
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                }
+              },
+              "doblesPocoProbables": [],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 3,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.22
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 5,
+                  "pesoPromedio": 1.2,
+                  "probabilidadEstimada": 0.24
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 6,
+                  "pesoPromedio": 1.81,
+                  "probabilidadEstimada": 0.35
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 1,
+                  "pesoPromedio": 2.55,
+                  "probabilidadEstimada": 0.6
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 2,
+                  "pesoPromedio": 1.82,
+                  "probabilidadEstimada": 0.52
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 3,
+                  "pesoPromedio": 2.41,
+                  "probabilidadEstimada": 0.58
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 5,
+                  "pesoPromedio": 2.18,
+                  "probabilidadEstimada": 0.55
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 6,
+                  "pesoPromedio": 1.81,
+                  "probabilidadEstimada": 0.46
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 0,
+                  "pesoPromedio": 1.65,
+                  "probabilidadEstimada": 0.77
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 1,
+                  "pesoPromedio": 1.3,
+                  "probabilidadEstimada": 0.4
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 2,
+                  "pesoPromedio": 1.25,
+                  "probabilidadEstimada": 0.27
+                }
+              ],
+              "pintasEvitadasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 0,
+                  "vecesEvitada": 2,
+                  "pesoPromedio": 0.5
+                }
+              ],
+              "eventosAnalizados": 16
+            }
+          }
+        },
+        {
+          "turno": 18,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 4 y 1).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 1
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 1
+            },
+            "fichasRestantes": 3,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 4 y 1"
+            ],
+            "resumenPublico": "Halcón N3 pasó con extremos 4|1 (falla confirmada a 4 y 1); le quedan 3 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 19,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 3,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 1
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 3
+            },
+            "fichasRestantes": 2,
+            "nuevaPunta": 3,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [3|1] por la derecha, cambiando extremos de 4|1 a 4|3 (le quedan 2 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 20,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán N2",
+          "esHumano": false,
+          "nivel": 2,
+          "origen": "solver_exacto",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 3
+          },
+          "extremo": "RIGHT",
+          "motivo": "Solver Exacto α-β (60 mundos): [5|3] con 46.9% victoria y -6 pts promedio.",
+          "tiempoMs": 11,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 120,
+          "brechaMcPct": 7.3,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 3
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 5
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 5,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán N2 jugó [5|3] por la derecha, cambiando extremos de 4|3 a 4|5 (le quedan 3 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 5,
+                "right": 3
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 5,
+              "winRatePct": 46.9,
+              "difPuntosProm": -6,
+              "probCierre100Pct": 0,
+              "playouts": 60,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 6,
+                "right": 3
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 6,
+              "winRatePct": 39.6,
+              "difPuntosProm": -7.8,
+              "probCierre100Pct": 0,
+              "playouts": 60,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": "solver_exacto",
+          "solverFinales": {
+            "esExacto": true,
+            "mundosEvaluados": 60,
+            "totalMundosEnumerados": 60,
+            "totalFichasOcultas": 7,
+            "probCierre100Pct": 0,
+            "nodosEvaluados": 3033,
+            "tiempoMs": 9,
+            "timeoutAlcanzado": false
+          },
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre N2",
+            "posicionRespectoSalidor": 3,
+            "soyMano": false,
+            "soyPie": true,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": true
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 1,
+            "ultimaPintaCompanero": 2
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_COMPANERO": [],
+              "BOT_IA_OESTE": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_COMPANERO": [],
+              "BOT_IA_OESTE": [
+                1,
+                4
+              ]
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 2,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 2.15,
+                      "probabilidadEstimada": 0.43
+                    },
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 1.81,
+                      "probabilidadEstimada": 0.42
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.71,
+                      "probabilidadEstimada": 0.46
+                    },
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 1.26,
+                      "probabilidadEstimada": 0.57
+                    }
+                  ],
+                  "pintasEvitadasProbables": [
+                    {
+                      "pinta": 0,
+                      "vecesEvitada": 2,
+                      "pesoPromedio": 0.5
+                    },
+                    {
+                      "pinta": 1,
+                      "vecesEvitada": 0,
+                      "pesoPromedio": 0.5
+                    }
+                  ],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_COMPANERO": {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "fichasEnMano": 2,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 2.31,
+                      "probabilidadEstimada": 0.82
+                    },
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.64,
+                      "probabilidadEstimada": 0.53
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.44,
+                      "probabilidadEstimada": 0.38
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 1.27,
+                      "probabilidadEstimada": 0.23
+                    }
+                  ],
+                  "pintasEvitadasProbables": [
+                    {
+                      "pinta": 5,
+                      "vecesEvitada": 0,
+                      "pesoPromedio": 0.77
+                    },
+                    {
+                      "pinta": 4,
+                      "vecesEvitada": 2,
+                      "pesoPromedio": 0.96
+                    }
+                  ],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 5,
+                        "right": 5
+                      },
+                      "clave": "5-5",
+                      "peso": 0.35,
+                      "probabilidad": 0.123
+                    },
+                    {
+                      "ficha": {
+                        "left": 3,
+                        "right": 3
+                      },
+                      "clave": "3-3",
+                      "peso": 0.62,
+                      "probabilidad": 0.145
+                    }
+                  ]
+                },
+                "BOT_IA_OESTE": {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "fichasEnMano": 3,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    1,
+                    4
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.65,
+                      "probabilidadEstimada": 0.63
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.25,
+                      "probabilidadEstimada": 0.32
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.22,
+                      "probabilidadEstimada": 0.5
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                }
+              },
+              "doblesPocoProbables": [
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "ficha": {
+                    "left": 3,
+                    "right": 3
+                  },
+                  "clave": "3-3",
+                  "peso": 0.62,
+                  "probabilidad": 0.145
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "ficha": {
+                    "left": 5,
+                    "right": 5
+                  },
+                  "clave": "5-5",
+                  "peso": 0.35,
+                  "probabilidad": 0.123
+                }
+              ],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 2,
+                  "pesoPromedio": 1.71,
+                  "probabilidadEstimada": 0.46
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 3,
+                  "pesoPromedio": 2.15,
+                  "probabilidadEstimada": 0.43
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 4,
+                  "pesoPromedio": 1.26,
+                  "probabilidadEstimada": 0.57
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 6,
+                  "pesoPromedio": 1.81,
+                  "probabilidadEstimada": 0.42
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 0,
+                  "pesoPromedio": 1.64,
+                  "probabilidadEstimada": 0.53
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 1,
+                  "pesoPromedio": 2.31,
+                  "probabilidadEstimada": 0.82
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 2,
+                  "pesoPromedio": 1.44,
+                  "probabilidadEstimada": 0.38
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 3,
+                  "pesoPromedio": 1.27,
+                  "probabilidadEstimada": 0.23
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 0,
+                  "pesoPromedio": 1.65,
+                  "probabilidadEstimada": 0.63
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 2,
+                  "pesoPromedio": 1.25,
+                  "probabilidadEstimada": 0.32
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 5,
+                  "pesoPromedio": 1.22,
+                  "probabilidadEstimada": 0.5
+                }
+              ],
+              "pintasEvitadasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 0,
+                  "vecesEvitada": 2,
+                  "pesoPromedio": 0.5
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 1,
+                  "vecesEvitada": 0,
+                  "pesoPromedio": 0.5
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 4,
+                  "vecesEvitada": 2,
+                  "pesoPromedio": 0.96
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 5,
+                  "vecesEvitada": 0,
+                  "pesoPromedio": 0.77
+                }
+              ],
+              "eventosAnalizados": 19
+            }
+          }
+        },
+        {
+          "turno": 21,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N2",
+          "esHumano": false,
+          "nivel": 2,
+          "origen": "monte_carlo",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Monte Carlo (40 muestras): [5|0] con 100% victoria y +41.3 pts promedio.",
+          "tiempoMs": 6,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 80,
+          "brechaMcPct": 2.5,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "fichasRestantes": 1,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 6,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre N2 jugó [5|0] por la derecha, cambiando extremos de 4|5 a 4|0 (le quedan 1 ficha)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 5,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 0,
+              "winRatePct": 100,
+              "difPuntosProm": 41.3,
+              "playouts": 40,
+              "pinchaRivalSiguiente": true,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 4,
+                "right": 2
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 2,
+              "winRatePct": 97.5,
+              "difPuntosProm": 25.5,
+              "playouts": 40,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": "monte_carlo",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre N2",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 2,
+            "ultimaPintaCompanero": 3
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 1,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [
+                {
+                  "left": 1,
+                  "right": 0
+                }
+              ],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_OESTE": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [
+                4
+              ],
+              "BOT_IA_ESTE": [
+                0,
+                4
+              ],
+              "BOT_IA_OESTE": [
+                0,
+                1,
+                4
+              ]
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 2,
+                  "fichasDetectadas100": [
+                    {
+                      "left": 1,
+                      "right": 0
+                    }
+                  ],
+                  "fallasExtendidas100": [
+                    4
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 2.66,
+                      "probabilidadEstimada": 0.21
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 2.6,
+                      "probabilidadEstimada": 0.24
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.38,
+                      "probabilidadEstimada": 0.14
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.27,
+                      "probabilidadEstimada": 0.08
+                    }
+                  ],
+                  "pintasEvitadasProbables": [
+                    {
+                      "pinta": 0,
+                      "vecesEvitada": 2,
+                      "pesoPromedio": 1
+                    }
+                  ],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_ESTE": {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "fichasEnMano": 3,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    0,
+                    4
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 3.5,
+                      "probabilidadEstimada": 0.7
+                    },
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 2.66,
+                      "probabilidadEstimada": 0.57
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 2.38,
+                      "probabilidadEstimada": 0.67
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.81,
+                      "probabilidadEstimada": 0.84
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 1.59,
+                      "probabilidadEstimada": 0.44
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_OESTE": {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "fichasEnMano": 3,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    0,
+                    1,
+                    4
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.25,
+                      "probabilidadEstimada": 0.29
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                }
+              },
+              "doblesPocoProbables": [],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 2,
+                  "pesoPromedio": 1.38,
+                  "probabilidadEstimada": 0.14
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 3,
+                  "pesoPromedio": 2.6,
+                  "probabilidadEstimada": 0.24
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 5,
+                  "pesoPromedio": 1.27,
+                  "probabilidadEstimada": 0.08
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 6,
+                  "pesoPromedio": 2.66,
+                  "probabilidadEstimada": 0.21
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 1,
+                  "pesoPromedio": 1.81,
+                  "probabilidadEstimada": 0.84
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 2,
+                  "pesoPromedio": 2.38,
+                  "probabilidadEstimada": 0.67
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 3,
+                  "pesoPromedio": 1.59,
+                  "probabilidadEstimada": 0.44
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 5,
+                  "pesoPromedio": 3.5,
+                  "probabilidadEstimada": 0.7
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 6,
+                  "pesoPromedio": 2.66,
+                  "probabilidadEstimada": 0.57
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 2,
+                  "pesoPromedio": 1.25,
+                  "probabilidadEstimada": 0.29
+                }
+              ],
+              "pintasEvitadasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 0,
+                  "vecesEvitada": 2,
+                  "pesoPromedio": 1
+                }
+              ],
+              "eventosAnalizados": 20
+            }
+          }
+        },
+        {
+          "turno": 22,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón N3",
+          "esHumano": false,
+          "nivel": 3,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 4 y 0).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "fichasRestantes": 3,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 4 y 0"
+            ],
+            "resumenPublico": "Halcón N3 pasó con extremos 4|0 (falla confirmada a 4 y 0); le quedan 3 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 23,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 1,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 1
+            },
+            "fichasRestantes": 1,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 6,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [1|0] por la derecha, cambiando extremos de 4|0 a 4|1 (le quedan 1 ficha)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 24,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán N2",
+          "esHumano": false,
+          "nivel": 2,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 2,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 1,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 1
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 2
+            },
+            "fichasRestantes": 2,
+            "nuevaPunta": 2,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán N2 jugó [2|1] por la derecha, cambiando extremos de 4|1 a 4|2 (le quedan 2 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre N2",
+            "posicionRespectoSalidor": 3,
+            "soyMano": false,
+            "soyPie": true,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": true
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": true,
+            "rivalAnteriorA1Ficha": true,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 0,
+            "ultimaPintaCompanero": 2
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_COMPANERO": [],
+              "BOT_IA_OESTE": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [
+                0,
+                1
+              ],
+              "BOT_IA_COMPANERO": [
+                0,
+                1
+              ],
+              "BOT_IA_OESTE": [
+                0,
+                1,
+                4
+              ]
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 1,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    0,
+                    1
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 2.15,
+                      "probabilidadEstimada": 0.32
+                    },
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 1.81,
+                      "probabilidadEstimada": 0.31
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.41,
+                      "probabilidadEstimada": 0.28
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.34,
+                      "probabilidadEstimada": 0.4
+                    }
+                  ],
+                  "pintasEvitadasProbables": [
+                    {
+                      "pinta": 4,
+                      "vecesEvitada": 3,
+                      "pesoPromedio": 0.54
+                    }
+                  ],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_COMPANERO": {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "fichasEnMano": 1,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    0,
+                    1
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 1.27,
+                      "probabilidadEstimada": 0.18
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.2,
+                      "probabilidadEstimada": 0.36
+                    }
+                  ],
+                  "pintasEvitadasProbables": [
+                    {
+                      "pinta": 4,
+                      "vecesEvitada": 3,
+                      "pesoPromedio": 0.48
+                    },
+                    {
+                      "pinta": 5,
+                      "vecesEvitada": 0,
+                      "pesoPromedio": 0.56
+                    }
+                  ],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 5,
+                        "right": 5
+                      },
+                      "clave": "5-5",
+                      "peso": 0.12,
+                      "probabilidad": 0.03
+                    },
+                    {
+                      "ficha": {
+                        "left": 3,
+                        "right": 3
+                      },
+                      "clave": "3-3",
+                      "peso": 0.62,
+                      "probabilidad": 0.107
+                    }
+                  ]
+                },
+                "BOT_IA_OESTE": {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "fichasEnMano": 3,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    0,
+                    1,
+                    4
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.25,
+                      "probabilidadEstimada": 0.48
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                }
+              },
+              "doblesPocoProbables": [
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "ficha": {
+                    "left": 3,
+                    "right": 3
+                  },
+                  "clave": "3-3",
+                  "peso": 0.62,
+                  "probabilidad": 0.107
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "ficha": {
+                    "left": 5,
+                    "right": 5
+                  },
+                  "clave": "5-5",
+                  "peso": 0.12,
+                  "probabilidad": 0.03
+                }
+              ],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 2,
+                  "pesoPromedio": 1.34,
+                  "probabilidadEstimada": 0.4
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 3,
+                  "pesoPromedio": 2.15,
+                  "probabilidadEstimada": 0.32
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 5,
+                  "pesoPromedio": 1.41,
+                  "probabilidadEstimada": 0.28
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 6,
+                  "pesoPromedio": 1.81,
+                  "probabilidadEstimada": 0.31
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 2,
+                  "pesoPromedio": 1.2,
+                  "probabilidadEstimada": 0.36
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 3,
+                  "pesoPromedio": 1.27,
+                  "probabilidadEstimada": 0.18
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 2,
+                  "pesoPromedio": 1.25,
+                  "probabilidadEstimada": 0.48
+                }
+              ],
+              "pintasEvitadasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 4,
+                  "vecesEvitada": 3,
+                  "pesoPromedio": 0.54
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 4,
+                  "vecesEvitada": 3,
+                  "pesoPromedio": 0.48
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre N2",
+                  "pinta": 5,
+                  "vecesEvitada": 0,
+                  "pesoPromedio": 0.56
+                }
+              ],
+              "eventosAnalizados": 23
+            }
+          }
+        },
+        {
+          "turno": 25,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre N2",
+          "esHumano": false,
+          "nivel": 2,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "motivo": "Última ficha en mano: victoria inmediata por dominó.",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 2
+            },
+            "fichasRestantes": 0,
+            "nuevaPunta": 2,
+            "pintasEnMesaPunta": 5,
+            "esSalida": false,
+            "esCuadre": true,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": true,
+            "eventosPublicos": [
+              "Dominó (mano vacía)",
+              "Cuadre a 2"
+            ],
+            "resumenPublico": "Tigre N2 jugó [4|2] por la izquierda, cambiando extremos de 4|2 a 2|2, cuadrando a 2 (5/7 en mesa) — ganó la ronda por dominó."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre N2",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": true,
+            "ultimaPintaRivalSiguiente": 2,
+            "ultimaPintaCompanero": 1
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_OESTE": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [
+                0,
+                1,
+                4
+              ],
+              "BOT_IA_ESTE": [
+                0,
+                1,
+                4
+              ],
+              "BOT_IA_OESTE": [
+                0,
+                1,
+                4
+              ]
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 1,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    0,
+                    1,
+                    4
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 2.66,
+                      "probabilidadEstimada": 0.25
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 2.6,
+                      "probabilidadEstimada": 0.27
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.57,
+                      "probabilidadEstimada": 0.13
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.27,
+                      "probabilidadEstimada": 0.11
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_ESTE": {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "fichasEnMano": 2,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    0,
+                    1,
+                    4
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 3.5,
+                      "probabilidadEstimada": 0.57
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 3.5,
+                      "probabilidadEstimada": 0.61
+                    },
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 2.66,
+                      "probabilidadEstimada": 0.47
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 2.15,
+                      "probabilidadEstimada": 0.4
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                },
+                "BOT_IA_OESTE": {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "fichasEnMano": 3,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    0,
+                    1,
+                    4
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.25,
+                      "probabilidadEstimada": 0.3
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": []
+                }
+              },
+              "doblesPocoProbables": [],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 2,
+                  "pesoPromedio": 1.57,
+                  "probabilidadEstimada": 0.13
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 3,
+                  "pesoPromedio": 2.6,
+                  "probabilidadEstimada": 0.27
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 5,
+                  "pesoPromedio": 1.27,
+                  "probabilidadEstimada": 0.11
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 6,
+                  "pesoPromedio": 2.66,
+                  "probabilidadEstimada": 0.25
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 2,
+                  "pesoPromedio": 3.5,
+                  "probabilidadEstimada": 0.57
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 3,
+                  "pesoPromedio": 2.15,
+                  "probabilidadEstimada": 0.4
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 5,
+                  "pesoPromedio": 3.5,
+                  "probabilidadEstimada": 0.61
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán N2",
+                  "pinta": 6,
+                  "pesoPromedio": 2.66,
+                  "probabilidadEstimada": 0.47
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón N3",
+                  "pinta": 2,
+                  "pesoPromedio": 1.25,
+                  "probabilidadEstimada": 0.3
+                }
+              ],
+              "pintasEvitadasProbables": [],
+              "eventosAnalizados": 24
+            }
+          }
+        }
+      ],
+      "auditoriaMC": null
+    }
+  ]
+}

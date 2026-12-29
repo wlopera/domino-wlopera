@@ -1,14 +1,16 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Tile from './Tile';
 import { calculateLayout } from '../utils/geometryUtils';
 import { devColorKey } from '../utils/devColors';
 import { useMovil } from '../hooks/useMovil';
 import { useGlobalScale } from './ResponsiveStage';
 import BarraColocar from './BarraColocar';
+import useVueloFicha from '../hooks/useVueloFicha';
+import FichaVoladoraOverlay from './FichaVoladoraOverlay';
 import './Table.css';
 
 // Cuenta el total de jugadas legales en la mano del jugador activo
-// (coincide con la regla de Smart Tap seguro de PlayerHand.jsx).
+// para distinguir en la guía visual entre jugada única y varias opciones.
 function contarJugadasLegalesMano(gameState, playerId) {
   if (!gameState || !playerId) return 0;
   const hand = (gameState.hands && gameState.hands[playerId]) || [];
@@ -390,6 +392,67 @@ const Table = ({ game, onToggleInspection, isInspectionMode = false, vistaAmplia
   // La tarjeta solo se muestra mientras el juego está PAUSADO (botón detener).
   const ultimaJugada = paused && gameState && gameState.ia && gameState.ia.ultima_jugada_info;
 
+  const modalBloqueanteAbierta = Boolean(
+    gameState?.entrenamientoMeta?.preguntaPendienteId ||
+    ctx.modalBloqueanteAbierta
+  );
+
+  const limpiarSeleccion = useCallback(() => {
+    if (typeof setSelectedTile === 'function') {
+      setSelectedTile(null);
+    }
+  }, [setSelectedTile]);
+
+  const {
+    vueloActivo,
+    indiceOculto,
+    completarVuelo,
+    registrarOrigenHumano,
+  } = useVueloFicha({
+    gameState,
+    layout,
+    containerRef,
+    mesaSize,
+    panOffset,
+    currentZoom,
+    isZoomed,
+    isPanning,
+    mobileFitStyle,
+    k,
+    rotacionDeg,
+    paused: Boolean(paused || ctx.paused),
+    barajandoActivo: Boolean(ctx.barajandoActivo),
+    modalBloqueanteAbierta,
+    showBots: Boolean(ctx.showBots),
+    onLimpiarSeleccion: limpiarSeleccion,
+  });
+
+  const modoColorActivo = Boolean(ctx.marcarDev || ctx.colorPips);
+  const playedByVuelo = vueloActivo?.playedBy || null;
+  const jugadoresMesa = gameState?.players;
+
+  const colorJugadorVuelo = useMemo(() => {
+    if (!modoColorActivo || !playedByVuelo) return '';
+    const dueño = (jugadoresMesa || []).find((p) => p.id === playedByVuelo);
+    return devColorKey(dueño || playedByVuelo) || '';
+  }, [modoColorActivo, playedByVuelo, jugadoresMesa]);
+
+  const interaccionBloqueada = Boolean(
+    !gameState ||
+    (!adjustMode && (paused || gameState.paused || ctx.paused || gameState.turnLocked)) ||
+    ctx.barajandoActivo ||
+    gameState.barajando ||
+    gameState.gameOver ||
+    modalBloqueanteAbierta
+  );
+
+  // Limpia cualquier selección pendiente ante pausa, barajado, fin de ronda o modal bloqueante.
+  useEffect(() => {
+    if (interaccionBloqueada && selectedTile && typeof setSelectedTile === 'function') {
+      setSelectedTile(null);
+    }
+  }, [interaccionBloqueada, selectedTile, setSelectedTile]);
+
   const guiaPermitida = ctx.mostrarGuiaJugada !== undefined
     ? Boolean(ctx.mostrarGuiaJugada)
     : ((gameState && gameState.roundNumber) || 1) === 1;
@@ -397,11 +460,7 @@ const Table = ({ game, onToggleInspection, isInspectionMode = false, vistaAmplia
   const puedeColocarAhora = Boolean(
     guiaPermitida &&
     selectedTile &&
-    gameState &&
-    !gameState.gameOver &&
-    !gameState.turnLocked &&
-    !ctx.barajandoActivo &&
-    !gameState.barajando &&
+    !interaccionBloqueada &&
     (!ctx.egoId || gameState.currentTurn === ctx.egoId) &&
     layout.interactiveRectangles.length > 0
   );
@@ -417,8 +476,8 @@ const Table = ({ game, onToggleInspection, isInspectionMode = false, vistaAmplia
         tipo: 'unica',
         titulo: 'Única jugada',
         detalle: esModoMovil
-          ? 'Toca otra vez la ficha o el área verde en la mesa'
-          : 'Doble clic en la ficha o clic en el área verde de la mesa',
+          ? 'Toca el área verde en la mesa para colocarla'
+          : 'Clic en el área verde de la mesa para colocarla',
       };
     }
 
@@ -479,19 +538,24 @@ const Table = ({ game, onToggleInspection, isInspectionMode = false, vistaAmplia
 {layout.renderedTiles.map((play, i) => {
           const dueño = (gameState.players || []).find((p) => p.id === play.playedBy);
           const colorJugadorCls = play.playedBy ? devColorKey(dueño || play.playedBy) : '';
-          const modoColorActivo = !!(ctx.marcarDev || ctx.colorPips);
           const conColor = modoColorActivo && colorJugadorCls ? ` dev-marcado ${colorJugadorCls}` : '';
+          const esUltima = i === layout.renderedTiles.length - 1;
+          const ocultaPorVuelo = indiceOculto === i;
+          const mostrarLastPlayed = esUltima && !ocultaPorVuelo;
           // Evita la superposición visual de bordes (plan/ajuste_posicion_fichas.md):
           // las fichas calzan exacto borde-a-borde, y su borde negro de 1px más la
           // drop-shadow del slot se tocan haciendo parecer que se montan. Se encogen
           // 1.5px por lado dentro del slot (gap uniforme) y se eleva el orden de capas
           // del resaltado (última jugada / dobles) para que su brillo no se recorte.
-          const slotZ = i === layout.renderedTiles.length - 1 ? 6 : play.tile.left === play.tile.right ? 2 : 1;
+          const slotZ = esUltima ? 6 : play.tile.left === play.tile.right ? 2 : 1;
+          const slotStyle = ocultaPorVuelo
+            ? { ...play.style, position: 'absolute', zIndex: slotZ, opacity: 0 }
+            : { ...play.style, position: 'absolute', zIndex: slotZ };
           return (
           <div
             key={`tile-slot-${play.tile.left}-${play.tile.right}-${play.extreme || 'C'}-${i}`}
-            className={`tile-slot${i === layout.renderedTiles.length - 1 ? ' last-played' : ''}${conColor}`}
-            style={{...play.style, position: 'absolute', zIndex: slotZ}}
+            className={`tile-slot${mostrarLastPlayed ? ' last-played' : ''}${ocultaPorVuelo ? ' tile-slot-en-vuelo' : ''}${conColor}`}
+            style={slotStyle}
           >
             <Tile 
               left={play.tile.left} 
@@ -507,12 +571,19 @@ const Table = ({ game, onToggleInspection, isInspectionMode = false, vistaAmplia
 
         {/* Renderizar Rectángulos Interactivos para el jugador de turno (en web y móvil).
             Permite jugar la ficha tocando directamente la punta del tablero además de BarraColocar. */}
-        {selectedTile && !gameState.turnLocked && (!ctx.egoId || gameState.currentTurn === ctx.egoId) && layout.interactiveRectangles.map((rect, i) => (
+        {selectedTile && !interaccionBloqueada && (!ctx.egoId || gameState.currentTurn === ctx.egoId) && layout.interactiveRectangles.map((rect, i) => (
           <div 
             key={`interactive-rect-${rect.extreme}-${i}`}
             className="interactive-rect"
             style={{...rect.style, position: 'absolute'}}
-            onClick={() => playTile(selectedTile, rect.extreme)}
+            onClick={() => {
+              registrarOrigenHumano({
+                tile: selectedTile,
+                playerId: ctx.egoId || gameState.currentTurn || null,
+                extreme: rect.extreme,
+              });
+              playTile(selectedTile, rect.extreme);
+            }}
           />
         ))}
         </div>
@@ -531,7 +602,7 @@ const Table = ({ game, onToggleInspection, isInspectionMode = false, vistaAmplia
         </div>
       )}
       {/* Botón táctil para pasar turno cuando no hay jugadas válidas disponibles (solo tras abrirse la mesa) */}
-      {esModoMovil && !selectedTile && !gameState.turnLocked && (!ctx.egoId || gameState.currentTurn === ctx.egoId) && !gameState.hasValidMoves && (gameState.board || []).length > 0 && !ctx.barajandoActivo && !gameState.barajando && (
+      {esModoMovil && !selectedTile && !interaccionBloqueada && (!ctx.egoId || gameState.currentTurn === ctx.egoId) && !gameState.hasValidMoves && (gameState.board || []).length > 0 && (
         <BarraColocar
           extremos={[]}
           ficha={null}
@@ -539,6 +610,13 @@ const Table = ({ game, onToggleInspection, isInspectionMode = false, vistaAmplia
           onPasar={() => passTurn()}
         />
       )}
+      <FichaVoladoraOverlay
+        vuelo={vueloActivo}
+        containerRef={containerRef}
+        onCompletar={completarVuelo}
+        colorPips={modoColorActivo}
+        playerColorClass={colorJugadorVuelo}
+      />
     </div>
   );
 };

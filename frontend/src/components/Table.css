@@ -105,6 +105,11 @@
   z-index: 4;
 }
 
+.tile-slot.tile-slot-en-vuelo {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Tarjeta informativa de la Última Jugada:
    - Web: +15% de área
    - Celulares: +60% de área */

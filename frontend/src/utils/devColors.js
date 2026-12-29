@@ -11,9 +11,9 @@ export const DEV_COLOR_BY_PLAYER = {
 
 export const PLAYER_VISUAL_NAME = {
   HUMANO_WLOPERA: 'Admin / Creador (Negro)',
-  BOT_MARIA: 'Huracán (Rojo)',
-  BOT_CARLOS: 'Tigre (Amarillo)',
-  BOT_VIOLETA: 'Halcón (Verde)',
+  BOT_MARIA: 'Huracán del Caribe (Rojo)',
+  BOT_CARLOS: 'Tigre de Carayaca (Amarillo)',
+  BOT_VIOLETA: 'Halcón Milenario (Verde)',
 };
 
 // Acepta el objeto jugador { id, name, type, silla } (multijugador/estudio) o

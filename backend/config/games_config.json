@@ -7,22 +7,22 @@
     "bots": [
       {
         "id": "BOT_VIOLETA",
-        "nombre": "Halcón"
+        "nombre": "Halcón Milenario"
       },
       {
         "id": "BOT_CARLOS",
-        "nombre": "Tigre"
+        "nombre": "Tigre de Carayaca"
       },
       {
         "id": "BOT_MARIA",
-        "nombre": "Huracán"
+        "nombre": "Huracán del Caribe"
       }
     ]
   },
   "equipos": {
     "team1": {
       "id": "team1",
-      "nombre": "William-Tigre",
+      "nombre": "William-Tigre de Carayaca",
       "jugadores": [
         "HUMANO_WLOPERA",
         "BOT_CARLOS"
@@ -30,7 +30,7 @@
     },
     "team2": {
       "id": "team2",
-      "nombre": "Huracán-Halcón",
+      "nombre": "Huracán del Caribe-Halcón Milenario",
       "jugadores": [
         "BOT_MARIA",
         "BOT_VIOLETA"

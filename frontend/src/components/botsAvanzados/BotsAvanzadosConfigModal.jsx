@@ -132,7 +132,7 @@ const BotsAvanzadosConfigModal = ({ onVolverInicio }) => {
             <div className="bots-ia-seat-box partner">
               <div className="bots-ia-seat-head">
                 <Shield size={16} />
-                <span>Tigre (Tu Compañero — Arriba)</span>
+                <span>Tigre de Carayaca (Tu Compañero — Arriba)</span>
               </div>
               <div className="bots-ia-level-selector">
                 {NIVELES_DISPONIBLES.map((n) => (
@@ -151,7 +151,7 @@ const BotsAvanzadosConfigModal = ({ onVolverInicio }) => {
             <div className="bots-ia-seat-box rival">
               <div className="bots-ia-seat-head">
                 <Cpu size={16} />
-                <span>Huracán (Rival Derecho — Este)</span>
+                <span>Huracán del Caribe (Rival Derecho — Este)</span>
               </div>
               <div className="bots-ia-level-selector">
                 {NIVELES_DISPONIBLES.map((n) => (
@@ -170,7 +170,7 @@ const BotsAvanzadosConfigModal = ({ onVolverInicio }) => {
             <div className="bots-ia-seat-box rival">
               <div className="bots-ia-seat-head">
                 <Cpu size={16} />
-                <span>Halcón (Rival Izquierdo — Oeste)</span>
+                <span>Halcón Milenario (Rival Izquierdo — Oeste)</span>
               </div>
               <div className="bots-ia-level-selector">
                 {NIVELES_DISPONIBLES.map((n) => (

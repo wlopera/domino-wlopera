@@ -57,9 +57,10 @@ Alcance aprobado. Antes de escribir código:
 2. Solicita **una sola fase a la vez**, indicando que solo abra los archivos estrictamente necesarios:
 
 ```text
-Implementa solo la Etapa 1 definida en `plan/VUELO DE FICHA EN MESA.md`.
+Implementa solo la Fase 1 definida en `plan/VUELO DE FICHA EN MESA.md`.
 Lee únicamente los archivos estrictamente necesarios listados en `archivos.md`.
 Valida con `node --check` / `npm run lint` y responde con el formato corto de `rules.md`.
+luego actualiza la fase como completada en el .md
 ```
 
 3. Repite el mismo patrón para Fase 2, Fase 3, etc., validando al final de cada bloque.

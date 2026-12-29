@@ -53,11 +53,11 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
   const [showChampion, setShowChampion] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
   const [isInspectionMode, setIsInspectionMode] = useState(false);
-  const [sonidoOn, setSonidoOn] = useState(true);
+  const [sonidoOn, setSonidoOn] = useState(false);
   const [esFullscreen, setEsFullscreen] = useState(isFullscreenActive);
 
   useEffect(() => {
-    setSonidoActivado(true);
+    setSonidoActivado(false);
   }, []);
 
   useEffect(() => {

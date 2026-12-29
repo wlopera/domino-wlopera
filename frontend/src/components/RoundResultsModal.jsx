@@ -113,9 +113,9 @@ const RoundResultsModal = ({
   // (tanto para el humano/admin en red como en bots).
   const NOMBRES_CORTOS = {
     HUMANO_WLOPERA: (playerNames && (playerNames.HUMANO_WLOPERA || playerNames.human)) || 'Jugador',
-    BOT_VIOLETA: 'Halcón',
-    BOT_CARLOS: 'Tigre',
-    BOT_MARIA: 'Huracán',
+    BOT_VIOLETA: 'Halcón Milenario',
+    BOT_CARLOS: 'Tigre de Carayaca',
+    BOT_MARIA: 'Huracán del Caribe',
   };
   const nombreJugador = (id) => nombreCamelCase((playerNames && playerNames[id]) || NOMBRES_CORTOS[id] || id, true);
   // Ganador de una ronda: el jugador que se quedó sin fichas si la ronda se

@@ -140,8 +140,14 @@ const Inicio = ({ onElegir }) => {
           <span className="inicio-icon">🥇</span>
           <span className="inicio-nombre">Torneo Bots IA</span>
           <span className="inicio-desc">16 selecciones en 3 fases Round Robin a 100 pts con motor Bots IA: simula en N1, mira en N2 o juega con Venezuela ante bots N4.</span>
-          <span className="inicio-card-guia-link">
-            🔐 Requiere clave de acceso
+          <span
+            className="inicio-card-guia-link"
+            onClick={(e) => {
+              e.stopPropagation();
+              abrirGuia('torneoIA');
+            }}
+          >
+            ℹ️ ¿Cómo funciona Torneo Bots IA?
           </span>
         </div>
       </div>

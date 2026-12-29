@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react';
 import tocarAudio, { playMp3 } from '../utils/audioEngine';
+import { suscribirEventosVuelo, hayVueloFichaActivo } from './useVueloFicha';
 
 // ============================================================
 // HOOK DE SONIDOS DEL JUEGO
 // Vincula los efectos de sonido a la evolución del estado de la
 // partida (estudio o red). Se llama con el gameState/salaState vivo.
-//   golpe          -> aumentó el nº de fichas del tablero (alguien jugó)
+//   golpe          -> se coordina con useVueloFicha (suena al aterrizar
+//                     o de inmediato si el vuelo se omite; silencio si delta !== 1)
 //   pase           -> un jugador pasó el turno
 //   inicio_juego   -> arrancó una partida/torneo (mp3)
 //   ganar_partida  -> se ganó una partida/ronda (mp3)
@@ -15,16 +17,68 @@ import tocarAudio, { playMp3 } from '../utils/audioEngine';
 // ============================================================
 
 export default function useSonidosJuego(state) {
-  const prevBoardLen = useRef(0);
+  const teniaEstado = useRef(Boolean(state));
+  const prevBoardLen = useRef(Array.isArray(state?.board) ? state.board.length : 0);
   const prevRonda = useRef(null);
   const prevPaseKey = useRef(null);
   const prevGameOver = useRef(false);
+  const eventoMotorRef = useRef(null);
+  const ultimoVueloGolpeRef = useRef(null);
 
   useEffect(() => {
-    if (!state) return;
+    const desuscribir = suscribirEventosVuelo((evento) => {
+      if (!evento || !evento.tipo) return;
 
-    const boardLen = (state.board || []).length;
+      if (evento.tipo === 'inicio') {
+        eventoMotorRef.current = { tipo: 'inicio', boardLength: evento.boardLength };
+        return;
+      }
+
+      if (evento.tipo === 'aterrizaje') {
+        if (evento.motivo === 'jugada-solapada') return;
+        if (evento.vueloId !== undefined && evento.vueloId !== null) {
+          if (ultimoVueloGolpeRef.current === evento.vueloId) return;
+          ultimoVueloGolpeRef.current = evento.vueloId;
+        }
+        tocarAudio('golpe');
+        return;
+      }
+
+      if (evento.tipo === 'omitido') {
+        eventoMotorRef.current = { tipo: 'omitido', boardLength: evento.boardLength };
+        if (evento.motivo !== 'ficha-invalida') {
+          tocarAudio('golpe');
+        }
+        return;
+      }
+
+      if (evento.tipo === 'cancelado_silencioso') {
+        eventoMotorRef.current = null;
+      }
+    });
+
+    return desuscribir;
+  }, []);
+
+  useEffect(() => {
+    if (!state) {
+      teniaEstado.current = false;
+      prevBoardLen.current = 0;
+      prevRonda.current = null;
+      prevPaseKey.current = null;
+      prevGameOver.current = false;
+      eventoMotorRef.current = null;
+      return;
+    }
+
+    const esEstadoInicial = !teniaEstado.current;
+    teniaEstado.current = true;
+
+    const boardLen = Array.isArray(state.board) ? state.board.length : 0;
     const ronda = state.roundNumber || 0;
+    const prevLen = prevBoardLen.current;
+    const cambioRonda = prevRonda.current !== null && ronda !== 0 && ronda !== prevRonda.current;
+    const delta = boardLen - prevLen;
 
     // Nueva ronda / arranque del juego: suena la entrada (mp3).
     if (ronda && ronda !== prevRonda.current) {
@@ -32,8 +86,22 @@ export default function useSonidosJuego(state) {
       prevRonda.current = ronda;
     }
 
-    // Alguien jugó una ficha (el tablero creció respecto al estado anterior).
-    if (boardLen > prevBoardLen.current) tocarAudio('golpe');
+    const registroMotor = eventoMotorRef.current;
+    eventoMotorRef.current = null;
+
+    // Silencio total si es estado inicial/reconexión, cambio de ronda o salto no unitario (Undo, reconexión, carga, barajado).
+    if (!esEstadoInicial && !cambioRonda && delta === 1) {
+      const gestionadoPorVuelo =
+        (registroMotor &&
+          registroMotor.boardLength === boardLen &&
+          (registroMotor.tipo === 'inicio' || registroMotor.tipo === 'omitido')) ||
+        hayVueloFichaActivo();
+
+      // Respaldo inmediato si no hubo motor de vuelo gestionando esta jugada.
+      if (!gestionadoPorVuelo) {
+        tocarAudio('golpe');
+      }
+    }
     prevBoardLen.current = boardLen;
 
     // Alguien pasó el turno: contempla las 3 fuentes entre modos

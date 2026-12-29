@@ -5,9 +5,9 @@
 //
 // Gestión en memoria de las salas de la red local:
 //   - 4 sillas fijas en orden antihorario (0 = creador).
-//   - Sillas 1..3 con bots por defecto: Huracán,
-//     Tigre (pareja del creador, silla 2) y
-//     Halcón.
+//   - Sillas 1..3 con bots por defecto: Huracán del Caribe,
+//     Tigre de Carayaca (pareja del creador, silla 2) y
+//     Halcón Milenario.
 //   - Equipos fijos por sillas: team1 = {0,2}, team2 = {1,3}.
 //   - Ciclo EN_ESPERA -> INICIADA -> FINALIZADA.
 //   - Desalojo del bot cuando entra un 2º humano.
@@ -19,9 +19,9 @@ const crypto = require('crypto');
 const { crearSesionJuego } = require('./sesionJuego');
 
 const BOT_ROSTER = [
-  { id: 'BOT_HURACAN', name: 'Huracán' },
-  { id: 'BOT_TIGRE', name: 'Tigre' },
-  { id: 'BOT_HALCON', name: 'Halcón' },
+  { id: 'BOT_HURACAN', name: 'Huracán del Caribe' },
+  { id: 'BOT_TIGRE', name: 'Tigre de Carayaca' },
+  { id: 'BOT_HALCON', name: 'Halcón Milenario' },
 ];
 
 const salas = new Map();

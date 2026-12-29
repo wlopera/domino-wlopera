@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { playMp3 } from '../utils/audioEngine';
+import { playMp3, detenerMp3, suscribirCambioSonido } from '../utils/audioEngine';
 
 // ============================================================
 // INTRO DE BARAJADO ANTES DE CADA PARTIDA
@@ -22,12 +22,24 @@ export default function useBarajando(state, control = {}) {
   const [fase, setFase] = useState('shuffle'); // shuffle | deal | ocultar
   const prev = useRef(null);
   const activoRef = useRef(false);
+  const faseRef = useRef('shuffle');
   const timersRef = useRef([]);
   const audioRef = useRef(null);
   // El control (pausar/reanudar) se guarda en un ref: el effect de detección
   // solo debe depender del estado, no de callbacks que cambian por render.
   const controlRef = useRef(control);
   controlRef.current = control;
+
+  // Si el usuario activa el sonido mientras está barajando y no había pista
+  // activa (o ya terminó), iniciamos el audio de barajado de inmediato.
+  useEffect(() => {
+    return suscribirCambioSonido((on) => {
+      if (!on || !activoRef.current || faseRef.current !== 'shuffle') return;
+      if (!audioRef.current || audioRef.current.ended) {
+        audioRef.current = playMp3('barajar', 0.95, { permitirSilenciado: true });
+      }
+    });
+  }, []);
 
   // Limpiar temporizadores y audio si el componente se desmonta o el estado
   // cambia de ambiente a mitad de la intro.
@@ -37,7 +49,7 @@ export default function useBarajando(state, control = {}) {
       if (!activoLocal) return;
       timersRef.current.forEach(clearTimeout);
       if (audioRef.current) {
-        try { audioRef.current.pause(); } catch (e) { /* noop */ }
+        detenerMp3(audioRef.current);
         audioRef.current = null;
       }
     };
@@ -63,7 +75,7 @@ export default function useBarajando(state, control = {}) {
         timersRef.current.forEach(clearTimeout);
         timersRef.current = [];
         if (audioRef.current) {
-          try { audioRef.current.pause(); } catch (e) { /* noop */ }
+          detenerMp3(audioRef.current);
           audioRef.current = null;
         }
         activoRef.current = false;
@@ -86,6 +98,7 @@ export default function useBarajando(state, control = {}) {
     activoRef.current = true;
     audioRef.current = null;
     timersRef.current = [];
+    faseRef.current = 'shuffle';
     setFase('shuffle');
     setActivo(true);
 
@@ -106,24 +119,27 @@ export default function useBarajando(state, control = {}) {
     const fadeMs = 200;
 
     // Sonido del barajado ('DOMINO Sonido Barajando.mp3')
-    audioRef.current = playMp3('barajar', 0.95);
+    audioRef.current = playMp3('barajar', 0.95, { permitirSilenciado: true });
 
     // 1) Fin de barajado (5-8s) -> detiene audio e inicia simulación de reparto hacia las manos
     const t1 = setTimeout(() => {
+      faseRef.current = 'deal';
       setFase('deal');
       if (audioRef.current) {
-        try { audioRef.current.pause(); } catch (e) { /* noop */ }
+        detenerMp3(audioRef.current);
         audioRef.current = null;
       }
     }, shuffleMs);
 
     // 2) Fin de reparto (2.4s) -> fichas en mano, espera 1 segundo antes de iniciar
     const t2 = setTimeout(() => {
+      faseRef.current = 'espera';
       setFase('espera');
     }, shuffleMs + dealMs);
 
     // 3) Fin del 1s de espera -> fundido de salida
     const t3 = setTimeout(() => {
+      faseRef.current = 'ocultar';
       setFase('ocultar');
     }, shuffleMs + dealMs + esperaMs);
 

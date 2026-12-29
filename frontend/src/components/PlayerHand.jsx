@@ -265,11 +265,9 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
   // ¿La ficha es jugable en general (en alguno de los dos extremos)?
   const isPlayable = (tile) => getValidExtremes(tile).length > 0;
 
-  // Smart Tap seguro:
-  // - 1.er toque: selecciona la ficha y muestra el/los rectángulos verdes en la mesa.
-  // - 2.º toque en la MISMA ficha: SOLO la juega al instante si es la ÚNICA jugada
-  //   legal disponible en toda la mano (evita jugar por error cuando hay otras fichas
-  //   jugables); en cualquier otro caso, la deselecciona.
+  // Selección estricta en 2 clics:
+  // - 1.er clic: selecciona la ficha y muestra las áreas rectangulares válidas en la mesa.
+  // - 2.º clic en la MISMA ficha: siempre la deselecciona (sin Smart Tap ni doble clic rápido).
   const handleTileClick = (tile) => {
     if (!canSelect) return;
     const validExtremes = getValidExtremes(tile);
@@ -279,20 +277,6 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
       selectedTile && selectedTile.left === tile.left && selectedTile.right === tile.right;
 
     if (isSameSelected) {
-      const totalValidMovesInHand = (hand || []).reduce((acc, h) => {
-        if (!h || h.masked) return acc;
-        return acc + getValidExtremes(h).length;
-      }, 0);
-      if (
-        !adjustMode &&
-        validExtremes.length === 1 &&
-        totalValidMovesInHand === 1 &&
-        typeof ctx.playTile === 'function'
-      ) {
-        ctx.playTile(tile, validExtremes[0]);
-        setSelectedTile(null);
-        return;
-      }
       setSelectedTile(null);
     } else {
       setSelectedTile(tile);
@@ -333,9 +317,14 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
   // análisis es justo lo que se necesita para decidir si pasar o no.
   const puedePedirAyuda = !!onAbrirAyuda && esMiMano && isMyTurn && !turnBlocked;
 
-  // SALIDOR de ronda (la mano): señal permanente por estilo de cápsula (.player-name.is-starter).
-  // No colocar de antemano el salidor antes de terminar de repartir las fichas.
-  const esSalidor = !enBarajadoOReparto && (gameState.starter === player.id);
+  // SALIDOR de ronda (quien inició la mano): si ya hay jugadas en mesa usamos
+  // board[0].playedBy para que no cambie prematuramente al cerrar la ronda en
+  // modos que pre-rotan gameState.starter para la mano siguiente.
+  const primerJugador = Array.isArray(gameState.board) && gameState.board.length > 0
+    ? gameState.board[0]?.playedBy
+    : null;
+  const idSalidorRonda = primerJugador || gameState.starter;
+  const esSalidor = !enBarajadoOReparto && Boolean(idSalidorRonda) && idSalidorRonda === player.id;
 
   const nombre = nombreAjustado.base === nombreNormal ? nombreAjustado.texto : nombreNormal;
   const esFinRonda = !!gameState.gameOver;
@@ -365,7 +354,7 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
 
   return (
     <div className={clasesAtril}>
-      <div ref={playerInfoRef} className={`player-info${marcarCls}`}>
+      <div ref={playerInfoRef} className={`player-info${marcarCls}${esSalidor ? ' is-starter-info' : ''}`}>
         {/* Pipeline visual de Paso: si no hay jugadas válidas (y ya se abrió la mesa), el nombre muta a botón/texto Paso */}
         {canInteract && !gameState.hasValidMoves && (gameState.board || []).length > 0 ? (
           passPhase === 'CONFIRMED' ? (
@@ -418,6 +407,7 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
       </div>
       <div
         className={`tiles-container ${position}${marcarCls}`}
+        data-player-id={player.id}
         style={{
           opacity: ocultarFichasPorBarajado ? 0 : 1,
           visibility: ocultarFichasPorBarajado ? 'hidden' : 'visible',
@@ -443,8 +433,11 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
             // El backend envía los valores reales con masked=true (red local);
             // /showBots los revela sin tocar el servidor.
             const revelada = !!ctx.showBots;
+            const tileKey = revelada && Number.isInteger(tile.left) && Number.isInteger(tile.right)
+              ? `${tile.left}-${tile.right}`
+              : undefined;
             return (
-              <div key={index} className="hand-tile-wrapper" style={{
+              <div key={index} className="hand-tile-wrapper" data-tile-key={tileKey} style={{
                 width: isVertical ? `${TILE_H}px` : `${TILE_W}px`,
                 height: isVertical ? `${TILE_W}px` : `${TILE_H}px`,
                 position: 'relative'
@@ -473,8 +466,11 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
           const stillInHand = hand.some(h => !h.masked && h.left === tile.left && h.right === tile.right);
           const playable = isPlayable(tile);
           const selected = selectedTile && selectedTile.left === tile.left && selectedTile.right === tile.right;
+          const tileKey = stillInHand && isFaceUp && Number.isInteger(tile.left) && Number.isInteger(tile.right)
+            ? `${tile.left}-${tile.right}`
+            : undefined;
           return (
-            <div key={index} className={`hand-tile-wrapper ${playable ? '' : 'not-playable'} ${stillInHand ? '' : 'is-empty'} ${selected ? 'is-selected' : ''}`} style={{
+            <div key={index} className={`hand-tile-wrapper ${playable ? '' : 'not-playable'} ${stillInHand ? '' : 'is-empty'} ${selected ? 'is-selected' : ''}`} data-tile-key={tileKey} style={{
               width: isVertical ? `${TILE_H}px` : `${TILE_W}px`,
               height: isVertical ? `${TILE_W}px` : `${TILE_H}px`,
               position: 'relative'

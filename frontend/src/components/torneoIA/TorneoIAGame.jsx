@@ -44,11 +44,11 @@ const TorneoIAGame = () => {
   const [confettiDismissedKey, setConfettiDismissedKey] = useState(null);
   const [isInspectionMode, setIsInspectionMode] = useState(false);
   const [mostrarDockBots, setMostrarDockBots] = useState(true);
-  const [sonidoOn, setSonidoOn] = useState(true);
+  const [sonidoOn, setSonidoOn] = useState(false);
   const [esFullscreen, setEsFullscreen] = useState(isFullscreenActive);
 
   useEffect(() => {
-    setSonidoActivado(true);
+    setSonidoActivado(false);
   }, []);
 
   useEffect(() => {

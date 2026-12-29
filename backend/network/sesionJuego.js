@@ -921,7 +921,7 @@ function crearSesionJuego({
         if (botName) {
           p.name = botName;
         } else if (p.silla !== undefined && p.silla !== 0) {
-          const defaultBotNames = ['Huracán', 'Tigre', 'Halcón'];
+          const defaultBotNames = ['Huracán del Caribe', 'Tigre de Carayaca', 'Halcón Milenario'];
           p.name = defaultBotNames[p.silla - 1] || `Bot ${p.silla}`;
         }
         nuevoNombre = p.name;

@@ -172,16 +172,16 @@ function crearSesionBotsAvanzados({
   function construirJugadores() {
     return [
       { id: humanId, name: nombreJugador, type: 'human', silla: 0, nivel: null },
-      { id: botEsteId, name: `Huracán N${niveles[botEsteId]}`, type: 'bot', silla: 1, nivel: niveles[botEsteId] },
-      { id: botCompId, name: `Tigre N${niveles[botCompId]}`, type: 'bot', silla: 2, nivel: niveles[botCompId] },
-      { id: botOesteId, name: `Halcón N${niveles[botOesteId]}`, type: 'bot', silla: 3, nivel: niveles[botOesteId] }
+      { id: botEsteId, name: `Huracán del Caribe N${niveles[botEsteId]}`, type: 'bot', silla: 1, nivel: niveles[botEsteId] },
+      { id: botCompId, name: `Tigre de Carayaca N${niveles[botCompId]}`, type: 'bot', silla: 2, nivel: niveles[botCompId] },
+      { id: botOesteId, name: `Halcón Milenario N${niveles[botOesteId]}`, type: 'bot', silla: 3, nivel: niveles[botOesteId] }
     ];
   }
 
   function construirEquipos() {
     return {
-      team1: { id: 'team1', name: `${nombreJugador} & Tigre`, players: [humanId, botCompId] },
-      team2: { id: 'team2', name: 'Huracán & Halcón', players: [botEsteId, botOesteId] }
+      team1: { id: 'team1', name: `${nombreJugador} & Tigre de Carayaca`, players: [humanId, botCompId] },
+      team2: { id: 'team2', name: 'Huracán del Caribe & Halcón Milenario', players: [botEsteId, botOesteId] }
     };
   }
 

@@ -647,14 +647,25 @@
   color: #fef3c7;
 }
 
+/* Solo antes de jugarse la primera ficha: mismo color dorado del salidor */
 .red-ultima-jugada.inicio {
-  border-color: rgba(56, 189, 248, 0.52);
-  color: #e0f2fe;
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  border-color: #fef08a;
+  color: #1c1002;
+  font-weight: 800;
+  box-shadow:
+    0 4px 16px rgba(245, 158, 11, 0.55),
+    0 0 0 1px rgba(254, 240, 138, 0.45);
 }
 
 .red-ultima-jugada.inicio .red-ulj-dot {
-  background: #38bdf8;
-  box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
+  background: #1c1002;
+  box-shadow: 0 0 0 2px rgba(254, 240, 138, 0.85);
+}
+
+.red-ultima-jugada.inicio .red-ulj-texto strong {
+  color: #1c1002;
+  font-weight: 800;
 }
 
 /* Celulares Multijugador: jugada actual arriba-izquierda elegante y legible */
