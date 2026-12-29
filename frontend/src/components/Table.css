@@ -8,11 +8,25 @@
   overflow: hidden;
   position: relative;
   touch-action: none;
-  cursor: grab;
+  cursor: default;
   user-select: none;
 }
 
 .table-container.is-panning {
+  cursor: grabbing;
+}
+
+/* Fichas ya jugadas en mesa muestran flecha (default) fuera de paneo;
+   durante el arrastre activo conservan grabbing para no parpadear el cursor.
+   .table-container usa default en reposo (grab solo aplica en .modo-inspeccion
+   en App.css) e .interactive-rect mantiene pointer. */
+.table-container:not(.is-panning) .tile-slot,
+.table-container:not(.is-panning) .tile-slot .tile {
+  cursor: default;
+}
+
+.table-container.is-panning .tile-slot,
+.table-container.is-panning .tile-slot .tile {
   cursor: grabbing;
 }
 

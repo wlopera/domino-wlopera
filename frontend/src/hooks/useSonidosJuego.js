@@ -36,15 +36,23 @@ export default function useSonidosJuego(state) {
     if (boardLen > prevBoardLen.current) tocarAudio('golpe');
     prevBoardLen.current = boardLen;
 
-    // Alguien pasó el turno: en la red llega ultimaJugada; en estudio el
-    // semáforo ROJO. La clave incluye consecutivePasses para evitar repetir
-    // el efecto cuando el servidor reemite el mismo estado.
-    const paseKey = (state.ultimaJugada && state.ultimaJugada.accion === 'PASO')
-      ? `${state.ultimaJugada.jugador || ''}|${state.consecutivePasses || 0}`
-      : (state.semaforo && state.semaforo.color === 'RED'
-        ? `${state.semaforo.jugador || ''}|${state.consecutivePasses || 0}`
-        : null);
-    if (paseKey && paseKey !== prevPaseKey.current) {
+    // Alguien pasó el turno: contempla las 3 fuentes entre modos
+    // (BotsAvanzados/GuestBots: lastPassedId + consecutivePasses, Red/TorneoIA:
+    // ultimaJugada.accion === 'PASO', Estudio: semáforo ROJO). Se limpia cuando
+    // deja de haber pase para no silenciar pases simples posteriores.
+    const consecutivePasses = state.consecutivePasses || 0;
+    let paseKey = null;
+    if (consecutivePasses > 0 && state.lastPassedId) {
+      paseKey = `${ronda}|${boardLen}|${state.lastPassedId}|${consecutivePasses}`;
+    } else if (state.ultimaJugada && state.ultimaJugada.accion === 'PASO') {
+      const autorPase = state.ultimaJugada.jugador || state.ultimaJugada.nombre || state.lastPassedId || '';
+      paseKey = `${ronda}|${boardLen}|${autorPase}|${consecutivePasses}`;
+    } else if (state.semaforo && state.semaforo.color === 'RED') {
+      paseKey = `${ronda}|${boardLen}|${state.semaforo.jugador || ''}|${consecutivePasses}`;
+    }
+    if (!paseKey) {
+      prevPaseKey.current = null;
+    } else if (paseKey !== prevPaseKey.current) {
       prevPaseKey.current = paseKey;
       tocarAudio('pase');
     }

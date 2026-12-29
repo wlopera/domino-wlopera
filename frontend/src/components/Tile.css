@@ -6,7 +6,7 @@
   box-shadow: inset 0 0 8px rgba(255, 255, 255, 1), inset -2px -2px 5px rgba(0, 0, 0, 0.1);
   display: flex;
   position: absolute;
-  cursor: pointer;
+  cursor: default;
   transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.2s ease;
   overflow: hidden;
   border: 1px solid #d4c6b1;
@@ -499,22 +499,30 @@
 .player-hand.bottom .tiles-container,
 .player-hand.left .tiles-container,
 .player-hand.right .tiles-container {
-  background: rgba(11, 24, 34, 0.76) !important;
-  border: 1px solid rgba(180, 212, 226, 0.22) !important;
-  padding: 10px 14px !important;
-  border-radius: 12px !important;
+  box-sizing: border-box;
+  background: rgba(11, 24, 34, 0.76);
+  border: 5px solid transparent;
+  padding: 6px 10px;
+  border-radius: 16px;
   box-shadow:
     0 6px 18px rgba(0, 0, 0, 0.52),
-    inset 0 1px 1px rgba(255, 255, 255, 0.08) !important;
-  display: inline-flex !important;
-  gap: 8px !important;
-  align-items: center !important;
+    0 0 0 1px rgba(180, 212, 226, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08);
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  transition:
+    opacity 0.35s ease,
+    background 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Las bandejas de los laterales (Halcón / Huracán) van en columna. */
 .player-hand.left .tiles-container,
 .player-hand.right .tiles-container {
-  flex-direction: column !important;
+  flex-direction: column;
 }
 
 /* 2. RANURA VACÍA PERFECCIONADA: relieve limpio sobre la bandeja translúcida. */
@@ -526,9 +534,16 @@
   border-radius: 6px !important;
   position: relative !important;
   display: inline-block !important;
-  background: rgba(18, 34, 46, 0.62) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.4) !important;
+  background: rgba(18, 34, 46, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.player-hand.turno-activo .domino-tile-empty-slot,
+.player-hand.turno-activo .hand-tile-empty {
+  background: rgba(17, 27, 39, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.45);
 }
 
 /* 3. PURGA TOTAL de elementos internos: sin remache ni divisor, fondo liso.

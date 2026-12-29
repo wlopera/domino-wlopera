@@ -8,14 +8,30 @@
 // ============================================================
 
 let ctx = null;
+const mp3Activos = new Set();
 
 // Sonido MAESTRO global (efectos + mp3 de eventos). DESACTIVADO por
 // defecto al arrancar el juego; se enciende con el botón 🔊 del frontend.
 let sonidoActivado = false;
 
+export function getSonidoActivado() {
+  return sonidoActivado;
+}
+
 export function setSonidoActivado(on) {
   sonidoActivado = !!on;
-  if (sonidoActivado) desbloquear();
+  if (sonidoActivado) {
+    desbloquear();
+    return;
+  }
+  mp3Activos.forEach((audio) => {
+    try {
+      audio.pause();
+    } catch {
+      /* noop */
+    }
+  });
+  mp3Activos.clear();
 }
 
 // Alterna el sonido maestro y devuelve el nuevo estado (true = encendido).
@@ -25,48 +41,78 @@ export function toggleSonido() {
 }
 
 function asegurarCtx() {
-  if (!ctx) {
+  if (!ctx || ctx.state === 'closed') {
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       ctx = new AC();
-    } catch (e) {
+    } catch {
       return null;
     }
   }
-  if (ctx.state === 'suspended') {
+  if (ctx.state !== 'running') {
     ctx.resume().catch(() => {});
   }
   return ctx;
 }
 
-// Habilita el contexto tras la primera interacción del usuario.
+// Habilita el contexto tras gestos del usuario y al volver a la pestaña.
 function desbloquear() {
   const c = asegurarCtx();
-  if (c && c.state === 'suspended') c.resume().catch(() => {});
+  if (!c) return;
+  if (c.state !== 'running') {
+    c.resume().catch(() => {});
+    try {
+      const silencio = c.createBuffer(1, 1, 22050);
+      const src = c.createBufferSource();
+      src.buffer = silencio;
+      src.connect(c.destination);
+      src.start(0);
+    } catch {
+      /* noop */
+    }
+  }
 }
+
+function alInteractuar() {
+  if (ctx && ctx.state === 'running') return;
+  desbloquear();
+}
+
 if (typeof window !== 'undefined') {
-  window.addEventListener('pointerdown', desbloquear, { once: true });
-  window.addEventListener('keydown', desbloquear, { once: true });
+  window.addEventListener('pointerdown', alInteractuar, { passive: true });
+  window.addEventListener('click', alInteractuar, { passive: true });
+  window.addEventListener('touchend', alInteractuar, { passive: true });
+  window.addEventListener('keydown', alInteractuar, { passive: true });
+}
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && sonidoActivado && ctx && ctx.state !== 'running') {
+      desbloquear();
+    }
+  });
 }
 
 function tono(freq, start, dur, type = 'sine', gain = 0.35, attack = 0.01, release = 0.15, dest = null) {
   const c = ctx;
+  const base = c.currentTime + 0.005;
   const osc = c.createOscillator();
   const g = c.createGain();
   osc.type = type;
-  osc.frequency.setValueAtTime(freq, c.currentTime + start);
-  g.gain.setValueAtTime(0.0001, c.currentTime + start);
-  g.gain.exponentialRampToValueAtTime(gain, c.currentTime + start + attack);
-  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + start + dur);
+  osc.frequency.setValueAtTime(freq, base + start);
+  g.gain.setValueAtTime(0.0001, base + start);
+  g.gain.exponentialRampToValueAtTime(gain, base + start + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, base + start + dur);
   osc.connect(g);
   g.connect(dest || c.destination);
-  osc.start(c.currentTime + start);
-  osc.stop(c.currentTime + start + dur + release);
+  osc.start(base + start);
+  osc.stop(base + start + dur + release);
 }
 
 function ruido(start, dur = 0.2, gain = 0.15, filterFreq = 4000, dest = null) {
   const c = ctx;
+  const base = c.currentTime + 0.005;
   const bufLen = Math.max(1, Math.floor(c.sampleRate * dur));
   const buf = c.createBuffer(1, bufLen, c.sampleRate);
   const data = buf.getChannelData(0);
@@ -77,12 +123,12 @@ function ruido(start, dur = 0.2, gain = 0.15, filterFreq = 4000, dest = null) {
   filter.type = 'lowpass';
   filter.frequency.value = filterFreq;
   const g = c.createGain();
-  g.gain.setValueAtTime(gain, c.currentTime + start);
-  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + start + dur);
+  g.gain.setValueAtTime(gain, base + start);
+  g.gain.exponentialRampToValueAtTime(0.0001, base + start + dur);
   src.connect(filter);
   filter.connect(g);
   g.connect(dest || c.destination);
-  src.start(c.currentTime + start);
+  src.start(base + start);
 }
 
 // Efectos sintetizados. Cada función recibe un multiplicador de volumen.
@@ -111,13 +157,28 @@ export default function tocarAudio(nombre, volumen = 1) {
   if (!c) return false;
   const fn = SYNTHESIS[nombre];
   if (!fn) return false;
-  c.resume && c.resume().catch(() => {});
-  try {
-    fn(volumen || 1);
+  const vol = volumen || 1;
+  const ejecutar = () => {
+    try {
+      fn(vol);
+    } catch {
+      /* noop */
+    }
+  };
+
+  if (c.state === 'running') {
+    ejecutar();
     return true;
-  } catch (e) {
-    return false;
   }
+
+  c.resume()
+    .then(() => {
+      if (sonidoActivado && ctx === c && c.state === 'running') {
+        ejecutar();
+      }
+    })
+    .catch(() => {});
+  return true;
 }
 
 // ====================================================================
@@ -142,8 +203,15 @@ export function playMp3(nombre, volumen = 0.8) {
   if (!src) return null;
   try {
     const audio = new Audio(src);
+    const limpiar = () => {
+      mp3Activos.delete(audio);
+    };
     audio.volume = volumen;
-    audio.play().catch(() => {});
+    audio.addEventListener('ended', limpiar, { once: true });
+    audio.addEventListener('pause', limpiar, { once: true });
+    audio.addEventListener('error', limpiar, { once: true });
+    mp3Activos.add(audio);
+    audio.play().catch(limpiar);
     return audio;
   } catch {
     return null;

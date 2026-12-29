@@ -28,7 +28,7 @@ const Tile = ({
   const pipsCls = playerColorClass ? `player-pips ${playerColorClass}` : colorPips ? 'color-pips' : '';
   return (
     <div 
-      className={`tile componente-ficha-estructura ${isFaceUp ? 'face-up' : 'face-down'} ${isSelected ? 'selected' : ''} ${isPlayable ? '' : 'not-playable'} ${isDouble ? 'is-double' : ''}`}
+      className={`tile componente-ficha-estructura ${isFaceUp ? 'face-up' : 'face-down'} ${isSelected ? 'selected' : ''} ${isPlayable ? 'es-jugable' : 'not-playable'} ${isDouble ? 'is-double' : ''}`}
       onClick={onClick}
       style={style}
     >

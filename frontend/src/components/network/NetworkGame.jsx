@@ -1,8 +1,9 @@
 import React, { useMemo, useRef, useState, useEffect, useCallback } from 'react';
-import { LogOut, Play, Trophy, Volume2, VolumeX } from 'lucide-react';
+import { LogOut, Play, Trophy, Volume2, VolumeX, Maximize, Minimize } from 'lucide-react';
 import { useRed } from '../../context/NetworkContext';
 import useSonidosJuego from '../../hooks/useSonidosJuego';
 import { toggleSonido, setSonidoActivado } from '../../utils/audioEngine';
+import { togglePantallaCompleta, isFullscreenActive } from '../../utils/pantallaCompleta';
 import { obtenerNombreSalidor, formatearEquipoTotales, nombreCamelCase } from '../../utils/nombre';
 import PlayerHand from '../PlayerHand';
 import Table from '../Table';
@@ -97,6 +98,17 @@ const NetworkGame = ({ onVolver }) => {
     setIsInspectionMode((prev) => !prev);
   }, []);
 
+  const [esFullscreen, setEsFullscreen] = useState(isFullscreenActive);
+  useEffect(() => {
+    const onFs = () => setEsFullscreen(isFullscreenActive());
+    document.addEventListener('fullscreenchange', onFs);
+    document.addEventListener('webkitfullscreenchange', onFs);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFs);
+      document.removeEventListener('webkitfullscreenchange', onFs);
+    };
+  }, []);
+
   const terminada = !!(sala && sala.estado === 'FINALIZADA');
 
   const facade = useMemo(() => {
@@ -161,6 +173,28 @@ const NetworkGame = ({ onVolver }) => {
 
   return (
     <div className={`red-view ${isInspectionMode ? 'modo-inspeccion' : ''} ${esMiTurno ? 'mi-turno-movil' : ''}`}>
+      {!isInspectionMode && (
+        <button
+          type="button"
+          className="btn-lupa-zoom"
+          onClick={toggleInspectionMode}
+          title="Modo Inspección: Zoom de Mesa"
+          aria-label="Zoom de mesa"
+        >
+          🔍 Zoom Mesa
+        </button>
+      )}
+
+      <button
+        type="button"
+        className="btn-pantalla-completa-superior red-fs-btn"
+        onClick={togglePantallaCompleta}
+        title={esFullscreen ? 'Salir de pantalla completa' : 'Pantalla Completa'}
+        aria-label="Alternar pantalla completa"
+      >
+        {esFullscreen ? <Minimize size={18} /> : <Maximize size={18} />}
+      </button>
+
       {/* Panel informativo */}
       <div className="red-equipos-panel">
         <div className="red-equipos-titulo">🀄 {sala ? sala.nombre_sala : 'Partida'}</div>
@@ -170,11 +204,11 @@ const NetworkGame = ({ onVolver }) => {
 
       {/* Iconos de mesa (lucide, mismo orden pedido y colores de los bots):
           1º Sonido (azul Halcón) · 2º Resultados (amarillo Tigre)
-          3º Análisis (solo con la partida finalizada) · 4º Siguiente
-          (verde humano, solo admin, entre rondas)
-          5º Cerrar partida (rojo Huracán, solo admin). */}
+          3º Siguiente (verde humano, solo admin, entre rondas)
+          4º Cerrar partida (rojo Huracán, solo admin). */}
       <div className="red-mesa-icons">
         <button
+          type="button"
           className={`red-mesa-icon-btn music-toggle ${sonidoOn ? 'on' : 'off'}`}
           onClick={handleToggleSonido}
           title={sonidoOn ? 'Apagar sonido' : 'Encender sonido'}

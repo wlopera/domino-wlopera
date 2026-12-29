@@ -11,11 +11,14 @@ import {
   Eye,
   EyeOff,
   MessageSquare,
-  Sparkles
+  Sparkles,
+  Maximize,
+  Minimize
 } from 'lucide-react';
 import { useBotsAvanzados } from '../../context/BotsAvanzadosContext';
 import useSonidosJuego from '../../hooks/useSonidosJuego';
 import { toggleSonido, setSonidoActivado } from '../../utils/audioEngine';
+import { togglePantallaCompleta, isFullscreenActive } from '../../utils/pantallaCompleta';
 import { obtenerNombreSalidor, formatearEquipoTotales } from '../../utils/nombre';
 import PlayerHand from '../PlayerHand';
 import Table from '../Table';
@@ -51,9 +54,20 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
   const [showConfetti, setShowConfetti] = useState(false);
   const [isInspectionMode, setIsInspectionMode] = useState(false);
   const [sonidoOn, setSonidoOn] = useState(true);
+  const [esFullscreen, setEsFullscreen] = useState(isFullscreenActive);
 
   useEffect(() => {
     setSonidoActivado(true);
+  }, []);
+
+  useEffect(() => {
+    const onFs = () => setEsFullscreen(isFullscreenActive());
+    document.addEventListener('fullscreenchange', onFs);
+    document.addEventListener('webkitfullscreenchange', onFs);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFs);
+      document.removeEventListener('webkitfullscreenchange', onFs);
+    };
   }, []);
 
   useSonidosJuego(gameState);
@@ -268,6 +282,28 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
 
   return (
     <div className={`red-view bots-ia-view ${isInspectionMode ? 'modo-inspeccion' : ''} ${esMiTurno ? 'mi-turno-movil' : ''}`}>
+      {!isInspectionMode && (
+        <button
+          type="button"
+          className="btn-lupa-zoom"
+          onClick={toggleInspectionMode}
+          title="Modo Inspección: Zoom de Mesa"
+          aria-label="Zoom de mesa"
+        >
+          🔍 Zoom Mesa
+        </button>
+      )}
+
+      <button
+        type="button"
+        className="btn-pantalla-completa-superior red-fs-btn"
+        onClick={togglePantallaCompleta}
+        title={esFullscreen ? 'Salir de pantalla completa' : 'Pantalla Completa'}
+        aria-label="Alternar pantalla completa"
+      >
+        {esFullscreen ? <Minimize size={18} /> : <Maximize size={18} />}
+      </button>
+
       {/* Marcador de equipos + estado del motor Bots IA + control de fichas */}
       <div className="red-equipos-panel bots-ia-score-panel">
         <div className="red-equipos-titulo">

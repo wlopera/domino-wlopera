@@ -10,7 +10,9 @@
   box-shadow: none;
   pointer-events: none;
   /* Block interactions by default */
+  cursor: default;
   opacity: 1;
+  transition: opacity 0.25s ease, filter 0.25s ease, transform 0.25s ease;
 }
 
 /* Estado inactivo: limpio y sin bordes externos */
@@ -21,19 +23,32 @@
   box-shadow: none;
 }
 
-/* Turno activo: resaltado intenso e inconfundible en el área completa del jugador */
+/* Turno activo: el énfasis visual recae en .tiles-container y .player-name */
 .player-hand.active-turn {
   opacity: 1;
   pointer-events: auto;
   background-color: transparent;
-  background-image: radial-gradient(
-    ellipse at center,
-    rgba(0, 255, 85, 0.24) 0%,
-    rgba(0, 255, 85, 0.08) 48%,
-    rgba(0, 255, 85, 0) 76%
-  );
   border: none;
   box-shadow: none;
+}
+
+/* Jugadores en espera (segundo plano durante JUGANDO): más opaco/atenuado
+   para dar sensación clara de que no se pueden seleccionar fichas fuera de turno. */
+.player-hand.en-espera {
+  opacity: 0.46;
+  filter: brightness(0.62) saturate(0.45) grayscale(0.25);
+}
+
+.player-hand.inactive-turn.en-espera .tiles-container,
+.player-hand.en-espera .tiles-container {
+  background: rgba(8, 17, 24, 0.86);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(148, 175, 190, 0.14);
+}
+
+.player-hand.es-local.en-espera {
+  transform: translateY(6px);
 }
 
 /* UNIFIED_PLAYER_NAMES_REFACTOR.md
@@ -54,6 +69,8 @@
   /* Necesario para que `width: 98px` sea el ANCHO TOTAL de la caja y no el
      ancho de contenido (no hay reset global de box-sizing en index.css). */
   box-sizing: border-box;
+  pointer-events: auto;
+  cursor: default;
 }
 
 /* ANCHO FIJO DEL ROTULO: elimina el re-layout al pasar por "Paso".
@@ -168,7 +185,7 @@
   flex: 1;
   justify-content: flex-start;
   flex-wrap: nowrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 /* ==========================================================================
@@ -297,19 +314,6 @@
    El jugador en turno se resalta con el MISMO anillo verde de la bandeja, de
    modo que nombre y fichas se leen como una sola unidad. `outline` y
    `box-shadow` no participan del layout: no mueven nada al cambiar el turno. */
-.player-hand.active-turn .player-name {
-  background: rgba(6, 48, 28, 0.96) !important;
-  color: #ffffff !important;
-  text-shadow: 0 0 8px rgba(0, 255, 85, 0.55) !important;
-  border-color: #00ff55 !important;
-  outline: 3.5px solid #00ff55;
-  outline-offset: 0;
-  box-shadow:
-    0 0 12px 3px rgba(0, 255, 85, 0.9),
-    0 0 28px 10px rgba(0, 255, 85, 0.52),
-    0 0 50px 16px rgba(0, 255, 85, 0.22) !important;
-}
-
 .player-hand .player-name.is-starter {
   background: #071219 !important;
   color: #00ff66 !important;
@@ -318,42 +322,55 @@
   text-shadow: 0 0 7px rgba(0, 255, 102, 0.35) !important;
 }
 
+.player-hand.turno-activo .player-name,
+.player-hand.turno-activo .player-name.is-starter {
+  background: #00ff66 !important;
+  color: #09111a !important;
+  font-weight: 800 !important;
+  border-color: #00ff66 !important;
+  text-shadow: none !important;
+  outline: none;
+  box-shadow: 0 0 18px 3px rgba(0, 255, 102, 0.72), 0 0 32px 6px rgba(0, 255, 102, 0.32) !important;
+}
+
+.player-hand.turno-activo .player-avatar-badge {
+  background: #09111a;
+  color: #00ff66;
+  border-color: rgba(9, 17, 26, 0.65);
+  box-shadow: none;
+}
+
 
 .turn-indicator {
   font-size: 0.8em;
   color: #00FF00;
 }
 
-/* Contenedor de Fichas Desnudo sobre el tapete continuo */
+/* Contenedor de Fichas: layout base; padding/border/fondo/transición viven en Tile.css */
 .tiles-container {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+  display: inline-flex;
+  flex-wrap: nowrap;
   justify-content: center;
   align-items: center;
-  background-color: transparent;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  padding: 4px;
-  transition: border 0.25s ease, box-shadow 0.25s ease;
+  pointer-events: auto;
+  cursor: default;
 }
 
-/* Dinámica del Turno Activo: el aro vuelve a como estaba (3px, sin separación).
-   La sensación de "más iluminado" NO se hace con un borde más grueso, sino con
-   un glow en CAPAS: 3 sombras concéntricas de distinto radio y opacidad que,
-   superpuestas, leen como una fuente de luz más intensa. `outline` y
-   `box-shadow` no participan del layout, y el `border` se mantiene constante
-   (1px transparente) en ambos estados: antes se alternaba 1px transparente → 2px
-   verde, lo que cambiaba la caja de la bandeja. */
-.player-hand.active-turn .tiles-container {
-  background: rgba(8, 38, 26, 0.86) !important;
-  border-color: #00ff55 !important;
-  outline: 3.5px solid #00ff55;
-  outline-offset: 0;
+/* Turno activo: borde verde más amplio y difuminado (sin layout shift: 5px reservados
+   en reposo; halo multicapa exterior/interior expande y suaviza el borde) y fondo
+   sólido #111b27 en todo el atril, incluidos los espacios vacíos. */
+.player-hand.active-turn.turno-activo .tiles-container,
+.player-hand.turno-activo .tiles-container {
+  background: #111b27;
+  border-color: rgba(0, 255, 102, 0.85);
+  outline: none;
   box-shadow:
-    0 0 14px 4px rgba(0, 255, 85, 0.92),
-    0 0 32px 12px rgba(0, 255, 85, 0.55),
-    0 0 58px 20px rgba(0, 255, 85, 0.26) !important;
+    0 0 14px 4px rgba(0, 255, 102, 0.72),
+    0 0 36px 12px rgba(0, 255, 102, 0.48),
+    0 0 60px 18px rgba(0, 255, 102, 0.24),
+    inset 0 0 14px rgba(0, 255, 102, 0.28),
+    inset 0 0 16px rgba(0, 0, 0, 0.65);
+  transform: scale(1.02);
 }
 
 .player-hand.left .player-info,
@@ -423,6 +440,36 @@
 .hand-tile-wrapper.not-playable {
   /* Temporal: no resaltar la diferencia entre jugables y no jugables.
      Todas las fichas se ven igual; solo el verde aparece al seleccionar. */
+}
+
+/* ==========================================================================
+   CONTROL ESTRICTO DE CURSOR Y BLOQUEO DE INTERACCIÓN (Fase 4)
+   - Solo las fichas internas (.hand-tile-wrapper) inactivas se bloquean;
+     .player-info y .tiles-container conservan pointer-events: auto para
+     no bloquear controles auxiliares ni filtrar cursor: grab de la mesa.
+   - cursor: pointer aplica únicamente a fichas jugables del asiento
+     interactivo (o cualquier ficha en mano durante modo ajuste).
+   ========================================================================== */
+.player-hand:not(.asiento-interactivo):not(.modo-ajuste) .hand-tile-wrapper,
+.player-hand.asiento-interactivo:not(.modo-ajuste) .hand-tile-wrapper.not-playable,
+.player-hand .hand-tile-wrapper.is-empty {
+  pointer-events: none;
+  cursor: default;
+}
+
+.player-hand.asiento-interactivo .hand-tile-wrapper:not(.not-playable):not(.is-empty),
+.player-hand.modo-ajuste .hand-tile-wrapper:not(.is-empty) {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.player-hand .tile {
+  cursor: default;
+}
+
+.player-hand.asiento-interactivo .tile.es-jugable,
+.player-hand.modo-ajuste .tile {
+  cursor: pointer;
 }
 
 .pass-btn {
@@ -571,6 +618,11 @@
   transition: transform 0.22s ease-out;
 }
 
+.responsive-app.es-movil .atril-jugador-humano.es-local.en-espera,
+.tactil-device .atril-jugador-humano.es-local.en-espera {
+  transform: scale(1.22) translateY(6px);
+}
+
 /* En tu turno activo: las fichas aumentan de tamaño suavemente para facilitar el toque */
 .responsive-app.es-movil .atril-jugador-humano.active-turn,
 .tactil-device .atril-jugador-humano.active-turn {
@@ -645,6 +697,10 @@
     transform-origin: bottom center;
     margin-bottom: 8px;
     transition: transform 0.22s ease-out;
+  }
+
+  .atril-jugador-humano.es-local.en-espera {
+    transform: scale(1.22) translateY(6px);
   }
 
   .atril-jugador-humano.active-turn {
@@ -724,9 +780,11 @@
 }
 
 .player-hand.rival-compacto-movil .tiles-container {
-  padding: 5px 6px !important;
-  gap: 7px !important;
-  border-radius: 10px !important;
+  box-sizing: border-box;
+  border-width: 4px;
+  padding: 2px 3px;
+  gap: 7px;
+  border-radius: 10px;
 }
 
 .player-hand.rival-compacto-movil .hand-tile-wrapper {

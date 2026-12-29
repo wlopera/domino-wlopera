@@ -637,7 +637,6 @@
 }
 
 @media (max-width: 900px) {
-  .btn-pantalla-completa-superior.red-fs-btn,
   .game-layout .btn-pantalla-completa-superior,
   .tactil-device .btn-pantalla-completa-superior {
     top: 14px !important;
@@ -834,7 +833,7 @@
 }
 
 /* Celulares generales: opción lupa colocada antes del icono de maximizar */
-@media (max-width: 900px) {
+@media (max-width: 900px) and (hover: none) and (pointer: coarse) {
   .btn-lupa-zoom {
     left: auto !important;
     right: 66px !important;
@@ -850,19 +849,18 @@
   }
 }
 
-/* Celulares Multijugador: Botón lupa alineado limpio a la izquierda del ícono de pantalla completa */
+/* Celulares (sin cursor fino): ocultar Zoom Mesa y Pantalla Completa en los 3 módulos (.red-view);
+   ambos botones se muestran únicamente en Web de escritorio. */
 .tactil-device .red-view .btn-lupa-zoom,
-.es-movil .red-view .btn-lupa-zoom {
-  top: 14px;
-  right: 68px;
-  left: auto;
-  transform: none;
-  height: 44px;
-  width: auto !important;
-  padding: 0 16px !important;
-  font-size: 16px;
-  border-radius: 12px !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+.tactil-device .red-view .btn-pantalla-completa-superior.red-fs-btn {
+  display: none !important;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .red-view .btn-lupa-zoom,
+  .red-view .btn-pantalla-completa-superior.red-fs-btn {
+    display: none !important;
+  }
 }
 
 /* Transiciones base de elementos periféricos para ocultamiento suave */

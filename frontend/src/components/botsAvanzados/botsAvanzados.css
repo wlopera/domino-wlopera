@@ -1873,3 +1873,14 @@
   line-height: 1.4;
   color: #cfe0d7;
 }
+
+/* Posición de Zoom Mesa y Pantalla Completa en Bots Avanzados Web (sin solapar .bots-ia-top-controls) */
+.bots-ia-view .btn-lupa-zoom {
+  top: 10px;
+  left: calc(50% + 255px);
+}
+
+.bots-ia-view .btn-pantalla-completa-superior.red-fs-btn {
+  top: 10px;
+  left: calc(50% + 405px);
+}

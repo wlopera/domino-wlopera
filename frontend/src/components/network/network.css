@@ -826,10 +826,17 @@
   height: 24px;
 }
 
-/* Para celulares multijugador: eliminar los iconos de la esquina superior derecha */
-.tactil-device .red-mesa-icons,
-.es-movil .red-mesa-icons {
+/* Para celulares multijugador: ocultar los iconos superiores derechos solo en
+   dispositivos táctiles sin cursor fino (mantiene visibles Zoom y Sonido en web
+   de escritorio incluso en ventanas divididas donde ResponsiveStage aplica .es-movil). */
+.tactil-device .red-mesa-icons {
   display: none !important;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .es-movil .red-mesa-icons {
+    display: none !important;
+  }
 }
 
 .red-mesa-icon-btn:hover {

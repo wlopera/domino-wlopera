@@ -103,9 +103,23 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
   // Mientras se baraja y reparte, NO se coloca de antemano ni el salidor ni el turno activo.
   // Solo se activan cuando termina de repartir las fichas.
   const enBarajadoOReparto = barajandoActivo || !!(gameState && gameState.barajando);
+  const modalBloqueanteAbierta = Boolean(
+    gameState?.entrenamientoMeta?.preguntaPendienteId ||
+    ctx.modalBloqueanteAbierta
+  );
+  const estaJugando = Boolean(
+    gameState &&
+    !enBarajadoOReparto &&
+    !gameState.gameOver &&
+    !gameState.paused &&
+    !ctx.paused &&
+    !modalBloqueanteAbierta
+  );
 
   // Hooks SIEMPRE antes de cualquier retorno temprano (rules-of-hooks).
-  const isMyTurn = !enBarajadoOReparto && !!(gameState && gameState.currentTurn === player.id);
+  const esSuTurno = estaJugando && gameState.currentTurn === player.id;
+  const enEspera = estaJugando && !esSuTurno;
+  const isMyTurn = esSuTurno;
   const tableroConFichas = (gameState?.board || []).length > 0;
   const mostrandoNombre = !(
     tableroConFichas && (
@@ -184,14 +198,18 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
   // Durante la pausa didáctica del semáforo (turnLocked) nadie puede interactuar.
   const turnBlocked = !!gameState.turnLocked;
 
-  // Solo el humano (wlopera) interactúa con su mano. Los bots los juega la PC;
-  // con jugarBots = true el humano controla TODOS los bots.
-  const MY_CONTROLLED = [egoId || 'HUMANO_WLOPERA']; // multijugador: mi id de sesión
-  const isInMyTeam = MY_CONTROLLED.includes(player.id);
+  const esMiMano = egoId
+    ? player.id === egoId
+    : (player.type === 'human' || player.id === 'HUMANO_WLOPERA');
   // Las fichas en los atriles se ocultan durante el barajo ('shuffle') y durante la repartición ('deal').
   // Al terminar la repartición ('espera') es que salen las fichas de los jugadores y se esperan 2 seg.
   const ocultarFichasPorBarajado = barajandoActivo && (barajandoFase === 'shuffle' || barajandoFase === 'deal');
-  const canInteract = isMyTurn && (isInMyTeam || jugarBots) && !turnBlocked && !barajandoActivo;
+  // Interactividad generalizada:
+  // - Jugador humano único: esMiMano && esSuTurno
+  // - Control manual multi-asiento (jugarBots): esSuTurno en cualquier posición
+  // - Modo espectador (BOTS_VISIBLE): esMiMano === false y jugarBots === false -> false en los 4 puestos
+  const esAsientoInteractivo = esSuTurno && !turnBlocked && (esMiMano || !!jugarBots);
+  const canInteract = esAsientoInteractivo;
   // En modo ajuste cualquiera puede seleccionar y colocar fichas libres.
   const canSelect = adjustMode ? true : canInteract;
 
@@ -281,9 +299,6 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
     }
   };
 
-  const esMiMano = egoId ? player.id === egoId : (player.type === 'human' || player.id === 'HUMANO_WLOPERA');
-  const isHuman = player.type === 'human' || esMiMano;
-
   // Solo en celulares: compactar las fichas boca abajo de los otros 3 jugadores
   // (tanto bots como humanos rivales/compañero) pegadas al borde para liberar
   // área útil a la mesa (web queda intacto; al revelarse al final vuelven a
@@ -325,8 +340,31 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
   const nombre = nombreAjustado.base === nombreNormal ? nombreAjustado.texto : nombreNormal;
   const esFinRonda = !!gameState.gameOver;
 
+  // Mantener inactive-turn cuando !estaJugando para no romper la escala móvil
+  // (.atril-jugador-humano.inactive-turn). Fuera de JUGANDO no se emiten ni
+  // turno-activo ni en-espera (estado visual neutro).
+  const estadoTurnoClase = esSuTurno
+    ? 'active-turn turno-activo'
+    : enEspera
+      ? 'inactive-turn en-espera'
+      : 'inactive-turn';
+
+  const clasesAtril = [
+    'player-hand',
+    position,
+    nameLeft ? 'name-left' : '',
+    esMiMano ? 'human-hand atril-jugador-humano es-local' : 'bot-hand es-rival',
+    esRivalCompactoMovil ? 'rival-compacto-movil' : '',
+    esFinRonda ? 'is-game-over' : '',
+    estadoTurnoClase,
+    esAsientoInteractivo ? 'asiento-interactivo' : '',
+    adjustMode ? 'modo-ajuste' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <div className={`player-hand ${position} ${nameLeft ? 'name-left' : ''} ${esMiMano ? 'human-hand atril-jugador-humano' : 'bot-hand'} ${esRivalCompactoMovil ? 'rival-compacto-movil' : ''} ${esFinRonda ? 'is-game-over' : ''} ${isMyTurn ? 'active-turn' : 'inactive-turn'}`}>
+    <div className={clasesAtril}>
       <div ref={playerInfoRef} className={`player-info${marcarCls}`}>
         {/* Pipeline visual de Paso: si no hay jugadas válidas (y ya se abrió la mesa), el nombre muta a botón/texto Paso */}
         {canInteract && !gameState.hasValidMoves && (gameState.board || []).length > 0 ? (
@@ -384,7 +422,6 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
           opacity: ocultarFichasPorBarajado ? 0 : 1,
           visibility: ocultarFichasPorBarajado ? 'hidden' : 'visible',
           pointerEvents: ocultarFichasPorBarajado ? 'none' : undefined,
-          transition: 'opacity 0.35s ease',
         }}
       >
         {dealtHand.map((tile, index) => {
@@ -416,6 +453,7 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
                   left={revelada ? tile.left : undefined}
                   right={revelada ? tile.right : undefined}
                   isFaceUp={revelada}
+                  isPlayable={false}
                   colorPips={modoColorActivo}
                   playerColorClass={modoColorActivo ? colorJugadorCls : ''}
                   style={{

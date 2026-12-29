@@ -10,11 +10,11 @@ El repositorio ya cuenta con [AGENTS.md](../AGENTS.md) (carga automática ligera
 
 ### Paso 1 — Análisis Inicial del `.md` (Cero Exploración de Código)
 
-Abre una sesión nueva y pega el siguiente prompt reemplazando `plan/domino_v2_aprobada_aprobada.md` por la especificación del módulo:
+Abre una sesión nueva y pega el siguiente prompt reemplazando `plan/VUELO DE FICHA EN MESA.md` por la especificación del módulo:
 
 ```text
 Sigue AGENTS.md. Modo SOLO ANÁLISIS (no escribas código ni explores carpetas).
-Lee únicamente `plan/domino_v2_aprobada.md` y, si necesitas validar encaje o contratos, consulta solo `antigravity.md` y `archivos.md` (no abras archivos .js/.jsx todavía).
+Lee únicamente `plan/VUELO DE FICHA EN MESA.md` y, si necesitas validar encaje o contratos, consulta solo `antigravity.md` y `archivos.md` (no abras archivos .js/.jsx todavía).
 
 Entrégame en formato conciso:
 1. Resumen del alcance que entendiste.
@@ -43,7 +43,7 @@ Una vez aprobado el alcance, ejecuta una actualización documental quirúrgica:
 
 ```text
 Alcance aprobado. Antes de escribir código:
-- Actualiza lo revisado y las fases a desarrollar en `plan/domino_v2_aprobada.md`
+- Actualiza lo revisado y las fases a desarrollar en `plan/VUELO DE FICHA EN MESA.md`
 1. Actualiza únicamente las secciones afectadas de `antigravity.md` y `archivos.md` con los nuevos módulos, eventos y contratos.
 2. Solo si hay invariantes o procedimientos repetibles nuevos, crea una skill en `.agents/skills/<nombre>/SKILL.md`.
 3. No modifiques `rules.md`, `AGENTS.md` ni `agente.md` salvo que haya una regla nueva estrictamente necesaria.
@@ -53,11 +53,11 @@ Alcance aprobado. Antes de escribir código:
 
 ### Paso 4 — Desarrollo por Fases Cortas (Sin Arrastrar el Debate)
 
-1. Antes de empezar a programar, ejecuta `/compact` (o abre una sesión limpia apuntando a `plan/domino_v2_aprobada.md` ya cerrado) para no re-enviar en cada turno todo el historial de discusión.
+1. Antes de empezar a programar, ejecuta `/compact` (o abre una sesión limpia apuntando a `plan/VUELO DE FICHA EN MESA.md` ya cerrado) para no re-enviar en cada turno todo el historial de discusión.
 2. Solicita **una sola fase a la vez**, indicando que solo abra los archivos estrictamente necesarios:
 
 ```text
-Implementa solo la Etapa 1 definida en `plan/domino_v2_aprobada.md`.
+Implementa solo la Etapa 1 definida en `plan/VUELO DE FICHA EN MESA.md`.
 Lee únicamente los archivos estrictamente necesarios listados en `archivos.md`.
 Valida con `node --check` / `npm run lint` y responde con el formato corto de `rules.md`.
 ```
