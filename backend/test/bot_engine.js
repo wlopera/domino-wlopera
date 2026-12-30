@@ -3644,6 +3644,10 @@ test('Fase B1 - Tutor IA: auditarPartidaCompleta agrega precisión, contadores, 
   assert.strictEqual(res.manos.length, 1);
   assert.ok(res.global.precisionPct >= 0 && res.global.precisionPct <= 100);
   assert.strictEqual(res.global.curvaVentaja.length, 5);
+  assert.strictEqual(res.jugadas.length, 5, 'Cada turno debe aparecer exactamente una vez en jugadas');
+  assert.strictEqual(res.manos[0].jugadas.length, 5, 'Cada turno debe aparecer exactamente una vez en la mano');
+  assert.strictEqual(new Set(res.jugadas.map((j) => j.id)).size, res.jugadas.length, 'No debe haber IDs duplicados en jugadas');
+  assert.strictEqual(new Set(res.momentosClave.map((m) => m.id)).size, res.momentosClave.length, 'No debe haber IDs duplicados en momentosClave');
   assert.ok(res.global.contadores.hitosClave >= 2, 'Debe contabilizar pases y señales (+) como hitos clave');
   assert.ok(res.momentosClave.some((m) => m.categoria === 'paso' && m.simbolo === '✦'));
   assert.ok(res.jugadas.some((j) => j.paso === 5 && j.esHumano && j.mejorOpcion && j.jugadaHumana));

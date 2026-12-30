@@ -919,9 +919,6 @@ async function auditarPartidaCompleta(partida, opciones = {}) {
             contadoresGlobal.hitosClave += 1;
           }
         }
-
-        jugadasMano.push(entrada);
-        jugadasGlobal.push(entrada);
       } else if (entrada.esHitoClave) {
         // Pases decisivos o señales (+) de bots se contabilizan como hitos de contexto (✦)
         contadoresMano.hitosClave += 1;
