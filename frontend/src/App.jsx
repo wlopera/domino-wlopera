@@ -15,12 +15,14 @@ import TorneoIADashboard from './components/torneoIA/TorneoIADashboard';
 import TorneoIAGame from './components/torneoIA/TorneoIAGame';
 import BotsAvanzadosConfigModal from './components/botsAvanzados/BotsAvanzadosConfigModal';
 import BotsAvanzadosGame from './components/botsAvanzados/BotsAvanzadosGame';
+import ReplayPartidaView from './components/botsAvanzados/ReplayPartidaView';
 import AccesoRestringido from './components/v2/AccesoRestringido';
 import InvitacionGuestView from './components/v2/InvitacionGuestView';
 import GuestBotsGame from './components/v2/GuestBotsGame';
 import AlertaSeguridadModal from './components/v2/AlertaSeguridadModal';
 import SuperAdminPanel from './components/v2/SuperAdminPanel';
 import './App.css';
+import './components/VentanaModal.css';
 import './components/network/network.css';
 import './components/torneoIA/torneoIA.css';
 import './components/botsAvanzados/botsAvanzados.css';
@@ -190,7 +192,7 @@ function AppRouter() {
 }
 
 const BotsAvanzadosLayout = ({ onVolver }) => {
-  const { vista, mensaje, salirPartida } = useBotsAvanzados();
+  const { vista, mensaje, salirPartida, replayConfig, cerrarReplay } = useBotsAvanzados();
 
   const handleVolverInicio = useCallback(() => {
     salirPartida();
@@ -199,7 +201,15 @@ const BotsAvanzadosLayout = ({ onVolver }) => {
 
   return (
     <ErrorBoundary>
-      {vista === 'mesa' ? (
+      {vista === 'replay' ? (
+        <ResponsiveStage designW={DESIGN_W}>
+          <ReplayPartidaView
+            partidaId={replayConfig ? replayConfig.partidaId : null}
+            abrirTutorAlIniciar={replayConfig ? replayConfig.abrirTutor : true}
+            onCerrar={cerrarReplay}
+          />
+        </ResponsiveStage>
+      ) : vista === 'mesa' ? (
         <ResponsiveStage designW={DESIGN_W}>
           <BotsAvanzadosGame onVolverInicio={handleVolverInicio} />
         </ResponsiveStage>

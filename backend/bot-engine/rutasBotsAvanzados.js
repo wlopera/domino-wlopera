@@ -11,7 +11,17 @@ const express = require('express');
 const { extraerTokenHttp, verificarTokenRol, ROLES_VALIDOS } = require('../services/authService');
 const { crearSesionBotsAvanzados } = require('./sesionBotsAvanzados');
 const { cargarConfigDefecto, formatearRankingParaTelemetria } = require('./botDecisionService');
-const { estaGeminiDisponible, consultarPreguntaJugadaGemini } = require('./geminiStrategist');
+const {
+  CANALES_BOTS,
+  obtenerCatalogoParaCanal,
+  obtenerNivelesPermitidosCanal,
+  validarNivelParaCanal
+} = require('./catalogoNivelesBot');
+const {
+  estaGeminiDisponible,
+  consultarPreguntaJugadaGemini,
+  consultarExplicacionTutorGemini
+} = require('./geminiStrategist');
 const {
   listarPartidasGuardadas,
   cargarPartidaGuardada,
@@ -22,7 +32,8 @@ const {
 } = require('./persistenciaBots');
 const {
   reconstruirEstadoHastaPaso,
-  auditarRondaMonteCarlo
+  auditarRondaMonteCarlo,
+  auditarPartidaCompleta
 } = require('./auditorPartida');
 const { construirContextoBot } = require('./contextoBot');
 const { evaluarOpcionesMonteCarlo } = require('./monteCarlo');
@@ -76,6 +87,8 @@ function rutasBotsAvanzados() {
       return res.json({
         ok: true,
         config: cfg,
+        catalogoNiveles: obtenerCatalogoParaCanal(CANALES_BOTS.BOTS_IA),
+        nivelesPermitidos: [...obtenerNivelesPermitidosCanal(CANALES_BOTS.BOTS_IA)],
         geminiDisponible: estaGeminiDisponible()
       });
     } catch (err) {
@@ -206,6 +219,58 @@ function rutasBotsAvanzados() {
       const body = req.body || {};
       const playoutsPorOpcion = body.playoutsPorOpcion ? Number(body.playoutsPorOpcion) : 120;
 
+      // Caso 0: Auditoría de partida completa para el Modal "Tutor de Partida IA" (anti-spoiler: solo rondas finalizadas)
+      if (body.completa === true || body.modo === 'tutor_completo') {
+        const playoutsTutor = body.playoutsPorOpcion ? Number(body.playoutsPorOpcion) : 90;
+        let partidaObj = null;
+
+        if (body.partidaId) {
+          partidaObj = cargarPartidaGuardada(body.partidaId);
+          if (!partidaObj || !Array.isArray(partidaObj.rondas) || partidaObj.rondas.length === 0) {
+            return res.status(404).json({ ok: false, error: 'Partida guardada no encontrada o sin manos finalizadas.' });
+          }
+        } else if (body.partida && Array.isArray(body.partida.rondas) && body.partida.rondas.length > 0) {
+          partidaObj = body.partida;
+        } else if (body.sessionId) {
+          const sesionTutor = sesionesBotsAvanzados.get(String(body.sessionId || '').trim());
+          if (!sesionTutor) {
+            return res.status(404).json({ ok: false, error: 'Sesión de Bots Avanzados no encontrada.' });
+          }
+          const infoPartida = sesionTutor.obtenerPartidaCompletaParaTutor();
+          if (!infoPartida.ok || !infoPartida.partida) {
+            return res.status(400).json({ ok: false, error: infoPartida.error || 'No hay manos finalizadas para analizar.' });
+          }
+          partidaObj = infoPartida.partida;
+        } else {
+          return res.status(400).json({ ok: false, error: 'Debes indicar partidaId, sessionId o partida para auditar.' });
+        }
+
+        const tutor = await auditarPartidaCompleta(partidaObj, {
+          playoutsPorOpcion: playoutsTutor,
+          reutilizarCache: body.forzarRecalculo !== true
+        });
+
+        if (tutor.ok && partidaObj.partidaId && Array.isArray(tutor.manos)) {
+          for (let i = 0; i < tutor.manos.length; i++) {
+            const m = tutor.manos[i];
+            if (m && m.auditoriaRonda && m.auditoriaRonda.ok) {
+              try {
+                actualizarAuditoriaRonda(partidaObj.partidaId, m.roundNumber, m.auditoriaRonda);
+              } catch {
+                // No fallar la respuesta si el archivo no existe en disco
+              }
+            }
+          }
+        }
+
+        return res.json({
+          ok: tutor.ok,
+          partidaId: tutor.partidaId || partidaObj.partidaId || null,
+          tutor: tutor.ok ? tutor : null,
+          error: tutor.error || null
+        });
+      }
+
       // Caso 1: auditar una ronda de una partida guardada por partidaId
       if (body.partidaId) {
         const partida = cargarPartidaGuardada(body.partidaId);
@@ -319,8 +384,16 @@ function rutasBotsAvanzados() {
       let rankingMC = [];
 
       if (accion.tipo === 'jugar' && accion.ficha) {
+        const esActorBot = Boolean(jugadorInfo.esBot);
+        const nivelActor = esActorBot
+          ? (typeof jugadorInfo.nivel === 'number'
+            ? jugadorInfo.nivel
+            : (typeof ronda.nivelBots === 'number' ? ronda.nivelBots : null))
+          : null;
         const ctx = construirContextoBot(recon.memoria, accion.jugadorId, manoActor, {
-          requireDoubleSix: Boolean(ronda.requireDoubleSix)
+          requireDoubleSix: Boolean(ronda.requireDoubleSix),
+          esHumano: !esActorBot,
+          nivelBot: nivelActor
         });
         oxigenoOculto = ctx.oxigenoOculto;
         if (ctx.candidatas.length >= 1) {
@@ -373,6 +446,78 @@ function rutasBotsAvanzados() {
     }
   });
 
+  // POST /api/bots-ia/tutor-explicacion -> capa Instructor Gemini IA bajo demanda (3 viñetas + fallback local limpio)
+  router.post('/tutor-explicacion', async (req, res) => {
+    try {
+      const body = req.body || {};
+      const momento = body.momento && typeof body.momento === 'object' ? body.momento : null;
+      if (!momento || momento.mano === undefined || momento.paso === undefined) {
+        return res.status(400).json({
+          ok: false,
+          error: 'Debes indicar el momento auditado (mano y paso) para consultar al Tutor IA.'
+        });
+      }
+
+      const contextoPartida = body.contextoPartida && typeof body.contextoPartida === 'object'
+        ? body.contextoPartida
+        : {};
+
+      const momentoSanitizado = {
+        mano: Number(momento.mano) || 1,
+        paso: Number(momento.paso) || 1,
+        jugadorNombre: String(momento.jugadorNombre || 'Jugador').slice(0, 40),
+        esHumano: Boolean(momento.esHumano),
+        simbolo: String(momento.simbolo || '!').slice(0, 8),
+        categoria: String(momento.categoria || 'optima').slice(0, 24),
+        etiqueta: String(momento.etiqueta || '').slice(0, 40),
+        deltaWinRatePct: Number(momento.deltaWinRatePct) || 0,
+        extremosAntes: momento.extremosAntes && typeof momento.extremosAntes === 'object'
+          ? {
+              leftValue: momento.extremosAntes.leftValue ?? null,
+              rightValue: momento.extremosAntes.rightValue ?? null
+            }
+          : null,
+        jugadaHumana: momento.jugadaHumana && typeof momento.jugadaHumana === 'object'
+          ? {
+              tile: momento.jugadaHumana.tile || null,
+              extreme: momento.jugadaHumana.extreme || null,
+              winRatePct: momento.jugadaHumana.winRatePct ?? null,
+              difPuntosProm: momento.jugadaHumana.difPuntosProm ?? null
+            }
+          : null,
+        mejorOpcion: momento.mejorOpcion && typeof momento.mejorOpcion === 'object'
+          ? {
+              tile: momento.mejorOpcion.tile || null,
+              extreme: momento.mejorOpcion.extreme || null,
+              winRatePct: momento.mejorOpcion.winRatePct ?? null,
+              difPuntosProm: momento.mejorOpcion.difPuntosProm ?? null
+            }
+          : null,
+        senalRapida: Boolean(momento.senalRapida),
+        motivoHito: momento.motivoHito ? String(momento.motivoHito).slice(0, 140) : null,
+        nota: momento.nota ? String(momento.nota).slice(0, 240) : null,
+        nivelBots: contextoPartida.nivelBots ?? momento.nivelBots ?? null,
+        usarSenalRapida: Boolean(
+          contextoPartida.usarSenalRapida !== undefined
+            ? contextoPartida.usarSenalRapida
+            : momento.usarSenalRapida
+        ),
+        marcador: contextoPartida.marcador || null,
+        equipos: contextoPartida.equipos || null
+      };
+
+      const resultado = await consultarExplicacionTutorGemini(momentoSanitizado);
+      return res.json({
+        ...resultado,
+        partidaId: body.partidaId || null,
+        mano: momentoSanitizado.mano,
+        paso: momentoSanitizado.paso
+      });
+    } catch (err) {
+      return res.status(500).json({ ok: false, error: err.message });
+    }
+  });
+
   return router;
 }
 
@@ -410,13 +555,25 @@ function registrarSocketBotsAvanzados(socket, io) {
 
   socket.on('bots_ia_iniciar', (payload, cb) => {
     try {
+      const nivelSolicitado = payload && payload.nivelBots;
+      const validacionNivel = validarNivelParaCanal(nivelSolicitado, CANALES_BOTS.BOTS_IA, 5);
+      if (!validacionNivel.ok) {
+        socket.emit('bots_ia_error', { error: validacionNivel.error });
+        return responderCb(cb, { ok: false, code: validacionNivel.code, error: validacionNivel.error });
+      }
+
       const prev = sesionesBotsAvanzados.get(sessionId);
       if (prev) prev.stop();
 
       const sesion = crearSesionBotsAvanzados({
         sessionId,
         nombreHumano: payload && payload.nombreJugador,
+        nivelBots: nivelSolicitado !== undefined && nivelSolicitado !== null && nivelSolicitado !== ''
+          ? validacionNivel.nivel
+          : null,
         nivelesPorBot: payload && payload.nivelesPorBot,
+        velocidadBots: payload && payload.velocidadBots,
+        usarSenalRapida: Boolean(payload && payload.usarSenalRapida === true),
         emitir: emitirASala
       });
 
@@ -432,6 +589,14 @@ function registrarSocketBotsAvanzados(socket, io) {
   socket.on('bots_ia_configurar', (payload, cb) => {
     const sesion = sesionesBotsAvanzados.get(sessionId);
     if (!sesion) return responderCb(cb, { ok: false, error: 'Sesión no iniciada' });
+    if (payload && payload.nivelBots !== undefined && payload.nivelBots !== null && payload.nivelBots !== '') {
+      const validacionNivel = validarNivelParaCanal(payload.nivelBots, CANALES_BOTS.BOTS_IA, 5);
+      if (!validacionNivel.ok) {
+        return responderCb(cb, { ok: false, code: validacionNivel.code, error: validacionNivel.error });
+      }
+      sesion.configurar({ ...payload, nivelBots: validacionNivel.nivel });
+      return responderCb(cb, { ok: true });
+    }
     sesion.configurar(payload || {});
     return responderCb(cb, { ok: true });
   });

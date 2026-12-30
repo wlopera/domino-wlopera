@@ -12,6 +12,10 @@
 
 const fs = require('fs');
 const path = require('path');
+const {
+  esNivelElegibleSenalRapida,
+  resolverUsoSenalRapida
+} = require('./protocoloSenalRapida');
 
 const BOTS_IA_SAVES_DIR = path.join(__dirname, '..', 'bots_ia_saves');
 
@@ -40,6 +44,12 @@ function rutaArchivoPartida(partidaId) {
   return ruta;
 }
 
+function sanitizarDecisionPersistida(entry) {
+  if (!entry || typeof entry !== 'object') return entry;
+  const { manosReales: _omitManos, ...limpia } = entry;
+  return limpia;
+}
+
 /**
  * Normaliza la estructura de una ronda guardada para asegurar campos consistentes.
  */
@@ -47,8 +57,18 @@ function normalizarRondaGuardada(ronda) {
   if (!ronda || typeof ronda !== 'object') {
     throw new Error('Datos de ronda inválidos.');
   }
+  const nivelBots = typeof ronda.nivelBots === 'number' ? ronda.nivelBots : null;
+  const esRayosX = nivelBots === 7;
+  const usarSenalRapida = resolverUsoSenalRapida(nivelBots, ronda.usarSenalRapida === true);
+  const accionesNorm = Array.isArray(ronda.acciones) ? ronda.acciones : [];
+  const historialNorm = Array.isArray(ronda.historialDecisiones)
+    ? ronda.historialDecisiones.map(sanitizarDecisionPersistida)
+    : [];
   return {
     roundNumber: Number(ronda.roundNumber) || 1,
+    nivelBots,
+    esRayosX,
+    usarSenalRapida,
     fecha: ronda.fecha || new Date().toISOString(),
     salidorId: ronda.salidorId || null,
     requireDoubleSix: Boolean(ronda.requireDoubleSix),
@@ -60,8 +80,8 @@ function normalizarRondaGuardada(ronda) {
       : { team1: 0, team2: 0 },
     resultado: ronda.resultado || null,
     jugadores: Array.isArray(ronda.jugadores) ? ronda.jugadores : [],
-    acciones: Array.isArray(ronda.acciones) ? ronda.acciones : [],
-    historialDecisiones: Array.isArray(ronda.historialDecisiones) ? ronda.historialDecisiones : [],
+    acciones: accionesNorm,
+    historialDecisiones: historialNorm,
     auditoriaMC: ronda.auditoriaMC || null
   };
 }
@@ -93,6 +113,18 @@ function guardarRondaEnPartida(partidaId, metaPartida, datosRonda) {
       creadaEn: ahora,
       actualizadaEn: ahora,
       nombreHumano: (metaPartida && metaPartida.nombreHumano) || 'Jugador',
+      ...(metaPartida && typeof metaPartida.nivelBots === 'number'
+        ? { nivelBots: metaPartida.nivelBots, esRayosX: metaPartida.nivelBots === 7 }
+        : {}),
+      usarSenalRapida: resolverUsoSenalRapida(
+        metaPartida && typeof metaPartida.nivelBots === 'number'
+          ? metaPartida.nivelBots
+          : rondaNorm.nivelBots,
+        Boolean(
+          (metaPartida && metaPartida.usarSenalRapida === true) ||
+          rondaNorm.usarSenalRapida === true
+        )
+      ),
       nivelesPorBot: (metaPartida && metaPartida.nivelesPorBot) || {},
       equipos: (metaPartida && metaPartida.equipos) || null,
       marcador: (metaPartida && metaPartida.marcador) || { team1: 0, team2: 0 },
@@ -103,6 +135,16 @@ function guardarRondaEnPartida(partidaId, metaPartida, datosRonda) {
   } else {
     registro.actualizadaEn = ahora;
     if (metaPartida && metaPartida.nombreHumano) registro.nombreHumano = metaPartida.nombreHumano;
+    if (metaPartida && typeof metaPartida.nivelBots === 'number') {
+      registro.nivelBots = metaPartida.nivelBots;
+      registro.esRayosX = metaPartida.nivelBots === 7;
+    }
+    if (metaPartida && typeof metaPartida.usarSenalRapida === 'boolean') {
+      registro.usarSenalRapida = resolverUsoSenalRapida(
+        typeof registro.nivelBots === 'number' ? registro.nivelBots : rondaNorm.nivelBots,
+        metaPartida.usarSenalRapida
+      );
+    }
     if (metaPartida && metaPartida.nivelesPorBot) registro.nivelesPorBot = metaPartida.nivelesPorBot;
     if (metaPartida && metaPartida.equipos) registro.equipos = metaPartida.equipos;
     if (metaPartida && metaPartida.marcador) registro.marcador = metaPartida.marcador;
@@ -181,6 +223,10 @@ function listarPartidasGuardadas() {
         creadaEn: data.creadaEn || stat.birthtime.toISOString(),
         actualizadaEn: data.actualizadaEn || stat.mtime.toISOString(),
         nombreHumano: data.nombreHumano || 'Jugador',
+        ...(typeof data.nivelBots === 'number'
+          ? { nivelBots: data.nivelBots, esRayosX: data.nivelBots === 7 }
+          : {}),
+        usarSenalRapida: Boolean(data.usarSenalRapida),
         nivelesPorBot: data.nivelesPorBot || {},
         marcador: data.marcador || { team1: 0, team2: 0 },
         totalRondas: rondas.length,
@@ -236,10 +282,19 @@ function construirReplayCanonicoDeRonda(ronda) {
     return null;
   }
 
+  const esRondaSenalRapida =
+    Boolean(ronda.usarSenalRapida === true) &&
+    (esNivelElegibleSenalRapida(ronda.nivelBots) ||
+      ronda.jugadores.some((j) => Boolean(j && j.esBot) && esNivelElegibleSenalRapida(j.nivel)));
+
   return {
     version: 1,
     ronda: Number(ronda.roundNumber) || 1,
     modalidad: 'bots_ia',
+    ...(typeof ronda.nivelBots === 'number'
+      ? { nivelBots: ronda.nivelBots, esRayosX: ronda.nivelBots === 7 }
+      : {}),
+    usarSenalRapida: esRondaSenalRapida,
     salidorId: ronda.salidorId || null,
     requireDoubleSix: Boolean(ronda.requireDoubleSix),
     jugadores: ronda.jugadores.map((j, idx) => ({
@@ -251,15 +306,22 @@ function construirReplayCanonicoDeRonda(ronda) {
       nivel: j.nivel ?? null,
       fichasIniciales: (j.fichasIniciales || []).map((f) => ({ left: f.left, right: f.right }))
     })),
-    acciones: ronda.acciones.map((a, idx) => ({
-      paso: Number(a.paso) || (idx + 1),
-      jugadorId: a.jugadorId,
-      tipo: a.tipo === 'pasar' || !a.ficha ? 'pasar' : 'jugar',
-      ficha: a.ficha ? { left: a.ficha.left, right: a.ficha.right } : null,
-      extremo: a.extremo || null,
-      origen: a.origen || null,
-      descripcion: a.descripcion || (a.tipo === 'pasar' ? 'Paso oficial' : '')
-    }))
+    acciones: ronda.acciones.map((a, idx) => {
+      const esPase = a.tipo === 'pasar' || !a.ficha;
+      const base = {
+        paso: Number(a.paso) || (idx + 1),
+        jugadorId: a.jugadorId,
+        tipo: esPase ? 'pasar' : 'jugar',
+        ficha: esPase ? null : { left: a.ficha.left, right: a.ficha.right },
+        extremo: esPase ? null : (a.extremo || null),
+        origen: a.origen || null,
+        descripcion: a.descripcion || (esPase ? 'Paso oficial' : '')
+      };
+      if (esRondaSenalRapida && !esPase) {
+        base.senalRapida = Boolean(a.senalRapida);
+      }
+      return base;
+    })
   };
 }
 

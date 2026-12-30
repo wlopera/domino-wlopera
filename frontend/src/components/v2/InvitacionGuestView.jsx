@@ -1,8 +1,26 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { BACKEND_URL } from '../../utils/backendUrl';
 import { useAuth } from '../../context/AuthContext';
+import {
+  CANALES_BOTS,
+  CATALOGO_VELOCIDADES_BOT,
+  VELOCIDAD_BOTS_DEFECTO,
+  USAR_SENAL_RAPIDA_DEFECTO,
+  esNivelElegibleSenalRapida,
+  obtenerCatalogoParaCanal,
+  obtenerMetaNivelBot,
+  normalizarNivelUniforme,
+} from '../../utils/catalogoNivelesBot';
 
 const MAX_APODO = 20;
+const DESCRIPCION_NIVEL_GUEST = {
+  1: 'Heurístico rápido.',
+  2: 'Monte Carlo y Solver exacto.',
+  3: 'Monte Carlo + Gemini selectivo.',
+  4: 'Orquestador Multi-Estrategia.',
+  5: 'Gran Maestro (+) con evaluación 2-ply.',
+  6: 'Leyenda (100% limpio): Sudoku Capa A, aperturas Capa B y PIMC-Solver.',
+};
 
 function sanitizarApodoInput(valor) {
   return String(valor || '')
@@ -26,10 +44,19 @@ const InvitacionGuestView = ({ onPartidaIniciada }) => {
   const [invite, setInvite] = useState(null);
   const [hasActiveSession, setHasActiveSession] = useState(false);
   const [activeNickname, setActiveNickname] = useState('');
+  const [activeBotLevel, setActiveBotLevel] = useState(5);
+  const [nivelBots, setNivelBots] = useState(5);
+  const [velocidadBots, setVelocidadBots] = useState(VELOCIDAD_BOTS_DEFECTO);
+  const [usarSenalRapida, setUsarSenalRapida] = useState(USAR_SENAL_RAPIDA_DEFECTO);
+  const admiteSenalRapidaGuest = esNivelElegibleSenalRapida(nivelBots);
+  const usarSenalRapidaGuestEfectivo = admiteSenalRapidaGuest && usarSenalRapida;
   const [remainingMs, setRemainingMs] = useState(0);
   const [error, setError] = useState('');
   const [nickname, setNickname] = useState('');
   const [procesando, setProcesando] = useState(false);
+  const catalogoGuest = obtenerCatalogoParaCanal(CANALES_BOTS.GUEST);
+  const metaNivelGuest = obtenerMetaNivelBot(nivelBots, 5);
+  const metaNivelActivo = obtenerMetaNivelBot(activeBotLevel, 5);
 
   const cargarInvitacion = useCallback(async () => {
     if (!inviteToken) {
@@ -48,6 +75,11 @@ const InvitacionGuestView = ({ onPartidaIniciada }) => {
       setInvite(data.invite || null);
       setHasActiveSession(Boolean(data.hasActiveSession));
       setActiveNickname(data.activeNickname || '');
+      if (data.activeBotLevel) {
+        setActiveBotLevel(
+          normalizarNivelUniforme(data.activeBotLevel, 5, { canal: CANALES_BOTS.GUEST })
+        );
+      }
       if (data.activeNickname) {
         setNickname((prev) => prev || data.activeNickname);
       }
@@ -58,6 +90,7 @@ const InvitacionGuestView = ({ onPartidaIniciada }) => {
         onPartidaIniciada({
           resumedOnly: true,
           nickname: data.activeNickname || '',
+          nivelBots: normalizarNivelUniforme(data.activeBotLevel, 5, { canal: CANALES_BOTS.GUEST }),
           invite: data.invite || null,
         });
         return;
@@ -104,6 +137,7 @@ const InvitacionGuestView = ({ onPartidaIniciada }) => {
         onPartidaIniciada({
           resumedOnly: true,
           nickname: apodo,
+          nivelBots: activeBotLevel || 5,
           invite,
         });
       }
@@ -136,6 +170,9 @@ const InvitacionGuestView = ({ onPartidaIniciada }) => {
           attemptId: inicio.attemptId,
           attemptNumber: inicio.attemptNumber,
           nickname: inicio.nickname,
+          nivelBots,
+          velocidadBots,
+          usarSenalRapida: usarSenalRapidaGuestEfectivo,
           invite: inicio.invite,
           resumedOnly: Boolean(inicio.resumed),
         });
@@ -168,7 +205,7 @@ const InvitacionGuestView = ({ onPartidaIniciada }) => {
           <div className="v2-badge-done">🔄 PARTIDA EN CURSO</div>
           <h1 className="v2-title">¡Bienvenido de vuelta{activeNickname ? `, ${activeNickname}` : ''}!</h1>
           <p className="v2-subtitle">
-            Tu partida contra 3 Bots N4 sigue activa en la mesa. Puedes reanudarla sin gastar otro uso.
+            Tu partida contra 3 Bots ({metaNivelActivo.etiqueta}) sigue activa en la mesa. Puedes reanudarla sin gastar otro uso.
           </p>
           {error && <div className="v2-error">⚠️ {error}</div>}
           <button
@@ -224,7 +261,7 @@ const InvitacionGuestView = ({ onPartidaIniciada }) => {
   return (
     <div className="v2-screen">
       <div className="v2-card">
-        <div className="v2-badge-vip">✨ INVITACIÓN VIP — BOTS N4</div>
+        <div className="v2-badge-vip">✨ INVITACIÓN VIP — {metaNivelGuest.badge}</div>
         <h1 className="v2-title">🀄 Dominó WLOPERA</h1>
         {invite && invite.label && <p className="v2-invite-label">{invite.label}</p>}
 
@@ -256,6 +293,64 @@ const InvitacionGuestView = ({ onPartidaIniciada }) => {
             autoComplete="nickname"
             autoFocus
           />
+
+          <div className="v2-level-group">
+            <span className="v2-label">Nivel uniforme de los 3 bots</span>
+            <div className="v2-level-selector">
+              {catalogoGuest.map((item) => (
+                <button
+                  key={item.nivel}
+                  type="button"
+                  className={`v2-level-btn ${item.nivel === 5 ? 'n5' : ''} ${item.nivel === 6 ? 'n6' : ''} ${nivelBots === item.nivel ? 'active' : ''}`}
+                  onClick={() => setNivelBots(item.nivel)}
+                >
+                  {item.etiqueta}
+                </button>
+              ))}
+            </div>
+            <p className="v2-level-hint">
+              {metaNivelGuest.etiqueta}: {DESCRIPCION_NIVEL_GUEST[nivelBots]}
+            </p>
+          </div>
+
+          <div className="v2-level-group">
+            <span className="v2-label">Velocidad de respuesta de los bots</span>
+            <div className="v2-level-selector">
+              {CATALOGO_VELOCIDADES_BOT.map((vel) => (
+                <button
+                  key={vel.id}
+                  type="button"
+                  className={`v2-level-btn ${velocidadBots === vel.id ? 'active' : ''}`}
+                  onClick={() => setVelocidadBots(vel.id)}
+                  title={vel.descripcion}
+                >
+                  {vel.etiqueta}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="v2-level-group">
+            <label
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 8,
+                cursor: admiteSenalRapidaGuest ? 'pointer' : 'not-allowed',
+                opacity: admiteSenalRapidaGuest ? 1 : 0.55,
+              }}
+            >
+              <input
+                type="checkbox"
+                checked={usarSenalRapidaGuestEfectivo}
+                disabled={!admiteSenalRapidaGuest}
+                onChange={(e) => setUsarSenalRapida(e.target.checked)}
+              />
+              <span className="v2-label" style={{ margin: 0 }}>
+                Pensada rápida (+) y destello violeta {admiteSenalRapidaGuest ? '(N4–N6)' : '(solo N4–N6)'}
+              </span>
+            </label>
+          </div>
 
           {error && <div className="v2-error">⚠️ {error}</div>}
 

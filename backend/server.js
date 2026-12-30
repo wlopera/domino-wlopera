@@ -18,6 +18,10 @@ const { rutaToken, autenticarSocket, normalizarNombre } = require('./network/ide
 const salasRed = require('./network/salas');
 const { rutasBotsAvanzados, registrarSocketBotsAvanzados } = require('./bot-engine/rutasBotsAvanzados');
 const { registrarSocketGuest } = require('./bot-engine/sesionGuest');
+const {
+  CANALES_BOTS,
+  validarNivelParaCanal,
+} = require('./bot-engine/catalogoNivelesBot');
 const { rutasTorneoIA, registrarSocketTorneoIA } = require('./torneo-ia/rutasTorneoIA');
 const { inicializarEsquema, cerrarDB } = require('./db/sqlite');
 const { inicializarSuperAdmin } = require('./services/authService');
@@ -70,6 +74,24 @@ function crearAplicacionV2({ dbPath = null, socketFloodMax = null, socketFloodWi
 
   // Ruta de acceso del menú: emite el token JWT para el socket humano de la red (<= 32 KB).
   app.post('/api/token', express.json({ limit: '32kb' }), rutaToken);
+
+  // Preview público de solo lectura para mostrar nombre/nivel/aviso N7 antes de unirse por ticket.
+  app.get('/api/sala-invitacion-info', (req, res) => {
+    if (!estaAccesoPublicoHabilitado()) {
+      return res.status(503).json({
+        ok: false,
+        code: 'PUBLIC_ACCESS_LOCKED',
+        error: 'El acceso público está pausado temporalmente por el administrador.',
+      });
+    }
+    const salaId = (req.query && (req.query.salaId || req.query.sala_id)) || '';
+    const ticket = (req.query && req.query.ticket) || '';
+    const info = salasRed.obtenerInfoPublicaInvitacion(salaId, ticket);
+    if (!info.ok) {
+      return res.status(404).json(info);
+    }
+    return res.json(info);
+  });
 
   // Validación de clave para Bots Avanzados y Torneo Bots IA (<= 32 KB)
   app.post('/api/validar-clave-bots', express.json({ limit: '32kb' }), (req, res) => {
@@ -193,11 +215,19 @@ function crearAplicacionV2({ dbPath = null, socketFloodMax = null, socketFloodWi
       if (!nombre_sala) return respond(cb, { ok: false, error: 'El nombre de la partida es obligatorio' });
       const yaEnPartida = salasRed.obtenerSalaPorHumano(socket.id_usuario);
       if (yaEnPartida) return respond(cb, { ok: false, error: 'Ya estás en una partida', sala_id: yaEnPartida.id_sala });
+      const nivelSolicitado = payload && (payload.nivelBots !== undefined ? payload.nivelBots : payload.botLevel);
+      const validacionNivel = validarNivelParaCanal(nivelSolicitado, CANALES_BOTS.HUMANO, 5);
+      if (!validacionNivel.ok) {
+        return respond(cb, { ok: false, code: validacionNivel.code, error: validacionNivel.error });
+      }
       const sala = salasRed.crearSala({
         id_usuario: socket.id_usuario,
         nombre_usuario: socket.nombre_usuario,
         nombre_sala,
         mostrarGuiaJugada: payload && payload.mostrarGuiaJugada !== undefined ? Boolean(payload.mostrarGuiaJugada) : true,
+        nivelBots: validacionNivel.nivel,
+        velocidadBots: payload && payload.velocidadBots,
+        usarSenalRapida: Boolean(payload && payload.usarSenalRapida === true),
       });
       salasRed.vincularSocketASala(socket, sala.id_sala);
       salasRed.broadcastResumen(sala, io);

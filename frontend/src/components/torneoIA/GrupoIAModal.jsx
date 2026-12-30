@@ -1,11 +1,26 @@
 import React, { useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { X, Film } from 'lucide-react';
 import { useEsc } from '../../hooks/useEsc';
+import useVentanaModal from '../../hooks/useVentanaModal';
+import ResizeHandles8 from '../ResizeHandles8';
 
 const MAX_RONDAS_GRUPO = 12;
 
 const GrupoIAModal = ({ torneo, phaseNum, groupId, onClose, onSelectTeam, onAbrirReplay }) => {
   useEsc(onClose);
+  const {
+    modalRef,
+    interactuando,
+    iniciarArrastre,
+    iniciarRedimension,
+    ventanaStyle
+  } = useVentanaModal({
+    initialWidth: 720,
+    initialHeight: 600,
+    minWidth: 380,
+    minHeight: 320
+  });
 
   const info = useMemo(() => {
     const fase = torneo && torneo.phases && torneo.phases[phaseNum];
@@ -92,10 +107,19 @@ const GrupoIAModal = ({ torneo, phaseNum, groupId, onClose, onSelectTeam, onAbri
     );
   };
 
-  return (
+  const contenido = (
     <div className="torneo-ia-modal-overlay" onClick={onClose}>
-      <div className="torneo-ia-modal-card" onClick={(e) => e.stopPropagation()}>
-        <div className="torneo-ia-modal-head">
+      <div
+        ref={modalRef}
+        className={`torneo-ia-modal-card wm-movable-modal ${interactuando ? 'wm-interacting' : ''}`}
+        style={ventanaStyle}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div
+          className="torneo-ia-modal-head wm-drag-header"
+          onPointerDown={iniciarArrastre}
+          title="Arrastra para mover la ventana"
+        >
           <div>
             <h3 style={{ margin: 0, fontSize: 18 }}>
               {grupo.name} — {fase.name}
@@ -139,9 +163,12 @@ const GrupoIAModal = ({ torneo, phaseNum, groupId, onClose, onSelectTeam, onAbri
             </div>
           )}
         </div>
+        <ResizeHandles8 onStartResize={iniciarRedimension} />
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(contenido, document.body) : contenido;
 };
 
 export default GrupoIAModal;

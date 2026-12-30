@@ -5,6 +5,16 @@ const crypto = require('crypto');
 const configTorneoIA = require('./config/torneo_ia_config.json');
 const { TOTAL_EQUIPOS, validarEsquemaEquiposIA } = require('./equiposService');
 const { SCHEMA_VERSION, TIPO_TORNEO, guardarSnapshotRondaIA } = require('./persistenciaService');
+const {
+  CANALES_BOTS,
+  VELOCIDAD_BOTS_DEFECTO,
+  USAR_SENAL_RAPIDA_DEFECTO,
+  normalizarVelocidadBots,
+  validarNivelParaCanal,
+  formatearEtiquetaNivel,
+  formatearNombreOficialNivel,
+} = require('../bot-engine/catalogoNivelesBot');
+const { resolverUsoSenalRapida } = require('../bot-engine/protocoloSenalRapida');
 
 const META_PUNTOS_PARTIDO = Number(configTorneoIA.puntosMeta) || 100;
 const RONDAS_GRUPO = Number(configTorneoIA.rondasGrupo) || 6;
@@ -236,7 +246,29 @@ function crearTorneoIA(opciones = {}) {
     model = null,
     warning = null,
     preserveOrder = false,
+    nivelBotsVivo = null,
+    botLevelVivo = null,
+    velocidadBotsVivo = VELOCIDAD_BOTS_DEFECTO,
+    usarSenalRapidaVivo = USAR_SENAL_RAPIDA_DEFECTO,
   } = opciones;
+
+  const nivelDefectoVivo = configTorneoIA.nivelVivoPorDefecto || 'N5';
+  const nivelSolicitado = nivelBotsVivo !== null && nivelBotsVivo !== undefined
+    ? nivelBotsVivo
+    : botLevelVivo;
+  const validacionNivel = validarNivelParaCanal(
+    nivelSolicitado,
+    CANALES_BOTS.TORNEO_IA,
+    nivelDefectoVivo
+  );
+  if (!validacionNivel.ok) {
+    const err = new Error(validacionNivel.error);
+    err.code = validacionNivel.code;
+    throw err;
+  }
+  const nivelBotsVivoNorm = validacionNivel.nivel;
+  const botLevelVivoNorm = formatearEtiquetaNivel(nivelBotsVivoNorm);
+  const botLevelEtiquetaVivo = formatearNombreOficialNivel(nivelBotsVivoNorm);
 
   const validacion = validarEsquemaEquiposIA(teams, TOTAL_EQUIPOS);
   if (!validacion.valid) {
@@ -269,6 +301,11 @@ function crearTorneoIA(opciones = {}) {
       targetPoints: META_PUNTOS_PARTIDO,
       roundsPerGroup: RONDAS_GRUPO,
       tiebreakRound: RONDA_DESEMPATE,
+      nivelBotsVivo: nivelBotsVivoNorm,
+      botLevelVivo: botLevelVivoNorm,
+      botLevelEtiquetaVivo,
+      velocidadBotsVivo: normalizarVelocidadBots(velocidadBotsVivo, VELOCIDAD_BOTS_DEFECTO),
+      usarSenalRapidaVivo: resolverUsoSenalRapida(nivelBotsVivoNorm, usarSenalRapidaVivo === true),
     },
     teams: teams.map((t) => ({
       ...t,

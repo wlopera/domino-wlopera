@@ -5,7 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node test/core_reglas.js && node test/bot_engine.js && node test/torneo_ia_engine.js && node test/multijugador_n4.js && node test/sqlite_invites.js && node test/guest_session.js && node test/gemini_guard.js && node test/security_layers.js && node test/e2e_admin_panel.js",
+    "test": "node test/core_reglas.js && node test/bot_engine.js && node test/bots_nivel_5.js && node test/bots_niveles_6_7.js && node test/torneo_ia_engine.js && node test/multijugador_n4.js && node test/sqlite_invites.js && node test/guest_session.js && node test/gemini_guard.js && node test/security_layers.js && node test/e2e_admin_panel.js",
     "dev": "nodemon server.js"
   },
   "keywords": [],

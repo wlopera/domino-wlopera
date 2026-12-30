@@ -18,10 +18,31 @@ const {
   esDoble,
   claveFicha
 } = require('./memoriaPublica');
+const {
+  esBotElegibleSenalRapida,
+  esNivelElegibleSenalRapida,
+  resolverUsoSenalRapida
+} = require('./protocoloSenalRapida');
+
+const FACTORES_APERTURA_N6_DEFECTO = Object.freeze({
+  turnosMaximos: 4,
+  salidaSinDobleMayorRefuerzo: 0.84,
+  salidaDobleBajoMayoria: 1.32,
+  salidaMixtaMayoria: 1.16,
+  cuadreTempranoPinta: 1.42,
+  cuadreTempranoPintaTapada: 0.88,
+  abrirPintaNuevaTemprano: 1.22,
+  companeroEvitaPintaRival: 0.80,
+  sacrificioDobleAltoTemprano: 0.82,
+  dobleTempranoEvitaOtraPunta: 0.86,
+  dobleBajoControlTemprano: 1.12
+});
 
 const FACTORES_DEFECTO = Object.freeze({
   maxIteracionesArcConsistency: 12,
+  maxIteracionesSudoku: 24,
   maxOcultasInterseccion: 9,
+  maxOcultasInterseccionSudoku: 10,
   maxNodosInterseccion: 2500,
   maxMundosInterseccion: 400,
   maxEventosHistorial: 60,
@@ -35,8 +56,11 @@ const FACTORES_DEFECTO = Object.freeze({
     pintaPropuestaVoluntaria: 1.65,
     pintaPropuestaReiterada: 2.25,
     pintaPropuestaFinal: 2.15,
-    taparPintaCompanero: 0.85
-  })
+    taparPintaCompanero: 0.85,
+    senalRapidaSalidaLibreFuerte: 2.45,
+    sinSenalRapidaRetencion: 1.75
+  }),
+  factoresAperturaN6: FACTORES_APERTURA_N6_DEFECTO
 });
 
 function limitarPeso(valor, pesoMin, pesoMax) {
@@ -75,7 +99,7 @@ function calcularFichasOcultasLocal(memoria, manoBot) {
   return ocultas;
 }
 
-function construirResultadoInconsistente(otrosJugadores, fallasBasePorId) {
+function construirResultadoInconsistente(otrosJugadores, fallasBasePorId, opciones = {}) {
   const fichasDetectadas100 = {};
   const fallasExtendidas100 = {};
 
@@ -91,22 +115,37 @@ function construirResultadoInconsistente(otrosJugadores, fallasBasePorId) {
     fallasExtendidas100,
     totalDetectadas100: 0,
     dominiosPorClave: {},
+    pintasExclusivas100: {},
     interseccionExactaAplicada: false,
-    mundosValidosCapaA: 0
+    mundosValidosCapaA: 0,
+    resumenSudoku: {
+      activo: Boolean(opciones.modoSudoku),
+      iteracionesUsadas: 0,
+      puntoFijoAlcanzado: false,
+      pintasExclusivas100: {},
+      fichasLocalizadasCruzadas: [],
+      mundosValidosCapaA: 0
+    }
   };
 }
 
 /**
  * Refinamiento exacto por intersección de mundos válidos (acotado) para finales/recta final
- * con 2-3 fichas por jugador (por defecto <= 9 fichas ocultas).
+ * con 2-3 fichas por jugador (por defecto <= 9 fichas ocultas pendientes; <= 10 en Sudoku N6).
  *
+ * Separa primero las fichas ya fijas por propagación de restricciones y explora únicamente
+ * las pendientes, de modo que si Sudoku reduce el problema a 1 mundo se detecta aunque
+ * haya > 9 fichas ocultas totales.
  * Solo descarta `(ficha, jugador)` si la enumeración completa sin truncar demuestra que
  * ningún reparto válido de Capa A permite esa asignación (100% libre de falsos positivos).
  */
 function refinarDominiosPorInterseccionMundos(fichasOcultas, ids, cupos, dominios, opciones = {}) {
+  const maxOcultasDefecto = opciones.modoSudoku
+    ? FACTORES_DEFECTO.maxOcultasInterseccionSudoku
+    : FACTORES_DEFECTO.maxOcultasInterseccion;
   const maxOcultas = Math.max(
     1,
-    Number(opciones.maxOcultasInterseccion) || FACTORES_DEFECTO.maxOcultasInterseccion
+    Number(opciones.maxOcultasInterseccion) || maxOcultasDefecto
   );
   const maxNodos = Math.max(
     100,
@@ -118,52 +157,69 @@ function refinarDominiosPorInterseccionMundos(fichasOcultas, ids, cupos, dominio
   );
 
   const nFichas = fichasOcultas.length;
-  if (nFichas === 0 || nFichas > maxOcultas) {
+  if (nFichas === 0) {
     return { aplicada: false, inconsistente: false, mundosValidos: null };
   }
 
-  let hayIncertidumbre = false;
+  const cuposPendientes = { ...cupos };
+  const pendientes = [];
+
   for (let t = 0; t < nFichas; t++) {
-    if (dominios[t].size > 1) {
-      hayIncertidumbre = true;
-      break;
+    const dom = dominios[t];
+    if (dom.size === 0) {
+      return { aplicada: true, inconsistente: true, mundosValidos: 0 };
+    }
+    if (dom.size === 1) {
+      const unicoId = dom.values().next().value;
+      cuposPendientes[unicoId] -= 1;
+      if (cuposPendientes[unicoId] < 0) {
+        return { aplicada: true, inconsistente: true, mundosValidos: 0 };
+      }
+    } else {
+      pendientes.push({
+        t,
+        permitidos: Array.from(dom)
+      });
     }
   }
-  if (!hayIncertidumbre) {
+
+  if (pendientes.length === 0) {
+    for (let i = 0; i < ids.length; i++) {
+      if (cuposPendientes[ids[i]] !== 0) {
+        return { aplicada: true, inconsistente: true, mundosValidos: 0 };
+      }
+    }
     return { aplicada: true, inconsistente: false, mundosValidos: 1 };
   }
 
-  // Ordenar fichas por menor dominio primero (MRV) para podar rápido
-  const orden = [];
-  for (let t = 0; t < nFichas; t++) {
-    orden.push({
-      t,
-      permitidos: Array.from(dominios[t])
-    });
+  if (pendientes.length > maxOcultas) {
+    return { aplicada: false, inconsistente: false, mundosValidos: null };
   }
-  orden.sort((a, b) => a.permitidos.length - b.permitidos.length);
 
-  // Precomputar sufijos de fichas permitidas por jugador para poda de factibilidad
-  const sufijos = new Array(nFichas + 1);
-  sufijos[nFichas] = {};
+  // Ordenar fichas pendientes por menor dominio primero (MRV) para podar rápido
+  pendientes.sort((a, b) => a.permitidos.length - b.permitidos.length);
+
+  const nPend = pendientes.length;
+  const sufijos = new Array(nPend + 1);
+  sufijos[nPend] = {};
   for (let i = 0; i < ids.length; i++) {
-    sufijos[nFichas][ids[i]] = 0;
+    sufijos[nPend][ids[i]] = 0;
   }
-  for (let idx = nFichas - 1; idx >= 0; idx--) {
+  for (let idx = nPend - 1; idx >= 0; idx--) {
     const prev = sufijos[idx + 1];
     const actual = {};
     for (let i = 0; i < ids.length; i++) {
       const id = ids[i];
-      actual[id] = prev[id] + (orden[idx].permitidos.includes(id) ? 1 : 0);
+      actual[id] = prev[id] + (pendientes[idx].permitidos.includes(id) ? 1 : 0);
     }
     sufijos[idx] = actual;
   }
 
-  const cuposRestantes = { ...cupos };
-  const asignacionActual = new Array(nFichas);
-  const vistoEnAlgunMundo = new Array(nFichas);
-  for (let t = 0; t < nFichas; t++) {
-    vistoEnAlgunMundo[t] = new Set();
+  const cuposRestantes = { ...cuposPendientes };
+  const asignacionActual = new Array(nPend);
+  const vistoEnAlgunMundo = new Array(nPend);
+  for (let idx = 0; idx < nPend; idx++) {
+    vistoEnAlgunMundo[idx] = new Set();
   }
 
   let nodos = 0;
@@ -173,14 +229,14 @@ function refinarDominiosPorInterseccionMundos(fichasOcultas, ids, cupos, dominio
   function explorar(indice) {
     if (truncado) return;
 
-    if (indice === nFichas) {
+    if (indice === nPend) {
       if (mundosValidos >= maxMundos) {
         truncado = true;
         return;
       }
       mundosValidos += 1;
-      for (let t = 0; t < nFichas; t++) {
-        vistoEnAlgunMundo[t].add(asignacionActual[t]);
+      for (let idx = 0; idx < nPend; idx++) {
+        vistoEnAlgunMundo[idx].add(asignacionActual[idx]);
       }
       return;
     }
@@ -200,13 +256,13 @@ function refinarDominiosPorInterseccionMundos(fichasOcultas, ids, cupos, dominio
       }
     }
 
-    const { t, permitidos } = orden[indice];
+    const { permitidos } = pendientes[indice];
     for (let i = 0; i < permitidos.length; i++) {
       const id = permitidos[i];
       if (cuposRestantes[id] <= 0) continue;
 
       cuposRestantes[id] -= 1;
-      asignacionActual[t] = id;
+      asignacionActual[indice] = id;
       explorar(indice + 1);
       cuposRestantes[id] += 1;
 
@@ -224,9 +280,10 @@ function refinarDominiosPorInterseccionMundos(fichasOcultas, ids, cupos, dominio
     return { aplicada: true, inconsistente: true, mundosValidos: 0 };
   }
 
-  for (let t = 0; t < nFichas; t++) {
+  for (let idx = 0; idx < nPend; idx++) {
+    const t = pendientes[idx].t;
     for (const id of Array.from(dominios[t])) {
-      if (!vistoEnAlgunMundo[t].has(id)) {
+      if (!vistoEnAlgunMundo[idx].has(id)) {
         dominios[t].delete(id);
       }
     }
@@ -243,10 +300,11 @@ function refinarDominiosPorInterseccionMundos(fichasOcultas, ids, cupos, dominio
  * @param {Object} [opciones]
  */
 function deducirCapaExacta(fichasOcultas, otrosJugadores, opciones = {}) {
-  const maxIteraciones = Math.max(
-    1,
-    Number(opciones.maxIteraciones) || FACTORES_DEFECTO.maxIteracionesArcConsistency
-  );
+  const modoSudoku = Boolean(opciones.modoSudoku);
+  const rawMaxIter = modoSudoku
+    ? (opciones.maxIteracionesSudoku || opciones.maxIteraciones || FACTORES_DEFECTO.maxIteracionesSudoku)
+    : (opciones.maxIteraciones || FACTORES_DEFECTO.maxIteracionesArcConsistency);
+  const maxIteraciones = Math.max(1, Math.min(48, Number(rawMaxIter) || FACTORES_DEFECTO.maxIteracionesArcConsistency));
   const pintasMuertas = Array.isArray(opciones.pintasMuertas) ? opciones.pintasMuertas : [];
 
   const cupos = {};
@@ -266,7 +324,7 @@ function deducirCapaExacta(fichasOcultas, otrosJugadores, opciones = {}) {
 
   // Verificar coherencia básica de conteo
   if (sumaCupos !== fichasOcultas.length) {
-    return construirResultadoInconsistente(otrosJugadores, fallasBasePorId);
+    return construirResultadoInconsistente(otrosJugadores, fallasBasePorId, { modoSudoku });
   }
 
   // Dominios iniciales por ficha oculta
@@ -284,9 +342,25 @@ function deducirCapaExacta(fichasOcultas, otrosJugadores, opciones = {}) {
     dominios[t] = dom;
   }
 
+  // Precomputar índices de fichas ocultas por pinta para la regla de pintas cerradas (Sudoku)
+  const indicesPorPinta = {};
+  for (let pIdx = 0; pIdx < PINTAS.length; pIdx++) {
+    indicesPorPinta[PINTAS[pIdx]] = [];
+  }
+  for (let t = 0; t < fichasOcultas.length; t++) {
+    const f = fichasOcultas[t];
+    indicesPorPinta[f.left].push(t);
+    if (f.right !== f.left) {
+      indicesPorPinta[f.right].push(t);
+    }
+  }
+
   let inconsistente = false;
+  let iteracionesUsadas = 0;
+  let puntoFijoAlcanzado = false;
 
   for (let iter = 0; iter < maxIteraciones; iter++) {
+    iteracionesUsadas = iter + 1;
     let huboCambio = false;
 
     // 1. Dominio vacío o propietario único por ficha
@@ -355,7 +429,74 @@ function deducirCapaExacta(fichasOcultas, otrosJugadores, opciones = {}) {
     }
     if (inconsistente) break;
 
-    // 4. Regla de pares ajustados (Hall para 2 de 3 jugadores ajenos):
+    // 4. Pintas cerradas / exclusividad por pinta (Sudoku Capa A):
+    // Si solo un jugador puede tener las fichas ocultas de una pinta P, se asignan todas al 100%.
+    // Además verifica capacidad restante (pigeonhole) para fichas aún no asignadas de P.
+    for (let pIdx = 0; pIdx < PINTAS.length; pIdx++) {
+      const p = PINTAS[pIdx];
+      const indicesP = indicesPorPinta[p];
+      if (indicesP.length === 0) continue;
+
+      const candidatosPinta = new Set();
+      const candidatosPendientes = new Set();
+      let cantidadPendientesDeP = 0;
+
+      for (let k = 0; k < indicesP.length; k++) {
+        const t = indicesP[k];
+        const dom = dominios[t];
+        if (dom.size === 0) {
+          inconsistente = true;
+          break;
+        }
+        for (const candId of dom) {
+          candidatosPinta.add(candId);
+        }
+        if (dom.size > 1) {
+          cantidadPendientesDeP += 1;
+          for (const candId of dom) {
+            candidatosPendientes.add(candId);
+          }
+        }
+      }
+      if (inconsistente) break;
+
+      if (candidatosPinta.size === 0) {
+        inconsistente = true;
+        break;
+      }
+
+      if (candidatosPinta.size === 1) {
+        const idUnico = candidatosPinta.values().next().value;
+        for (let k = 0; k < indicesP.length; k++) {
+          const t = indicesP[k];
+          if (!dominios[t].has(idUnico)) {
+            inconsistente = true;
+            break;
+          }
+          if (dominios[t].size > 1) {
+            dominios[t] = new Set([idUnico]);
+            huboCambio = true;
+          }
+          if (!asignadas[idUnico].has(t)) {
+            asignadas[idUnico].add(t);
+            huboCambio = true;
+          }
+        }
+        if (inconsistente) break;
+      } else if (cantidadPendientesDeP > 0) {
+        let sumaCuposLibres = 0;
+        for (const candId of candidatosPendientes) {
+          sumaCuposLibres += Math.max(0, cupos[candId] - asignadas[candId].size);
+        }
+        if (sumaCuposLibres < cantidadPendientesDeP) {
+          inconsistente = true;
+          break;
+        }
+      }
+    }
+    if (inconsistente) break;
+
+    // 5. Regla de pares ajustados (Hall para 2 de 3 jugadores ajenos):
     // Si las fichas exclusivas de {idA, idB} igualan cupo(idA) + cupo(idB),
     // ninguna otra ficha puede pertenecer a idA ni a idB.
     if (ids.length === 3) {
@@ -400,31 +541,32 @@ function deducirCapaExacta(fichasOcultas, otrosJugadores, opciones = {}) {
     if (inconsistente) break;
 
     if (!huboCambio) {
+      puntoFijoAlcanzado = true;
       break;
     }
   }
 
   if (inconsistente) {
-    return construirResultadoInconsistente(otrosJugadores, fallasBasePorId);
+    return construirResultadoInconsistente(otrosJugadores, fallasBasePorId, { modoSudoku });
   }
 
-  // 5. Refinamiento exacto por intersección de mundos (acotado para <= 9 fichas ocultas)
+  // 6. Refinamiento exacto por intersección de mundos (acotado)
   const refInterseccion = refinarDominiosPorInterseccionMundos(
     fichasOcultas,
     ids,
     cupos,
     dominios,
-    opciones
+    { ...opciones, modoSudoku }
   );
 
   if (refInterseccion.inconsistente) {
-    return construirResultadoInconsistente(otrosJugadores, fallasBasePorId);
+    return construirResultadoInconsistente(otrosJugadores, fallasBasePorId, { modoSudoku });
   }
 
   if (refInterseccion.aplicada) {
     for (let t = 0; t < fichasOcultas.length; t++) {
       if (dominios[t].size === 0) {
-        return construirResultadoInconsistente(otrosJugadores, fallasBasePorId);
+        return construirResultadoInconsistente(otrosJugadores, fallasBasePorId, { modoSudoku });
       }
       if (dominios[t].size === 1) {
         const unicoId = dominios[t].values().next().value;
@@ -433,7 +575,50 @@ function deducirCapaExacta(fichasOcultas, otrosJugadores, opciones = {}) {
     }
   }
 
-  // Consolidar fichas detectadas al 100%, dominios por clave y fallas extendidas al 100%
+  // Consolidar pintas exclusivas 100%, fichas detectadas al 100%, dominios por clave y fallas extendidas
+  const pintasExclusivas100 = {};
+  for (let pIdx = 0; pIdx < PINTAS.length; pIdx++) {
+    const p = PINTAS[pIdx];
+    const indicesP = indicesPorPinta[p];
+    if (indicesP.length === 0) continue;
+
+    let duenoUnico = null;
+    let exclusiva = true;
+    for (let k = 0; k < indicesP.length; k++) {
+      const dom = dominios[indicesP[k]];
+      if (dom.size !== 1) {
+        exclusiva = false;
+        break;
+      }
+      const unicoId = dom.values().next().value;
+      if (duenoUnico === null) {
+        duenoUnico = unicoId;
+      } else if (duenoUnico !== unicoId) {
+        exclusiva = false;
+        break;
+      }
+    }
+
+    if (exclusiva && duenoUnico !== null) {
+      pintasExclusivas100[p] = duenoUnico;
+    }
+  }
+
+  const fichasLocalizadasCruzadas = [];
+  for (let t = 0; t < fichasOcultas.length; t++) {
+    if (dominios[t].size !== 1) continue;
+    const unicoId = dominios[t].values().next().value;
+    const f = fichasOcultas[t];
+    const esPorPintaCerrada =
+      pintasExclusivas100[f.left] === unicoId || pintasExclusivas100[f.right] === unicoId;
+    fichasLocalizadasCruzadas.push({
+      ficha: { left: f.left, right: f.right },
+      clave: claveFicha(f),
+      jugadorId: unicoId,
+      metodo: esPorPintaCerrada ? 'pinta_cerrada' : 'descarte_cruzado'
+    });
+  }
+
   const fichasDetectadas100 = {};
   const fallasExtendidas100 = {};
   const dominiosPorClave = {};
@@ -482,9 +667,178 @@ function deducirCapaExacta(fichasOcultas, otrosJugadores, opciones = {}) {
     fallasExtendidas100,
     totalDetectadas100,
     dominiosPorClave,
+    pintasExclusivas100,
     interseccionExactaAplicada: Boolean(refInterseccion.aplicada),
-    mundosValidosCapaA: refInterseccion.mundosValidos
+    mundosValidosCapaA: refInterseccion.mundosValidos,
+    resumenSudoku: {
+      activo: modoSudoku,
+      iteracionesUsadas,
+      puntoFijoAlcanzado,
+      pintasExclusivas100: { ...pintasExclusivas100 },
+      fichasLocalizadasCruzadas,
+      mundosValidosCapaA: refInterseccion.mundosValidos
+    }
   };
+}
+
+function resolverInterpretacionSenalRapida(memoria, botId, opciones = {}) {
+  if (typeof opciones.interpretarSenalRapida === 'boolean') {
+    return opciones.interpretarSenalRapida;
+  }
+
+  const regBot = memoria && memoria.jugadores && memoria.jugadores[botId];
+  const lectorEsHumano = typeof opciones.esHumano === 'boolean'
+    ? opciones.esHumano
+    : Boolean(regBot && regBot.esBot === false);
+
+  let nivelLector = null;
+  if (typeof opciones.nivelBot === 'number') {
+    nivelLector = opciones.nivelBot;
+  } else if (regBot && regBot.esBot === true && typeof regBot.nivelBot === 'number') {
+    nivelLector = regBot.nivelBot;
+  } else if (
+    regBot &&
+    regBot.esBot === true &&
+    memoria &&
+    memoria.meta &&
+    typeof memoria.meta.nivelBotsMesa === 'number'
+  ) {
+    nivelLector = memoria.meta.nivelBotsMesa;
+  }
+
+  const usarSenalFlag = typeof opciones.usarSenalRapida === 'boolean'
+    ? opciones.usarSenalRapida
+    : Boolean(memoria && memoria.meta && memoria.meta.usarSenalRapida === true);
+
+  return esBotElegibleSenalRapida(nivelLector, lectorEsHumano, usarSenalFlag);
+}
+
+/**
+ * Compuerta de emisor `+` en memoria: aplica a toda la mesa (bots y humano)
+ * únicamente cuando la partida activó `usarSenalRapida === true` en `N4–N7`.
+ */
+function esEmisorElegibleSenalRapidaEnMemoria(memoria, jugadorId, evento = null) {
+  const reg = memoria && memoria.jugadores && memoria.jugadores[jugadorId];
+  const nivelMesa =
+    memoria && memoria.meta && typeof memoria.meta.nivelBotsMesa === 'number'
+      ? memoria.meta.nivelBotsMesa
+      : null;
+  const usarSenalMesa = Boolean(memoria && memoria.meta && memoria.meta.usarSenalRapida === true);
+
+  if (evento && evento.emisorElegibleSenalRapida === false) {
+    return false;
+  }
+
+  if (evento && typeof evento.nivelBot === 'number') {
+    return resolverUsoSenalRapida(
+      evento.nivelBot,
+      usarSenalMesa || evento.emisorElegibleSenalRapida === true
+    );
+  }
+  if (reg && typeof reg.nivelBot === 'number') {
+    return resolverUsoSenalRapida(
+      reg.nivelBot,
+      usarSenalMesa || Boolean(evento && evento.emisorElegibleSenalRapida === true)
+    );
+  }
+
+  if (evento) {
+    if (evento.emisorElegibleSenalRapida !== true) {
+      return false;
+    }
+    if (nivelMesa !== null) {
+      return esNivelElegibleSenalRapida(nivelMesa);
+    }
+    return true;
+  }
+
+  if (nivelMesa !== null) {
+    return resolverUsoSenalRapida(nivelMesa, usarSenalMesa);
+  }
+
+  const historial = memoria && memoria.tablero && Array.isArray(memoria.tablero.historialCompleto)
+    ? memoria.tablero.historialCompleto
+    : [];
+  for (let i = 0; i < historial.length; i++) {
+    const ev = historial[i];
+    if (ev && ev.jugadorId === jugadorId && ev.emisorElegibleSenalRapida === true) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function resolverUsoLibroAperturas(memoria, botId, opciones = {}) {
+  if (typeof opciones.usarLibroAperturas === 'boolean') {
+    return opciones.usarLibroAperturas;
+  }
+
+  const regBot = memoria && memoria.jugadores && memoria.jugadores[botId];
+  const lectorEsHumano = typeof opciones.esHumano === 'boolean'
+    ? opciones.esHumano
+    : Boolean(regBot && regBot.esBot === false);
+  if (lectorEsHumano) {
+    return false;
+  }
+
+  let nivelLector = null;
+  if (typeof opciones.nivelBot === 'number') {
+    nivelLector = opciones.nivelBot;
+  } else if (regBot && regBot.esBot === true && typeof regBot.nivelBot === 'number') {
+    nivelLector = regBot.nivelBot;
+  } else if (
+    regBot &&
+    regBot.esBot === true &&
+    memoria &&
+    memoria.meta &&
+    typeof memoria.meta.nivelBotsMesa === 'number'
+  ) {
+    nivelLector = memoria.meta.nivelBotsMesa;
+  }
+
+  return nivelLector === 6;
+}
+
+function agregarUnicoNumero(lista, valor) {
+  if (typeof valor !== 'number' || !Number.isFinite(valor)) return;
+  if (!lista.includes(valor)) {
+    lista.push(valor);
+  }
+}
+
+function extraerFallasSenalRapidaDesdeMemoria(memoria, jugadorId) {
+  const fallas = [];
+  const reg = memoria && memoria.jugadores && memoria.jugadores[jugadorId];
+  if (
+    reg &&
+    Array.isArray(reg.fallasSenalRapida) &&
+    reg.fallasSenalRapida.length > 0 &&
+    esEmisorElegibleSenalRapidaEnMemoria(memoria, jugadorId, null)
+  ) {
+    for (let i = 0; i < reg.fallasSenalRapida.length; i++) {
+      agregarUnicoNumero(fallas, reg.fallasSenalRapida[i]);
+    }
+  }
+
+  const historial = memoria && memoria.tablero && Array.isArray(memoria.tablero.historialCompleto)
+    ? memoria.tablero.historialCompleto
+    : [];
+  const esSalidaObligada = Boolean(memoria && memoria.meta && memoria.meta.requireDoubleSix);
+
+  for (let i = 0; i < historial.length; i++) {
+    const ev = historial[i];
+    if (!ev || ev.jugadorId !== jugadorId) continue;
+    if (ev.senalRapida !== true) continue;
+    if (!esEmisorElegibleSenalRapidaEnMemoria(memoria, jugadorId, ev)) continue;
+
+    if (ev.accion === 'JUGO' && typeof ev.pintaConectada === 'number') {
+      agregarUnicoNumero(fallas, ev.pintaConectada);
+    } else if (ev.accion === 'SALIO' && esSalidaObligada && ev.ficha && esDoble(ev.ficha)) {
+      agregarUnicoNumero(fallas, ev.ficha.left);
+    }
+  }
+
+  return fallas;
 }
 
 function obtenerCompaneroId(memoria, jugadorId) {
@@ -514,6 +868,18 @@ function inferirCapaProbabilistica(memoria, botId, fichasOcultas, otrosJugadores
   );
   const pesoMin = typeof opciones.pesoMin === 'number' ? opciones.pesoMin : FACTORES_DEFECTO.pesoMin;
   const pesoMax = typeof opciones.pesoMax === 'number' ? opciones.pesoMax : FACTORES_DEFECTO.pesoMax;
+  const interpretarSenalRapida = Boolean(opciones.interpretarSenalRapida);
+  const usarLibroAperturas = Boolean(opciones.usarLibroAperturas);
+  const cfgApertura = {
+    ...FACTORES_APERTURA_N6_DEFECTO,
+    ...(opciones.factoresAperturaN6 || {})
+  };
+  const turnosLibroAperturas = Math.max(
+    1,
+    Math.min(8, Number(opciones.turnosLibroAperturas) || cfgApertura.turnosMaximos)
+  );
+  let eventosAperturaEvaluados = 0;
+  const patronesApertura = [];
 
   const otrosIds = otrosJugadores.map((j) => j.id);
   const otrosSet = new Set(otrosIds);
@@ -530,12 +896,18 @@ function inferirCapaProbabilistica(memoria, botId, fichasOcultas, otrosJugadores
   const evitacionesPorJugador = {};
   const pintasPropuestasPorJugador = {};
   const fichasInicialesEstimadas = {};
+  const senalesRapidasPorJugador = {};
 
   for (let i = 0; i < otrosJugadores.length; i++) {
     const id = otrosJugadores[i].id;
     pesosPorJugador[id] = {};
     evitacionesPorJugador[id] = [0, 0, 0, 0, 0, 0, 0];
     pintasPropuestasPorJugador[id] = new Set();
+    senalesRapidasPorJugador[id] = {
+      fallasConfirmadasSenal: [],
+      salidasFuertes: [],
+      pintasRetenidas: []
+    };
 
     for (let t = 0; t < fichasOcultas.length; t++) {
       const f = fichasOcultas[t];
@@ -648,6 +1020,79 @@ function inferirCapaProbabilistica(memoria, botId, fichasOcultas, otrosJugadores
             multiplicarPesoPinta(pid, f.left, factorSalidaMixta);
             multiplicarPesoPinta(pid, f.right, factorSalidaMixta);
           }
+
+          // Señal `+` exclusiva N5+/N6: en salida libre indica >= 3 fichas de la pinta de salida
+          if (
+            interpretarSenalRapida &&
+            ev.senalRapida === true &&
+            esEmisorElegibleSenalRapidaEnMemoria(memoria, pid, ev)
+          ) {
+            const factorFuerte = cfgFactores.senalRapidaSalidaLibreFuerte || 2.45;
+            if (esFichaDoble) {
+              multiplicarPesoPinta(pid, f.left, factorFuerte);
+              agregarUnicoNumero(senalesRapidasPorJugador[pid].salidasFuertes, f.left);
+            } else {
+              const factorMixtaFuerte = 1 + (factorFuerte - 1) * 0.65;
+              multiplicarPesoPinta(pid, f.left, factorMixtaFuerte);
+              multiplicarPesoPinta(pid, f.right, factorMixtaFuerte);
+              agregarUnicoNumero(senalesRapidasPorJugador[pid].salidasFuertes, f.left);
+              agregarUnicoNumero(senalesRapidasPorJugador[pid].salidasFuertes, f.right);
+            }
+          }
+
+          // Libro de Aperturas Venezolano (estrictamente Capa B, exclusivo N6)
+          if (usarLibroAperturas && ev.turno <= turnosLibroAperturas) {
+            eventosAperturaEvaluados += 1;
+            if (!esFichaDoble) {
+              multiplicarPesoFicha(pid, '6-6', cfgApertura.salidaSinDobleMayorRefuerzo);
+              multiplicarPesoFicha(pid, '5-5', cfgApertura.salidaSinDobleMayorRefuerzo);
+              multiplicarPesoFicha(pid, '4-4', cfgApertura.salidaSinDobleMayorRefuerzo);
+              multiplicarPesoPinta(pid, f.left, cfgApertura.salidaMixtaMayoria);
+              multiplicarPesoPinta(pid, f.right, cfgApertura.salidaMixtaMayoria);
+              patronesApertura.push({
+                turno: ev.turno,
+                jugadorId: pid,
+                patron: 'salida_mixta_sin_doble_mayor'
+              });
+            } else if (f.left <= 3) {
+              multiplicarPesoFicha(pid, '6-6', cfgApertura.salidaSinDobleMayorRefuerzo);
+              multiplicarPesoFicha(pid, '5-5', cfgApertura.salidaSinDobleMayorRefuerzo);
+              multiplicarPesoFicha(pid, '4-4', cfgApertura.salidaSinDobleMayorRefuerzo);
+              multiplicarPesoPinta(pid, f.left, cfgApertura.salidaDobleBajoMayoria);
+              patronesApertura.push({
+                turno: ev.turno,
+                jugadorId: pid,
+                patron: 'salida_doble_bajo_mayoria'
+              });
+            } else if (f.left >= 4 && f.left < 6) {
+              for (let d = f.left + 1; d <= 6; d++) {
+                multiplicarPesoFicha(pid, `${d}-${d}`, cfgApertura.salidaSinDobleMayorRefuerzo);
+              }
+              patronesApertura.push({
+                turno: ev.turno,
+                jugadorId: pid,
+                patron: 'salida_doble_medio_sin_mayor'
+              });
+            }
+          }
+        }
+
+        // Señal `+` exclusiva N5+/N6 en salida obligada [6|6]
+        const fichasDespuesSalida = Math.max(0, (fichasRestantesSim[pid] || 1) - 1);
+        if (
+          esOtro &&
+          !esSalidaLibreRonda &&
+          esFichaDoble &&
+          interpretarSenalRapida &&
+          esEmisorElegibleSenalRapidaEnMemoria(memoria, pid, ev)
+        ) {
+          if (ev.senalRapida === true) {
+            agregarUnicoNumero(senalesRapidasPorJugador[pid].fallasConfirmadasSenal, f.left);
+          } else if (fichasDespuesSalida >= 1) {
+            const factorRetencion = cfgFactores.sinSenalRapidaRetencion || 1.75;
+            multiplicarPesoPinta(pid, f.left, factorRetencion);
+            agregarUnicoNumero(senalesRapidasPorJugador[pid].pintasRetenidas, f.left);
+          }
         }
 
         // Actualizar estado simulado de tablero tras salida
@@ -655,7 +1100,7 @@ function inferirCapaProbabilistica(memoria, botId, fichasOcultas, otrosJugadores
           ? { leftValue: ev.extremosResultantes.leftValue, rightValue: ev.extremosResultantes.rightValue }
           : { leftValue: f.left, rightValue: f.right };
         ultimoEnExtremoAntes = { LEFT: f, RIGHT: f };
-        fichasRestantesSim[pid] = Math.max(0, (fichasRestantesSim[pid] || 1) - 1);
+        fichasRestantesSim[pid] = fichasDespuesSalida;
         ultimaJugadaDe[pid] = {
           turno: ev.turno,
           extremo: 'CENTER',
@@ -754,6 +1199,77 @@ function inferirCapaProbabilistica(memoria, botId, fichasOcultas, otrosJugadores
             ev.turno - ultComp.turno <= 3
           ) {
             multiplicarPesoPinta(pid, pintaNoJugada, cfgFactores.taparPintaCompanero);
+          }
+        }
+
+        // Señal `+` exclusiva N5+/N6: fallo 100% (Capa A) o evidencia de retención (Capa B)
+        if (
+          interpretarSenalRapida &&
+          typeof pintaConectada === 'number' &&
+          esEmisorElegibleSenalRapidaEnMemoria(memoria, pid, ev)
+        ) {
+          if (ev.senalRapida === true) {
+            agregarUnicoNumero(senalesRapidasPorJugador[pid].fallasConfirmadasSenal, pintaConectada);
+          } else if (fichasDespues >= 1) {
+            const factorRetencion = cfgFactores.sinSenalRapidaRetencion || 1.75;
+            multiplicarPesoPinta(pid, pintaConectada, factorRetencion);
+            agregarUnicoNumero(senalesRapidasPorJugador[pid].pintasRetenidas, pintaConectada);
+          }
+        }
+
+        // Libro de Aperturas Venezolano en turnos 2..turnosLibroAperturas (estrictamente Capa B, N6)
+        if (usarLibroAperturas && ev.turno <= turnosLibroAperturas) {
+          eventosAperturaEvaluados += 1;
+          const otroExtremo = extremo === 'LEFT' ? R : L;
+          const esCuadre = !esFichaDoble && pintaAbierta === otroExtremo;
+
+          if (esCuadre) {
+            multiplicarPesoPinta(pid, pintaAbierta, cfgApertura.cuadreTempranoPinta);
+            if (pintaConectada !== pintaAbierta) {
+              multiplicarPesoPinta(pid, pintaConectada, cfgApertura.cuadreTempranoPintaTapada);
+            }
+            patronesApertura.push({
+              turno: ev.turno,
+              jugadorId: pid,
+              patron: 'cuadre_temprano'
+            });
+          } else if (!esFichaDoble && pintaAbierta !== null && pintaAbierta !== pintaConectada) {
+            multiplicarPesoPinta(pid, pintaAbierta, cfgApertura.abrirPintaNuevaTemprano);
+            if (
+              L !== R &&
+              obtenerCompaneroId(memoria, pid) === (memoria.meta && memoria.meta.salidorId) &&
+              pintaNoJugada !== null
+            ) {
+              multiplicarPesoPinta(pid, pintaNoJugada, cfgApertura.companeroEvitaPintaRival);
+            }
+            patronesApertura.push({
+              turno: ev.turno,
+              jugadorId: pid,
+              patron: 'abrir_pinta_nueva_temprana'
+            });
+          } else if (esFichaDoble) {
+            if (L !== R && pintaNoJugada !== null) {
+              multiplicarPesoPinta(pid, pintaNoJugada, cfgApertura.dobleTempranoEvitaOtraPunta);
+            }
+            const tieneRetencionSinMas =
+              interpretarSenalRapida &&
+              esEmisorElegibleSenalRapidaEnMemoria(memoria, pid, ev) &&
+              ev.senalRapida !== true;
+            if (f.left >= 4 && !tieneRetencionSinMas) {
+              multiplicarPesoPinta(pid, f.left, cfgApertura.sacrificioDobleAltoTemprano);
+              patronesApertura.push({
+                turno: ev.turno,
+                jugadorId: pid,
+                patron: 'sacrificio_doble_alto_temprano'
+              });
+            } else if (f.left <= 3) {
+              multiplicarPesoPinta(pid, f.left, cfgApertura.dobleBajoControlTemprano);
+              patronesApertura.push({
+                turno: ev.turno,
+                jugadorId: pid,
+                patron: 'doble_bajo_control_temprano'
+              });
+            }
           }
         }
       }
@@ -895,6 +1411,15 @@ function inferirCapaProbabilistica(memoria, botId, fichasOcultas, otrosJugadores
     pintasEvitadasProbables.sort((a, b) => a.pesoPromedio - b.pesoPromedio);
     doblesPocoProbables.sort((a, b) => a.peso - b.peso);
 
+    const senalesJugador = senalesRapidasPorJugador[id];
+    const senalesResumen = interpretarSenalRapida
+      ? {
+          fallasConfirmadasSenal: ordenarNumerosUnicos(senalesJugador.fallasConfirmadasSenal),
+          salidasFuertes: ordenarNumerosUnicos(senalesJugador.salidasFuertes),
+          pintasRetenidas: ordenarNumerosUnicos(senalesJugador.pintasRetenidas)
+        }
+      : null;
+
     resumenPorJugador[id] = {
       jugadorId: id,
       nombre,
@@ -903,7 +1428,8 @@ function inferirCapaProbabilistica(memoria, botId, fichasOcultas, otrosJugadores
       fallasExtendidas100: capaA.fallasExtendidas100[id] || [],
       pintasProbables,
       pintasEvitadasProbables,
-      doblesPocoProbables
+      doblesPocoProbables,
+      senalesRapidas: senalesResumen
     };
   }
 
@@ -915,7 +1441,14 @@ function inferirCapaProbabilistica(memoria, botId, fichasOcultas, otrosJugadores
       doblesPocoProbables: doblesPocoProbablesGlobal,
       pintasProbables: pintasProbablesGlobal,
       pintasEvitadasProbables: pintasEvitadasGlobal,
-      eventosAnalizados: limiteEventos
+      eventosAnalizados: limiteEventos,
+      senalesRapidasActivas: interpretarSenalRapida,
+      libroAperturas: {
+        activo: usarLibroAperturas,
+        turnosMaximos: turnosLibroAperturas,
+        eventosEvaluados: eventosAperturaEvaluados,
+        patrones: patronesApertura
+      }
     }
   };
 }
@@ -930,16 +1463,29 @@ function construirModeloCreencias(memoria, botId, manoBot, opciones = {}) {
     ? memoria.pintasMuertas
     : [];
 
+  const interpretarSenalRapida = resolverInterpretacionSenalRapida(memoria, botId, opciones);
+  const usarLibroAperturas = resolverUsoLibroAperturas(memoria, botId, opciones);
+  const modoSudoku = typeof opciones.modoSudoku === 'boolean'
+    ? opciones.modoSudoku
+    : usarLibroAperturas;
+
   const otrosJugadores = [];
   for (let i = 0; i < orden.length; i++) {
     const id = orden[i];
     if (id === botId) continue;
     const reg = memoria.jugadores[id];
     if (!reg) continue;
+    const fallasBase = [...(reg.fallasConfirmadas || [])];
+    if (interpretarSenalRapida) {
+      const fallasSenal = extraerFallasSenalRapidaDesdeMemoria(memoria, reg.id);
+      for (let k = 0; k < fallasSenal.length; k++) {
+        agregarUnicoNumero(fallasBase, fallasSenal[k]);
+      }
+    }
     otrosJugadores.push({
       id: reg.id,
       fichasEnMano: reg.fichasEnMano,
-      fallasConfirmadas: [...(reg.fallasConfirmadas || [])]
+      fallasConfirmadas: fallasBase
     });
   }
 
@@ -948,7 +1494,10 @@ function construirModeloCreencias(memoria, botId, manoBot, opciones = {}) {
     : calcularFichasOcultasLocal(memoria, manoBot || []);
 
   const capaA = deducirCapaExacta(fichasOcultas, otrosJugadores, {
+    modoSudoku,
     maxIteraciones: opciones.maxIteracionesArcConsistency || opciones.maxIteraciones,
+    maxIteracionesSudoku: opciones.maxIteracionesSudoku,
+    maxOcultasInterseccion: opciones.maxOcultasInterseccion,
     pintasMuertas
   });
 
@@ -958,17 +1507,25 @@ function construirModeloCreencias(memoria, botId, manoBot, opciones = {}) {
     fichasOcultas,
     otrosJugadores,
     capaA,
-    opciones
+    {
+      ...opciones,
+      interpretarSenalRapida,
+      usarLibroAperturas
+    }
   );
 
   return {
     consistente: capaA.consistente,
+    interpretarSenalRapida,
+    usarLibroAperturas,
     fichasDetectadas100: capaA.fichasDetectadas100,
     fallasExtendidas100: capaA.fallasExtendidas100,
     totalDetectadas100: capaA.totalDetectadas100,
     dominiosPorClave: capaA.dominiosPorClave,
+    pintasExclusivas100: capaA.pintasExclusivas100,
     interseccionExactaAplicada: capaA.interseccionExactaAplicada,
     mundosValidosCapaA: capaA.mundosValidosCapaA,
+    resumenSudoku: capaA.resumenSudoku,
     pesosPorJugador: capaB.pesosPorJugador,
     probabilidadPorFicha: capaB.probabilidadPorFicha,
     resumenProbabilistico: capaB.resumenProbabilistico
@@ -979,5 +1536,7 @@ module.exports = {
   construirModeloCreencias,
   deducirCapaExacta,
   inferirCapaProbabilistica,
-  FACTORES_DEFECTO
+  esEmisorElegibleSenalRapidaEnMemoria,
+  FACTORES_DEFECTO,
+  FACTORES_APERTURA_N6_DEFECTO
 };

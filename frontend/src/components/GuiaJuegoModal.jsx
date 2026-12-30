@@ -1,17 +1,32 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import useVentanaModal from '../hooks/useVentanaModal';
+import ResizeHandles8 from './ResizeHandles8';
 import './GuiaJuegoModal.css';
 
 /**
  * Modal interactiva de Guía de Ayuda para Domino WLOPERA.
  * Documenta exclusivamente los 3 módulos vigentes:
- * - Bots Avanzados IA (N1–N4, Monte Carlo, Solver Exacto α-β, Gemini selectivo y Analizador/Coach).
- * - Multijugador (salas privadas en tiempo real, JWT, relevo por bot y anti-trampa).
- * - Torneo Bots IA (16 selecciones, 3 fases ida y vuelta, matriz N1/N2/N4 y respaldos JSON).
+ * - Bots Avanzados IA (N1–N7, Monte Carlo, Solver Exacto α-β, PIMC-Solver, Gemini selectivo y Analizador/Coach).
+ * - Multijugador (salas privadas en tiempo real, JWT, relevo por bot N1–N7 y aviso obligatorio en N7).
+ * - Torneo Bots IA (16 selecciones, 3 fases ida y vuelta, headless N1 y vivo N1–N6 con respaldos JSON).
  * - Reglas generales del juego y sistema de puntuación oficial.
  * - Glosario de pantallas y modales vigentes con sus atajos.
  */
 const GuiaJuegoModal = ({ onClose, initialTab = 'botsAvanzados' }) => {
   const [tabActiva, setTabActiva] = useState(initialTab);
+  const {
+    modalRef,
+    interactuando,
+    iniciarArrastre,
+    iniciarRedimension,
+    ventanaStyle
+  } = useVentanaModal({
+    initialWidth: 920,
+    initialHeight: 680,
+    minWidth: 420,
+    minHeight: 340
+  });
 
   // Cerrar con tecla Escape
   useEffect(() => {
@@ -24,11 +39,20 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'botsAvanzados' }) => {
     return () => window.removeEventListener('keydown', alPulsarTecla);
   }, [onClose]);
 
-  return (
+  const contenido = (
     <div className="guia-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-labelledby="guia-titulo">
-      <div className="guia-modal-container" onClick={(e) => e.stopPropagation()}>
+      <div
+        ref={modalRef}
+        className={`guia-modal-container wm-movable-modal ${interactuando ? 'wm-interacting' : ''}`}
+        style={ventanaStyle}
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Cabecera de la Modal */}
-        <header className="guia-header">
+        <header
+          className="guia-header wm-drag-header"
+          onPointerDown={iniciarArrastre}
+          title="Arrastra para mover la guía"
+        >
           <div className="guia-header-left">
             <div className="guia-header-icon" aria-hidden="true">📖</div>
             <div>
@@ -97,11 +121,14 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'botsAvanzados' }) => {
                 <div className="guia-banner-content">
                   <h3>¿Qué es el Modo Bots Avanzados IA?</h3>
                   <p>
-                    Partida de <strong>1 humano vs. 3 bots configurables</strong> con niveles independientes por asiento
-                    (N1–N4), memoria pública 100% honesta en dos capas (<strong>Capa A</strong>: certezas confirmadas;{' '}
-                    <strong>Capa B</strong>: probabilidades del tablero), doctrina mejorada de salida (prioridad a
-                    dobles altos en pelo <code>6-6 &gt; 5-5 &gt; 4-4</code>), <strong>veto matemático de tranca</strong>{' '}
-                    (no cierra sin 100% de certeza) y ritmo visual fluido de <strong>4–5 s</strong> por jugada.
+                    Partida de <strong>1 humano vs. 3 bots con nivel uniforme por mesa</strong> (<code>N1–N7</code>,
+                    por defecto <strong>N5: Gran Maestro</strong>), memoria pública 100% honesta en dos capas (
+                    <strong>Capa A</strong>: certezas confirmadas; <strong>Capa B</strong>: probabilidades del tablero),
+                    doctrina mejorada de salida (<code>6-6 &gt; 5-5 &gt; 4-4</code>),{' '}
+                    <strong>veto matemático de tranca</strong> (no cierra sin 100% de certeza) y ritmo diferenciado
+                    (<code>4–5 s</code> en <code>N1–N4</code>; señal <code>+</code> con <code>2–4 s</code> rápida /{' '}
+                    <code>5–7 s</code> normal en <code>N5–N6</code>; <code>2.5–3.5 s</code> constante en{' '}
+                    <code>N7</code>).
                   </p>
                 </div>
               </div>
@@ -109,19 +136,19 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'botsAvanzados' }) => {
               <div className="guia-card-info">
                 <div className="guia-card-header">
                   <span className="guia-card-icon">🎚️</span>
-                  <h4 className="guia-card-title">Los 4 Niveles de Inteligencia (Configurables por Asiento)</h4>
+                  <h4 className="guia-card-title">Los 7 Niveles de Inteligencia (Nivel Uniforme por Mesa)</h4>
                 </div>
                 <div className="guia-card-body">
                   <div className="guia-grid-2">
                     <div>
-                      <strong>Nivel 1 — Heurístico:</strong>
+                      <strong>N1: Básico</strong>
                       <p style={{ margin: '4px 0', fontSize: '13px' }}>
                         Doctrina de salida + evaluación táctica rápida local (&lt; 5 ms) con oxígeno, pinches
                         confirmados y descarga de puntos. Sin Monte Carlo ni Gemini.
                       </p>
                     </div>
                     <div>
-                      <strong>Nivel 2 — Monte Carlo / Solver Exacto:</strong>
+                      <strong>N2: Táctico</strong>
                       <p style={{ margin: '4px 0', fontSize: '13px' }}>
                         Simula partidas completas en backend (<strong>40 playouts</strong> por opción) o aplica el{' '}
                         <strong>Solver Exacto α-β</strong> en finales de <code>&lt;= 7</code> fichas ocultas,
@@ -129,7 +156,7 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'botsAvanzados' }) => {
                       </p>
                     </div>
                     <div>
-                      <strong>Nivel 3 — MC + Gemini Selectivo:</strong>
+                      <strong>N3: Estratega</strong>
                       <p style={{ margin: '4px 0', fontSize: '13px' }}>
                         Monte Carlo profundo (<strong>80 playouts/opción</strong>) o Solver Exacto + desempate táctico
                         con Gemini solo cuando la brecha entre las 2 mejores opciones es <code>&lt; 8%</code> (máx.{' '}
@@ -137,12 +164,37 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'botsAvanzados' }) => {
                       </p>
                     </div>
                     <div>
-                      <strong>Nivel 4 — Orquestador Multi-Estrategia:</strong>
+                      <strong>N4: Experto</strong>
                       <p style={{ margin: '4px 0', fontSize: '13px' }}>
                         Integra 4 pasos: (1) Estadística básica de frecuencias, (2) Monte Carlo (
                         <strong>150 playouts/opción</strong>) o Solver Exacto α-β, (3) Gemini solo ante ambigüedad real
                         (máx. <strong>21 llamadas/mano</strong>) y (4) Heurística Cooperativa. Decide por consenso{' '}
                         <code>&gt;= 3</code> votos o utilidad ponderada por fase de la mano.
+                      </p>
+                    </div>
+                    <div>
+                      <strong>N5: Gran Maestro (Default)</strong>
+                      <p style={{ margin: '4px 0', fontSize: '13px' }}>
+                        Herencia acumulativa <code>N1–N4</code> más señal pública rápida <code>(+)</code> (solo bots{' '}
+                        <code>N5–N6</code>), evaluación 2-ply (rival y pareja), lectura relativa de mano y
+                        planificación proactiva de tranca.
+                      </p>
+                    </div>
+                    <div>
+                      <strong>N6: Leyenda (100% Limpio)</strong>
+                      <p style={{ margin: '4px 0', fontSize: '13px' }}>
+                        Deducción cruzada Sudoku en <strong>Capa A</strong>, libro de aperturas venezolano en{' '}
+                        <strong>Capa B</strong>, horizonte 4-ply, MC filtrado / <strong>PIMC-Solver</strong> desde{' '}
+                        <code>&lt;= 14</code> ocultas, presión de 168 pips, señal <code>(+)</code> y Gemini selectivo.
+                      </p>
+                    </div>
+                    <div>
+                      <strong>N7: Dios (Rayos X — Solo Servidor)</strong>
+                      <p style={{ margin: '4px 0', fontSize: '13px' }}>
+                        Conoce el reparto real únicamente en el servidor con <strong>Alpha-Beta cooperativo</strong> (
+                        <code>&lt;= 700 ms</code>), <code>0</code> Monte Carlo, <code>0</code> Gemini y sin señal{' '}
+                        <code>(+)</code>. Ritmo constante de <code>2.5–3.5 s</code>; el Analizador permanece en Juego
+                        Limpio hasta terminar la ronda.
                       </p>
                     </div>
                   </div>
@@ -212,7 +264,10 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'botsAvanzados' }) => {
                   <p>
                     Salas privadas en tiempo real para conectar de <strong>1 a 4 jugadores humanos</strong> en una misma
                     mesa mediante sesiones <strong>JWT</strong> y enmascaramiento estricto en servidor. Los puestos
-                    vacíos los completan automáticamente <strong>bots avanzados (Nivel 4)</strong>.
+                    vacíos los completan bots con nivel uniforme configurable (<code>N1–N7</code>, por defecto{' '}
+                    <strong>N5: Gran Maestro</strong>). Si se elige <strong>N7: Dios (Rayos X)</strong>, se muestra
+                    aviso obligatorio al crear la sala, en el enlace invitado, en la sala de espera y en la cabecera de
+                    partida.
                   </p>
                 </div>
               </div>
@@ -329,18 +384,19 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'botsAvanzados' }) => {
                   <div className="guia-card-body">
                     <ul>
                       <li>
-                        <strong>Simular (<code>BOTS_HEADLESS</code> — N1):</strong> Simulación secuencial rápida a 100
-                        pts en backend (<strong>0 ms</strong>, sin Gemini) para partidos, grupos o rondas completas.
+                        <strong>Simular (<code>BOTS_HEADLESS</code> — N1: Básico):</strong> Simulación secuencial rápida
+                        a 100 pts en backend (<strong>0 ms</strong>, sin Gemini) para partidos, grupos o rondas
+                        completas.
                       </li>
                       <li>
-                        <strong>Ver partido en vivo (<code>BOTS_VISIBLE</code> — N2):</strong> Observa cualquier cruce
-                        entre bots con las <strong>4 manos descubiertas</strong>, ritmo <strong>4–5 s</strong> (3 s en
-                        pase) y sin Gemini.
+                        <strong>Ver partido en vivo (<code>BOTS_VISIBLE</code> — N1–N6):</strong> Observa cualquier
+                        cruce entre bots con nivel uniforme configurable (default <strong>N5: Gran Maestro</strong>) y
+                        las <strong>4 manos descubiertas</strong>.
                       </li>
                       <li>
-                        <strong>Jugar con Venezuela (<code>HUMAN_VS_BOTS</code> — N4):</strong> Mesa oficial con manos
-                        ajenas enmascaradas, hasta <strong>21 llamadas Gemini/mano</strong> y ritmo{' '}
-                        <strong>6–8 s</strong> (4 s en pase).
+                        <strong>Jugar con Venezuela (<code>HUMAN_VS_BOTS</code> — N1–N6):</strong> Mesa oficial con nivel
+                        uniforme configurable (default <strong>N5: Gran Maestro</strong>; <code>N7</code> bloqueado en
+                        Torneo), manos ajenas enmascaradas y hasta <strong>21 llamadas Gemini/mano</strong>.
                       </li>
                       <li>
                         <strong>Detalle y confeti:</strong> Consulta el detalle de cada <em>Equipo</em> y{' '}
@@ -524,8 +580,9 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'botsAvanzados' }) => {
                     <h5 className="guia-glosario-nombre">Configuración y Mesa de Bots Avanzados IA</h5>
                   </div>
                   <p className="guia-glosario-desc">
-                    Permite elegir los niveles N1–N4 por bot antes de iniciar, y en mesa ofrece controles de pausa,
-                    zoom/inspección, sonido, pantalla completa y el interruptor <em>Ver/Ocultar fichas de bots</em>.
+                    Permite elegir el nivel uniforme de la mesa (<code>N1–N7</code>, default <strong>N5</strong>) antes
+                    de iniciar, y en mesa ofrece badge de nivel, pausa, zoom/inspección, sonido, pantalla completa e
+                    interruptor <em>Ver/Ocultar fichas de bots</em> (bloqueado durante la mano en <code>N7</code>).
                   </p>
                   <span className="guia-glosario-atajo">Tarjeta Bots Avanzados</span>
                 </div>
@@ -561,7 +618,8 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'botsAvanzados' }) => {
                   </div>
                   <p className="guia-glosario-desc">
                     Gestiona las 16 selecciones en 3 fases (A–D, E–F y Gran Mesa Final), simulaciones N1, partidos en
-                    vivo N2/N4, desempates, detalle de equipos/grupos y carga/descarga/limpieza de JSONs.
+                    vivo con nivel uniforme <code>N1–N6</code> (default <strong>N5</strong>), desempates, detalle de
+                    equipos/grupos y carga/descarga/limpieza de JSONs.
                   </p>
                   <span className="guia-glosario-atajo">Tarjeta Torneo Bots IA</span>
                 </div>
@@ -589,9 +647,12 @@ const GuiaJuegoModal = ({ onClose, initialTab = 'botsAvanzados' }) => {
             ✓ Entendido
           </button>
         </footer>
+        <ResizeHandles8 onStartResize={iniciarRedimension} />
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(contenido, document.body) : contenido;
 };
 
 export default GuiaJuegoModal;

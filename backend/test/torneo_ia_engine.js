@@ -85,13 +85,17 @@ async function testConfiguracionYEquiposIA() {
   assert.strictEqual(configTorneoIA.modos.BOTS_HEADLESS.geminiMaxLlamadasPorMano, 0);
   assert.strictEqual(configTorneoIA.modos.BOTS_HEADLESS.delayJugadaMinMs, 0);
 
-  assert.strictEqual(configTorneoIA.modos.BOTS_VISIBLE.botLevel, 'N2');
+  assert.strictEqual(configTorneoIA.nivelVivoPorDefecto, 'N5');
+  assert.deepStrictEqual(configTorneoIA.nivelesPermitidosVivo, ['N1', 'N2', 'N3', 'N4', 'N5', 'N6']);
+  assert.deepStrictEqual(configTorneoIA.nivelesBloqueados, ['N7']);
+
+  assert.strictEqual(configTorneoIA.modos.BOTS_VISIBLE.botLevel, 'N5');
   assert.strictEqual(configTorneoIA.modos.BOTS_VISIBLE.geminiMaxLlamadasPorMano, 0);
   assert.strictEqual(configTorneoIA.modos.BOTS_VISIBLE.delayJugadaMinMs, 4000);
   assert.strictEqual(configTorneoIA.modos.BOTS_VISIBLE.delayJugadaMaxMs, 5000);
   assert.strictEqual(configTorneoIA.modos.BOTS_VISIBLE.delayPaseMs, 3000);
 
-  assert.strictEqual(configTorneoIA.modos.HUMAN_VS_BOTS.botLevel, 'N4');
+  assert.strictEqual(configTorneoIA.modos.HUMAN_VS_BOTS.botLevel, 'N5');
   assert.strictEqual(configTorneoIA.modos.HUMAN_VS_BOTS.geminiMaxLlamadasPorMano, 21);
   assert.strictEqual(configTorneoIA.modos.HUMAN_VS_BOTS.delayJugadaMinMs, 6000);
   assert.strictEqual(configTorneoIA.modos.HUMAN_VS_BOTS.delayJugadaMaxMs, 8000);
@@ -631,34 +635,52 @@ async function testRunnerHeadlessIAN1YMemoriaPublica() {
 }
 
 async function testSesionTorneoIAConfigRitmosEnmascaramientoYMemoria() {
-  // 1) Matriz de configuración y ritmos percibidos
-  const cfgHumano = obtenerConfigModoIA('HUMAN_VS_BOTS');
-  assert.strictEqual(cfgHumano.botLevel, 'N4');
-  assert.strictEqual(cfgHumano.botLevelNum, 4);
-  assert.strictEqual(cfgHumano.geminiMaxLlamadasPorMano, 21);
-  assert.strictEqual(cfgHumano.permitirGemini, true);
-  assert.strictEqual(cfgHumano.delayJugadaMinMs, 6000);
-  assert.strictEqual(cfgHumano.delayJugadaMaxMs, 8000);
-  assert.strictEqual(cfgHumano.delayPaseMs, 4000);
-  assert.strictEqual(cfgHumano.manosVisibles, false);
+  // 1) Matriz de configuración (default vivo N5 + overrides N4/N2) y ritmos percibidos
+  const cfgHumanoDef = obtenerConfigModoIA('HUMAN_VS_BOTS');
+  assert.strictEqual(cfgHumanoDef.botLevel, 'N5');
+  assert.strictEqual(cfgHumanoDef.botLevelNum, 5);
+  assert.strictEqual(cfgHumanoDef.geminiMaxLlamadasPorMano, 21);
+  assert.strictEqual(cfgHumanoDef.permitirGemini, true);
+  assert.strictEqual(cfgHumanoDef.delayJugadaMinMs, 6000);
+  assert.strictEqual(cfgHumanoDef.delayJugadaMaxMs, 8000);
+  assert.strictEqual(cfgHumanoDef.delayPaseMs, 4000);
+  assert.strictEqual(cfgHumanoDef.manosVisibles, false);
 
-  const cfgVisible = obtenerConfigModoIA('BOTS_VISIBLE');
-  assert.strictEqual(cfgVisible.botLevel, 'N2');
-  assert.strictEqual(cfgVisible.botLevelNum, 2);
-  assert.strictEqual(cfgVisible.geminiMaxLlamadasPorMano, 0);
-  assert.strictEqual(cfgVisible.permitirGemini, false);
-  assert.strictEqual(cfgVisible.delayJugadaMinMs, 4000);
-  assert.strictEqual(cfgVisible.delayJugadaMaxMs, 5000);
-  assert.strictEqual(cfgVisible.delayPaseMs, 3000);
-  assert.strictEqual(cfgVisible.manosVisibles, true);
+  const cfgVisibleDef = obtenerConfigModoIA('BOTS_VISIBLE');
+  assert.strictEqual(cfgVisibleDef.botLevel, 'N5');
+  assert.strictEqual(cfgVisibleDef.botLevelNum, 5);
+  assert.strictEqual(cfgVisibleDef.geminiMaxLlamadasPorMano, 0);
+  assert.strictEqual(cfgVisibleDef.permitirGemini, false);
+  assert.strictEqual(cfgVisibleDef.delayJugadaMinMs, 4000);
+  assert.strictEqual(cfgVisibleDef.delayJugadaMaxMs, 5000);
+  assert.strictEqual(cfgVisibleDef.delayPaseMs, 3000);
+  assert.strictEqual(cfgVisibleDef.manosVisibles, true);
 
-  // Bordes de ritmo percibido y descuento de cálculo real
-  assert.strictEqual(calcularRitmoJugadaMs('HUMAN_VS_BOTS', false, () => 0).objetivoMs, 6000);
-  assert.strictEqual(calcularRitmoJugadaMs('HUMAN_VS_BOTS', false, () => 0.9999).objetivoMs, 8000);
-  assert.strictEqual(calcularRitmoJugadaMs('HUMAN_VS_BOTS', false, () => 0.5).paseMs, 4000);
-  assert.strictEqual(calcularRitmoJugadaMs('BOTS_VISIBLE', false, () => 0).objetivoMs, 4000);
-  assert.strictEqual(calcularRitmoJugadaMs('BOTS_VISIBLE', false, () => 0.9999).objetivoMs, 5000);
-  assert.strictEqual(calcularRitmoJugadaMs('BOTS_VISIBLE', false, () => 0.5).paseMs, 3000);
+  const cfgHumanoN4 = obtenerConfigModoIA('HUMAN_VS_BOTS', 'N4');
+  assert.strictEqual(cfgHumanoN4.botLevel, 'N4');
+  assert.strictEqual(cfgHumanoN4.botLevelNum, 4);
+  const cfgVisibleN2 = obtenerConfigModoIA('BOTS_VISIBLE', 'N2');
+  assert.strictEqual(cfgVisibleN2.botLevel, 'N2');
+  assert.strictEqual(cfgVisibleN2.botLevelNum, 2);
+
+  // Bordes de ritmo percibido (velocidad normal por defecto):
+  // - Sin pensada (`usarSenalRapida: false`, default): ritmo uniforme 4-5.5s incluso en N5
+  assert.strictEqual(calcularRitmoJugadaMs('HUMAN_VS_BOTS', false, () => 0, { nivelBots: 5, senalRapida: true }).objetivoMs, 4000);
+  assert.strictEqual(calcularRitmoJugadaMs('HUMAN_VS_BOTS', false, () => 0.9999, { nivelBots: 5, senalRapida: false }).objetivoMs, 5500);
+  // - Con pensada activa (`usarSenalRapida: true`) en N4-N6: 2-3.5s rápido / 5.5-7.5s normal
+  assert.strictEqual(calcularRitmoJugadaMs('HUMAN_VS_BOTS', false, () => 0, { nivelBots: 5, senalRapida: true, usarSenalRapida: true }).objetivoMs, 2000);
+  assert.strictEqual(calcularRitmoJugadaMs('HUMAN_VS_BOTS', false, () => 0.9999, { nivelBots: 5, senalRapida: true, usarSenalRapida: true }).objetivoMs, 3500);
+  assert.strictEqual(calcularRitmoJugadaMs('HUMAN_VS_BOTS', false, () => 0, { nivelBots: 5, senalRapida: false, usarSenalRapida: true }).objetivoMs, 5500);
+  assert.strictEqual(calcularRitmoJugadaMs('HUMAN_VS_BOTS', false, () => 0.9999, { nivelBots: 5, senalRapida: false, usarSenalRapida: true }).objetivoMs, 7500);
+  assert.strictEqual(calcularRitmoJugadaMs('HUMAN_VS_BOTS', false, () => 0, { nivelBots: 4, senalRapida: true, usarSenalRapida: true }).objetivoMs, 2000);
+  assert.strictEqual(calcularRitmoJugadaMs('HUMAN_VS_BOTS', false, () => 0, { nivelBots: 4 }).objetivoMs, 4000);
+  assert.strictEqual(calcularRitmoJugadaMs('HUMAN_VS_BOTS', false, () => 0.9999, { nivelBots: 4 }).objetivoMs, 5500);
+  assert.strictEqual(calcularRitmoJugadaMs('HUMAN_VS_BOTS', false, () => 0.5, { nivelBots: 4 }).paseMs, 4000);
+  assert.strictEqual(calcularRitmoJugadaMs('BOTS_VISIBLE', false, () => 0, { nivelBots: 2, senalRapida: true, usarSenalRapida: true }).objetivoMs, 4000);
+  assert.strictEqual(calcularRitmoJugadaMs('BOTS_VISIBLE', false, () => 0.9999, { nivelBots: 2 }).objetivoMs, 5500);
+  assert.strictEqual(calcularRitmoJugadaMs('BOTS_VISIBLE', false, () => 0.5, { nivelBots: 2 }).paseMs, 3000);
+  assert.strictEqual(calcularRitmoJugadaMs('HUMAN_VS_BOTS', false, () => 0, { nivelBots: 5, senalRapida: true, usarSenalRapida: true, velocidadBots: 'rapida' }).objetivoMs, 1500);
+  assert.strictEqual(calcularRitmoJugadaMs('HUMAN_VS_BOTS', false, () => 0.9999, { nivelBots: 5, senalRapida: false, usarSenalRapida: true, velocidadBots: 'lenta' }).objetivoMs, 10500);
   assert.strictEqual(calcularDemoraRestanteMs(7000, 1850, false), 5150);
   assert.strictEqual(calcularDemoraRestanteMs(7000, 8200, false), 0);
 
@@ -683,6 +705,7 @@ async function testSesionTorneoIAConfigRitmosEnmascaramientoYMemoria() {
     teamA: teamVen,
     teamB: teamRival,
     executionMode: 'HUMAN_VS_BOTS',
+    nivelBots: 'N4',
     targetPoints: 100,
     emitir: (ev, payload) => eventosHumano.push({ ev, payload }),
     onMemoriaLifecycle: (ev, mem) => {
@@ -761,6 +784,7 @@ async function testSesionTorneoIAConfigRitmosEnmascaramientoYMemoria() {
       teamA: torneo.teams[2],
       teamB: torneo.teams[3],
       executionMode: 'BOTS_VISIBLE',
+      nivelBots: 'N2',
       targetPoints: 100,
       sinTiemposAnimacion: true,
       decisionService: spyVisibleService,

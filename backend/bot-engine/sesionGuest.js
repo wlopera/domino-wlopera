@@ -36,6 +36,22 @@ const {
   crearBotDecisionService,
   cargarConfigDefecto,
 } = require('./botDecisionService');
+const {
+  CANALES_BOTS,
+  VELOCIDAD_BOTS_DEFECTO,
+  USAR_SENAL_RAPIDA_DEFECTO,
+  normalizarVelocidadBots,
+  obtenerPerfilVelocidadBots,
+  validarNivelParaCanal,
+  formatearNombreOficialNivel,
+} = require('./catalogoNivelesBot');
+const {
+  resolverUsoSenalRapida,
+  esBotElegibleSenalRapida,
+  evaluarSenalRapida,
+  calcularRitmoBotMs,
+  construirEventoSenalRapidaPublico,
+} = require('./protocoloSenalRapida');
 
 const { obtenerDB } = require('../db/sqlite');
 const {
@@ -54,7 +70,7 @@ const {
 } = require('../services/geminiGuard');
 
 const WIN_SCORE = 100;
-const NIVEL_BOTS_GUEST = 4;
+const NIVEL_BOTS_GUEST = 5;
 const DEFAULT_GRACE_MS = 5 * 60 * 1000; // 5 minutos
 
 const HUMAN_GUEST_ID = 'HUMANO_GUEST';
@@ -106,14 +122,16 @@ function sumarMano(mano) {
   return total;
 }
 
-function calcularRitmoTurnoMs(config, sinTiemposAnimacion = false) {
-  if (sinTiemposAnimacion) return 0;
-  const ritmo = (config && config.ritmoTurnoMs) || {};
-  const minMs = typeof ritmo.min === 'number' ? ritmo.min : 4000;
-  const maxMs = typeof ritmo.max === 'number' ? ritmo.max : 5000;
-  const piso = Math.max(0, Math.min(minMs, maxMs));
-  const techo = Math.max(piso, maxMs);
-  return piso + Math.floor(Math.random() * (techo - piso + 1));
+function calcularRitmoTurnoMs(config, sinTiemposAnimacion = false, opciones = null) {
+  const nivelOpcion = opciones ? Number(opciones.nivel) : 1;
+  return calcularRitmoBotMs({
+    nivelBot: Number.isFinite(nivelOpcion) ? nivelOpcion : 1,
+    senalRapida: Boolean(opciones && opciones.senalRapida),
+    usarSenalRapida: Boolean(opciones && opciones.usarSenalRapida === true),
+    velocidadBots: (opciones && opciones.velocidadBots) || VELOCIDAD_BOTS_DEFECTO,
+    config,
+    sinTiemposAnimacion,
+  }).objetivoMs;
 }
 
 function construirResumenPublicoInvitacion(invite) {
@@ -148,7 +166,8 @@ function obtenerSesionGuestActiva(inviteTokenRaw) {
 }
 
 /**
- * Crea una sesión aislada 1 humano vs 3 Bots N4 para un Invitado VIP.
+ * Crea una sesión aislada 1 humano vs 3 Bots Avanzados (nivel uniforme N1–N6, default N5)
+ * para un Invitado VIP. Rechaza explícitamente N7.
  */
 function crearSesionGuest({
   inviteToken,
@@ -156,6 +175,9 @@ function crearSesionGuest({
   attemptId,
   attemptNumber = 1,
   nickname = 'Invitado',
+  nivelBots = NIVEL_BOTS_GUEST,
+  velocidadBots = VELOCIDAD_BOTS_DEFECTO,
+  usarSenalRapida = USAR_SENAL_RAPIDA_DEFECTO,
   emitir = null,
   decisionService = null,
   sinTiemposAnimacion = false,
@@ -164,15 +186,30 @@ function crearSesionGuest({
   ioOpcional = null,
   onIntentoCerrado = null,
 }) {
+  const validacionNivel = validarNivelParaCanal(nivelBots, CANALES_BOTS.GUEST, NIVEL_BOTS_GUEST);
+  if (!validacionNivel.ok) {
+    const err = new Error(validacionNivel.error);
+    err.code = validacionNivel.code;
+    throw err;
+  }
   const config = cargarConfigDefecto();
   const service = decisionService || crearBotDecisionService({ config });
   const nombreJugador = sanitizarApodo(nickname) || 'Invitado';
+  const nivelMesa = validacionNivel.nivel;
+  const velocidadMesa = normalizarVelocidadBots(
+    velocidadBots,
+    config.velocidadBotsPorDefecto || VELOCIDAD_BOTS_DEFECTO
+  );
+  const usarSenalRapidaMesa = resolverUsoSenalRapida(nivelMesa, usarSenalRapida === true);
+  const usaGeminiEfectivo = Boolean(usarGemini && nivelMesa >= 3);
   const tableId = `guest:${inviteToken}:${attemptId}`;
 
   let emitirFn = typeof emitir === 'function' ? emitir : null;
   let memoria = crearMemoriaPublica({
     partidaId: `guest_${inviteId}_${attemptId}`,
     metaPuntos: WIN_SCORE,
+    nivelBotsMesa: nivelMesa,
+    usarSenalRapida: usarSenalRapidaMesa,
   });
 
   let state = null;
@@ -181,6 +218,7 @@ function crearSesionGuest({
   let botPensando = false;
   let llamadasGeminiUsadas = 0;
   let turnoToken = 0;
+  let senalRapidaSeq = 0;
   let matchHistory = [];
   let geminiStatus = null;
   let plazaGeminiSolicitada = false;
@@ -220,9 +258,9 @@ function crearSesionGuest({
   function construirJugadores() {
     return [
       { id: HUMAN_GUEST_ID, name: nombreJugador, type: 'human', silla: 0, nivel: null },
-      { id: BOT_ESTE_ID, name: 'Huracán del Caribe', type: 'bot', silla: 1, nivel: NIVEL_BOTS_GUEST },
-      { id: BOT_COMP_ID, name: 'Tigre de Carayaca', type: 'bot', silla: 2, nivel: NIVEL_BOTS_GUEST },
-      { id: BOT_OESTE_ID, name: 'Halcón Milenario', type: 'bot', silla: 3, nivel: NIVEL_BOTS_GUEST },
+      { id: BOT_ESTE_ID, name: 'Huracán del Caribe', type: 'bot', silla: 1, nivel: nivelMesa },
+      { id: BOT_COMP_ID, name: 'Tigre de Carayaca', type: 'bot', silla: 2, nivel: nivelMesa },
+      { id: BOT_OESTE_ID, name: 'Halcón Milenario', type: 'bot', silla: 3, nivel: nivelMesa },
     ];
   }
 
@@ -347,6 +385,11 @@ function crearSesionGuest({
         attemptNumber,
         nickname: nombreJugador,
         humanPlayerId: HUMAN_GUEST_ID,
+        nivelBots: nivelMesa,
+        nivelBotsEtiqueta: formatearNombreOficialNivel(nivelMesa),
+        velocidadBots: velocidadMesa,
+        velocidadBotsEtiqueta: obtenerPerfilVelocidadBots(velocidadMesa).etiqueta,
+        usarSenalRapida: usarSenalRapidaMesa,
         botPensando,
         matchFinished: Boolean(state.matchWinnerTeamId),
         invite: construirResumenPublicoInvitacion(estadoInv.invite),
@@ -383,6 +426,7 @@ function crearSesionGuest({
     limpiarTimers();
     turnoToken += 1;
     botPensando = false;
+    llamadasGeminiUsadas = 0;
 
     const hands = repartirManos();
     const dealtHands = {};
@@ -438,18 +482,23 @@ function crearSesionGuest({
       lastPassedId: null,
       turnLocked: !sinTiemposAnimacion,
       ultimaJugada: null,
+      senalRapidaEvento: null,
     };
 
     registrarInicioMano(memoria, {
       manoNumero: roundNumber,
       salidorId: starter,
       requireDoubleSix,
+      nivelBotsMesa: nivelMesa,
+      usarSenalRapida: usarSenalRapidaMesa,
       marcador: { A: teamScores.team1, B: teamScores.team2 },
       jugadores: players.map((p) => ({
         id: p.id,
         nombre: p.name,
         equipo: obtenerEquipo(p.id) === 'team1' ? 'A' : 'B',
         asiento: p.silla,
+        esBot: p.type === 'bot',
+        nivelBot: p.type === 'bot' ? nivelMesa : null,
         fichasEnMano: hands[p.id].length,
       })),
     });
@@ -478,6 +527,7 @@ function crearSesionGuest({
     limpiarTimers();
     turnoToken += 1;
     botPensando = false;
+    llamadasGeminiUsadas = 0;
 
     const pipsTeam1 = sumarMano(state.hands[HUMAN_GUEST_ID]) + sumarMano(state.hands[BOT_COMP_ID]);
     const pipsTeam2 = sumarMano(state.hands[BOT_ESTE_ID]) + sumarMano(state.hands[BOT_OESTE_ID]);
@@ -555,7 +605,7 @@ function crearSesionGuest({
     });
   }
 
-  function ejecutarJugada(playerId, tile, extreme, decisionMeta = null) {
+  function ejecutarJugada(playerId, tile, extreme, decisionMeta = null, senalRapidaFlag = false) {
     if (!state || state.gameOver) return { ok: false, error: 'La ronda ya finalizó' };
     if (state.barajando) return { ok: false, error: 'Espera a que termine el reparto' };
     if (state.currentTurn !== playerId) return { ok: false, error: 'No es tu turno' };
@@ -571,6 +621,15 @@ function crearSesionGuest({
     if (!isJugadaValida(fichaReal, extremeNorm, state, playerId)) {
       return { ok: false, error: 'Jugada ilegal según reglas de mesa' };
     }
+
+    const esHumanoActor = playerId === HUMAN_GUEST_ID;
+    const esSalidaAntes = state.board.length === 0;
+    const pintaGolpeadaAntes = !esSalidaAntes
+      ? (extremeNorm === 'LEFT' ? state.extremes.leftValue : extremeNorm === 'RIGHT' ? state.extremes.rightValue : null)
+      : null;
+    const manoAntesCopia = esHumanoActor && usarSenalRapidaMesa
+      ? mano.map((t) => ({ left: t.left, right: t.right }))
+      : null;
 
     const nuevosExtremos = calcularExtremosTrasColocar(fichaReal, extremeNorm);
     mano.splice(idxMano, 1);
@@ -591,6 +650,33 @@ function crearSesionGuest({
     };
 
     const proximo = nextTurn(playerId, state);
+    const nivelActor = esHumanoActor ? null : nivelMesa;
+    let emitioSenalRapida = false;
+    if (esHumanoActor) {
+      if (manoAntesCopia) {
+        const umbralSalidaLibre =
+          config && config.nivel5 && typeof config.nivel5.umbralSalidaLibreFuerte === 'number'
+            ? config.nivel5.umbralSalidaLibreFuerte
+            : 3;
+        emitioSenalRapida = Boolean(evaluarSenalRapida({
+          nivelMesa,
+          usarSenalRapida: usarSenalRapidaMesa,
+          esHumano: true,
+          manoAntes: manoAntesCopia,
+          ficha: fichaReal,
+          extremo: extremeNorm,
+          esSalida: esSalidaAntes,
+          esSalidaObligada: Boolean(esSalidaAntes && state.requireDoubleSix),
+          pintaGolpeada: pintaGolpeadaAntes,
+          umbralSalidaLibre,
+        }).senalRapida);
+      }
+    } else {
+      emitioSenalRapida = Boolean(
+        usarSenalRapidaMesa &&
+        senalRapidaFlag === true
+      );
+    }
 
     registrarJugada(memoria, {
       jugadorId: playerId,
@@ -598,8 +684,25 @@ function crearSesionGuest({
       extremo: extremeNorm,
       extremosResultantes: nuevosExtremos,
       proximoTurno: proximo,
+      esHumano: esHumanoActor,
+      nivelBot: nivelActor,
+      usarSenalRapida: usarSenalRapidaMesa,
+      senalRapida: emitioSenalRapida,
       tiempoMs: decisionMeta ? decisionMeta.tiempoMs : null,
     });
+
+    if (emitioSenalRapida) {
+      senalRapidaSeq += 1;
+      state.senalRapidaEvento = construirEventoSenalRapidaPublico({
+        seq: senalRapidaSeq,
+        playerId,
+        turno: memoria.meta.turnoActual,
+        ronda: state.roundNumber,
+        config,
+      });
+    } else {
+      state.senalRapidaEvento = null;
+    }
 
     if (decisionMeta && decisionMeta.usoGemini) {
       llamadasGeminiUsadas += 1;
@@ -639,6 +742,7 @@ function crearSesionGuest({
 
     state.consecutivePasses += 1;
     state.lastPassedId = playerId;
+    state.senalRapidaEvento = null;
     const proximo = nextTurn(playerId, state);
 
     registrarPaso(memoria, {
@@ -680,7 +784,6 @@ function crearSesionGuest({
       return;
     }
 
-    const objetivoMs = calcularRitmoTurnoMs(config, sinTiemposAnimacion);
     const inicioTurnoMs = Date.now();
     botPensando = true;
     emitirEstado();
@@ -692,15 +795,22 @@ function crearSesionGuest({
       botPensando = false;
       const legales = listarJugadasValidas(state, actorId);
       if (legales.length > 0) {
-        ejecutarJugada(actorId, legales[0].tile, legales[0].extreme, { origen: 'fallback_guardia' });
+        ejecutarJugada(actorId, legales[0].tile, legales[0].extreme, { origen: 'fallback_guardia' }, false);
       } else {
         ejecutarPaso(actorId);
       }
     }, limiteGuardiaMs);
 
     const permitirGeminiTurno = Boolean(
-      usarGemini && geminiStatus && geminiStatus.granted && tienePlazaGemini(tableId),
+      usaGeminiEfectivo && geminiStatus && geminiStatus.granted && tienePlazaGemini(tableId),
     );
+    const maxLlamadasMano = (nivelMesa === 5 || nivelMesa === 6)
+      ? (Number(config.nivel5 && config.nivel5.maxLlamadasGeminiMano) || Number(config.nivel4 && config.nivel4.maxLlamadasGeminiMano) || 21)
+      : nivelMesa === 4
+        ? (Number(config.nivel4 && config.nivel4.maxLlamadasGeminiMano) || 21)
+        : nivelMesa === 3
+          ? (Number(config.gemini && config.gemini.maxLlamadasPorMano) || 4)
+          : 0;
 
     Promise.resolve()
       .then(() => service.getMove(
@@ -708,9 +818,11 @@ function crearSesionGuest({
         actorId,
         state.hands[actorId] || [],
         {
-          nivel: NIVEL_BOTS_GUEST,
+          nivel: nivelMesa,
+          usarSenalRapida: usarSenalRapidaMesa,
           requireDoubleSix: state.requireDoubleSix,
           llamadasGeminiUsadas,
+          maxLlamadasPorMano: maxLlamadasMano,
           permitirGemini: permitirGeminiTurno,
         },
       ))
@@ -736,6 +848,20 @@ function crearSesionGuest({
           });
         }
 
+        const fichaElegidaCheck = decision ? (decision.tile || decision.ficha || null) : null;
+        const esPasoCheck = !decision || Boolean(decision.pasar) || decision.accion === 'PASO' || !fichaElegidaCheck;
+        const esSenalRapidaBot = Boolean(
+          esBotElegibleSenalRapida(nivelMesa, false, usarSenalRapidaMesa) &&
+          !esPasoCheck &&
+          decision &&
+          decision.senalRapida === true
+        );
+        const objetivoMs = calcularRitmoTurnoMs(config, sinTiemposAnimacion, {
+          nivel: nivelMesa,
+          senalRapida: esSenalRapidaBot,
+          usarSenalRapida: usarSenalRapidaMesa,
+          velocidadBots: velocidadMesa,
+        });
         const transcurridoMs = Date.now() - inicioTurnoMs;
         const esperaRestante = sinTiemposAnimacion
           ? 0
@@ -753,18 +879,18 @@ function crearSesionGuest({
           if (esPaso) {
             const legales = listarJugadasValidas(state, actorId);
             if (legales.length > 0) {
-              ejecutarJugada(actorId, legales[0].tile, legales[0].extreme, { origen: 'fallback_legal' });
+              ejecutarJugada(actorId, legales[0].tile, legales[0].extreme, { origen: 'fallback_legal' }, false);
             } else {
               ejecutarPaso(actorId);
             }
             return;
           }
 
-          const res = ejecutarJugada(actorId, fichaElegida, extremoElegido, decisionMeta);
+          const res = ejecutarJugada(actorId, fichaElegida, extremoElegido, decisionMeta, esSenalRapidaBot);
           if (!res.ok) {
             const legales = listarJugadasValidas(state, actorId);
             if (legales.length > 0) {
-              ejecutarJugada(actorId, legales[0].tile, legales[0].extreme, { origen: 'fallback_legal' });
+              ejecutarJugada(actorId, legales[0].tile, legales[0].extreme, { origen: 'fallback_legal' }, false);
             } else {
               ejecutarPaso(actorId);
             }
@@ -785,7 +911,7 @@ function crearSesionGuest({
         botPensando = false;
         const legales = listarJugadasValidas(state, actorId);
         if (legales.length > 0) {
-          ejecutarJugada(actorId, legales[0].tile, legales[0].extreme, { origen: 'fallback_error' });
+          ejecutarJugada(actorId, legales[0].tile, legales[0].extreme, { origen: 'fallback_error' }, false);
         } else {
           ejecutarPaso(actorId);
         }
@@ -794,7 +920,7 @@ function crearSesionGuest({
 
   function iniciarPartida() {
     matchHistory = [];
-    if (usarGemini) {
+    if (usaGeminiEfectivo) {
       geminiStatus = solicitarPlazaGemini(tableId, {
         notify: (nuevoEstado) => {
           if (stopped || (state && state.matchWinnerTeamId)) return;
@@ -803,6 +929,8 @@ function crearSesionGuest({
         dbOpcional,
       });
       plazaGeminiSolicitada = true;
+    } else {
+      geminiStatus = null;
     }
 
     iniciarNuevaRonda({
@@ -854,6 +982,7 @@ function crearSesionGuest({
     attemptId,
     attemptNumber,
     nickname: nombreJugador,
+    nivelBots: nivelMesa,
     iniciarPartida,
     siguienteRonda,
     jugarHumano: (tile, extreme) => ejecutarJugada(HUMAN_GUEST_ID, tile, extreme, null),
@@ -940,6 +1069,7 @@ function registrarSocketGuest(socket, io, opciones = {}) {
         attemptId: sesion.attemptId,
         attemptNumber: sesion.attemptNumber,
         nickname: sesion.nickname,
+        nivelBots: sesion.nivelBots,
         state: sesion.obtenerEstadoParaCliente(),
         geminiGuard: sesion.obtenerEstadoGemini(),
         invite: construirResumenPublicoInvitacion(estadoInv.invite),
@@ -974,8 +1104,25 @@ function registrarSocketGuest(socket, io, opciones = {}) {
           attemptId: viva.attemptId,
           attemptNumber: viva.attemptNumber,
           nickname: viva.nickname,
+          nivelBots: viva.nivelBots,
           state: estadoActual,
           geminiGuard: estadoGemini,
+        });
+      }
+
+      const nivelBotsSolicitado = data.nivelBots !== undefined
+        ? data.nivelBots
+        : data.botLevel;
+      const validacionNivel = validarNivelParaCanal(
+        nivelBotsSolicitado,
+        CANALES_BOTS.GUEST,
+        NIVEL_BOTS_GUEST
+      );
+      if (!validacionNivel.ok) {
+        return responderCb(cb, {
+          ok: false,
+          code: validacionNivel.code,
+          error: validacionNivel.error,
         });
       }
 
@@ -1034,6 +1181,9 @@ function registrarSocketGuest(socket, io, opciones = {}) {
         attemptId,
         attemptNumber,
         nickname: nicknameFinal,
+        nivelBots: validacionNivel.nivel,
+        velocidadBots: data.velocidadBots,
+        usarSenalRapida: Boolean(data.usarSenalRapida === true),
         emitir: emitirASala,
         decisionService,
         sinTiemposAnimacion,
@@ -1050,6 +1200,7 @@ function registrarSocketGuest(socket, io, opciones = {}) {
         attemptId,
         attemptNumber,
         nickname: nicknameFinal,
+        nivelBots: sesion.nivelBots,
         state: sesion.obtenerEstadoParaCliente(),
         geminiGuard: sesion.obtenerEstadoGemini(),
       });

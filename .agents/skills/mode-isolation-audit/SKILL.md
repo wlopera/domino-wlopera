@@ -37,6 +37,7 @@ Use this skill before and after modifying `backend/server.js`, `backend/network/
    - While `gameOver === false`, in `sesionJuego.js`, `sesionBotsAvanzados.js` (when `verFichasBots` is off), `sesionTorneoIA.js` (`HUMAN_VS_BOTS`), and `sesionGuest.js`:
      - Opponent `hands[pid]` and `dealtHands[pid]` MUST be `{ left: null, right: null, masked: true }[]`.
      - Reveal opponent hands only when `gameOver === true` (or explicit spectator/debug flags in allowed Admin modes).
+   - **`N7` (Dios — Rayos X) isolation invariant (approved spec `plan/bots_niveles_6_y_7.md`):** Backend MUST reject `N7` in `TORNEO_IA` and `GUEST`; allow `N7` only in `BOTS_IA` and private `HUMANO` rooms with mandatory visible warning. Keep the real full deal strictly in server-internal memory — never leak it into Socket.IO events, `MemoriaPublica`, live saves, or Coach/`AnalizadorIAModal`/`ConsultorJugadaGemini` traces while `gameOver === false`.
 4. **Frontend Facade Preservation:**
    - Never import `NetworkContext`, `BotsAvanzadosContext`, `TorneoIAContext`, or `AuthContext` inside `Table.jsx` or `PlayerHand.jsx`.
    - Every shared mesa view (`NetworkGame.jsx`, `BotsAvanzadosGame.jsx`, `TorneoIAGame.jsx`, `GuestBotsGame.jsx`) passes a symmetric `facade` prop.

@@ -1,12 +1,35 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import useVentanaModal from '../hooks/useVentanaModal';
+import ResizeHandles8 from './ResizeHandles8';
 import './ChampionModal.css';
 
 // persistFireworks = true: al pulsar "Continuar" se oculta la tarjeta pero los
 // cohetes SIGUEN disparándose hasta que se empiece otro torneo o se salga de la
 // app (el padre solo lo desmonta al iniciar nueva partida / abandonar).
-const ChampionModal = ({ championTeamName, loserTeamName, loserScore, onClose, onNewGame, persistFireworks = false }) => {
+const ChampionModal = ({
+  championTeamName,
+  loserTeamName,
+  loserScore,
+  onClose,
+  onNewGame,
+  onAnalyzeTutor = null,
+  persistFireworks = false
+}) => {
   const canvasRef = useRef(null);
   const [cardVisible, setCardVisible] = useState(true);
+  const {
+    modalRef,
+    interactuando,
+    iniciarArrastre,
+    iniciarRedimension,
+    ventanaStyle
+  } = useVentanaModal({
+    initialWidth: 500,
+    initialHeight: 460,
+    minWidth: 340,
+    minHeight: 320
+  });
 
   // Fuegos artificiales: cohetes que suben y explotan (tanto al llegar a 100
   // como en ZAPATERO). Buclé continuo mientras el modal esté montado.
@@ -178,12 +201,20 @@ const ChampionModal = ({ championTeamName, loserTeamName, loserScore, onClose, o
     }
   };
 
-  return (
+  const contenido = (
     <>
       {cardVisible && (
         <div className="champ-overlay">
-          <div className="champ-modal">
-            <div className="champ-header">
+          <div
+            ref={modalRef}
+            className={`champ-modal wm-movable-modal ${interactuando ? 'wm-interacting' : ''}`}
+            style={ventanaStyle}
+          >
+            <div
+              className="champ-header wm-drag-header"
+              onPointerDown={iniciarArrastre}
+              title="Arrastra para mover la ventana"
+            >
               {isZapatero ? (
                 <h2>👟 ¡ZAPATERO! 👟</h2>
               ) : (
@@ -222,6 +253,17 @@ const ChampionModal = ({ championTeamName, loserTeamName, loserScore, onClose, o
             </div>
 
             <div className="champ-footer">
+              {onAnalyzeTutor && (
+                <button
+                  type="button"
+                  className="champ-btn champ-btn-tutor"
+                  onClick={() => {
+                    onAnalyzeTutor();
+                  }}
+                >
+                  🎓 Analizar partida con Tutor IA
+                </button>
+              )}
               {onNewGame && (
                 <button
                   type="button"
@@ -238,6 +280,7 @@ const ChampionModal = ({ championTeamName, loserTeamName, loserScore, onClose, o
                 {persistFireworks ? 'Ver mesa (cohetes activos)' : 'Continuar'}
               </button>
             </div>
+            <ResizeHandles8 onStartResize={iniciarRedimension} />
           </div>
         </div>
       )}
@@ -245,6 +288,8 @@ const ChampionModal = ({ championTeamName, loserTeamName, loserScore, onClose, o
       <canvas ref={canvasRef} className="champ-fireworks-canvas" />
     </>
   );
+
+  return typeof document !== 'undefined' ? createPortal(contenido, document.body) : contenido;
 };
 
 export default ChampionModal;

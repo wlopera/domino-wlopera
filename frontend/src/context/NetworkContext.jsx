@@ -292,10 +292,20 @@ export const NetworkProvider = ({ children }) => {
     setRuta('menu');
   }, [guardarSesion]);
 
-  const crearPartida = useCallback((nombreSala, claveAdmin, mostrarGuiaJugada = true) => emitAck(socket, 'crear_partida', {
+  const crearPartida = useCallback((
+    nombreSala,
+    claveAdmin,
+    mostrarGuiaJugada = true,
+    nivelBots = 5,
+    velocidadBots = 'normal',
+    usarSenalRapida = false
+  ) => emitAck(socket, 'crear_partida', {
     nombre_sala: nombreSala,
     clave_admin: claveAdmin,
     mostrarGuiaJugada: Boolean(mostrarGuiaJugada),
+    nivelBots: Number(nivelBots) || 5,
+    velocidadBots: velocidadBots || 'normal',
+    usarSenalRapida: Boolean(usarSenalRapida === true && (Number(nivelBots) || 5) >= 4),
   })
     .then((res) => {
       if (!res || !res.ok) throw new Error((res && res.error) || 'No se pudo crear la partida');

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useRed } from '../../context/NetworkContext';
 import { HeaderBanner } from './MenuAcceso';
+import { obtenerMetaNivelBot } from '../../utils/catalogoNivelesBot';
 
 const TAB_EN_ESPERA = 'en_espera';
 const TAB_INICIADAS = 'iniciadas';
@@ -96,13 +97,16 @@ const PartidaCard = ({ sala, tab, onEntrar, onContinuar, miId }) => {
   const marcador = sala.marcadorGlobal || { team1: 0, team2: 0 };
   const esIniciada = tab === TAB_INICIADAS;
   const esTerminada = tab === TAB_TERMINADAS;
+  const metaNivelBots = obtenerMetaNivelBot(sala.nivelBots ?? sala.botLevel, 5);
+  const esSalaRayosX = Boolean(sala.requiereAvisoRayosX || metaNivelBots.esRayosX);
 
   return (
     <div className="partida-card">
       <div>
         <div className="partida-nombre">{sala.nombre_sala}</div>
         <div className="partida-meta">
-          Creador: {sala.creador_nombre} · {humanos} humano{humanos !== 1 ? 's' : ''} / {total} silla{total !== 1 ? 's' : ''}
+          Creador: {sala.creador_nombre} · {humanos} humano{humanos !== 1 ? 's' : ''} / {total} silla{total !== 1 ? 's' : ''} · {metaNivelBots.etiqueta}
+          {esSalaRayosX && <span className="red-partida-rayos-x-tag">⚠️ Rayos X</span>}
           {esCreador && ' · (soy el creador)'}
         </div>
       </div>

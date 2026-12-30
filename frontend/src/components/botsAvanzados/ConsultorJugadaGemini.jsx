@@ -18,6 +18,7 @@ const ConsultorJugadaGemini = ({
   ocultoPorJuegoLimpio = false,
   puedeActivarVerFichas = false,
   onActivarVerFichas = null,
+  mensajeJuegoLimpio = '',
   sugerencias = SUGERENCIAS_DEFECTO,
   onConsultar
 }) => {
@@ -89,7 +90,8 @@ const ConsultorJugadaGemini = ({
           <div className="bots-ia-qa-notice-row">
             <ShieldAlert size={15} />
             <span>
-              <strong>Juego Limpio activo:</strong> Gemini solo verá datos públicos de esa jugada de bot (sin sus demás fichas).
+              <strong>Juego Limpio activo:</strong>{' '}
+              {mensajeJuegoLimpio || 'Gemini solo verá datos públicos de esa jugada de bot (sin sus demás fichas).'}
             </span>
           </div>
           {puedeActivarVerFichas && typeof onActivarVerFichas === 'function' && (

@@ -17,7 +17,7 @@ const {
   crearSala,
   desalojarYOcuparSilla,
   destruirSalaCompleta,
-  manejarDesconexionHumano,
+  ejecutarDesconexionDefinitiva,
 } = require('../network/salas');
 const { crearBotDecisionService } = require('../bot-engine/botDecisionService');
 const { listarJugadasValidas, WIN_SCORE } = require('../core/reglasDomino');
@@ -184,6 +184,7 @@ async function testPartidaCompletaN4() {
     id_usuario: 'HUM_CREADOR',
     nombre_usuario: 'Wilmer',
     nombre_sala: 'Sala N4 Completa',
+    nivelBots: 'N4',
   });
   // Simular sillas robot convertidas en bots al iniciar sala
   sala.sillas[1] = { silla: 1, tipo: 'bot', nombre: 'Huracán', id: 'BOT_HURACAN', avatar: 'bot_icon', jugador: { id: 'BOT_HURACAN', nombre: 'Huracán', tipo: 'BOT', avatar: 'bot_icon' } };
@@ -300,6 +301,7 @@ async function testDesconexionYReemplazoN4() {
     id_usuario: 'HUM_A',
     nombre_usuario: 'Ana',
     nombre_sala: 'Sala Reemplazo N4',
+    nivelBots: 'N4',
   });
   const resOcupar = desalojarYOcuparSilla(sala, { id_usuario: 'HUM_B', nombre_usuario: 'Beto' }, 1);
   assert.strictEqual(resOcupar.ok, true, 'HUM_B debe poder ocupar silla 1');
@@ -347,7 +349,7 @@ async function testDesconexionYReemplazoN4() {
         if (!desconectado && st.board.length >= 2) {
           desconectado = true;
           delete socketsActivos.HUM_B;
-          manejarDesconexionHumano(sockB, io);
+          ejecutarDesconexionDefinitiva(sala.id_sala, sockB.id_usuario, sockB.id, io);
 
           const jugadorReemplazado = st.players.find((p) => p.id === 'HUM_B');
           assert.strictEqual(jugadorReemplazado.type, 'bot', 'HUM_B desconectado debe pasar a bot');

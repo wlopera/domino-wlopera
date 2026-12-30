@@ -2,6 +2,9 @@
   "version": "1.0.0",
   "tipoTorneo": "BOTS_AVANZADOS",
   "puntosMeta": 100,
+  "nivelVivoPorDefecto": "N5",
+  "nivelesPermitidosVivo": ["N1", "N2", "N3", "N4", "N5", "N6"],
+  "nivelesBloqueados": ["N7"],
   "equiposTotal": 16,
   "jugadoresPorEquipo": 2,
   "rondasGrupo": 6,
@@ -17,7 +20,7 @@
       "manosVisibles": false
     },
     "BOTS_VISIBLE": {
-      "botLevel": "N2",
+      "botLevel": "N5",
       "usarMonteCarlo": true,
       "geminiMaxLlamadasPorMano": 0,
       "delayJugadaMinMs": 4000,
@@ -26,7 +29,7 @@
       "manosVisibles": true
     },
     "HUMAN_VS_BOTS": {
-      "botLevel": "N4",
+      "botLevel": "N5",
       "usarMonteCarlo": true,
       "geminiMaxLlamadasPorMano": 21,
       "delayJugadaMinMs": 6000,

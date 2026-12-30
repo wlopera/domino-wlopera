@@ -3,6 +3,7 @@ import { Check, Send } from 'lucide-react';
 import { useRed } from '../../context/NetworkContext';
 import { HeaderBanner } from './MenuAcceso';
 import { normalizarNombre, MAX_NOMBRE } from '../../utils/nombre';
+import { obtenerMetaNivelBot, AVISO_RAYOS_X_N7 } from '../../utils/catalogoNivelesBot';
 
 // El asiento del humano se dibuja abajo: 0 -> ABAJO (silla-pos-0), antihorario 0..3.
 const POS = ['silla-pos-0', 'silla-pos-1', 'silla-pos-2', 'silla-pos-3'];
@@ -49,6 +50,8 @@ const MesaEspera = ({ onVolver }) => {
   const humanos = jugadores.filter((j) => j.tipo === 'HUMANO').length;
   const bots = Math.max(0, 4 - humanos);
   const hayPuestosLibres = humanos < 4;
+  const metaNivelBots = obtenerMetaNivelBot(sala.nivelBots ?? sala.botLevel, 5);
+  const esSalaRayosX = Boolean(sala.requiereAvisoRayosX || metaNivelBots.esRayosX);
 
   const alIniciar = async () => {
     if (!esCreador) return;
@@ -82,7 +85,11 @@ const MesaEspera = ({ onVolver }) => {
           document.execCommand('copy');
           document.body.removeChild(textArea);
         }
-        notificar('📋 ¡Enlace copiado al portapapeles! Compártelo con tu invitado.');
+        notificar(
+          esSalaRayosX
+            ? '📋 ¡Enlace copiado! Incluye aviso obligatorio de N7: Dios (Rayos X).'
+            : '📋 ¡Enlace copiado al portapapeles! Compártelo con tu invitado.'
+        );
         setCopiado(true);
         clearTimeout(timerCopiado.current);
         timerCopiado.current = setTimeout(() => setCopiado(false), 2500);
@@ -191,13 +198,19 @@ const MesaEspera = ({ onVolver }) => {
           <div className="info-mesa-central central-mesh-badge">
             <h3>🀄 {sala.nombre_sala}</h3>
             <p>
-              {humanos} humano{humanos !== 1 ? 's' : ''} · {bots} bot{bots !== 1 ? 's' : ''}
+              {humanos} humano{humanos !== 1 ? 's' : ''} · {bots} bot{bots !== 1 ? 's' : ''} ({metaNivelBots.etiqueta})
               {esCreador
                 ? ' — esperando que inicies la partida'
                 : !miSilla
                   ? ' — haz clic en una silla (🤖) para sentarte'
                   : ' — esperando que el creador inicie'}
             </p>
+            {esSalaRayosX && (
+              <div className="red-n7-warning-banner compact" role="alert">
+                <strong>⚠️ {AVISO_RAYOS_X_N7.titulo}</strong>
+                <p>{AVISO_RAYOS_X_N7.textoSala}</p>
+              </div>
+            )}
           </div>
         </div>
 
@@ -226,6 +239,12 @@ const MesaEspera = ({ onVolver }) => {
         )}
 
         <div className="right-actions-panel">
+          {esSalaRayosX && (
+            <div className="red-n7-warning-banner" role="alert">
+              <strong>⚠️ {AVISO_RAYOS_X_N7.textoCorto}</strong>
+              <p>Todos los jugadores fueron avisados del modo Rayos X en servidor.</p>
+            </div>
+          )}
           <button
             className="btn-primary-action"
             disabled={!esCreador || cargando}

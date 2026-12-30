@@ -172,14 +172,21 @@ export const TorneoIAProvider = ({ children }) => {
   }, []);
 
   const crearNuevoTorneo = useCallback(
-    async ({ nombreTorneo, nombreHumano, usarGemini = true }) => {
+    async ({ nombreTorneo, nombreHumano, usarGemini = true, nivelBots = 5, velocidadBots = 'normal', usarSenalRapida = false }) => {
       setError('');
       setCargando(true);
       try {
         const resp = await fetch(`${BACKEND_URL}/api/torneo-ia/crear`, {
           method: 'POST',
           headers: headersTorneoIA(true),
-          body: JSON.stringify({ nombreTorneo, nombreHumano, usarGemini }),
+          body: JSON.stringify({
+            nombreTorneo,
+            nombreHumano,
+            usarGemini,
+            nivelBots: Number(nivelBots) || 5,
+            velocidadBots: velocidadBots || 'normal',
+            usarSenalRapida: Boolean(usarSenalRapida === true && (Number(nivelBots) || 5) >= 4),
+          }),
         });
         const data = await resp.json();
         if (!resp.ok || !data.ok) {
@@ -317,14 +324,23 @@ export const TorneoIAProvider = ({ children }) => {
   );
 
   const iniciarPartidoVivo = useCallback(
-    ({ matchId, executionMode }) => {
+    ({ matchId, executionMode, nivelBots, velocidadBots, usarSenalRapida }) => {
       if (!torneo || !socketRef.current) return;
       setError('');
       setRoundResult(null);
       setUltimoPartidoFinalizado(null);
       socketRef.current.emit(
         'torneo_ia_iniciar_partido',
-        { torneoId: torneo.id, matchId, executionMode },
+        {
+          torneoId: torneo.id,
+          matchId,
+          executionMode,
+          ...(nivelBots !== undefined && nivelBots !== null
+            ? { nivelBots: Number(nivelBots) || 5 }
+            : {}),
+          ...(velocidadBots ? { velocidadBots } : {}),
+          ...(typeof usarSenalRapida === 'boolean' ? { usarSenalRapida } : {}),
+        },
         (res) => {
           if (!res || !res.ok) {
             setError((res && res.error) || 'No se pudo iniciar el partido en vivo');

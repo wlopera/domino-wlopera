@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import {
   X,
@@ -22,6 +22,8 @@ import {
 } from 'lucide-react';
 import { useBotsAvanzados } from '../../context/BotsAvanzadosContext';
 import ConsultorJugadaGemini from './ConsultorJugadaGemini';
+import useVentanaModal from '../../hooks/useVentanaModal';
+import ResizeHandles8 from '../ResizeHandles8';
 
 function formatoFicha(tile) {
   if (!tile) return '—';
@@ -51,6 +53,8 @@ function etiquetaRolMano(rolMano) {
 function etiquetaOrigenDecision(origen) {
   if (origen === 'auto_domino_2_fichas') return 'Auto-dominó 2f';
   if (origen === 'solver_exacto') return 'Solver α-β';
+  if (origen === 'pimc_solver') return 'PIMC-Solver';
+  if (origen === 'solver_puro_sudoku') return 'Solver Sudoku';
   if (origen === 'monte_carlo') return 'MC Ponderado';
   if (origen === 'tranca_100_segura') return 'Tranca 100%';
   if (origen === 'doctrina_salida') return 'Doctrina salida';
@@ -62,13 +66,30 @@ function etiquetaOrigenDecision(origen) {
   if (origen === 'n4_consenso') return 'N4 Consenso';
   if (origen === 'n4_desempate_mc_bloqueo') return 'N4 Utilidad';
   if (origen === 'n4_fallback_local') return 'N4 Fallback';
+  if (origen === 'n5_consenso') return 'N5 Consenso';
+  if (origen === 'n5_utilidad_tactica') return 'N5 Utilidad';
+  if (origen === 'n5_fallback_local') return 'N5 Fallback';
+  if (origen === 'n6_solver_exacto') return 'N6 Solver';
+  if (origen === 'n6_consenso') return 'N6 Consenso';
+  if (origen === 'n6_utilidad_tactica') return 'N6 Utilidad';
+  if (origen === 'n6_fallback_local') return 'N6 Fallback';
+  if (origen === 'n7_solver_exacto') return 'N7 Exacto';
+  if (origen === 'n7_solver_acotado') return 'N7 α-β';
+  if (origen === 'n7_fallback_estatico') return 'N7 Estático';
+  if (origen === 'n7_fallback_sin_reparto') return 'N7 Fallback';
   return origen;
 }
 
 function claseOrigenTag(origen) {
-  if (origen === 'auto_domino_2_fichas' || origen === 'tranca_100_segura') return 'gold';
-  if (origen === 'solver_exacto') return 'blue';
-  if (origen === 'n4_consenso') return 'green';
+  if (origen === 'auto_domino_2_fichas' || origen === 'tranca_100_segura' || origen === 'n7_solver_exacto') return 'gold';
+  if (
+    origen === 'solver_exacto' ||
+    origen === 'pimc_solver' ||
+    origen === 'solver_puro_sudoku' ||
+    origen === 'n6_solver_exacto' ||
+    origen === 'n7_solver_acotado'
+  ) return 'blue';
+  if (origen === 'n4_consenso' || origen === 'n5_consenso' || origen === 'n6_consenso') return 'green';
   return 'neutral';
 }
 
@@ -171,98 +192,23 @@ const AnalizadorIAModal = ({ onClose, tabInicial = 'coach' }) => {
   const [resumenMano, setResumenMano] = useState(null);
   const [errorResumen, setErrorResumen] = useState('');
 
-  // Ventana flotante: movible, redimensionable, modo compacto (lateral) y minimizable
+  // Ventana flotante: movible y redimensionable por los 8 extremos, modo compacto y minimizable
   const [minimizado, setMinimizado] = useState(false);
   const [modoCompacto, setModoCompacto] = useState(false);
-  const [arrastrando, setArrastrando] = useState(false);
-  const [posicion, setPosicion] = useState(() => {
-    if (typeof window === 'undefined') return { x: 40, y: 36 };
-    const anchoInicial = Math.min(840, Math.max(360, window.innerWidth - 32));
-    return {
-      x: Math.max(12, Math.round((window.innerWidth - anchoInicial) / 2)),
-      y: Math.max(12, Math.round(window.innerHeight * 0.06))
-    };
+  const {
+    modalRef,
+    rect: ventanaRect,
+    setVentanaRect,
+    interactuando: arrastrando,
+    iniciarArrastre,
+    iniciarRedimension
+  } = useVentanaModal({
+    initialWidth: 840,
+    initialHeight: 620,
+    minWidth: 340,
+    minHeight: 240,
+    initialY: typeof window !== 'undefined' ? Math.max(12, Math.round(window.innerHeight * 0.06)) : 36
   });
-  const [tamano, setTamano] = useState(() => {
-    if (typeof window === 'undefined') return { width: 840, height: 620 };
-    return {
-      width: Math.min(840, Math.max(360, window.innerWidth - 32)),
-      height: Math.min(640, Math.max(320, Math.round(window.innerHeight * 0.84)))
-    };
-  });
-  const modalRef = useRef(null);
-  const dragRef = useRef(null);
-  const resizeRef = useRef(null);
-
-  // Arrastre y redimensionamiento sobre viewport nativo (portal en document.body)
-  useEffect(() => {
-    const onPointerMove = (e) => {
-      if (dragRef.current) {
-        const { startX, startY, origX, origY } = dragRef.current;
-        const rect = modalRef.current ? modalRef.current.getBoundingClientRect() : null;
-        const w = rect ? rect.width : 360;
-        const h = rect ? rect.height : 60;
-        const maxX = Math.max(8, window.innerWidth - Math.min(w, 220));
-        const maxY = Math.max(8, window.innerHeight - Math.min(h, 54));
-        const nextX = Math.max(8 - Math.max(0, w - 220), Math.min(maxX, origX + (e.clientX - startX)));
-        const nextY = Math.max(8, Math.min(maxY, origY + (e.clientY - startY)));
-        setPosicion({ x: Math.round(nextX), y: Math.round(nextY) });
-      } else if (resizeRef.current) {
-        const { startX, startY, origW, origH, origX, origY } = resizeRef.current;
-        const maxW = Math.max(360, window.innerWidth - origX - 12);
-        const maxH = Math.max(240, window.innerHeight - origY - 12);
-        const nextW = Math.max(340, Math.min(maxW, origW + (e.clientX - startX)));
-        const nextH = Math.max(240, Math.min(maxH, origH + (e.clientY - startY)));
-        setTamano({ width: Math.round(nextW), height: Math.round(nextH) });
-      }
-    };
-
-    const onPointerUp = () => {
-      if (dragRef.current || resizeRef.current) {
-        dragRef.current = null;
-        resizeRef.current = null;
-        setArrastrando(false);
-      }
-    };
-
-    window.addEventListener('pointermove', onPointerMove);
-    window.addEventListener('pointerup', onPointerUp);
-    window.addEventListener('pointercancel', onPointerUp);
-    return () => {
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerup', onPointerUp);
-      window.removeEventListener('pointercancel', onPointerUp);
-    };
-  }, []);
-
-  const iniciarArrastre = (e) => {
-    if (e.button !== 0 && e.pointerType === 'mouse') return;
-    if (e.target && e.target.closest && e.target.closest('button')) return;
-    e.preventDefault();
-    dragRef.current = {
-      startX: e.clientX,
-      startY: e.clientY,
-      origX: posicion.x,
-      origY: posicion.y
-    };
-    setArrastrando(true);
-  };
-
-  const iniciarRedimension = (e) => {
-    if (e.button !== 0 && e.pointerType === 'mouse') return;
-    e.preventDefault();
-    e.stopPropagation();
-    const rect = modalRef.current ? modalRef.current.getBoundingClientRect() : null;
-    resizeRef.current = {
-      startX: e.clientX,
-      startY: e.clientY,
-      origW: rect ? rect.width : tamano.width,
-      origH: rect ? rect.height : tamano.height,
-      origX: posicion.x,
-      origY: posicion.y
-    };
-    setArrastrando(true);
-  };
 
   const toggleModoCompacto = () => {
     if (minimizado) {
@@ -274,18 +220,20 @@ const AnalizadorIAModal = ({ onClose, tabInicial = 'coach' }) => {
         if (siguiente) {
           const anchoCompacto = Math.min(430, Math.max(340, window.innerWidth - 24));
           const altoCompacto = Math.min(540, Math.max(320, Math.round(window.innerHeight * 0.72)));
-          setTamano({ width: anchoCompacto, height: altoCompacto });
-          setPosicion({
+          setVentanaRect({
             x: Math.max(12, window.innerWidth - anchoCompacto - 14),
-            y: Math.max(12, Math.round(window.innerHeight * 0.08))
+            y: Math.max(12, Math.round(window.innerHeight * 0.08)),
+            width: anchoCompacto,
+            height: altoCompacto
           });
         } else {
           const anchoNormal = Math.min(840, Math.max(360, window.innerWidth - 32));
           const altoNormal = Math.min(640, Math.max(320, Math.round(window.innerHeight * 0.84)));
-          setTamano({ width: anchoNormal, height: altoNormal });
-          setPosicion({
+          setVentanaRect({
             x: Math.max(12, Math.round((window.innerWidth - anchoNormal) / 2)),
-            y: Math.max(12, Math.round(window.innerHeight * 0.06))
+            y: Math.max(12, Math.round(window.innerHeight * 0.06)),
+            width: anchoNormal,
+            height: altoNormal
           });
         }
       }
@@ -319,6 +267,8 @@ const AnalizadorIAModal = ({ onClose, tabInicial = 'coach' }) => {
   const verFichasBots = Boolean(meta.verFichasBots);
   const pausado = Boolean(gameState && gameState.paused);
   const rondaTerminada = Boolean(gameState && gameState.gameOver);
+  const esNivel7Activo = Boolean(meta.esRayosX || Number(meta.nivelBots) === 7);
+  const bloqueoJuegoLimpioN7 = Boolean(meta.bloqueoJuegoLimpioN7 || (esNivel7Activo && !rondaTerminada));
   const ultimaDecision = historial.length > 0 ? historial[historial.length - 1] : null;
   const turnoKey = `${(gameState && gameState.roundNumber) || 0}-${historial.length}-${(gameState && gameState.currentTurn) || ''}`;
   const pasoConsultadoVivo =
@@ -329,8 +279,7 @@ const AnalizadorIAModal = ({ onClose, tabInicial = 'coach' }) => {
   const ocultoConsultaViva = Boolean(
     jugadaSeleccionadaVivo &&
     !jugadaSeleccionadaVivo.esHumano &&
-    !verFichasBots &&
-    !rondaTerminada
+    (bloqueoJuegoLimpioN7 || (!verFichasBots && !rondaTerminada))
   );
   const auditoriaViva =
     auditoriaVivaState && auditoriaVivaState.turnoKey === turnoKey
@@ -452,22 +401,31 @@ const AnalizadorIAModal = ({ onClose, tabInicial = 'coach' }) => {
 
   const estiloVentana = minimizado
     ? {
-        left: `${posicion.x}px`,
-        top: `${posicion.y}px`,
-        width: `${Math.min(460, typeof window !== 'undefined' ? window.innerWidth - 20 : 460)}px`
+        position: 'fixed',
+        left: `${ventanaRect.x}px`,
+        top: `${ventanaRect.y}px`,
+        width: `${Math.min(460, typeof window !== 'undefined' ? window.innerWidth - 20 : 460)}px`,
+        height: 'auto',
+        maxWidth: 'none',
+        maxHeight: 'none',
+        margin: 0
       }
     : {
-        left: `${posicion.x}px`,
-        top: `${posicion.y}px`,
-        width: `${tamano.width}px`,
-        height: `${tamano.height}px`
+        position: 'fixed',
+        left: `${ventanaRect.x}px`,
+        top: `${ventanaRect.y}px`,
+        width: `${ventanaRect.width}px`,
+        height: `${ventanaRect.height}px`,
+        maxWidth: 'none',
+        maxHeight: 'none',
+        margin: 0
       };
 
   const contenido = (
     <div className="bots-ia-modal-floating-layer">
       <div
         ref={modalRef}
-        className={`bots-ia-modal bots-ia-modal-floating ${minimizado ? 'minimized' : ''} ${modoCompacto ? 'compact' : ''} ${arrastrando ? 'dragging' : ''}`}
+        className={`bots-ia-modal bots-ia-modal-floating wm-movable-modal ${minimizado ? 'minimized' : ''} ${modoCompacto ? 'compact' : ''} ${arrastrando ? 'dragging wm-interacting' : ''}`}
         style={estiloVentana}
         onClick={(e) => e.stopPropagation()}
       >
@@ -528,7 +486,9 @@ const AnalizadorIAModal = ({ onClose, tabInicial = 'coach' }) => {
                     : 'PASO'}
                 </span>
                 <span className="bots-ia-minimized-tags">
-                  {ultimaDecision.nivel === 4 && <span className="bots-ia-tag n4">N4</span>}
+                  {typeof ultimaDecision.nivel === 'number' && ultimaDecision.nivel >= 4 && (
+                    <span className="bots-ia-tag n4">N{ultimaDecision.nivel}</span>
+                  )}
                   <span className="bots-ia-tag neutral">{etiquetaOrigenDecision(ultimaDecision.origen)}</span>
                   {ultimaDecision.matrizNivel4 && !ultimaDecision.ocultoPorAntiSpoiler && (
                     <span className="bots-ia-tag green">
@@ -587,6 +547,9 @@ const AnalizadorIAModal = ({ onClose, tabInicial = 'coach' }) => {
             <div className="bots-ia-section">
               <p className="bots-ia-hint">
                 Evalúa tu mano usando únicamente la <strong>Memoria Pública</strong> y tus fichas privadas (100% juego limpio, nunca ve manos ocultas de los bots).
+                {bloqueoJuegoLimpioN7 && (
+                  <> En <strong>N7 (Dios — Rayos X)</strong>, el Coach opera igualmente en Juego Limpio y nunca lee el reparto real ni las trazas del servidor.</>
+                )}
               </p>
 
               {!esMiTurno ? (
@@ -934,11 +897,13 @@ const AnalizadorIAModal = ({ onClose, tabInicial = 'coach' }) => {
                   <strong>Protección Anti-Spoiler:</strong>{' '}
                   {rondaTerminada
                     ? 'Ronda finalizada — análisis completo visible.'
-                    : modoEntrenamiento
-                      ? 'Modo Entrenamiento activo (muestra alternativas de bots).'
-                      : 'Juego limpio activo (alternativas ocultas hasta terminar la mano).'}
+                    : bloqueoJuegoLimpioN7
+                      ? 'Nivel 7 activo — Juego Limpio obligatorio hasta finalizar la ronda (sin revelar manos ni trazas del servidor).'
+                      : modoEntrenamiento
+                        ? 'Modo Entrenamiento activo (muestra alternativas de bots).'
+                        : 'Juego limpio activo (alternativas ocultas hasta terminar la mano).'}
                 </div>
-                {!rondaTerminada && (
+                {!rondaTerminada && !bloqueoJuegoLimpioN7 && (
                   <button
                     type="button"
                     className={`bots-ia-btn small ${modoEntrenamiento ? 'secondary' : 'outline'}`}
@@ -982,7 +947,9 @@ const AnalizadorIAModal = ({ onClose, tabInicial = 'coach' }) => {
                             ))}
                           </span>
                           <span className="bots-ia-history-badges">
-                            {entry.nivel === 4 && <span className="bots-ia-tag n4">N4</span>}
+                            {typeof entry.nivel === 'number' && entry.nivel >= 4 && (
+                              <span className="bots-ia-tag n4">N{entry.nivel}</span>
+                            )}
                             <span className={`bots-ia-tag ${claseOrigenTag(entry.origen)}`}>{etiquetaOrigenDecision(entry.origen)}</span>
                             {!entry.ocultoPorAntiSpoiler && entry.fuenteSimulacion === 'solver_exacto' && entry.origen !== 'solver_exacto' && (
                               <span className="bots-ia-tag blue">Solver α-β</span>
@@ -1066,6 +1033,12 @@ const AnalizadorIAModal = ({ onClose, tabInicial = 'coach' }) => {
                                       <span className="bots-ia-tag blue">
                                         🧮 {entry.solverFinales.esExacto ? 'Solver Exacto α-β' : 'Solver α-β'} · {entry.solverFinales.mundosEvaluados} mundos · {entry.solverFinales.nodosEvaluados} nodos
                                         {entry.solverFinales.probCierre100Pct > 0 ? ` · Cierre 100: ${entry.solverFinales.probCierre100Pct}%` : ''}
+                                      </span>
+                                    )}
+                                    {rondaTerminada && entry.n7Resumen && (
+                                      <span className="bots-ia-tag gold">
+                                        N7 {entry.n7Resumen.esExacto ? 'Exacto' : 'α-β'} · prof. {entry.n7Resumen.profundidadAlcanzada} · {entry.n7Resumen.nodosEvaluados} nodos
+                                        {entry.n7Resumen.desempateParejaHumanaAplicado ? ' · desempate claro' : ''}
                                       </span>
                                     )}
                                   </div>
@@ -1353,7 +1326,7 @@ const AnalizadorIAModal = ({ onClose, tabInicial = 'coach' }) => {
                     <div className="bots-ia-live-audit-head">
                       <strong>Auditoría Monte Carlo en vivo ({historial.length} jugadas)</strong>
                       <div className="bots-ia-live-audit-btns">
-                        {!verFichasBots && !rondaTerminada && (
+                        {!verFichasBots && !rondaTerminada && !bloqueoJuegoLimpioN7 && (
                           <button
                             type="button"
                             className="bots-ia-btn outline small"
@@ -1367,11 +1340,13 @@ const AnalizadorIAModal = ({ onClose, tabInicial = 'coach' }) => {
                           type="button"
                           className="bots-ia-btn primary small"
                           onClick={handleAuditarManoEnVivo}
-                          disabled={auditandoVivo || (!verFichasBots && !rondaTerminada)}
+                          disabled={auditandoVivo || bloqueoJuegoLimpioN7 || (!verFichasBots && !rondaTerminada)}
                           title={
-                            !verFichasBots && !rondaTerminada
-                              ? 'Activa "Ver fichas bots" para evaluar manos de bots durante la ronda'
-                              : 'Simular con Monte Carlo todas las jugadas hechas hasta este punto'
+                            bloqueoJuegoLimpioN7
+                              ? 'En Nivel 7 (Dios — Rayos X), la auditoría se habilita únicamente al finalizar la ronda o en replay'
+                              : !verFichasBots && !rondaTerminada
+                                ? 'Activa "Ver fichas bots" para evaluar manos de bots durante la ronda'
+                                : 'Simular con Monte Carlo todas las jugadas hechas hasta este punto'
                           }
                         >
                           <Cpu size={14} />
@@ -1461,8 +1436,13 @@ const AnalizadorIAModal = ({ onClose, tabInicial = 'coach' }) => {
                       etiquetaJugada={`T${jugadaSeleccionadaVivo.turno} · ${jugadaSeleccionadaVivo.jugadorNombre}: ${jugadaSeleccionadaVivo.ficha ? `${formatoFicha(jugadaSeleccionadaVivo.ficha)} (${formatoLado(jugadaSeleccionadaVivo.extremo)})` : 'PASO'}`}
                       geminiDisponible={geminiActivo}
                       ocultoPorJuegoLimpio={ocultoConsultaViva}
-                      puedeActivarVerFichas={ocultoConsultaViva}
+                      puedeActivarVerFichas={ocultoConsultaViva && !bloqueoJuegoLimpioN7}
                       onActivarVerFichas={() => setVerFichasBots(true)}
+                      mensajeJuegoLimpio={
+                        bloqueoJuegoLimpioN7
+                          ? 'Nivel 7 activo — Juego Limpio obligatorio: Gemini solo analiza datos públicos de esa jugada hasta que finalice la ronda.'
+                          : ''
+                      }
                       sugerencias={
                         jugadaSeleccionadaVivo.ficha
                           ? [
@@ -1603,12 +1583,7 @@ const AnalizadorIAModal = ({ onClose, tabInicial = 'coach' }) => {
             </div>
           )}
         </div>
-        <div
-          className="bots-ia-resize-handle"
-          onPointerDown={iniciarRedimension}
-          title="Arrastra para redimensionar la ventana"
-          aria-hidden="true"
-        />
+        <ResizeHandles8 onStartResize={iniciarRedimension} />
           </>
         )}
       </div>

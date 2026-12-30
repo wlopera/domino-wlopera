@@ -1,39 +1,78 @@
 {
-  "version": "1.2.0",
-  "descripcion": "Configuración por defecto del módulo aislado de Bots Avanzados (Niveles 1, 2, 3 y 4).",
+  "version": "1.4.0",
+  "descripcion": "Configuración por defecto del módulo aislado de Bots Avanzados (Niveles 1 a 7).",
+  "nivelUniformePorDefecto": 5,
+  "usarSenalRapidaPorDefecto": false,
+  "canalesPermitidos": {
+    "BOTS_IA": [1, 2, 3, 4, 5, 6, 7],
+    "HUMANO": [1, 2, 3, 4, 5, 6, 7],
+    "TORNEO_IA": [1, 2, 3, 4, 5, 6],
+    "GUEST": [1, 2, 3, 4, 5, 6]
+  },
   "nivelesPorDefecto": {
-    "asiento1": 2,
-    "asiento2": 2,
-    "asiento3": 3
+    "asiento1": 5,
+    "asiento2": 5,
+    "asiento3": 5
   },
   "niveles": {
     "1": {
-      "nombre": "Nivel 1 — Heurístico",
+      "nombre": "N1: Básico",
       "usaMonteCarlo": false,
       "usaGemini": false,
       "playoutsPorOpcion": 0,
       "timeoutMs": 200
     },
     "2": {
-      "nombre": "Nivel 2 — Monte Carlo",
+      "nombre": "N2: Táctico",
       "usaMonteCarlo": true,
       "usaGemini": false,
       "playoutsPorOpcion": 40,
       "timeoutMs": 800
     },
     "3": {
-      "nombre": "Nivel 3 — Monte Carlo + Gemini",
+      "nombre": "N3: Estratega",
       "usaMonteCarlo": true,
       "usaGemini": true,
       "playoutsPorOpcion": 80,
       "timeoutMs": 1000
     },
     "4": {
-      "nombre": "Nivel 4 — Orquestador Multi-Estrategia",
+      "nombre": "N4: Experto",
       "usaMonteCarlo": true,
       "usaGemini": true,
+      "usaSenalRapida": true,
       "playoutsPorOpcion": 150,
       "timeoutMs": 1500
+    },
+    "5": {
+      "nombre": "N5: Gran Maestro",
+      "usaMonteCarlo": true,
+      "usaGemini": true,
+      "usaSenalRapida": true,
+      "playoutsPorOpcion": 150,
+      "timeoutMs": 1500
+    },
+    "6": {
+      "nombre": "N6: Leyenda",
+      "usaMonteCarlo": true,
+      "usaGemini": true,
+      "usaSenalRapida": true,
+      "usaSudokuCapaA": true,
+      "usaLibroAperturasCapaB": true,
+      "usaPimcSolver": true,
+      "veFichasOcultas": false,
+      "playoutsPorOpcion": 180,
+      "timeoutMs": 1500
+    },
+    "7": {
+      "nombre": "N7: Dios (Rayos X)",
+      "usaMonteCarlo": false,
+      "usaGemini": false,
+      "usaSenalRapida": true,
+      "veFichasOcultas": true,
+      "soloServidor": true,
+      "playoutsPorOpcion": 0,
+      "timeoutMs": 700
     }
   },
   "monteCarlo": {
@@ -93,6 +132,113 @@
       }
     }
   },
+  "nivel5": {
+    "nivelMinimoSenalRapida": 5,
+    "umbralSalidaLibreFuerte": 3,
+    "ritmoRapidoMs": {
+      "min": 2000,
+      "max": 3500
+    },
+    "ritmoNormalMs": {
+      "min": 5500,
+      "max": 7500
+    },
+    "duracionDestelloNombreMs": 3000,
+    "playouts": 150,
+    "timeoutMcMs": 1500,
+    "umbralAmbiguedadMcPct": 10,
+    "maxLlamadasGeminiMano": 21,
+    "timeoutGeminiMs": 10000,
+    "maxRespuestasRival2Ply": 6,
+    "maxRespuestasCompanero2Ply": 6,
+    "umbralVentajaTrancaProactiva": 6,
+    "umbralRiesgoTrancaRival": -4,
+    "peso2Ply": 0.48,
+    "pesoLecturaRelativa": 0.24,
+    "pesoPlanTranca": 0.28,
+    "pesosFase": {
+      "inicio": {
+        "sim": 0.32,
+        "n5": 0.22,
+        "gem": 0.20,
+        "coop": 0.16,
+        "est": 0.10
+      },
+      "desarrollo": {
+        "sim": 0.36,
+        "n5": 0.24,
+        "gem": 0.22,
+        "coop": 0.14,
+        "est": 0.04
+      },
+      "final": {
+        "sim": 0.46,
+        "n5": 0.22,
+        "gem": 0.18,
+        "coop": 0.12,
+        "est": 0.02
+      }
+    }
+  },
+  "nivel6": {
+    "heredaNivel5": true,
+    "usaSenalRapida": true,
+    "maxIteracionesSudoku": 24,
+    "turnosLibroAperturas": 4,
+    "maxFichasOcultasPimcSolver": 14,
+    "maxFichasOcultasSolverPuro": 7,
+    "playouts": 180,
+    "timeoutTotalMs": 1500,
+    "timeoutMcMs": 900,
+    "timeoutPimcSolverMs": 1100,
+    "umbralAmbiguedadMcPct": 10,
+    "maxLlamadasGeminiMano": 21,
+    "timeoutGeminiMs": 10000,
+    "horizonteTurnos": 4,
+    "loteSetImmediate": 8,
+    "pesosFase": {
+      "inicio": {
+        "sim": 0.30,
+        "n6": 0.26,
+        "gem": 0.18,
+        "coop": 0.16,
+        "est": 0.10
+      },
+      "desarrollo": {
+        "sim": 0.34,
+        "n6": 0.28,
+        "gem": 0.20,
+        "coop": 0.14,
+        "est": 0.04
+      },
+      "final": {
+        "sim": 0.44,
+        "n6": 0.26,
+        "gem": 0.16,
+        "coop": 0.12,
+        "est": 0.02
+      }
+    }
+  },
+  "nivel7": {
+    "soloServidor": true,
+    "usaMonteCarlo": false,
+    "usaGemini": false,
+    "usaSenalRapida": true,
+    "maxLlamadasGeminiMano": 0,
+    "timeoutTotalMs": 700,
+    "profundidadMinimaGarantizada": 2,
+    "profundidadMaxima": 28,
+    "maxEntradasTransposicion": 50000,
+    "loteNodosSetImmediate": 1500,
+    "margenDesempateParejaHumanaPips": 2,
+    "ritmoConstanteMs": {
+      "min": 2500,
+      "max": 3500
+    },
+    "canalesPermitidos": ["BOTS_IA", "HUMANO"],
+    "requiereAvisoEnHumano": true
+  },
   "solverFinales": {
     "maxFichasOcultas": 7,
     "maxMundos": 120,
@@ -100,7 +246,7 @@
     "maxNodosPorMundo": 6000,
     "maxProfundidad": 24,
     "timeoutMs": 250,
-    "habilitadoEnNiveles": [2, 3, 4],
+    "habilitadoEnNiveles": [2, 3, 4, 5, 6, 7],
     "bonoCierre100": 12
   },
   "creencias": {
@@ -116,12 +262,45 @@
       "pintaPropuestaVoluntaria": 1.65,
       "pintaPropuestaReiterada": 2.25,
       "pintaPropuestaFinal": 2.15,
-      "taparPintaCompanero": 0.85
+      "taparPintaCompanero": 0.85,
+      "senalRapidaSalidaLibreFuerte": 2.45,
+      "sinSenalRapidaRetencion": 1.75
+    },
+    "factoresAperturaN6": {
+      "turnosMaximos": 4,
+      "salidaSinDobleMayorRefuerzo": 0.84,
+      "salidaDobleBajoMayoria": 1.32,
+      "salidaMixtaMayoria": 1.16,
+      "cuadreTempranoPinta": 1.42,
+      "cuadreTempranoPintaTapada": 0.88,
+      "abrirPintaNuevaTemprano": 1.22,
+      "companeroEvitaPintaRival": 0.80,
+      "sacrificioDobleAltoTemprano": 0.82,
+      "dobleTempranoEvitaOtraPunta": 0.86,
+      "dobleBajoControlTemprano": 1.12
+    }
+  },
+  "velocidadBotsPorDefecto": "normal",
+  "velocidadesBot": {
+    "rapida": {
+      "ritmoN1N4Ms": { "min": 3000, "max": 4000 },
+      "ritmoRapidoMs": { "min": 1500, "max": 2500 },
+      "ritmoNormalMs": { "min": 3500, "max": 4500 }
+    },
+    "normal": {
+      "ritmoN1N4Ms": { "min": 4000, "max": 5500 },
+      "ritmoRapidoMs": { "min": 2000, "max": 3500 },
+      "ritmoNormalMs": { "min": 5500, "max": 7500 }
+    },
+    "lenta": {
+      "ritmoN1N4Ms": { "min": 6500, "max": 8500 },
+      "ritmoRapidoMs": { "min": 3500, "max": 5000 },
+      "ritmoNormalMs": { "min": 8000, "max": 10500 }
     }
   },
   "ritmoTurnoMs": {
     "min": 4000,
-    "max": 5000
+    "max": 5500
   },
   "tiemposUi": {
     "demoraMinBotMs": 3000,

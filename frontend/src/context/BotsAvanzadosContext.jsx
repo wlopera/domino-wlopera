@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState, useRef, useCallback } from 'react';
 import { io } from 'socket.io-client';
 import { BACKEND_URL } from '../utils/backendUrl';
+import { CANALES_BOTS, normalizarNivelUniforme } from '../utils/catalogoNivelesBot';
 
 const BotsAvanzadosContext = createContext(null);
 
@@ -30,7 +31,8 @@ export const BotsAvanzadosProvider = ({ children }) => {
   const [sessionId] = useState(obtenerSessionId);
   const socketRef = useRef(null);
 
-  const [vista, setVista] = useState('config'); // 'config' | 'mesa'
+  const [vista, setVista] = useState('config'); // 'config' | 'mesa' | 'replay'
+  const [replayConfig, setReplayConfig] = useState(null); // { partidaId, abrirTutor, vistaAnterior }
   const [conectado, setConectado] = useState(false);
   const [configDefaults, setConfigDefaults] = useState(null);
   const [geminiDisponible, setGeminiDisponible] = useState(false);
@@ -113,15 +115,40 @@ export const BotsAvanzadosProvider = ({ children }) => {
     };
   }, [mostrarMensaje, sessionId]);
 
-  const iniciarPartida = useCallback((nivelesPorBot) => {
+  const iniciarPartida = useCallback((nivelONiveles) => {
     const socket = socketRef.current;
     if (!socket) return;
+
+    const rawNivel =
+      typeof nivelONiveles === 'object' && nivelONiveles !== null
+        ? (nivelONiveles.nivelBots ?? nivelONiveles.uniforme ?? nivelONiveles.asiento1)
+        : nivelONiveles;
+    const nivelBots = normalizarNivelUniforme(rawNivel, 5, { canal: CANALES_BOTS.BOTS_IA });
+    const velocidadBots =
+      typeof nivelONiveles === 'object' && nivelONiveles !== null && nivelONiveles.velocidadBots
+        ? nivelONiveles.velocidadBots
+        : 'normal';
+    const usarSenalRapida = Boolean(
+      typeof nivelONiveles === 'object' &&
+      nivelONiveles !== null &&
+      nivelONiveles.usarSenalRapida === true &&
+      nivelBots >= 4 &&
+      nivelBots <= 7
+    );
+
     setRoundResult(null);
     socket.emit(
       'bots_ia_iniciar',
       {
         nombreJugador: obtenerNombreJugador(),
-        nivelesPorBot
+        nivelBots,
+        velocidadBots,
+        usarSenalRapida,
+        nivelesPorBot: {
+          asiento1: nivelBots,
+          asiento2: nivelBots,
+          asiento3: nivelBots
+        }
       },
       (res) => {
         if (res && res.ok) {
@@ -170,6 +197,26 @@ export const BotsAvanzadosProvider = ({ children }) => {
     socket.emit('bots_ia_set_ver_fichas', { activo: Boolean(activo) });
   }, []);
 
+  const abrirReplay = useCallback((partidaId = null, opciones = {}) => {
+    setVista((actual) => {
+      const vistaAnterior = opciones.vistaAnterior || (actual === 'replay' ? 'config' : actual);
+      setReplayConfig({
+        partidaId: partidaId || null,
+        abrirTutor: opciones.abrirTutor !== false,
+        vistaAnterior
+      });
+      return 'replay';
+    });
+  }, []);
+
+  const cerrarReplay = useCallback(() => {
+    setReplayConfig((prev) => {
+      const destino = (prev && prev.vistaAnterior) || 'config';
+      setVista(destino);
+      return null;
+    });
+  }, []);
+
   const salirPartida = useCallback(() => {
     const socket = socketRef.current;
     if (socket) {
@@ -177,6 +224,7 @@ export const BotsAvanzadosProvider = ({ children }) => {
     }
     setGameState(null);
     setRoundResult(null);
+    setReplayConfig(null);
     setVista('config');
   }, []);
 
@@ -283,6 +331,48 @@ export const BotsAvanzadosProvider = ({ children }) => {
     return resp.json();
   }, [sessionId]);
 
+  const auditarPartidaCompletaTutor = useCallback(async ({
+    partidaId = null,
+    playoutsPorOpcion = 90,
+    forzarRecalculo = false
+  } = {}) => {
+    const resp = await fetch(`${BACKEND_URL}/api/bots-ia/auditar-partida`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-clave-bots': obtenerClaveBots()
+      },
+      body: JSON.stringify({
+        completa: true,
+        sessionId: partidaId ? null : sessionId,
+        partidaId,
+        playoutsPorOpcion,
+        forzarRecalculo
+      })
+    });
+    return resp.json();
+  }, [sessionId]);
+
+  const solicitarExplicacionTutorGemini = useCallback(async ({
+    partidaId = null,
+    momento = null,
+    contextoPartida = null
+  } = {}) => {
+    const resp = await fetch(`${BACKEND_URL}/api/bots-ia/tutor-explicacion`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-clave-bots': obtenerClaveBots()
+      },
+      body: JSON.stringify({
+        partidaId,
+        momento,
+        contextoPartida
+      })
+    });
+    return resp.json();
+  }, []);
+
   const preguntarJugadaGemini = useCallback(async ({
     modo = 'vivo',
     pasoTurno = null,
@@ -314,6 +404,9 @@ export const BotsAvanzadosProvider = ({ children }) => {
     sessionId,
     vista,
     setVista,
+    replayConfig,
+    abrirReplay,
+    cerrarReplay,
     conectado,
     configDefaults,
     geminiDisponible,
@@ -337,6 +430,8 @@ export const BotsAvanzadosProvider = ({ children }) => {
     limpiarPartidasGuardadas,
     obtenerReplayActual,
     auditarPartidaMC,
+    auditarPartidaCompletaTutor,
+    solicitarExplicacionTutorGemini,
     preguntarJugadaGemini
   };
 

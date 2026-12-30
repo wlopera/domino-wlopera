@@ -17,6 +17,18 @@
 
 const crypto = require('crypto');
 const { crearSesionJuego } = require('./sesionJuego');
+const {
+  CANALES_BOTS,
+  VELOCIDAD_BOTS_DEFECTO,
+  USAR_SENAL_RAPIDA_DEFECTO,
+  normalizarNivelUniforme,
+  normalizarVelocidadBots,
+  formatearEtiquetaNivel,
+  formatearNombreOficialNivel,
+} = require('../bot-engine/catalogoNivelesBot');
+const { resolverUsoSenalRapida } = require('../bot-engine/protocoloSenalRapida');
+
+const NIVEL_BOTS_DEFECTO_SALA = 5;
 
 const BOT_ROSTER = [
   { id: 'BOT_HURACAN', name: 'Huracán del Caribe' },
@@ -85,13 +97,30 @@ function recomputarJugadores(sala) {
   };
 }
 
-function construirSala({ id_usuario, nombre_usuario, nombre_sala, mostrarGuiaJugada = true }) {
+function construirSala({
+  id_usuario,
+  nombre_usuario,
+  nombre_sala,
+  mostrarGuiaJugada = true,
+  nivelBots = NIVEL_BOTS_DEFECTO_SALA,
+  velocidadBots = VELOCIDAD_BOTS_DEFECTO,
+  usarSenalRapida = USAR_SENAL_RAPIDA_DEFECTO,
+}) {
+  const nivelBotsNorm = normalizarNivelUniforme(nivelBots, NIVEL_BOTS_DEFECTO_SALA, { canal: CANALES_BOTS.HUMANO });
+  const velocidadBotsNorm = normalizarVelocidadBots(velocidadBots, VELOCIDAD_BOTS_DEFECTO);
+  const usarSenalRapidaNorm = resolverUsoSenalRapida(nivelBotsNorm, usarSenalRapida === true);
   const sala = {
     id_sala: generarIdSala(),
     nombre_sala,
     creador_id: id_usuario,
     estado: 'EN_ESPERA',
     mostrarGuiaJugada: mostrarGuiaJugada !== false,
+    nivelBots: nivelBotsNorm,
+    botLevel: formatearEtiquetaNivel(nivelBotsNorm),
+    nivelBotsEtiqueta: formatearNombreOficialNivel(nivelBotsNorm),
+    velocidadBots: velocidadBotsNorm,
+    usarSenalRapida: usarSenalRapidaNorm,
+    requiereAvisoRayosX: nivelBotsNorm === 7,
     sillas: [],
     jugadores: [],
     turnOrder: [],
@@ -166,6 +195,15 @@ function resumenSala(sala) {
     rounds: (sala.historial || []).length,
     motivo_fin: sala.motivo_fin,
     mostrarGuiaJugada: sala.mostrarGuiaJugada !== false,
+    nivelBots: normalizarNivelUniforme(sala.nivelBots, NIVEL_BOTS_DEFECTO_SALA, { canal: CANALES_BOTS.HUMANO }),
+    botLevel: formatearEtiquetaNivel(sala.nivelBots, NIVEL_BOTS_DEFECTO_SALA),
+    nivelBotsEtiqueta: formatearNombreOficialNivel(sala.nivelBots, NIVEL_BOTS_DEFECTO_SALA),
+    velocidadBots: normalizarVelocidadBots(sala.velocidadBots, VELOCIDAD_BOTS_DEFECTO),
+    usarSenalRapida: resolverUsoSenalRapida(
+      normalizarNivelUniforme(sala.nivelBots, NIVEL_BOTS_DEFECTO_SALA, { canal: CANALES_BOTS.HUMANO }),
+      Boolean(sala.usarSenalRapida === true)
+    ),
+    requiereAvisoRayosX: normalizarNivelUniforme(sala.nivelBots, NIVEL_BOTS_DEFECTO_SALA, { canal: CANALES_BOTS.HUMANO }) === 7,
   };
 }
 
@@ -697,6 +735,44 @@ function validarYConsumirTicket(sala, ticket, socket) {
   return { ok: false, error: 'Invitación caducada' };
 }
 
+function obtenerInfoPublicaInvitacion(salaId, ticket) {
+  const idSala = String(salaId || '').trim();
+  const codTicket = String(ticket || '').trim();
+  if (!idSala || !codTicket) {
+    return { ok: false, error: 'Datos de invitación incompletos' };
+  }
+  const sala = salas.get(idSala);
+  if (!sala || sala.estado === 'FINALIZADA') {
+    return { ok: false, error: 'Invitación caducada' };
+  }
+
+  let ticketValido = false;
+  if (sala.tickets && sala.tickets.has(codTicket)) {
+    const info = sala.tickets.get(codTicket);
+    ticketValido = Boolean(info && info.estado !== 'CANCELADO');
+  } else if (Array.isArray(sala.ticketsValidos) && sala.ticketsValidos.includes(codTicket)) {
+    ticketValido = true;
+  }
+
+  if (!ticketValido) {
+    return { ok: false, error: 'Invitación caducada' };
+  }
+
+  const nivelBots = normalizarNivelUniforme(sala.nivelBots, NIVEL_BOTS_DEFECTO_SALA, { canal: CANALES_BOTS.HUMANO });
+  return {
+    ok: true,
+    sala: {
+      id_sala: sala.id_sala,
+      nombre_sala: sala.nombre_sala,
+      estado: sala.estado,
+      nivelBots,
+      botLevel: formatearEtiquetaNivel(nivelBots, NIVEL_BOTS_DEFECTO_SALA),
+      nivelBotsEtiqueta: formatearNombreOficialNivel(nivelBots, NIVEL_BOTS_DEFECTO_SALA),
+      requiereAvisoRayosX: nivelBots === 7,
+    },
+  };
+}
+
 module.exports = {
   salas,
   BOT_ROSTER,
@@ -715,6 +791,7 @@ module.exports = {
   finalizarSala,
   continuarSala,
   destruirSalaCompleta,
+  ejecutarDesconexionDefinitiva,
   manejarDesconexionHumano,
   reincorporarHumanoSiExiste,
   eliminarSalaCerrada,
@@ -723,4 +800,5 @@ module.exports = {
   cerrarSalaPorCreador,
   generarTicketInvitacion,
   validarYConsumirTicket,
+  obtenerInfoPublicaInvitacion,
 };

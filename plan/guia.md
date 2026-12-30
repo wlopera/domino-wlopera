@@ -12,7 +12,7 @@ El repositorio ya cuenta con [AGENTS.md](../AGENTS.md) (carga automática ligera
 
 ```text
 Sigue AGENTS.md. Modo SOLO ANÁLISIS (no escribas código ni explores carpetas).
-Lee únicamente `plan/<TU_ESPECIFICACION>.md` y, si necesitas validar encaje o contratos, consulta solo `antigravity.md` y `archivos.md` (no abras archivos .js/.jsx todavía).
+Lee únicamente `plan/bots_niveles_6_y_7.md` y, si necesitas validar encaje o contratos, consulta solo `antigravity.md` y `archivos.md` (no abras archivos .js/.jsx todavía).
 
 Entrégame en formato conciso:
 1. Resumen del alcance que entendiste.
@@ -30,7 +30,7 @@ Entrégame en formato conciso:
 
 ```text
 Alcance aprobado. Antes de escribir código:
-1. Actualiza las decisiones y fases en `plan/<TU_ESPECIFICACION>.md`.
+1. Actualiza las decisiones y fases en `plan/bots_niveles_6_y_7.md`.
 2. Actualiza solo las secciones afectadas de `antigravity.md` y `archivos.md`.
 3. Solo si hay invariantes nuevas repetibles, actualiza o crea la skill en `.agents/skills/<nombre>/SKILL.md`.
 4. No modifiques `rules.md`, `AGENTS.md` ni `agente.md` salvo que haya una regla nueva estrictamente necesaria.
@@ -41,10 +41,10 @@ Alcance aprobado. Antes de escribir código:
 Ejecuta `/compact` (o abre una sesión limpia) y pide una fase a la vez:
 
 ```text
-Implementa solo la Fase 1 definida en `plan/<TU_ESPECIFICACION>.md`.
+Implementa solo la Fase 1 definida en `plan/bots_niveles_6_y_7.md`.
 Lee únicamente los archivos estrictamente necesarios listados en `archivos.md`.
 Valida con `node --check` / `npm --prefix backend test` / `npm --prefix frontend run lint` y responde en el formato corto de `rules.md`.
-Luego marca la fase como completada en el `.md`.
+Luego marca la fase como completada en la fase desarrollada en `plan/bots_niveles_6_y_7.md`.
 ```
 
 ---

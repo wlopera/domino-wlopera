@@ -10,6 +10,8 @@
  * - Cero dependencias de statistics-engine, knowledge-engine, morf.js o Express/Socket.IO.
  */
 
+const { resolverUsoSenalRapida } = require('./protocoloSenalRapida');
+
 const TOTAL_FICHAS_POR_PINTA = 7;
 const PINTAS = [0, 1, 2, 3, 4, 5, 6];
 
@@ -86,6 +88,11 @@ function crearMemoriaPublica(opciones = {}) {
       requireDoubleSix: false,
       pasesConsecutivos: 0,
       turnoDe: null,
+      nivelBotsMesa: typeof opciones.nivelBotsMesa === 'number' ? opciones.nivelBotsMesa : null,
+      usarSenalRapida: resolverUsoSenalRapida(
+        typeof opciones.nivelBotsMesa === 'number' ? opciones.nivelBotsMesa : null,
+        opciones.usarSenalRapida === true
+      ),
       marcador: { A: 0, B: 0 },
       metaPuntos: opciones.metaPuntos || 100
     },
@@ -129,8 +136,11 @@ function inicializarJugadores(memoria, listaJugadores) {
       nombre: j.nombre || j.id,
       equipo,
       asiento: typeof j.asiento === 'number' ? j.asiento : i,
+      esBot: typeof j.esBot === 'boolean' ? j.esBot : null,
+      nivelBot: typeof j.nivelBot === 'number' ? j.nivelBot : null,
       fichasEnMano: typeof j.fichasEnMano === 'number' ? j.fichasEnMano : 7,
       fallasConfirmadas: [],
+      fallasSenalRapida: [],
       pintasAbiertas: []
     };
   }
@@ -149,6 +159,7 @@ function registrarInicioMano(memoria, datos = {}) {
       const reg = memoria.jugadores[id];
       reg.fichasEnMano = 7;
       reg.fallasConfirmadas = [];
+      reg.fallasSenalRapida = [];
       reg.pintasAbiertas = [];
     }
   }
@@ -162,6 +173,20 @@ function registrarInicioMano(memoria, datos = {}) {
   memoria.meta.requireDoubleSix = Boolean(datos.requireDoubleSix);
   memoria.meta.pasesConsecutivos = 0;
   memoria.meta.turnoDe = memoria.meta.salidorId;
+  if (typeof datos.nivelBotsMesa === 'number') {
+    memoria.meta.nivelBotsMesa = datos.nivelBotsMesa;
+  }
+  if (typeof datos.usarSenalRapida === 'boolean') {
+    memoria.meta.usarSenalRapida = resolverUsoSenalRapida(
+      memoria.meta.nivelBotsMesa,
+      datos.usarSenalRapida
+    );
+  } else {
+    memoria.meta.usarSenalRapida = resolverUsoSenalRapida(
+      memoria.meta.nivelBotsMesa,
+      Boolean(memoria.meta.usarSenalRapida)
+    );
+  }
 
   if (datos.marcador) {
     memoria.meta.marcador = {
@@ -306,6 +331,25 @@ function registrarJugada(memoria, evento) {
   descontarPintasDeFicha(memoria, ficha);
 
   const registroJugador = memoria.jugadores[jugadorId];
+  const emisorEsHumano = typeof evento.esHumano === 'boolean'
+    ? evento.esHumano
+    : Boolean(registroJugador && registroJugador.esBot === false);
+
+  let emisorNivelRef = null;
+  if (typeof evento.nivelBot === 'number') {
+    emisorNivelRef = evento.nivelBot;
+  } else if (registroJugador && registroJugador.esBot === true && typeof registroJugador.nivelBot === 'number') {
+    emisorNivelRef = registroJugador.nivelBot;
+  } else if (typeof memoria.meta.nivelBotsMesa === 'number') {
+    emisorNivelRef = memoria.meta.nivelBotsMesa;
+  }
+
+  const usarSenalFlag = typeof evento.usarSenalRapida === 'boolean'
+    ? evento.usarSenalRapida
+    : Boolean(memoria.meta && memoria.meta.usarSenalRapida === true);
+  const emisorElegibleN5 = resolverUsoSenalRapida(emisorNivelRef, usarSenalFlag);
+  const senalRapidaPublica = Boolean(emisorElegibleN5 && evento.senalRapida === true);
+
   if (registroJugador) {
     registroJugador.fichasEnMano = Math.max(0, registroJugador.fichasEnMano - 1);
     if (esSalida) {
@@ -315,6 +359,17 @@ function registrarJugada(memoria, evento) {
       }
     } else if (resultadoExtremos.pintaAbierta !== null) {
       agregarUnico(registroJugador.pintasAbiertas, resultadoExtremos.pintaAbierta);
+    }
+
+    if (senalRapidaPublica) {
+      if (!Array.isArray(registroJugador.fallasSenalRapida)) {
+        registroJugador.fallasSenalRapida = [];
+      }
+      if (!esSalida && typeof resultadoExtremos.pintaConectada === 'number') {
+        agregarUnico(registroJugador.fallasSenalRapida, resultadoExtremos.pintaConectada);
+      } else if (esSalida && memoria.meta.requireDoubleSix && esDoble(ficha)) {
+        agregarUnico(registroJugador.fallasSenalRapida, ficha.left);
+      }
     }
   }
 
@@ -329,8 +384,11 @@ function registrarJugada(memoria, evento) {
     accion: esSalida ? 'SALIO' : 'JUGO',
     ficha: { ...ficha },
     extremo,
+    pintaConectada: resultadoExtremos.pintaConectada,
     pintaAbierta: resultadoExtremos.pintaAbierta,
     extremosResultantes: { ...extremosResultantes },
+    senalRapida: senalRapidaPublica,
+    emisorElegibleSenalRapida: emisorElegibleN5,
     tiempoMs: typeof evento.tiempoMs === 'number' ? evento.tiempoMs : null
   });
 
@@ -387,8 +445,11 @@ function obtenerResumenPublico(memoria) {
       nombre: j.nombre,
       equipo: j.equipo,
       asiento: j.asiento,
+      esBot: typeof j.esBot === 'boolean' ? j.esBot : null,
+      nivelBot: typeof j.nivelBot === 'number' ? j.nivelBot : null,
       fichasEnMano: j.fichasEnMano,
       fallasConfirmadas: [...j.fallasConfirmadas],
+      fallasSenalRapida: Array.isArray(j.fallasSenalRapida) ? [...j.fallasSenalRapida] : [],
       pintasAbiertas: [...j.pintasAbiertas]
     };
   }

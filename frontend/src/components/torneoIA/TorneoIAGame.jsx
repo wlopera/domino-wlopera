@@ -15,6 +15,7 @@ import useSonidosJuego from '../../hooks/useSonidosJuego';
 import { toggleSonido, setSonidoActivado } from '../../utils/audioEngine';
 import { togglePantallaCompleta, isFullscreenActive } from '../../utils/pantallaCompleta';
 import { obtenerNombreSalidor } from '../../utils/nombre';
+import { obtenerMetaNivelBot } from '../../utils/catalogoNivelesBot';
 import PlayerHand from '../PlayerHand';
 import Table from '../Table';
 import RoundResultsModal from '../RoundResultsModal';
@@ -25,7 +26,7 @@ import useBarajando from '../../hooks/useBarajando';
 const POS = ['bottom', 'right', 'top', 'left'];
 const posDe = (silla, sillaBase) => POS[((silla - sillaBase) % 4 + 4) % 4];
 const NOOP = () => {};
-const CONFETTI_MATCH_DUR_MS = 10000;
+const CONFETTI_MATCH_DUR_MS = 30000;
 const CONFETTI_FADE_MS = 700;
 
 const TorneoIAGame = () => {
@@ -110,7 +111,8 @@ const TorneoIAGame = () => {
     null;
   const executionMode = meta.executionMode || 'HUMAN_VS_BOTS';
   const esEspectador = executionMode === 'BOTS_VISIBLE';
-  const botLevel = meta.botLevel || (esEspectador ? 'N2' : 'N4');
+  const botLevel = meta.botLevel || (meta.nivelBots ? `N${meta.nivelBots}` : 'N5');
+  const metaNivelTorneo = obtenerMetaNivelBot(meta.nivelBots ?? botLevel, 5);
 
   const roundEndKey = gameOver
     ? `${meta.matchId || 'm'}_${gameState.roundNumber || 0}_${matchWinnerTeamId || 'r'}`
@@ -222,6 +224,7 @@ const TorneoIAGame = () => {
       egoId,
       barajandoActivo,
       barajandoFase,
+      senalRapidaEvento: gameState.senalRapidaEvento || null,
     };
   }, [
     gameState,
@@ -301,7 +304,7 @@ const TorneoIAGame = () => {
       };
     });
 
-  const esNivelN4 = botLevel === 'N4';
+  const esNivelAvanzado = metaNivelTorneo.nivel >= 4;
   const limiteGeminiMano = Number(meta.geminiMaxLlamadasPorMano) || 0;
   const usadasGeminiMano = Number(meta.llamadasGeminiUsadas) || 0;
 
@@ -344,9 +347,17 @@ const TorneoIAGame = () => {
 
       {/* Panel de marcador idéntico al Torneo Clásico / Red Local */}
       <div className="red-equipos-panel">
-        <div className="red-equipos-titulo">
-          🏆 F{meta.fase || 1} · {meta.isTiebreak ? 'Desempate' : `R${meta.ronda || 1}`} ·{' '}
-          {esEspectador ? `Espectador (${botLevel})` : `En Vivo (${botLevel})`}
+        <div className="red-equipos-titulo torneo-ia-titulo-flex">
+          <span>
+            🏆 F{meta.fase || 1} · {meta.isTiebreak ? 'Desempate' : `R${meta.ronda || 1}`} ·{' '}
+            {esEspectador ? 'Espectador' : 'En Vivo'}
+          </span>
+          <span
+            className={`torneo-ia-level-badge nivel-${metaNivelTorneo.nivel}`}
+            title={metaNivelTorneo.etiqueta}
+          >
+            {metaNivelTorneo.badge}
+          </span>
         </div>
         <div className="red-equipo-linea">
           <span className="red-pto-dot r1" />
@@ -426,8 +437,8 @@ const TorneoIAGame = () => {
           <div className="torneo-ia-bots-dock-head">
             <div className="torneo-ia-bots-dock-meta">
               <span className="torneo-ia-bots-dock-tag">{botLevel}</span>
-              {esNivelN4 && resumenN4Ronda.total > 0 && (
-                <span className="torneo-ia-n4-hud-line" title="Decisiones del orquestador Nivel 4 en esta mano">
+              {esNivelAvanzado && resumenN4Ronda.total > 0 && (
+                <span className="torneo-ia-n4-hud-line" title={`Decisiones del orquestador ${botLevel} en esta mano`}>
                   {resumenN4Ronda.consensos} cons · {resumenN4Ronda.desempates} desemp
                 </span>
               )}
@@ -462,7 +473,7 @@ const TorneoIAGame = () => {
                 <div
                   key={bot.id}
                   className={`torneo-ia-tile-stat ${bot.enTurno ? 'activo' : ''} ${
-                    bot.nivel === 'N4' ? 'n4-bot' : ''
+                    bot.nivel === 'N4' || bot.nivel === 'N5' || bot.nivel === 'N6' ? 'n4-bot' : ''
                   }`}
                   title={`${bot.name} — Jugadas: ${bot.jugadas}, Gemini: ${bot.consultasGemini}, Monte Carlo: ${bot.consultasMC}, Heurística: ${bot.consultasHeur}`}
                 >

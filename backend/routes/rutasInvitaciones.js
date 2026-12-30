@@ -19,6 +19,10 @@ const {
 } = require('../services/inviteService');
 const { obtenerSesionGuestActiva } = require('../bot-engine/sesionGuest');
 const {
+  CANALES_BOTS,
+  validarNivelParaCanal,
+} = require('../bot-engine/catalogoNivelesBot');
+const {
   extraerIpReal,
   registrarIntentoFallido,
   middlewareAccesoPublico,
@@ -54,6 +58,7 @@ function rutasInvitaciones() {
         hasActiveSession: true,
         activeNickname: sesionActiva.nickname,
         activeAttemptNumber: sesionActiva.attemptNumber,
+        activeBotLevel: sesionActiva.nivelBots,
         invite: construirResumenPublico(validacion.invite),
       });
     }
@@ -160,11 +165,25 @@ function rutasInvitaciones() {
         attemptId: sesionActiva.attemptId,
         attemptNumber: sesionActiva.attemptNumber,
         nickname: sesionActiva.nickname,
+        activeBotLevel: sesionActiva.nivelBots,
         invite: construirResumenPublico(estadoInv.invite),
       });
     }
 
-    const nickname = sanitizarApodo((req.body && req.body.nickname) || auth.nickname);
+    const body = req.body || {};
+    const nivelSolicitado = body.nivelBots !== undefined ? body.nivelBots : body.botLevel;
+    if (nivelSolicitado !== undefined) {
+      const validacionNivel = validarNivelParaCanal(nivelSolicitado, CANALES_BOTS.GUEST, 5);
+      if (!validacionNivel.ok) {
+        return res.status(400).json({
+          ok: false,
+          code: validacionNivel.code,
+          error: validacionNivel.error,
+        });
+      }
+    }
+
+    const nickname = sanitizarApodo(body.nickname || auth.nickname);
     const clientIp = extraerIpReal(req);
 
     const consumo = consumirUsoAtomico({

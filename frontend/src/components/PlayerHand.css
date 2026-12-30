@@ -35,7 +35,7 @@
 /* Jugadores en espera (segundo plano durante JUGANDO): más opaco/atenuado
    para dar sensación clara de que no se pueden seleccionar fichas fuera de turno. */
 .player-hand.en-espera .tiles-container,
-.player-hand.en-espera .player-info:not(.is-starter-info) {
+.player-hand.en-espera .player-info:not(.is-starter-info):not(.con-destello-rapido) {
   opacity: 0.46;
   filter: brightness(0.62) saturate(0.45) grayscale(0.25);
 }
@@ -1035,4 +1035,57 @@
 .tactil-device .player-hand.bottom .pass-pill-text {
   padding: 7px 16px;
   font-size: 14.5px;
+}
+
+/* Destello temporal en mesas N5–N7 ante jugada rápida pública (`+`, 3 s, 0px layout shift).
+   Violeta eléctrico intenso (sin tonos pastel); no altera tipografía, padding, ancho, alto,
+   grosor de borde ni transform. */
+@keyframes senalRapidaDestelloNombre {
+  0% {
+    box-shadow:
+      0 0 0 2px rgba(192, 132, 252, 0.95),
+      0 0 20px 5px rgba(139, 92, 246, 0.92),
+      0 0 38px 9px rgba(91, 33, 182, 0.58);
+  }
+  28% {
+    box-shadow:
+      0 0 0 1px rgba(168, 85, 247, 0.78),
+      0 0 12px 3px rgba(139, 92, 246, 0.58),
+      0 0 22px 5px rgba(91, 33, 182, 0.34);
+  }
+  56% {
+    box-shadow:
+      0 0 0 2px rgba(192, 132, 252, 0.95),
+      0 0 22px 5px rgba(139, 92, 246, 0.92),
+      0 0 40px 9px rgba(91, 33, 182, 0.55);
+  }
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(168, 85, 247, 0.45),
+      0 0 8px 1px rgba(139, 92, 246, 0.28);
+  }
+}
+
+.player-hand .player-info .player-name.senal-rapida-destello {
+  background: linear-gradient(135deg, #8b5cf6 0%, #5b21b6 100%) !important;
+  color: #ffffff !important;
+  border-color: #a855f7 !important;
+  text-shadow: 0 1px 2px rgba(30, 10, 66, 0.65) !important;
+  box-shadow:
+    0 0 0 2px rgba(192, 132, 252, 0.92),
+    0 0 20px 5px rgba(139, 92, 246, 0.85) !important;
+  animation: senalRapidaDestelloNombre 3s ease-out both;
+}
+
+.player-hand .player-info .player-name.senal-rapida-destello .player-avatar-badge {
+  background: #2e1065 !important;
+  color: #e9d5ff !important;
+  border-color: rgba(192, 132, 252, 0.9) !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-hand .player-info .player-name.senal-rapida-destello {
+    animation: none !important;
+  }
 }

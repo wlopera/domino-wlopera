@@ -37,11 +37,28 @@ const {
 } = require('../bot-engine/memoriaPublica');
 const {
   crearBotDecisionService,
+  crearContextoServidorNivel7,
+  cargarConfigDefecto,
 } = require('../bot-engine/botDecisionService');
+const {
+  CANALES_BOTS,
+  VELOCIDAD_BOTS_DEFECTO,
+  normalizarNivelUniforme,
+  normalizarVelocidadBots,
+  formatearEtiquetaNivel,
+  formatearNombreOficialNivel,
+} = require('../bot-engine/catalogoNivelesBot');
+const {
+  resolverUsoSenalRapida,
+  esBotElegibleSenalRapida,
+  evaluarSenalRapida,
+  calcularRitmoBotMs,
+  construirEventoSenalRapidaPublico,
+} = require('../bot-engine/protocoloSenalRapida');
 
 const PAUSA_DIDACTICA_MS = 2000;
 const PAUSA_BOT_TRANSICION_MS = 2500;
-const NIVEL_BOT_MULTIJUGADOR = 'N4';
+const NIVEL_BOT_MULTIJUGADOR_DEFECTO = 5;
 
 function findSixSixOwner(hands) {
   for (const id of Object.keys(hands)) {
@@ -63,6 +80,22 @@ function crearSesionJuego({
   sinTiemposAnimacion = false,
 }) {
   const idSala = sala.id_sala;
+  const botsConfig = cargarConfigDefecto();
+  const nivelBotsNum = normalizarNivelUniforme(
+    sala && (sala.nivelBots !== undefined ? sala.nivelBots : sala.botLevel),
+    NIVEL_BOT_MULTIJUGADOR_DEFECTO,
+    { canal: CANALES_BOTS.HUMANO }
+  );
+  const nivelBotsTag = formatearEtiquetaNivel(nivelBotsNum);
+  const nivelBotsEtiqueta = formatearNombreOficialNivel(nivelBotsNum);
+  const velocidadBotsNorm = normalizarVelocidadBots(
+    sala && sala.velocidadBots,
+    botsConfig.velocidadBotsPorDefecto || VELOCIDAD_BOTS_DEFECTO
+  );
+  const usarSenalRapidaMesa = resolverUsoSenalRapida(
+    nivelBotsNum,
+    Boolean(sala && sala.usarSenalRapida === true)
+  );
 
   const turnOrder = sala.turnOrder.slice();
   const teams = sala.teams;
@@ -71,14 +104,19 @@ function crearSesionJuego({
     name: j.nombre,
     type: j.tipo === 'HUMANO' ? 'human' : 'bot',
     silla: j.silla,
-    botLevel: j.tipo === 'HUMANO' ? null : NIVEL_BOT_MULTIJUGADOR,
+    botLevel: j.tipo === 'HUMANO' ? null : nivelBotsTag,
+    nivel: j.tipo === 'HUMANO' ? null : nivelBotsNum,
   }));
   const PC_PLAYED_BOTS = players.filter((p) => p.type === 'bot').map((p) => p.id);
 
-  // Bots Avanzados N4 locales para Multijugador (nunca consumen cupo Gemini de invitados).
+  // Bots Avanzados locales (nivel uniforme N1–N7, default N5) para Multijugador.
+  // Nunca consumen cupo Gemini de invitados.
   const botDecisionService = decisionService || crearBotDecisionService({
+    config: botsConfig,
     consultarGeminiBot: null,
     consultarGeminiNivel4: null,
+    consultarGeminiNivel5: null,
+    consultarGeminiNivel6: null,
   });
 
   const pausaDidacticaMs = sinTiemposAnimacion ? 0 : PAUSA_DIDACTICA_MS;
@@ -86,13 +124,21 @@ function crearSesionJuego({
 
   let state = null;
   let memoriaPublica = null;
+  let ttManoN7 = { A: new Map(), B: new Map() };
   let botTimer = null;
+
+  function limpiarTtManoN7() {
+    if (ttManoN7.A) ttManoN7.A.clear();
+    if (ttManoN7.B) ttManoN7.B.clear();
+    ttManoN7 = { A: new Map(), B: new Map() };
+  }
   let advanceTimer = null;
   let watchdog = null;
   let inicioRondaTimer = null;
   let historial = [];
   let botEnCalculo = false;
   let turnoToken = 0;
+  let senalRapidaSeq = 0;
   let detenida = false;
 
   const getName = (pid) => {
@@ -129,27 +175,37 @@ function crearSesionJuego({
   }
 
   function construirJugadoresMemoria() {
-    return turnOrder.map((pid, idx) => ({
-      id: pid,
-      nombre: getName(pid),
-      equipo: getTeamOfPlayer(pid) === 'team1' ? 'A' : 'B',
-      asiento: idx,
-      fichasEnMano: (state && state.hands && state.hands[pid]) ? state.hands[pid].length : 7,
-    }));
+    return turnOrder.map((pid, idx) => {
+      const esBot = PC_PLAYED_BOTS.includes(pid);
+      return {
+        id: pid,
+        nombre: getName(pid),
+        equipo: getTeamOfPlayer(pid) === 'team1' ? 'A' : 'B',
+        asiento: idx,
+        esBot,
+        nivelBot: esBot ? nivelBotsNum : null,
+        fichasEnMano: (state && state.hands && state.hands[pid]) ? state.hands[pid].length : 7,
+      };
+    });
   }
 
   function inicializarMemoriaMano() {
     liberarMemoriaPublica();
+    limpiarTtManoN7();
     const jugadoresMem = construirJugadoresMemoria();
     memoriaPublica = crearMemoriaPublica({
       partidaId: idSala,
       jugadores: jugadoresMem,
       metaPuntos: WIN_SCORE,
+      nivelBotsMesa: nivelBotsNum,
+      usarSenalRapida: usarSenalRapidaMesa,
     });
     registrarInicioMano(memoriaPublica, {
       manoNumero: state.roundNumber,
       salidorId: state.starter,
       requireDoubleSix: state.requireDoubleSix,
+      nivelBotsMesa: nivelBotsNum,
+      usarSenalRapida: usarSenalRapidaMesa,
       marcador: {
         A: Number(state.teamScores && state.teamScores.team1) || 0,
         B: Number(state.teamScores && state.teamScores.team2) || 0,
@@ -188,6 +244,12 @@ function crearSesionJuego({
     const s = {
       roomConfig: { debugMode: false },
       mostrarGuiaJugada: sala.mostrarGuiaJugada !== false,
+      nivelBots: nivelBotsNum,
+      botLevel: nivelBotsTag,
+      nivelBotsEtiqueta,
+      usarSenalRapida: usarSenalRapidaMesa,
+      requiereAvisoRayosX: nivelBotsNum === 7,
+      senalRapidaEvento: null,
       players: players.map((p) => ({ ...p })),
       turnOrder: turnOrder.slice(),
       teams,
@@ -332,11 +394,47 @@ function crearSesionJuego({
     else pushU(m.pintas_propuestas, nueva);
   }
 
-  function applyPlay(tile, extreme, playerId, delayType) {
+  function applyPlay(tile, extreme, playerId, delayType, senalRapidaFlag = false) {
     const startBoardLen = state.board.length;
     const extremesAntes = { ...state.extremes };
+    const esBotActor = PC_PLAYED_BOTS.includes(playerId);
+    const esSalidaAntes = startBoardLen === 0;
+    const pintaGolpeadaAntes = !esSalidaAntes
+      ? (extreme === 'LEFT' ? extremesAntes.leftValue : extreme === 'RIGHT' ? extremesAntes.rightValue : null)
+      : null;
+    const manoAntesCopia = !esBotActor && usarSenalRapidaMesa
+      ? (state.hands[playerId] || []).map((t) => ({ left: t.left, right: t.right }))
+      : null;
+
     placeTile(tile, extreme, playerId);
     actualizarMRH(tile, extreme, playerId, startBoardLen, extremesAntes);
+
+    let emitioSenalRapida = false;
+    if (!esBotActor) {
+      if (manoAntesCopia) {
+        const umbralSalidaLibre =
+          botsConfig && botsConfig.nivel5 && typeof botsConfig.nivel5.umbralSalidaLibreFuerte === 'number'
+            ? botsConfig.nivel5.umbralSalidaLibreFuerte
+            : 3;
+        emitioSenalRapida = Boolean(evaluarSenalRapida({
+          nivelMesa: nivelBotsNum,
+          usarSenalRapida: usarSenalRapidaMesa,
+          esHumano: true,
+          manoAntes: manoAntesCopia,
+          ficha: tile,
+          extremo: extreme,
+          esSalida: esSalidaAntes,
+          esSalidaObligada: Boolean(esSalidaAntes && state.requireDoubleSix),
+          pintaGolpeada: pintaGolpeadaAntes,
+          umbralSalidaLibre,
+        }).senalRapida);
+      }
+    } else {
+      emitioSenalRapida = Boolean(
+        usarSenalRapidaMesa &&
+        senalRapidaFlag === true
+      );
+    }
 
     if (memoriaPublica) {
       registrarJugada(memoriaPublica, {
@@ -345,7 +443,25 @@ function crearSesionJuego({
         extremo: extreme,
         extremosResultantes: { ...state.extremes },
         proximoTurno: nextTurn(playerId, state),
+        esHumano: !esBotActor,
+        nivelBot: esBotActor ? nivelBotsNum : null,
+        usarSenalRapida: usarSenalRapidaMesa,
+        senalRapida: emitioSenalRapida,
       });
+      if (emitioSenalRapida) {
+        senalRapidaSeq += 1;
+        state.senalRapidaEvento = construirEventoSenalRapidaPublico({
+          seq: senalRapidaSeq,
+          playerId,
+          turno: memoriaPublica.meta.turnoActual,
+          ronda: state.roundNumber,
+          config: botsConfig,
+        });
+      } else {
+        state.senalRapidaEvento = null;
+      }
+    } else {
+      state.senalRapidaEvento = null;
     }
 
     if (startBoardLen === 0 && state.ia) state.ia.aperturas[playerId] = { tile };
@@ -406,6 +522,7 @@ function crearSesionJuego({
 
     state.consecutivePasses++;
     state.lastPassedId = playerId;
+    state.senalRapidaEvento = null;
     state.semaforo = calcularSemaforo(playerId, null, null, true);
 
     console.log(`[🎮 sala ${idSala}] PASO    ${getName(playerId)} (ronda ${state.roundNumber}, pasaAcum=${state.consecutivePasses}/4)`);
@@ -577,7 +694,7 @@ function crearSesionJuego({
     if (decision && decision.shouldPass) {
       ok = applyPass(playerId);
     } else if (decision && decision.tile && isJugadaValida(decision.tile, decision.extreme, state, playerId)) {
-      ok = applyPlay(decision.tile, decision.extreme, playerId, decision.delayType);
+      ok = applyPlay(decision.tile, decision.extreme, playerId, decision.delayType, Boolean(decision.senalRapida));
     } else {
       const respaldo = listarJugadasValidas(state, playerId);
       if (respaldo.length > 0) {
@@ -588,9 +705,10 @@ function crearSesionJuego({
           shouldPass: false,
           tile: elegida.tile,
           extreme: extEq,
-          ruleId: 'BOT_N4_FALLBACK_LEGAL',
+          senalRapida: false,
+          ruleId: `BOT_${nivelBotsTag}_FALLBACK_LEGAL`,
         };
-        ok = applyPlay(elegida.tile, extEq, playerId, decision.delayType);
+        ok = applyPlay(elegida.tile, extEq, playerId, decision.delayType, false);
       } else {
         decision = { shouldPass: true, premisa: 'PASO' };
         ok = applyPass(playerId);
@@ -661,6 +779,18 @@ function crearSesionJuego({
     const inicioCalculo = Date.now();
     const manoBot = (state.hands[playerId] || []).map((t) => ({ left: t.left, right: t.right }));
     const memoriaSnapshot = memoriaPublica;
+    const equipoBot = getTeamOfPlayer(playerId);
+    const companeroId = equipoBot && teams[equipoBot]
+      ? teams[equipoBot].players.find((pid) => pid !== playerId)
+      : null;
+    const companeroEsHumano = Boolean(companeroId && !PC_PLAYED_BOTS.includes(companeroId));
+    const contextoServidorN7 = nivelBotsNum === 7
+      ? crearContextoServidorNivel7({
+          manosReales: state.hands,
+          canal: CANALES_BOTS.HUMANO,
+          ttPorEquipo: ttManoN7,
+        })
+      : null;
 
     Promise.resolve()
       .then(() => {
@@ -668,12 +798,14 @@ function crearSesionJuego({
           throw new Error('MemoriaPublica no inicializada para el turno de bot.');
         }
         return botDecisionService.getMove(memoriaSnapshot, playerId, manoBot, {
-          nivel: NIVEL_BOT_MULTIJUGADOR,
+          nivel: nivelBotsTag,
+          usarSenalRapida: usarSenalRapidaMesa,
           requireDoubleSix: state.requireDoubleSix,
           permitirGemini: false,
           maxLlamadasPorMano: 0,
           llamadasGeminiUsadas: 0,
-        });
+          companeroEsHumano,
+        }, contextoServidorN7);
       })
       .then((resBot) => {
         botEnCalculo = false;
@@ -682,6 +814,7 @@ function crearSesionJuego({
         }
 
         let decision = null;
+        let esSenalRapidaBot = false;
         if (resBot && resBot.pasar) {
           decision = { shouldPass: true, premisa: 'PASO' };
         } else if (resBot && resBot.tile) {
@@ -689,14 +822,18 @@ function crearSesionJuego({
           const extremeEq = elegirExtremoEquilibrado(resBot.tile, extremoBase, state, playerId);
           const meta = resBot.decisionMeta || {};
           const origenTag = meta.origen ? String(meta.origen).toUpperCase() : 'DECISION';
+          esSenalRapidaBot = Boolean(esBotElegibleSenalRapida(nivelBotsNum, false, usarSenalRapidaMesa) && resBot.senalRapida === true);
           decision = {
             shouldPass: false,
             tile: resBot.tile,
             extreme: extremeEq,
-            ruleId: `BOT_N4_${origenTag}`,
+            senalRapida: esSenalRapidaBot,
+            ruleId: `BOT_${nivelBotsTag}_${origenTag}`,
             priority: null,
-            description: meta.motivo || 'Bot Avanzado N4',
-            label: NIVEL_BOT_MULTIJUGADOR,
+            description: nivelBotsNum === 7
+              ? 'Bot Avanzado N7 (cálculo en servidor)'
+              : (meta.motivo || `Bot Avanzado ${nivelBotsTag}`),
+            label: nivelBotsTag,
             delayType: null,
             dictamen: null,
           };
@@ -707,16 +844,27 @@ function crearSesionJuego({
             shouldPass: false,
             tile: elegida.tile,
             extreme: extremeEq,
-            ruleId: 'BOT_N4_FALLBACK',
-            description: 'Fallback legal tras respuesta vacía de N4',
-            label: NIVEL_BOT_MULTIJUGADOR,
+            senalRapida: false,
+            ruleId: `BOT_${nivelBotsTag}_FALLBACK`,
+            description: `Fallback legal tras respuesta vacía de ${nivelBotsTag}`,
+            label: nivelBotsTag,
           };
         }
 
         const transcurridoMs = Date.now() - inicioCalculo;
+        const objetivoMs = !decision.shouldPass
+          ? calcularRitmoBotMs({
+              nivelBot: nivelBotsNum,
+              senalRapida: esSenalRapidaBot,
+              usarSenalRapida: usarSenalRapidaMesa,
+              velocidadBots: velocidadBotsNorm,
+              config: botsConfig,
+              sinTiemposAnimacion,
+            }).objetivoMs
+          : pausaBotMs;
         const esperaRestanteMs = sinTiemposAnimacion
           ? 0
-          : Math.max(0, pausaBotMs - transcurridoMs);
+          : Math.max(0, Math.round(objetivoMs - transcurridoMs));
 
         botTimer = setTimeout(() => {
           botTimer = null;
@@ -725,7 +873,7 @@ function crearSesionJuego({
       })
       .catch((err) => {
         botEnCalculo = false;
-        console.error(`[🎮 sala ${idSala}] Error en Bot Avanzado N4 (${playerId}):`, err && err.message ? err.message : err);
+        console.error(`[🎮 sala ${idSala}] Error en Bot Avanzado ${nivelBotsTag} (${playerId}):`, err && err.message ? err.message : err);
         if (detenida || !state || state.gameOver || tokenLocal !== turnoToken || state.currentTurn !== playerId) {
           return;
         }
@@ -735,9 +883,10 @@ function crearSesionJuego({
               shouldPass: false,
               tile: respaldo[0].tile,
               extreme: elegirExtremoEquilibrado(respaldo[0].tile, respaldo[0].extreme, state, playerId),
-              ruleId: 'BOT_N4_ERROR_FALLBACK',
-              description: 'Respaldo legal ante excepción en N4',
-              label: NIVEL_BOT_MULTIJUGADOR,
+              senalRapida: false,
+              ruleId: `BOT_${nivelBotsTag}_ERROR_FALLBACK`,
+              description: `Respaldo legal ante excepción en ${nivelBotsTag}`,
+              label: nivelBotsTag,
             }
           : { shouldPass: true, premisa: 'PASO' };
         botTimer = setTimeout(() => {
@@ -756,6 +905,7 @@ function crearSesionJuego({
     if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
     state.gameOver = true;
     liberarMemoriaPublica();
+    limpiarTtManoN7();
 
     const result = computeRoundResult(roundCheck);
     console.log(`[🎮 sala ${idSala}] FIN RONDA ${state.roundNumber} motivo=${roundCheck.reason} t1=${result.team1Pips} t2=${result.team2Pips} ganador=${result.winnerTeamId || 'empate'}`);
@@ -917,7 +1067,8 @@ function crearSesionJuego({
       const p = state.players.find((x) => x.id === playerId);
       if (p) {
         p.type = 'bot';
-        p.botLevel = NIVEL_BOT_MULTIJUGADOR;
+        p.botLevel = nivelBotsTag;
+        p.nivel = nivelBotsNum;
         if (botName) {
           p.name = botName;
         } else if (p.silla !== undefined && p.silla !== 0) {
@@ -927,8 +1078,10 @@ function crearSesionJuego({
         nuevoNombre = p.name;
       }
     }
-    if (memoriaPublica && memoriaPublica.jugadores && memoriaPublica.jugadores[playerId] && nuevoNombre) {
-      memoriaPublica.jugadores[playerId].nombre = nuevoNombre;
+    if (memoriaPublica && memoriaPublica.jugadores && memoriaPublica.jugadores[playerId]) {
+      if (nuevoNombre) memoriaPublica.jugadores[playerId].nombre = nuevoNombre;
+      memoriaPublica.jugadores[playerId].esBot = true;
+      memoriaPublica.jugadores[playerId].nivelBot = nivelBotsNum;
     }
     enriquecerEstado();
     transmitir('sala_gameState');
@@ -989,6 +1142,7 @@ function crearSesionJuego({
       if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
       if (watchdog) { clearInterval(watchdog); watchdog = null; }
       liberarMemoriaPublica();
+      limpiarTtManoN7();
     },
   };
 }

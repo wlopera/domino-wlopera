@@ -60,13 +60,10 @@ const drawStar = (ctx, cx, cy, spikes, outerRadius, innerRadius) => {
   ctx.fill();
 };
 
-// Confetti/papelillos sobre toda la pantalla al finalizar una ronda o partida
-// (válido para Web, Celular / Móvil, Bots de estudio y Multijugador en red).
-// magnitud:
-//   - 'ronda'   : lluvia alegre con bolitas, papelillos y serpentinas.
-//   - 'partida' : mega fiesta con 800+ piezas, cañones laterales, fuente central,
-//                 cascada superior y 6 oleadas sucesivas.
-const ConfettiOverlay = ({ magnitud = 'ronda', durMs = null, granFiesta = false }) => {
+// Confetti/papelillos sobre toda la pantalla al finalizar la partida
+// (válido para Web, Celular / Móvil, Bots de estudio, Torneo IA y Multijugador en red).
+// Por defecto dura 30 segundos (30000 ms) y luego se desvanece suavemente.
+const ConfettiOverlay = ({ magnitud = 'partida', durMs = 30000, granFiesta = false }) => {
   const canvasRef = useRef(null);
 
   useEffect(() => {

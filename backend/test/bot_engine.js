@@ -22,9 +22,11 @@ const {
 
 const {
   TOTAL_PIPS_MAZO,
+  UMBRAL_FICHA_PESADA_PIPS,
   listarJugadasLegalesLocal,
   deduplicarJugadasEspejo,
   calcularBalancePuntos,
+  calcularPresionPuntos,
   calcularCotasPipsCompaneroCapaA,
   evaluarTranca100Segura,
   construirContextoBot
@@ -49,6 +51,15 @@ const {
 } = require('../bot-engine/modeloCreencias');
 
 const {
+  NIVEL_MINIMO_SENAL_RAPIDA,
+  UMBRAL_SALIDA_LIBRE_FUERTE,
+  TIPOS_SENAL_RAPIDA,
+  esBotElegibleSenalRapida,
+  contarFichasDePinta,
+  evaluarSenalRapida
+} = require('../bot-engine/protocoloSenalRapida');
+
+const {
   evaluarFinalDosFichas,
   evaluarSolverFinales
 } = require('../bot-engine/solverFinales');
@@ -68,7 +79,8 @@ const {
   consultarGeminiNivel4,
   consultarCoachGemini,
   generarResumenPostMano,
-  consultarPreguntaJugadaGemini
+  consultarPreguntaJugadaGemini,
+  consultarExplicacionTutorGemini
 } = require('../bot-engine/geminiStrategist');
 
 const {
@@ -92,8 +104,11 @@ const {
 } = require('../bot-engine/persistenciaBots');
 
 const {
+  SIMBOLOS_TUTOR,
   reconstruirEstadoHastaPaso,
-  auditarRondaMonteCarlo
+  auditarRondaMonteCarlo,
+  auditarPartidaCompleta,
+  clasificarJugada
 } = require('../bot-engine/auditorPartida');
 
 const {
@@ -926,8 +941,9 @@ test('Fase 4 - SesionBotsAvanzados: enmascara manos ajenas en vivo, pausa y apli
   const estado = sesion.obtenerEstadoParaCliente();
   assert.ok(estado, 'Debe existir estado inicial');
   assert.strictEqual(estado.paused, true);
+  assert.strictEqual(estado.botsIaMeta.nivelBots, 1);
   assert.strictEqual(estado.botsIaMeta.nivelesPorBot.BOT_IA_ESTE, 1);
-  assert.strictEqual(estado.botsIaMeta.nivelesPorBot.BOT_IA_COMPANERO, 2);
+  assert.strictEqual(estado.botsIaMeta.nivelesPorBot.BOT_IA_COMPANERO, 1);
   assert.strictEqual(estado.botsIaMeta.nivelesPorBot.BOT_IA_OESTE, 1);
 
   // Enmascaramiento estricto: humano visible, bots enmascarados en hands Y dealtHands
@@ -1293,7 +1309,7 @@ test('Nivel 4 - Config: parámetros nivel4 y ritmoTurnoMs 4000-5000 ms sin alter
   assert.strictEqual(cfg.nivel4.umbralJuegoAvanzadoMesa, 12);
   assert.strictEqual(cfg.nivel4.umbralJuegoAvanzadoMano, 3);
   assert.strictEqual(cfg.nivel4.umbralDesventajaPips, 25);
-  assert.deepStrictEqual(cfg.ritmoTurnoMs, { min: 4000, max: 5000 });
+  assert.deepStrictEqual(cfg.ritmoTurnoMs, { min: 4000, max: 5500 });
 });
 
 test('Nivel 4 - Paso 1 y Paso 4: frecuencias, bloqueo 100% confirmado, protección compañero y control de tantos', () => {
@@ -1637,7 +1653,7 @@ test('Nivel 4 - SesionBotsAvanzados: ritmo 4-5s descontando cómputo y anti-spoi
   const ritmoMin = calcularRitmoTurnoBotMs(cfg, false, () => 0);
   const ritmoMax = calcularRitmoTurnoBotMs(cfg, false, () => 0.9999);
   assert.strictEqual(ritmoMin.objetivoMs, 4000);
-  assert.strictEqual(ritmoMax.objetivoMs, 5000);
+  assert.strictEqual(ritmoMax.objetivoMs, 5500);
   assert.strictEqual(calcularDemoraRestanteMs(4500, 1200, false), 3300);
   assert.strictEqual(calcularDemoraRestanteMs(4500, 5200, false), 0);
 
@@ -1700,7 +1716,7 @@ test('Nivel 4 - SesionBotsAvanzados: ritmo 4-5s descontando cómputo y anti-spoi
 
     assert.ok(ultimoEstado);
     assert.strictEqual(ultimoEstado.botsIaMeta.nivelesPorBot.BOT_IA_ESTE, 4);
-    assert.deepStrictEqual(ultimoEstado.botsIaMeta.ritmoTurnoMs, { min: 4000, max: 5000 });
+    assert.deepStrictEqual(ultimoEstado.botsIaMeta.ritmoTurnoMs, { min: 4000, max: 5500 });
 
     if (!ultimoEstado.gameOver) {
       const histLimpio = sesion.obtenerHistorialFiltrado();
@@ -2643,6 +2659,1078 @@ test('Nivel 4 Regresión - Respeta pinta activa del compañero/Mano en cuadres p
   assert.strictEqual(opGem6.cuadraAPintaCompanero, true);
   assert.strictEqual(opGem3.mataPintaActivaCompanero, true);
   assert.strictEqual(opGem3.cuadraMatandoPintaCompanero, true);
+});
+
+// =========================================================
+// NIVEL 5 — FASE 1: Protocolo `+`, Memoria Pública y Creencias
+// =========================================================
+
+function crearJugadoresNivel5Base() {
+  return [
+    { id: 'J0', nombre: 'Humano', equipo: 'A', asiento: 0, esBot: false, nivelBot: null },
+    { id: 'J1', nombre: 'Bot_N5_Este', equipo: 'B', asiento: 1, esBot: true, nivelBot: 5 },
+    { id: 'J2', nombre: 'Bot_N5_Comp', equipo: 'A', asiento: 2, esBot: true, nivelBot: 5 },
+    { id: 'J3', nombre: 'Bot_N5_Oeste', equipo: 'B', asiento: 3, esBot: true, nivelBot: 5 }
+  ];
+}
+
+test('Nivel 5 Fase 1 - Config: parámetros N5+ y factores Capa B sin alterar N1-N4', () => {
+  const ruta = path.join(__dirname, '..', 'bot-engine', 'config', 'bots_avanzados_config.json');
+  const cfg = JSON.parse(fs.readFileSync(ruta, 'utf8'));
+
+  assert.strictEqual(cfg.niveles['5'].usaMonteCarlo, true);
+  assert.strictEqual(cfg.niveles['5'].usaGemini, true);
+  assert.strictEqual(cfg.niveles['5'].usaSenalRapida, true);
+  assert.strictEqual(cfg.niveles['5'].playoutsPorOpcion, 150);
+  assert.strictEqual(cfg.niveles['5'].timeoutMs, 1500);
+
+  assert.strictEqual(cfg.nivel5.nivelMinimoSenalRapida, 5);
+  assert.strictEqual(cfg.nivel5.umbralSalidaLibreFuerte, 3);
+  assert.deepStrictEqual(cfg.nivel5.ritmoRapidoMs, { min: 2000, max: 3500 });
+  assert.deepStrictEqual(cfg.nivel5.ritmoNormalMs, { min: 5500, max: 7500 });
+  assert.strictEqual(cfg.nivel5.duracionDestelloNombreMs, 3000);
+
+  assert.ok(cfg.solverFinales.habilitadoEnNiveles.includes(5));
+  assert.ok(cfg.creencias.factores.senalRapidaSalidaLibreFuerte > 1);
+  assert.ok(cfg.creencias.factores.sinSenalRapidaRetencion > 1);
+  assert.deepStrictEqual(cfg.ritmoTurnoMs, { min: 4000, max: 5500 });
+});
+
+test('Nivel 5 Fase 1 - Protocolo `+`: 3 reglas exactas (dobles=1), default OFF y compuerta estricta N4–N7', () => {
+  assert.strictEqual(NIVEL_MINIMO_SENAL_RAPIDA, 4);
+  assert.strictEqual(UMBRAL_SALIDA_LIBRE_FUERTE, 3);
+
+  // Por defecto (usarSenalRapida = false), ningún nivel emite ni interpreta `+`
+  assert.strictEqual(esBotElegibleSenalRapida(5, false), false);
+  assert.strictEqual(esBotElegibleSenalRapida(6, false), false);
+  assert.strictEqual(esBotElegibleSenalRapida(7, false), false);
+  assert.strictEqual(esBotElegibleSenalRapida(4, false), false);
+
+  // Con usarSenalRapida = true: habilitado exclusivamente en N4–N7 (nunca N1–N3 ni humanos lectores)
+  assert.strictEqual(esBotElegibleSenalRapida(4, false, true), true);
+  assert.strictEqual(esBotElegibleSenalRapida(5, false, true), true);
+  assert.strictEqual(esBotElegibleSenalRapida(6, false, true), true);
+  assert.strictEqual(esBotElegibleSenalRapida(7, false, true), true);
+  assert.strictEqual(esBotElegibleSenalRapida(3, false, true), false);
+  assert.strictEqual(esBotElegibleSenalRapida(1, false, true), false);
+  assert.strictEqual(esBotElegibleSenalRapida(5, true, true), false);
+  assert.strictEqual(esBotElegibleSenalRapida(null, false, true), false);
+  assert.strictEqual(esBotElegibleSenalRapida(undefined, false, true), false);
+  assert.strictEqual(esBotElegibleSenalRapida('', false, true), false);
+  assert.strictEqual(esBotElegibleSenalRapida(true, false, true), false);
+
+  // Dobles cuentan como 1 sola ficha
+  assert.strictEqual(contarFichasDePinta([{ left: 5, right: 5 }, { left: 5, right: 1 }], 5), 2);
+  assert.strictEqual(contarFichasDePinta([{ left: 5, right: 5 }, { left: 5, right: 3 }, { left: 5, right: 1 }], 5), 3);
+
+  // Regla 1: Salida libre con doble
+  const r1DobleSi = evaluarSenalRapida({
+    nivelBot: 5,
+    usarSenalRapida: true,
+    manoAntes: [{ left: 5, right: 5 }, { left: 5, right: 3 }, { left: 5, right: 1 }],
+    ficha: { left: 5, right: 5 },
+    esSalida: true,
+    esSalidaObligada: false
+  });
+  assert.strictEqual(r1DobleSi.senalRapida, true);
+  assert.strictEqual(r1DobleSi.tipoSenal, TIPOS_SENAL_RAPIDA.SALIDA_LIBRE_FUERTE);
+
+  // Con usarSenalRapida=false (defecto), la misma jugada NO emite `+`
+  const r1DobleOff = evaluarSenalRapida({
+    nivelBot: 5,
+    manoAntes: [{ left: 5, right: 5 }, { left: 5, right: 3 }, { left: 5, right: 1 }],
+    ficha: { left: 5, right: 5 },
+    esSalida: true,
+    esSalidaObligada: false
+  });
+  assert.strictEqual(r1DobleOff.senalRapida, false);
+
+  const r1DobleNo = evaluarSenalRapida({
+    nivelBot: 5,
+    usarSenalRapida: true,
+    manoAntes: [{ left: 5, right: 5 }, { left: 5, right: 1 }, { left: 2, right: 0 }],
+    ficha: { left: 5, right: 5 },
+    esSalida: true,
+    esSalidaObligada: false
+  });
+  assert.strictEqual(r1DobleNo.senalRapida, false);
+
+  // Regla 1: Salida libre con mixta
+  const r1MixtaSi = evaluarSenalRapida({
+    nivelBot: 5,
+    usarSenalRapida: true,
+    manoAntes: [{ left: 6, right: 4 }, { left: 4, right: 2 }, { left: 4, right: 1 }],
+    ficha: { left: 6, right: 4 },
+    esSalida: true,
+    esSalidaObligada: false
+  });
+  assert.strictEqual(r1MixtaSi.senalRapida, true);
+  assert.strictEqual(r1MixtaSi.pintaReferencia, 4);
+
+  const r1MixtaNo = evaluarSenalRapida({
+    nivelBot: 5,
+    usarSenalRapida: true,
+    manoAntes: [{ left: 6, right: 4 }, { left: 6, right: 1 }, { left: 4, right: 2 }],
+    ficha: { left: 6, right: 4 },
+    esSalida: true,
+    esSalidaObligada: false
+  });
+  assert.strictEqual(r1MixtaNo.senalRapida, false);
+
+  // Regla 2: Salida obligada [6|6] — NO aplica >=3; SÍ aplica si es el único 6
+  const r2VariosSeises = evaluarSenalRapida({
+    nivelBot: 5,
+    usarSenalRapida: true,
+    manoAntes: [
+      { left: 6, right: 6 },
+      { left: 6, right: 5 },
+      { left: 6, right: 4 },
+      { left: 6, right: 3 }
+    ],
+    ficha: { left: 6, right: 6 },
+    esSalida: true,
+    esSalidaObligada: true
+  });
+  assert.strictEqual(r2VariosSeises.senalRapida, false);
+
+  const r2UnicoSeis = evaluarSenalRapida({
+    nivelBot: 5,
+    usarSenalRapida: true,
+    manoAntes: [{ left: 6, right: 6 }, { left: 5, right: 4 }, { left: 3, right: 2 }],
+    ficha: { left: 6, right: 6 },
+    esSalida: true,
+    esSalidaObligada: true
+  });
+  assert.strictEqual(r2UnicoSeis.senalRapida, true);
+  assert.strictEqual(r2UnicoSeis.tipoSenal, TIPOS_SENAL_RAPIDA.SALIDA_OBLIGADA_UNICA);
+  assert.strictEqual(r2UnicoSeis.pintaReferencia, 6);
+
+  // Regla 3: Turno normal — solo evalúa la pinta golpeada P
+  const r3FallaP = evaluarSenalRapida({
+    nivelBot: 5,
+    usarSenalRapida: true,
+    manoAntes: [{ left: 4, right: 1 }, { left: 1, right: 0 }, { left: 1, right: 2 }],
+    ficha: { left: 4, right: 1 },
+    extremo: 'LEFT',
+    esSalida: false,
+    pintaGolpeada: 4
+  });
+  assert.strictEqual(r3FallaP.senalRapida, true);
+  assert.strictEqual(r3FallaP.tipoSenal, TIPOS_SENAL_RAPIDA.FALLA_PINTA_GOLPEADA);
+  assert.strictEqual(r3FallaP.pintaReferencia, 4);
+
+  const r3ConservaDobleP = evaluarSenalRapida({
+    nivelBot: 5,
+    usarSenalRapida: true,
+    manoAntes: [{ left: 4, right: 1 }, { left: 4, right: 4 }],
+    ficha: { left: 4, right: 1 },
+    extremo: 'LEFT',
+    esSalida: false,
+    pintaGolpeada: 4
+  });
+  assert.strictEqual(r3ConservaDobleP.senalRapida, false);
+
+  const r3JuegaDobleUnicoP = evaluarSenalRapida({
+    nivelBot: 5,
+    usarSenalRapida: true,
+    manoAntes: [{ left: 4, right: 4 }, { left: 2, right: 1 }],
+    ficha: { left: 4, right: 4 },
+    extremo: 'LEFT',
+    esSalida: false,
+    pintaGolpeada: 4
+  });
+  assert.strictEqual(r3JuegaDobleUnicoP.senalRapida, true);
+  assert.strictEqual(r3JuegaDobleUnicoP.pintaReferencia, 4);
+
+  // Humanos y bots en mesas N4–N7 con usarSenalRapida=true sí emiten `+`; N1–N3 jamás emiten `+`
+  const rHumano = evaluarSenalRapida({
+    nivelBot: 5,
+    usarSenalRapida: true,
+    esHumano: true,
+    manoAntes: [{ left: 4, right: 1 }],
+    ficha: { left: 4, right: 1 },
+    esSalida: false,
+    pintaGolpeada: 4
+  });
+  assert.strictEqual(rHumano.senalRapida, true);
+
+  const rHumanoN4 = evaluarSenalRapida({
+    nivelBot: 4,
+    usarSenalRapida: true,
+    esHumano: true,
+    manoAntes: [{ left: 4, right: 1 }],
+    ficha: { left: 4, right: 1 },
+    esSalida: false,
+    pintaGolpeada: 4
+  });
+  assert.strictEqual(rHumanoN4.senalRapida, true);
+
+  const rN3 = evaluarSenalRapida({
+    nivelBot: 3,
+    usarSenalRapida: true,
+    esHumano: false,
+    manoAntes: [{ left: 4, right: 1 }],
+    ficha: { left: 4, right: 1 },
+    esSalida: false,
+    pintaGolpeada: 4
+  });
+  assert.strictEqual(rN3.senalRapida, false);
+});
+
+test('Nivel 5 Fase 1 - MemoriaPublica: separa fallasSenalRapida, permite humano en N4–N7 con flag y limpia por mano', () => {
+  const mem = crearMemoriaPublica({
+    partidaId: 'n5_mem_test',
+    nivelBotsMesa: 5,
+    usarSenalRapida: true,
+    jugadores: crearJugadoresNivel5Base()
+  });
+
+  // Ronda 1 obligada [6|6] con `+` en J1 (N5) -> añade 6 a fallasSenalRapida sin mutar fallasConfirmadas
+  registrarInicioMano(mem, { manoNumero: 1, salidorId: 'J1', requireDoubleSix: true });
+  registrarJugada(mem, {
+    jugadorId: 'J1',
+    ficha: { left: 6, right: 6 },
+    extremo: 'CENTER',
+    senalRapida: true
+  });
+  assert.deepStrictEqual(mem.jugadores.J1.fallasSenalRapida, [6]);
+  assert.deepStrictEqual(mem.jugadores.J1.fallasConfirmadas, []);
+  assert.strictEqual(mem.tablero.historialCompleto[0].senalRapida, true);
+  assert.strictEqual(mem.tablero.historialCompleto[0].emisorElegibleSenalRapida, true);
+
+  // J0 (humano) en mesa N5 emite senalRapida=true -> se registra para ayudar al bot compañero y mesa
+  registrarJugada(mem, {
+    jugadorId: 'J0',
+    ficha: { left: 6, right: 4 },
+    extremo: 'LEFT',
+    senalRapida: true
+  });
+  assert.deepStrictEqual(mem.jugadores.J0.fallasSenalRapida, [6]);
+  assert.strictEqual(mem.tablero.historialCompleto[1].senalRapida, true);
+  assert.strictEqual(mem.tablero.historialCompleto[1].emisorElegibleSenalRapida, true);
+
+  // J2 (N5) golpea 4 con `+` -> falla 4 en fallasSenalRapida, fallasConfirmadas intacta
+  registrarJugada(mem, {
+    jugadorId: 'J2',
+    ficha: { left: 4, right: 1 },
+    extremo: 'LEFT',
+    senalRapida: true
+  });
+  assert.deepStrictEqual(mem.jugadores.J2.fallasSenalRapida, [4]);
+  assert.deepStrictEqual(mem.jugadores.J2.fallasConfirmadas, []);
+  assert.strictEqual(mem.tablero.historialCompleto[2].pintaConectada, 4);
+
+  // Emisor N3 con usarSenalRapida=true bloqueado (N1-N3 nunca emiten) y N5 con usarSenalRapida=false (defecto) bloqueado
+  const memN3 = crearMemoriaPublica({
+    nivelBotsMesa: 3,
+    usarSenalRapida: true,
+    jugadores: [
+      { id: 'J0', nombre: 'Humano', equipo: 'A', asiento: 0, esBot: false, nivelBot: null },
+      { id: 'J1', nombre: 'Bot_N3_1', equipo: 'B', asiento: 1, esBot: true, nivelBot: 3 },
+      { id: 'J2', nombre: 'Bot_N3_2', equipo: 'A', asiento: 2, esBot: true, nivelBot: 3 },
+      { id: 'J3', nombre: 'Bot_N3_3', equipo: 'B', asiento: 3, esBot: true, nivelBot: 3 }
+    ]
+  });
+  registrarInicioMano(memN3, { manoNumero: 1, salidorId: 'J1', requireDoubleSix: true });
+  registrarJugada(memN3, { jugadorId: 'J1', ficha: { left: 6, right: 6 }, extremo: 'CENTER', senalRapida: true });
+  assert.deepStrictEqual(memN3.jugadores.J1.fallasSenalRapida, []);
+  assert.strictEqual(memN3.tablero.historialCompleto[0].senalRapida, false);
+
+  // Nueva mano libre con `+` en J1 (N5): limpia fallasSenalRapida y NO registra falla en salida libre
+  registrarInicioMano(mem, { manoNumero: 2, salidorId: 'J1', requireDoubleSix: false });
+  assert.deepStrictEqual(mem.jugadores.J1.fallasSenalRapida, []);
+  assert.deepStrictEqual(mem.jugadores.J2.fallasSenalRapida, []);
+  registrarJugada(mem, { jugadorId: 'J1', ficha: { left: 5, right: 5 }, extremo: 'CENTER', senalRapida: true });
+  assert.deepStrictEqual(mem.jugadores.J1.fallasSenalRapida, []);
+  assert.strictEqual(mem.tablero.historialCompleto[0].senalRapida, true);
+});
+
+test('Nivel 5 Fase 1 - ModeloCreencias: Capa A/B de `+` y compuerta estricta de lector N4–N7', () => {
+  // Escenario 1: Salida obligada [6|6] con `+` por J1 (N5), J2 (N5) golpea 6 SIN `+`, J3 (N5) golpea 4 CON `+`
+  const mem = crearMemoriaPublica({
+    nivelBotsMesa: 5,
+    usarSenalRapida: true,
+    jugadores: crearJugadoresNivel5Base()
+  });
+  registrarInicioMano(mem, { manoNumero: 1, salidorId: 'J1', requireDoubleSix: true });
+  registrarJugada(mem, { jugadorId: 'J1', ficha: { left: 6, right: 6 }, extremo: 'CENTER', senalRapida: true });
+  registrarJugada(mem, { jugadorId: 'J2', ficha: { left: 6, right: 4 }, extremo: 'LEFT', senalRapida: false });
+  registrarJugada(mem, { jugadorId: 'J3', ficha: { left: 4, right: 2 }, extremo: 'LEFT', senalRapida: true });
+  // Humano J0 golpea 6 SIN `+` -> genera evidencia de retención cuando usarSenalRapida=true
+  registrarJugada(mem, { jugadorId: 'J0', ficha: { left: 6, right: 1 }, extremo: 'RIGHT', senalRapida: false });
+
+  const manoLector = [
+    { left: 5, right: 5 }, { left: 5, right: 3 }, { left: 3, right: 3 },
+    { left: 2, right: 2 }, { left: 1, right: 1 }, { left: 0, right: 0 }
+  ];
+
+  // Lector N5 (J2 evaluado desde perspectiva externa J1/J3 con botId J2): usamos J2 y también comprobamos J1/J3
+  const creenciasN5 = construirModeloCreencias(mem, 'J2', manoLector, { nivelBot: 5, usarSenalRapida: true });
+  assert.strictEqual(creenciasN5.interpretarSenalRapida, true);
+  assert.strictEqual(creenciasN5.fallasExtendidas100.J1.includes(6), true, 'Capa A: [6|6] único con + falla 6');
+  assert.strictEqual(creenciasN5.fallasExtendidas100.J3.includes(4), true, 'Capa A: golpe en 4 con + falla 4');
+  assert.strictEqual(creenciasN5.dominiosPorClave['6-5'].includes('J1'), false);
+  assert.strictEqual(creenciasN5.dominiosPorClave['4-3'].includes('J3'), false);
+  assert.deepStrictEqual(mem.jugadores.J1.fallasConfirmadas, []);
+  assert.deepStrictEqual(mem.jugadores.J3.fallasConfirmadas, []);
+
+  // Humano J0 en mesa N5 con usarSenalRapida=true sin `+` registra evidencia Capa B de retención en 6
+  assert.strictEqual(creenciasN5.resumenProbabilistico.porJugador.J0.senalesRapidas.pintasRetenidas.length, 1);
+
+  // Lector N3 y lector humano (o cualquier nivel con usarSenalRapida=false) ignoran `+`
+  const creenciasN3 = construirModeloCreencias(mem, 'J2', manoLector, { nivelBot: 3, usarSenalRapida: true });
+  assert.strictEqual(creenciasN3.interpretarSenalRapida, false);
+  assert.strictEqual(creenciasN3.fallasExtendidas100.J1.includes(6), false);
+  assert.strictEqual(creenciasN3.fallasExtendidas100.J3.includes(4), false);
+  assert.strictEqual(creenciasN3.resumenProbabilistico.senalesRapidasActivas, false);
+  assert.strictEqual(creenciasN3.resumenProbabilistico.porJugador.J1.senalesRapidas, null);
+
+  const creenciasN5Off = construirModeloCreencias(mem, 'J2', manoLector, { nivelBot: 5, usarSenalRapida: false });
+  assert.strictEqual(creenciasN5Off.interpretarSenalRapida, false);
+  assert.strictEqual(creenciasN5Off.fallasExtendidas100.J1.includes(6), false);
+
+  const creenciasHumano = construirModeloCreencias(mem, 'J0', manoLector, { esHumano: true, usarSenalRapida: true });
+  assert.strictEqual(creenciasHumano.interpretarSenalRapida, false);
+  assert.strictEqual(creenciasHumano.fallasExtendidas100.J1.includes(6), false);
+
+  // Escenario 2: Capa B — salida libre [5|5] con `+` sube peso de 5; golpe en 5 sin `+` por N5 sube retención
+  const memLibre = crearMemoriaPublica({
+    nivelBotsMesa: 5,
+    usarSenalRapida: true,
+    jugadores: crearJugadoresNivel5Base()
+  });
+  registrarInicioMano(memLibre, { manoNumero: 2, salidorId: 'J1', requireDoubleSix: false });
+  registrarJugada(memLibre, { jugadorId: 'J1', ficha: { left: 5, right: 5 }, extremo: 'CENTER', senalRapida: true });
+  registrarJugada(memLibre, { jugadorId: 'J2', ficha: { left: 5, right: 3 }, extremo: 'LEFT', senalRapida: false });
+  const manoN5 = [
+    { left: 6, right: 6 }, { left: 4, right: 4 }, { left: 2, right: 2 },
+    { left: 1, right: 1 }, { left: 0, right: 0 }, { left: 6, right: 4 }, { left: 4, right: 1 }
+  ];
+  const crLibreN5 = construirModeloCreencias(memLibre, 'J3', manoN5, { nivelBot: 5, usarSenalRapida: true });
+  assert.ok(crLibreN5.pesosPorJugador.J1['5-4'] > 1.5, 'Salida libre [5|5] con + sube peso de 5 en J1');
+  assert.ok(crLibreN5.pesosPorJugador.J2['5-4'] > 1.3, 'Golpe en 5 sin + por N5 sube peso de retención en J2');
+  assert.ok(crLibreN5.resumenProbabilistico.porJugador.J1.senalesRapidas.salidasFuertes.includes(5));
+  assert.ok(crLibreN5.resumenProbabilistico.porJugador.J2.senalesRapidas.pintasRetenidas.includes(5));
+
+  // Un golpe SIN `+` en mesa sin usarSenalRapida (defecto OFF) no genera retención
+  const memOff = crearMemoriaPublica({
+    nivelBotsMesa: 4,
+    usarSenalRapida: false,
+    jugadores: [
+      { id: 'J0', nombre: 'Humano', equipo: 'A', asiento: 0, esBot: false, nivelBot: null },
+      { id: 'J1', nombre: 'Bot_N4_1', equipo: 'B', asiento: 1, esBot: true, nivelBot: 4 },
+      { id: 'J2', nombre: 'Bot_N4_2', equipo: 'A', asiento: 2, esBot: true, nivelBot: 4 },
+      { id: 'J3', nombre: 'Bot_N4_3', equipo: 'B', asiento: 3, esBot: true, nivelBot: 4 }
+    ]
+  });
+  registrarInicioMano(memOff, { manoNumero: 2, salidorId: 'J1', requireDoubleSix: false });
+  registrarJugada(memOff, { jugadorId: 'J1', ficha: { left: 5, right: 5 }, extremo: 'CENTER', senalRapida: false });
+  registrarJugada(memOff, { jugadorId: 'J2', ficha: { left: 5, right: 3 }, extremo: 'LEFT', senalRapida: false });
+  const crSinRetencionOff = construirModeloCreencias(memOff, 'J3', manoN5, { nivelBot: 5, usarSenalRapida: true });
+  assert.strictEqual(crSinRetencionOff.resumenProbabilistico.porJugador.J2.senalesRapidas.pintasRetenidas.length, 0);
+});
+
+test('Nivel 5 Fase 1 - Determinizador y ContextoBot aprovechan Capa A de `+` (y N3 / OFF la ignoran)', () => {
+  // 3 fichas ocultas: [6|6], [6|2], [5|5]. J1 (rival siguiente) falla 6 vía `+`; J2 falla 5 vía pase oficial.
+  // Con N5 + usarSenalRapida=true: J1 no puede tener 6 -> J1 queda forzado a [5|5] (pinche exacto con [4|2]).
+  // Con usarSenalRapida=false (defecto) o N3: J1 podría tener [6|2] => NO hay pinche 100% seguro.
+  const mem = crearMemoriaPublica({
+    nivelBotsMesa: 5,
+    usarSenalRapida: true,
+    jugadores: crearJugadoresNivel5Base().map((j) => ({ ...j, esBot: true, nivelBot: 5 }))
+  });
+  registrarInicioMano(mem, { manoNumero: 3, salidorId: 'J0', requireDoubleSix: false });
+
+  const ocultas = [
+    { left: 6, right: 6 },
+    { left: 6, right: 2 },
+    { left: 5, right: 5 }
+  ];
+  const manoBot = [
+    { left: 4, right: 2 },
+    { left: 3, right: 1 }
+  ];
+  const excluidas = new Set([...ocultas, ...manoBot].map(claveFicha));
+  const enMesa = MAZO_COMPLETO.filter((f) => !excluidas.has(claveFicha(f)));
+
+  mem.tablero.fichasJugadas = enMesa.map((f) => ({ left: f.left, right: f.right }));
+  mem.tablero.clavesJugadas = enMesa.map(claveFicha);
+  mem.tablero.totalFichasEnMesa = enMesa.length;
+  mem.tablero.extremos = { leftValue: 4, rightValue: 3 };
+  mem.tablero.ultimoEnExtremo = { LEFT: { left: 4, right: 0 }, RIGHT: { left: 3, right: 0 } };
+  mem.pintasEnMesa = { 0: 7, 1: 6, 2: 5, 3: 6, 4: 6, 5: 6, 6: 5 };
+  mem.inventarioPintas = { 0: 0, 1: 1, 2: 2, 3: 1, 4: 1, 5: 1, 6: 2 };
+  mem.pintasMuertas = [0];
+
+  mem.jugadores.J0.fichasEnMano = 2;
+  mem.jugadores.J1.fichasEnMano = 1;
+  mem.jugadores.J2.fichasEnMano = 1;
+  mem.jugadores.J3.fichasEnMano = 1;
+  mem.jugadores.J1.fallasConfirmadas = [];
+  mem.jugadores.J1.fallasSenalRapida = [6];
+  mem.jugadores.J2.fallasConfirmadas = [5];
+  mem.jugadores.J3.fallasConfirmadas = [];
+
+  // Determinizador con interpretarSenalRapida=true jamás entrega ficha con 6 a J1
+  let seed = 31415;
+  const rng = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+  for (let i = 0; i < 20; i++) {
+    const det = generarDeterminizacion(
+      ocultas,
+      [mem.jugadores.J1, mem.jugadores.J2, mem.jugadores.J3],
+      { rng, interpretarSenalRapida: true }
+    );
+    assert.strictEqual(det.ok, true);
+    assert.strictEqual(claveFicha(det.manos.J1[0]), '5-5');
+    assert.notStrictEqual(det.manos.J2[0].left, 5);
+    assert.notStrictEqual(det.manos.J2[0].right, 5);
+    assert.ok(['6-6', '6-2'].includes(claveFicha(det.manos.J3[0])));
+  }
+
+  // ContextoBot N5 con usarSenalRapida=true detecta pinche exacto sobre J1 usando la falla Capa A de `+`
+  const ctxN5 = construirContextoBot(mem, 'J0', manoBot, { nivelBot: 5, usarSenalRapida: true });
+  const cand42N5 = ctxN5.candidatas.find((c) => claveFicha(c.tile) === '4-2');
+  assert.strictEqual(cand42N5.pinchaRivalSiguiente, true);
+
+  // ContextoBot con usarSenalRapida=false NO usa la falla Capa A de `+`
+  const ctxN5Off = construirContextoBot(mem, 'J0', manoBot, { nivelBot: 5, usarSenalRapida: false });
+  const cand42Off = ctxN5Off.candidatas.find((c) => claveFicha(c.tile) === '4-2');
+  assert.strictEqual(cand42Off.pinchaRivalSiguiente, false);
+
+  // Tranca 100% segura apoyada en falla `+` (4 ocultas: Comp=1, Riv1=2 con fallaSenalRapida=[0], Riv2=1 con falla=[6,5])
+  const memTranca = crearMemoriaPublica({
+    nivelBotsMesa: 5,
+    usarSenalRapida: true,
+    jugadores: crearJugadoresNivel5Base().map((j) => ({ ...j, esBot: true, nivelBot: 5 }))
+  });
+  registrarInicioMano(memTranca, { manoNumero: 4, salidorId: 'J0', requireDoubleSix: false });
+  const ocultasT = [
+    { left: 6, right: 6 },
+    { left: 5, right: 5 },
+    { left: 1, right: 0 },
+    { left: 0, right: 0 }
+  ];
+  const manoT = [
+    { left: 4, right: 4 },
+    { left: 2, right: 1 }
+  ];
+  const exclT = new Set([...ocultasT, ...manoT].map(claveFicha));
+  const enMesaT = MAZO_COMPLETO.filter((f) => !exclT.has(claveFicha(f)));
+  memTranca.tablero.fichasJugadas = enMesaT.map((f) => ({ left: f.left, right: f.right }));
+  memTranca.tablero.clavesJugadas = enMesaT.map(claveFicha);
+  memTranca.tablero.totalFichasEnMesa = enMesaT.length;
+  memTranca.tablero.extremos = { leftValue: 4, rightValue: 4 };
+  memTranca.tablero.ultimoEnExtremo = { LEFT: { left: 4, right: 3 }, RIGHT: { left: 4, right: 2 } };
+  memTranca.pintasEnMesa = { 0: 5, 1: 5, 2: 6, 3: 7, 4: 6, 5: 6, 6: 6 };
+  memTranca.inventarioPintas = { 0: 2, 1: 2, 2: 1, 3: 0, 4: 1, 5: 1, 6: 1 };
+  memTranca.pintasMuertas = [3];
+  memTranca.jugadores.J0.fichasEnMano = 2;
+  memTranca.jugadores.J1.fichasEnMano = 2;
+  memTranca.jugadores.J2.fichasEnMano = 1;
+  memTranca.jugadores.J3.fichasEnMano = 1;
+  memTranca.jugadores.J1.fallasConfirmadas = [];
+  memTranca.jugadores.J1.fallasSenalRapida = [0];
+  memTranca.jugadores.J3.fallasConfirmadas = [6, 5];
+
+  const ctxTrancaN5 = construirContextoBot(memTranca, 'J0', manoT, { nivelBot: 5, usarSenalRapida: true });
+  const candCierreN5 = ctxTrancaN5.candidatas.find((c) => claveFicha(c.tile) === '4-4');
+  assert.ok(candCierreN5, 'N5 con pensada activa debe conservar la tranca 100% segura derivada de `+`');
+  assert.strictEqual(candCierreN5.evaluacionTranca.tranca100Segura, true);
+
+  const ctxTrancaOff = construirContextoBot(memTranca, 'J0', manoT, { nivelBot: 5, usarSenalRapida: false });
+  const candCierreOff = ctxTrancaOff.candidatas.find((c) => claveFicha(c.tile) === '4-4');
+  assert.ok(candCierreOff);
+  assert.strictEqual(
+    candCierreOff.evaluacionTranca.tranca100Segura,
+    false,
+    'Con usarSenalRapida=false no interpreta `+`, por lo que no alcanza certeza 100% en la tranca'
+  );
+  assert.strictEqual(ctxTrancaOff.trancaForzada, true);
+});
+
+// =========================================================================
+// Pruebas Fase 2 (plan/bots_niveles_6_y_7.md) — Inteligencia limpia N6
+// =========================================================================
+
+test('N6 Fase 2 - Sudoku Capa A a punto fijo: pintas cerradas, cascada de cupos, [A|B] y >9 ocultas', () => {
+  // Escenario con 10 fichas ocultas (> 9) donde pintas cerradas + cascada de cupos resuelven al 100% (1 mundo)
+  const fichasOcultas = [
+    { left: 6, right: 6 },
+    { left: 6, right: 5 },
+    { left: 6, right: 4 },
+    { left: 5, right: 5 },
+    { left: 5, right: 4 },
+    { left: 4, right: 4 },
+    { left: 3, right: 2 },
+    { left: 3, right: 1 },
+    { left: 2, right: 1 },
+    { left: 1, right: 0 }
+  ];
+  const otros = [
+    // J1 falla en 3, 2, 1, 0 -> solo puede tener fichas en {4,5,6} (exactamente 6 ocultas)
+    { id: 'J1', fichasEnMano: 4, fallasConfirmadas: [3, 2, 1, 0] },
+    // J2 falla en 6, 3, 2, 1, 0 -> solo puede tener fichas sin 6 ni {0..3} => {5-5, 5-4, 4-4}
+    { id: 'J2', fichasEnMano: 2, fallasConfirmadas: [6, 3, 2, 1, 0] },
+    // J3 falla en 6, 5, 4 -> todas las de {3,2,1,0} (exactamente 4 fichas) van a J3
+    { id: 'J3', fichasEnMano: 4, fallasConfirmadas: [6, 5, 4] }
+  ];
+
+  // Primera verificación: 2 jugadores fallos en 6 (J2 y J3) -> pinta 6 exclusiva de J1
+  // y 2 jugadores fallos en 3,2,1,0 (J1 y J2) -> pintas 3,2,1,0 exclusivas de J3 (cierra cupo J3=4)
+  const res = deducirCapaExacta(fichasOcultas, otros, {
+    modoSudoku: true,
+    maxIteracionesSudoku: 24
+  });
+
+  assert.strictEqual(res.consistente, true);
+  assert.strictEqual(res.resumenSudoku.activo, true);
+  assert.strictEqual(res.resumenSudoku.puntoFijoAlcanzado, true);
+  assert.strictEqual(res.pintasExclusivas100[6], 'J1');
+  assert.strictEqual(res.pintasExclusivas100[3], 'J3');
+  assert.strictEqual(res.pintasExclusivas100[2], 'J3');
+  assert.strictEqual(res.pintasExclusivas100[1], 'J3');
+  assert.strictEqual(res.pintasExclusivas100[0], 'J3');
+
+  // Cascada exacta de localización [A|B]: 6-6, 6-5, 6-4 van a J1; 3-2, 3-1, 2-1, 1-0 van a J3
+  assert.deepStrictEqual(res.dominiosPorClave['6-6'], ['J1']);
+  assert.deepStrictEqual(res.dominiosPorClave['6-5'], ['J1']);
+  assert.deepStrictEqual(res.dominiosPorClave['6-4'], ['J1']);
+  assert.deepStrictEqual(res.dominiosPorClave['3-2'], ['J3']);
+  assert.deepStrictEqual(res.dominiosPorClave['1-0'], ['J3']);
+  assert.ok(
+    res.resumenSudoku.fichasLocalizadasCruzadas.some((x) => x.clave === '6-6' && x.metodo === 'pinta_cerrada')
+  );
+
+  // Segundo escenario con 10 fichas ocultas que colapsan a exactamente 1 mundo único
+  const otrosUnicoMundo = [
+    // J1 falla en 3,2,1,0,5 -> solo {6-6, 6-4, 4-4} (3 fichas exactas para cupo 3!)
+    { id: 'J1', fichasEnMano: 3, fallasConfirmadas: [5, 3, 2, 1, 0] },
+    // J2 falla en 3,2,1,0 -> tras asignar {6-6,6-4,4-4} a J1 (cupo lleno 3),
+    // quedan exactamente 3 fichas {6-5, 5-5, 5-4} para J2 por descarte cruzado!
+    { id: 'J2', fichasEnMano: 3, fallasConfirmadas: [3, 2, 1, 0] },
+    // J3 falla en 6,5,4 -> exactamente 4 fichas {3-2,3-1,2-1,1-0}
+    { id: 'J3', fichasEnMano: 4, fallasConfirmadas: [6, 5, 4] }
+  ];
+  const ocultas10 = [
+    { left: 6, right: 6 },
+    { left: 6, right: 4 },
+    { left: 4, right: 4 },
+    { left: 6, right: 5 },
+    { left: 5, right: 5 },
+    { left: 5, right: 4 },
+    { left: 3, right: 2 },
+    { left: 3, right: 1 },
+    { left: 2, right: 1 },
+    { left: 1, right: 0 }
+  ];
+  const res1Mundo = deducirCapaExacta(ocultas10, otrosUnicoMundo, {
+    modoSudoku: true,
+    maxIteracionesSudoku: 24
+  });
+  assert.strictEqual(res1Mundo.consistente, true);
+  assert.strictEqual(res1Mundo.totalDetectadas100, 10);
+  assert.strictEqual(res1Mundo.mundosValidosCapaA, 1);
+  assert.strictEqual(res1Mundo.interseccionExactaAplicada, true);
+  assert.deepStrictEqual(res1Mundo.dominiosPorClave['6-5'], ['J2']);
+  assert.deepStrictEqual(res1Mundo.dominiosPorClave['5-4'], ['J2']);
+  assert.deepStrictEqual(res1Mundo.dominiosPorClave['4-4'], ['J1']);
+  assert.ok(
+    res1Mundo.resumenSudoku.fichasLocalizadasCruzadas.some(
+      (x) => x.clave === '5-4' && (x.metodo === 'descarte_cruzado' || x.metodo === 'pinta_cerrada')
+    )
+  );
+});
+
+test('N6 Fase 2 - Compuerta estricta de +: N4–N7 con usarSenalRapida=true; nunca N1–N3 ni OFF', () => {
+  const crearMemCaso = (nivelEmisor, esBotEmisor, usarSenalRapida = true) => {
+    const mem = crearMemoriaPublica({
+      partidaId: `gate_${nivelEmisor}_${esBotEmisor}_${usarSenalRapida}`,
+      nivelBotsMesa: 6,
+      usarSenalRapida,
+      jugadores: [
+        { id: 'J0', nombre: 'LectorN6', equipo: 'A', asiento: 0, esBot: true, nivelBot: 6 },
+        { id: 'J1', nombre: 'Emisor', equipo: 'B', asiento: 1, esBot: esBotEmisor, nivelBot: nivelEmisor },
+        { id: 'J2', nombre: 'CompN6', equipo: 'A', asiento: 2, esBot: true, nivelBot: 6 },
+        { id: 'J3', nombre: 'RivalN6', equipo: 'B', asiento: 3, esBot: true, nivelBot: 6 }
+      ]
+    });
+    registrarInicioMano(mem, { manoNumero: 1, salidorId: 'J0', requireDoubleSix: true });
+    registrarJugada(mem, {
+      jugadorId: 'J0',
+      ficha: { left: 6, right: 6 },
+      extremo: 'CENTER',
+      esHumano: false,
+      nivelBot: 6,
+      senalRapida: false
+    });
+    // Intentar forzar una marca senalRapida=true y emisorElegibleSenalRapida=true manualmente
+    mem.jugadores.J1.fallasSenalRapida = [6];
+    registrarJugada(mem, {
+      jugadorId: 'J1',
+      ficha: { left: 6, right: 4 },
+      extremo: 'LEFT',
+      esHumano: !esBotEmisor,
+      nivelBot: nivelEmisor,
+      senalRapida: true
+    });
+    const ultimoEv = mem.tablero.historialCompleto[mem.tablero.historialCompleto.length - 1];
+    ultimoEv.senalRapida = true;
+    ultimoEv.emisorElegibleSenalRapida = true;
+    return mem;
+  };
+
+  const manoBot = [
+    { left: 5, right: 5 },
+    { left: 5, right: 3 },
+    { left: 4, right: 3 },
+    { left: 2, right: 2 },
+    { left: 2, right: 0 },
+    { left: 1, right: 1 }
+  ];
+
+  // Bot N6 SÍ genera falla Capa A en 6 cuando usarSenalRapida=true
+  const creenciasN6 = construirModeloCreencias(crearMemCaso(6, true, true), 'J0', manoBot, { nivelBot: 6, usarSenalRapida: true });
+  assert.ok(creenciasN6.fallasExtendidas100.J1.includes(6), 'N6 debe interpretar + de otro bot N6');
+
+  // Con usarSenalRapida=false (defecto), N6 NO interpreta +
+  const creenciasN6Off = construirModeloCreencias(crearMemCaso(6, true, false), 'J0', manoBot, { nivelBot: 6 });
+  assert.strictEqual(creenciasN6Off.fallasExtendidas100.J1.includes(6), false, 'Con usarSenalRapida=false nunca interpreta +');
+
+  // Humano en mesa N6 con flag activo SÍ genera falla Capa A en 6
+  const creenciasHumano = construirModeloCreencias(crearMemCaso(null, false, true), 'J0', manoBot, { nivelBot: 6, usarSenalRapida: true });
+  assert.strictEqual(creenciasHumano.fallasExtendidas100.J1.includes(6), true, 'Humano en mesa N6 con flag emite +');
+  assert.deepStrictEqual(
+    creenciasHumano.resumenProbabilistico.porJugador.J1.senalesRapidas.fallasConfirmadasSenal,
+    [6]
+  );
+
+  // Bot N3 NUNCA genera falla Capa A aunque se pase flag
+  const creenciasN3 = construirModeloCreencias(crearMemCaso(3, true, true), 'J0', manoBot, { nivelBot: 6, usarSenalRapida: true });
+  assert.strictEqual(creenciasN3.fallasExtendidas100.J1.includes(6), false, 'N3 jamás emite +');
+
+  // Bot N4 y N7 SÍ generan falla Capa A cuando usarSenalRapida=true
+  const creenciasN4 = construirModeloCreencias(crearMemCaso(4, true, true), 'J0', manoBot, { nivelBot: 6, usarSenalRapida: true });
+  assert.strictEqual(creenciasN4.fallasExtendidas100.J1.includes(6), true, 'N4 emite + cuando usarSenalRapida=true');
+  const creenciasN7 = construirModeloCreencias(crearMemCaso(7, true, true), 'J0', manoBot, { nivelBot: 6, usarSenalRapida: true });
+  assert.strictEqual(creenciasN7.fallasExtendidas100.J1.includes(6), true, 'N7 emite + cuando usarSenalRapida=true');
+});
+
+test('N6 Fase 2 - Libro de Aperturas Venezolano: solo Capa B, turnos <=4, solo N6 y sin dejar sin mundos', () => {
+  const crearMemApertura = (nivelMesa) => {
+    const mem = crearMemoriaPublica({
+      partidaId: `apertura_${nivelMesa}`,
+      nivelBotsMesa: nivelMesa,
+      jugadores: [
+        { id: 'J0', nombre: 'Humano', equipo: 'A', asiento: 0, esBot: false, nivelBot: null },
+        { id: 'J1', nombre: 'Bot1', equipo: 'B', asiento: 1, esBot: true, nivelBot: nivelMesa },
+        { id: 'J2', nombre: 'Bot2', equipo: 'A', asiento: 2, esBot: true, nivelBot: nivelMesa },
+        { id: 'J3', nombre: 'Bot3', equipo: 'B', asiento: 3, esBot: true, nivelBot: nivelMesa }
+      ]
+    });
+    registrarInicioMano(mem, { manoNumero: 2, salidorId: 'J0', requireDoubleSix: false });
+    // Turno 1: Humano abre atípicamente con mixta [3|2] (aunque podría tener [6|6])
+    registrarJugada(mem, {
+      jugadorId: 'J0',
+      ficha: { left: 3, right: 2 },
+      extremo: 'CENTER',
+      esHumano: true
+    });
+    // Turno 2: Bot1 abre pinta nueva [2|5]
+    registrarJugada(mem, {
+      jugadorId: 'J1',
+      ficha: { left: 2, right: 5 },
+      extremo: 'RIGHT',
+      esHumano: false,
+      nivelBot: nivelMesa
+    });
+    // Turno 3: Bot2 cuadra a 5 con [3|5]
+    registrarJugada(mem, {
+      jugadorId: 'J2',
+      ficha: { left: 3, right: 5 },
+      extremo: 'LEFT',
+      esHumano: false,
+      nivelBot: nivelMesa
+    });
+    // Turno 4: Bot3 sacrifica doble alto [5|5] con señal + (único 5 en mano)
+    registrarJugada(mem, {
+      jugadorId: 'J3',
+      ficha: { left: 5, right: 5 },
+      extremo: 'LEFT',
+      esHumano: false,
+      nivelBot: nivelMesa,
+      senalRapida: true
+    });
+    return mem;
+  };
+
+  const manoBotJ1 = [
+    { left: 6, right: 4 },
+    { left: 4, right: 4 },
+    { left: 4, right: 1 },
+    { left: 1, right: 1 },
+    { left: 1, right: 0 },
+    { left: 0, right: 0 }
+  ];
+
+  const memN6 = crearMemApertura(6);
+  const cN6 = construirModeloCreencias(memN6, 'J1', manoBotJ1, { nivelBot: 6 });
+  assert.strictEqual(cN6.usarLibroAperturas, true);
+  assert.strictEqual(cN6.resumenProbabilistico.libroAperturas.activo, true);
+  assert.strictEqual(cN6.resumenProbabilistico.libroAperturas.eventosEvaluados, 3);
+  const patrones = cN6.resumenProbabilistico.libroAperturas.patrones.map((p) => p.patron);
+  assert.ok(patrones.includes('salida_mixta_sin_doble_mayor'));
+  assert.ok(patrones.includes('cuadre_temprano'));
+  assert.ok(patrones.includes('sacrificio_doble_alto_temprano'));
+
+  // Capa A NO se contamina por el libro de aperturas: [6|6] sigue siendo válido para J0
+  assert.ok(
+    cN6.dominiosPorClave['6-6'].includes('J0'),
+    'Libro de aperturas jamás debe excluir [6|6] de Capa A'
+  );
+  assert.strictEqual(cN6.fallasExtendidas100.J0.includes(6), false);
+
+  // Capa B sí reduce el peso de [6|6] en J0 respecto a N5 (sin libro de aperturas)
+  const memN5 = crearMemApertura(5);
+  const cN5 = construirModeloCreencias(memN5, 'J1', manoBotJ1, { nivelBot: 5 });
+  assert.strictEqual(cN5.usarLibroAperturas, false);
+  assert.strictEqual(cN5.resumenProbabilistico.libroAperturas.activo, false);
+  assert.ok(
+    cN6.pesosPorJugador.J0['6-6'] < cN5.pesosPorJugador.J0['6-6'],
+    'N6 debe ajustar el peso Capa B de [6|6] ante apertura mixta'
+  );
+
+  // N4 y N7 tampoco activan libro de aperturas
+  const cN4 = construirModeloCreencias(crearMemApertura(4), 'J1', manoBotJ1, { nivelBot: 4 });
+  const cN7 = construirModeloCreencias(crearMemApertura(7), 'J1', manoBotJ1, { nivelBot: 7 });
+  assert.strictEqual(cN4.usarLibroAperturas, false);
+  assert.strictEqual(cN7.usarLibroAperturas, false);
+
+  // Determinizador siempre produce repartos válidos aunque el humano sí tenga [6|6]
+  const ocultas = [];
+  const vistas = new Set([...memN6.tablero.clavesJugadas, ...manoBotJ1.map(claveFicha)]);
+  for (let i = 0; i < MAZO_COMPLETO.length; i++) {
+    if (!vistas.has(claveFicha(MAZO_COMPLETO[i]))) {
+      ocultas.push({ left: MAZO_COMPLETO[i].left, right: MAZO_COMPLETO[i].right });
+    }
+  }
+  const otros = ['J0', 'J2', 'J3'].map((id) => ({
+    id,
+    fichasEnMano: memN6.jugadores[id].fichasEnMano,
+    fallasConfirmadas: memN6.jugadores[id].fallasConfirmadas
+  }));
+  const det = generarDeterminizacion(ocultas, otros, {
+    pesosPorJugador: cN6.pesosPorJugador,
+    dominiosPorClave: cN6.dominiosPorClave,
+    maxReintentos: 50
+  });
+  assert.strictEqual(det.ok, true, 'Determinizador no debe fallar ante apertura humana atípica');
+});
+
+test('N6 Fase 2 - Tracker de Presión sobre 168 pips y preservación del veto de tranca 100%', () => {
+  const mem = crearMemoriaPublica({
+    partidaId: 'presion_168_test',
+    nivelBotsMesa: 6,
+    jugadores: [
+      { id: 'J0', nombre: 'BotN6', equipo: 'A', asiento: 0, esBot: true, nivelBot: 6 },
+      { id: 'J1', nombre: 'Rival1', equipo: 'B', asiento: 1, esBot: true, nivelBot: 6 },
+      { id: 'J2', nombre: 'Comp', equipo: 'A', asiento: 2, esBot: true, nivelBot: 6 },
+      { id: 'J3', nombre: 'Rival2', equipo: 'B', asiento: 3, esBot: true, nivelBot: 6 }
+    ]
+  });
+  registrarInicioMano(mem, {
+    manoNumero: 3,
+    salidorId: 'J0',
+    requireDoubleSix: false,
+    marcador: { A: 80, B: 50 }
+  });
+
+  // Dejar 6 ocultas exactas: rivales atrapados con [6|6], [6|5], [5|5], [6|4]
+  const manoBot = [
+    { left: 0, right: 0 },
+    { left: 1, right: 0 }
+  ];
+  const ocultas = [
+    { left: 6, right: 6 },
+    { left: 6, right: 5 },
+    { left: 5, right: 5 },
+    { left: 6, right: 4 },
+    { left: 2, right: 0 },
+    { left: 2, right: 1 }
+  ];
+  const excl = new Set([...manoBot, ...ocultas].map(claveFicha));
+  const enMesa = MAZO_COMPLETO.filter((f) => !excl.has(claveFicha(f)));
+  mem.tablero.fichasJugadas = enMesa.map((f) => ({ left: f.left, right: f.right }));
+  mem.tablero.clavesJugadas = enMesa.map(claveFicha);
+  mem.tablero.totalFichasEnMesa = enMesa.length;
+  mem.tablero.extremos = { leftValue: 4, rightValue: 3 };
+  mem.tablero.ultimoEnExtremo = { LEFT: { left: 4, right: 2 }, RIGHT: { left: 3, right: 1 } };
+  mem.pintasEnMesa = { 0: 4, 1: 5, 2: 5, 3: 7, 4: 6, 5: 5, 6: 4 };
+  mem.inventarioPintas = { 0: 3, 1: 2, 2: 2, 3: 0, 4: 1, 5: 2, 6: 3 };
+  mem.pintasMuertas = [3];
+  mem.jugadores.J0.fichasEnMano = 2;
+  mem.jugadores.J1.fichasEnMano = 2;
+  mem.jugadores.J2.fichasEnMano = 2;
+  mem.jugadores.J3.fichasEnMano = 2;
+  // J2 (compañero) falla en 6, 5 y 4 -> todas las pesadas (6-6, 6-5, 5-5, 6-4) son de los rivales
+  mem.jugadores.J2.fallasConfirmadas = [6, 5, 4];
+
+  const ctx = construirContextoBot(mem, 'J0', manoBot, { nivelBot: 6 });
+  const p = ctx.presionPuntos;
+  assert.ok(p, 'contexto.presionPuntos debe existir');
+  assert.strictEqual(p.totalMazo, TOTAL_PIPS_MAZO);
+  assert.strictEqual(p.pipsEnMesa + p.pipsMiMano + p.pipsOcultos, 168);
+  assert.strictEqual(p.consistente, true);
+  assert.strictEqual(p.umbralFichaPesadaPips, UMBRAL_FICHA_PESADA_PIPS);
+
+  // [6|6] y [6|5] detectadas como atrapadas en rivales al 100%
+  const f66 = p.fichasPesadasOcultas.find((f) => f.clave === '6-6');
+  const f65 = p.fichasPesadasOcultas.find((f) => f.clave === '6-5');
+  assert.ok(f66 && f66.atrapadaEnRival === true && f66.probRivales === 1);
+  assert.ok(f65 && f65.atrapadaEnRival === true && f65.probRivales === 1);
+  assert.strictEqual(p.posturaTranca, 'BUSCAR_TRANCA');
+  assert.strictEqual(p.marcadorObjetivo.cierrePotencialNosotros100, true);
+
+  // Invocar calcularPresionPuntos directamente mantiene consistencia
+  const pDirecto = calcularPresionPuntos(mem, manoBot, ocultas, ctx.roles, ctx.creencias, ctx.balancePuntos, ctx.marcador);
+  assert.strictEqual(pDirecto.diferencialEsperadoTranca, p.diferencialEsperadoTranca);
+  assert.strictEqual(pDirecto.pipsPesadosEsperadosRivales, 12 + 11 + 10 + 10);
+  assert.strictEqual(pDirecto.pipsPesadosEsperadosCompanero, 0);
+  assert.strictEqual(pDirecto.pipsPesadosConfirmadosRivales, 0);
+});
+
+test('Fase B1 - Tutor IA: clasificarJugada asigna símbolos y colores estilo ajedrez (!!, !, ?!, ?, ??)', () => {
+  const brillante = clasificarJugada(0.5, false, { esTrancaGanadora: true });
+  assert.strictEqual(brillante.categoria, 'brillante');
+  assert.strictEqual(brillante.simbolo, '!!');
+  assert.strictEqual(brillante.color, 'cian');
+
+  const optima = clasificarJugada(1.8, false);
+  assert.strictEqual(optima.categoria, 'optima');
+  assert.strictEqual(optima.simbolo, '!');
+  assert.strictEqual(optima.color, 'verde');
+
+  const imprecision = clasificarJugada(8.5, false);
+  assert.strictEqual(imprecision.categoria, 'imprecision');
+  assert.strictEqual(imprecision.simbolo, '?!');
+  assert.strictEqual(imprecision.color, 'amarillo');
+
+  const error = clasificarJugada(16.0, false);
+  assert.strictEqual(error.categoria, 'error');
+  assert.strictEqual(error.simbolo, '?');
+  assert.strictEqual(error.color, 'naranja');
+
+  const grave = clasificarJugada(28.0, false);
+  assert.strictEqual(grave.categoria, 'error_grave');
+  assert.strictEqual(grave.simbolo, '??');
+  assert.strictEqual(grave.color, 'rojo');
+
+  const trancaVetada = clasificarJugada(0, true);
+  assert.strictEqual(trancaVetada.categoria, 'error_grave');
+  assert.strictEqual(trancaVetada.simbolo, '??');
+  assert.strictEqual(SIMBOLOS_TUTOR.paso.simbolo, '✦');
+});
+
+test('Fase B1 - Tutor IA: auditarPartidaCompleta agrega precisión, contadores, curvaVentaja y momentosClave por mano y global', async () => {
+  const partidaSintetica = {
+    partidaId: 'tutor_test_b1',
+    nombreHumano: 'Wilmer',
+    nivelBots: 5,
+    usarSenalRapida: true,
+    equipos: { team1: { name: 'Nosotros' }, team2: { name: 'Rivales' } },
+    marcador: { team1: 105, team2: 40 },
+    finalizada: true,
+    ganadorPartidoTeamId: 'team1',
+    rondas: [
+      {
+        roundNumber: 1,
+        nivelBots: 5,
+        usarSenalRapida: true,
+        salidorId: 'HUMANO_IA',
+        requireDoubleSix: true,
+        marcadorInicial: { team1: 0, team2: 0 },
+        marcadorFinal: { team1: 35, team2: 0 },
+        jugadores: [
+          {
+            id: 'HUMANO_IA',
+            nombre: 'Wilmer',
+            silla: 0,
+            equipo: 'A',
+            esBot: false,
+            fichasIniciales: [
+              { left: 6, right: 6 },
+              { left: 5, right: 4 },
+              { left: 4, right: 2 },
+              { left: 3, right: 1 },
+              { left: 2, right: 0 },
+              { left: 1, right: 0 },
+              { left: 0, right: 0 }
+            ]
+          },
+          {
+            id: 'BOT_ESTE',
+            nombre: 'Huracán',
+            silla: 1,
+            equipo: 'B',
+            esBot: true,
+            nivel: 5,
+            fichasIniciales: [
+              { left: 6, right: 5 },
+              { left: 6, right: 4 },
+              { left: 5, right: 5 },
+              { left: 5, right: 2 },
+              { left: 4, right: 4 },
+              { left: 3, right: 3 },
+              { left: 2, right: 2 }
+            ]
+          },
+          {
+            id: 'BOT_NORTE',
+            nombre: 'Tigre',
+            silla: 2,
+            equipo: 'A',
+            esBot: true,
+            nivel: 5,
+            fichasIniciales: [
+              { left: 6, right: 3 },
+              { left: 6, right: 2 },
+              { left: 5, right: 3 },
+              { left: 4, right: 3 },
+              { left: 4, right: 1 },
+              { left: 3, right: 2 },
+              { left: 1, right: 1 }
+            ]
+          },
+          {
+            id: 'BOT_OESTE',
+            nombre: 'Halcón',
+            silla: 3,
+            equipo: 'B',
+            esBot: true,
+            nivel: 5,
+            fichasIniciales: [
+              { left: 6, right: 1 },
+              { left: 6, right: 0 },
+              { left: 5, right: 1 },
+              { left: 5, right: 0 },
+              { left: 4, right: 0 },
+              { left: 3, right: 0 },
+              { left: 2, right: 1 }
+            ]
+          }
+        ],
+        acciones: [
+          { paso: 1, jugadorId: 'HUMANO_IA', tipo: 'jugar', ficha: { left: 6, right: 6 }, extremo: 'CENTER', senalRapida: true },
+          { paso: 2, jugadorId: 'BOT_ESTE', tipo: 'jugar', ficha: { left: 6, right: 5 }, extremo: 'RIGHT', senalRapida: false },
+          { paso: 3, jugadorId: 'BOT_NORTE', tipo: 'jugar', ficha: { left: 6, right: 3 }, extremo: 'LEFT', senalRapida: false },
+          { paso: 4, jugadorId: 'BOT_OESTE', tipo: 'pasar', ficha: null, extremo: null },
+          { paso: 5, jugadorId: 'HUMANO_IA', tipo: 'jugar', ficha: { left: 5, right: 4 }, extremo: 'RIGHT', senalRapida: true }
+        ]
+      }
+    ]
+  };
+
+  const res = await auditarPartidaCompleta(partidaSintetica, {
+    playoutsPorOpcion: 25,
+    timeoutPorTurnoMs: 350,
+    reutilizarCache: false
+  });
+
+  assert.strictEqual(res.ok, true);
+  assert.strictEqual(res.partidaId, 'tutor_test_b1');
+  assert.strictEqual(res.usarSenalRapida, true);
+  assert.strictEqual(res.manos.length, 1);
+  assert.ok(res.global.precisionPct >= 0 && res.global.precisionPct <= 100);
+  assert.strictEqual(res.global.curvaVentaja.length, 5);
+  assert.ok(res.global.contadores.hitosClave >= 2, 'Debe contabilizar pases y señales (+) como hitos clave');
+  assert.ok(res.momentosClave.some((m) => m.categoria === 'paso' && m.simbolo === '✦'));
+  assert.ok(res.jugadas.some((j) => j.paso === 5 && j.esHumano && j.mejorOpcion && j.jugadaHumana));
+});
+
+test('Fase B2 - Tutor IA: consultarExplicacionTutorGemini responde 3 viñetas con Gemini y usa fallback limpio sin API key', async () => {
+  const momentoEjemplo = {
+    mano: 2,
+    paso: 7,
+    jugadorNombre: 'Wilmer',
+    esHumano: true,
+    nivelBots: 5,
+    usarSenalRapida: true,
+    simbolo: '?',
+    categoria: 'error',
+    etiqueta: 'Error',
+    deltaWinRatePct: 16.5,
+    extremosAntes: { leftValue: 5, rightValue: 2 },
+    jugadaHumana: { tile: { left: 2, right: 0 }, extreme: 'RIGHT', winRatePct: 41.2, difPuntosProm: -4.5 },
+    mejorOpcion: { tile: { left: 5, right: 4 }, extreme: 'LEFT', winRatePct: 57.7, difPuntosProm: 6.1 },
+    senalRapida: false,
+    nota: 'Cedió la iniciativa y mató la pinta del compañero.'
+  };
+
+  // 1) Con Gemini mock responde las 3 viñetas estructuradas
+  const mockFetchTutor = async () => ({
+    ok: true,
+    json: async () => ({
+      candidates: [{
+        content: {
+          parts: [{
+            text: JSON.stringify({
+              porQue: 'Jugar [2|0] por derecha cedió 16.5% frente a [5|4] por izquierda.',
+              claveTactica: 'Mantener el 2 vivo favorecía a tu pareja mientras [5|4] presionaba la punta 5.',
+              reglaPractica: 'No mates la punta fuerte de tu compañero cuando puedes golpear el extremo rival.'
+            })
+          }]
+        }
+      }]
+    })
+  });
+
+  const resGemini = await consultarExplicacionTutorGemini(momentoEjemplo, {
+    apiKey: 'test-key',
+    fetchImpl: mockFetchTutor,
+    timeoutMs: 1200
+  });
+  assert.strictEqual(resGemini.ok, true);
+  assert.strictEqual(resGemini.origen, 'gemini');
+  assert.ok(resGemini.explicacion.porQue.includes('[2|0]'));
+  assert.ok(resGemini.explicacion.claveTactica.length > 10);
+  assert.ok(resGemini.explicacion.reglaPractica.length > 10);
+
+  // 2) Sin API key debe devolver fallback local limpio en 3 viñetas (sin lanzar error ni consumir cuota)
+  const prevGeminiKey = process.env.GEMINI_API_KEY;
+  const prevOpenAiKey = process.env.OPENAI_API_KEY;
+  try {
+    delete process.env.GEMINI_API_KEY;
+    delete process.env.OPENAI_API_KEY;
+    const resSinKey = await consultarExplicacionTutorGemini(momentoEjemplo);
+    assert.strictEqual(resSinKey.ok, true);
+    assert.strictEqual(resSinKey.origen, 'fallback_local');
+    assert.ok(resSinKey.avisoFallback && resSinKey.avisoFallback.length > 0);
+    assert.ok(resSinKey.explicacion.porQue.includes('[2|0]'));
+    assert.ok(resSinKey.explicacion.claveTactica.length > 10);
+    assert.ok(resSinKey.explicacion.reglaPractica.length > 10);
+  } finally {
+    if (prevGeminiKey !== undefined) process.env.GEMINI_API_KEY = prevGeminiKey;
+    if (prevOpenAiKey !== undefined) process.env.OPENAI_API_KEY = prevOpenAiKey;
+  }
+
+  // 3) Ante error HTTP de Gemini también degrada con fallback local limpio
+  const mockFetch503 = async () => ({
+    ok: false,
+    status: 503,
+    statusText: 'Service Unavailable',
+    json: async () => ({ error: { message: 'Overloaded' } })
+  });
+  const resError = await consultarExplicacionTutorGemini(momentoEjemplo, {
+    apiKey: 'test-key',
+    models: ['gemini-2.5-flash'],
+    fetchImpl: mockFetch503,
+    timeoutMs: 1000
+  });
+  assert.strictEqual(resError.ok, true);
+  assert.strictEqual(resError.origen, 'fallback_local');
+  assert.ok(resError.explicacion.porQue.length > 10);
 });
 
 async function ejecutarTodas() {

@@ -64,7 +64,7 @@ export const nombreCamelCase = (valor, estricto = false) => {
 export const normalizarNombre = (valor, maximo = MAX_NOMBRE, estricto = false) =>
   nombreCamelCase(valor, estricto).slice(0, maximo);
 
-const SUFIJO_NIVEL_BOT_RE = /^N[1-4]$/i;
+const SUFIJO_NIVEL_BOT_RE = /^N[1-7]$/i;
 const CONECTORES_APELLIDO = new Set(['de', 'del', 'la', 'las', 'los', 'da', 'do', 'dos', 'das', 'van', 'von', 'y']);
 
 /**

@@ -1,6 +1,17 @@
 import React, { useState } from 'react';
 import { useRed } from '../../context/NetworkContext';
+import { BACKEND_URL } from '../../utils/backendUrl';
 import { normalizarNombre, MAX_NOMBRE } from '../../utils/nombre';
+import {
+  CANALES_BOTS,
+  CATALOGO_VELOCIDADES_BOT,
+  VELOCIDAD_BOTS_DEFECTO,
+  USAR_SENAL_RAPIDA_DEFECTO,
+  esNivelElegibleSenalRapida,
+  obtenerCatalogoParaCanal,
+  obtenerMetaNivelBot,
+  AVISO_RAYOS_X_N7
+} from '../../utils/catalogoNivelesBot';
 
 const MenuAcceso = ({ onVolver, esInvitadoPublico = false }) => {
   const {
@@ -14,8 +25,15 @@ const MenuAcceso = ({ onVolver, esInvitadoPublico = false }) => {
   const [nombrePartida, setNombrePartida] = useState('');
   const [claveAdmin, setClaveAdmin] = useState('12345');
   const [mostrarGuiaJugada, setMostrarGuiaJugada] = useState(true);
+  const [nivelBots, setNivelBots] = useState(5);
+  const [velocidadBots, setVelocidadBots] = useState(VELOCIDAD_BOTS_DEFECTO);
+  const [usarSenalRapida, setUsarSenalRapida] = useState(USAR_SENAL_RAPIDA_DEFECTO);
+  const admiteSenalRapida = esNivelElegibleSenalRapida(nivelBots);
+  const usarSenalRapidaEfectivo = admiteSenalRapida && usarSenalRapida;
+  const [infoInvitacion, setInfoInvitacion] = useState(null);
   const [modo, setModo] = useState(menuModo || null); // 'crear' | 'conectar'
   const [cargando, setCargando] = useState(false);
+  const catalogoHumano = obtenerCatalogoParaCanal(CANALES_BOTS.HUMANO);
 
   // Los cuatro campos de "Nombre del usuario" de este modal (invitación, crear,
   // conectar e inicio) comparten el mismo estado `nombre`, así que comparten
@@ -27,6 +45,31 @@ const MenuAcceso = ({ onVolver, esInvitadoPublico = false }) => {
       setNombre(miSesion.nombre);
     }
   }, [invitacion, miSesion]);
+
+  React.useEffect(() => {
+    if (!invitacion || !invitacion.salaId || !invitacion.ticket) {
+      setInfoInvitacion(null);
+      return undefined;
+    }
+    let cancelado = false;
+    async function cargarPreviewInvitacion() {
+      try {
+        const url = `${BACKEND_URL}/api/sala-invitacion-info?salaId=${encodeURIComponent(invitacion.salaId)}&ticket=${encodeURIComponent(invitacion.ticket)}`;
+        const resp = await fetch(url);
+        if (!resp.ok) return;
+        const data = await resp.json();
+        if (!cancelado && data && data.ok && data.sala) {
+          setInfoInvitacion(data.sala);
+        }
+      } catch {
+        // Silencioso: el flujo de validación al unirse manejará cualquier error de red.
+      }
+    }
+    cargarPreviewInvitacion();
+    return () => {
+      cancelado = true;
+    };
+  }, [invitacion]);
 
   React.useEffect(() => {
     if (menuModo) {
@@ -74,7 +117,10 @@ const MenuAcceso = ({ onVolver, esInvitadoPublico = false }) => {
       await crearPartida(
         nombrePartida.trim() || `Partida de ${fallback}`,
         claveAdmin,
-        mostrarGuiaJugada
+        mostrarGuiaJugada,
+        nivelBots,
+        velocidadBots,
+        usarSenalRapidaEfectivo
       );
     } catch (e) {
       // ❌ LOG DE ERROR: Captura si el fallo vino del fetch o del rechazo del middleware del socket
@@ -111,12 +157,28 @@ const MenuAcceso = ({ onVolver, esInvitadoPublico = false }) => {
 
   const renderBody = () => {
     if (invitacion) {
+      const metaInv = infoInvitacion ? obtenerMetaNivelBot(infoInvitacion.nivelBots, 5) : null;
+      const esInvRayosX = Boolean(
+        infoInvitacion && (infoInvitacion.requiereAvisoRayosX || Number(infoInvitacion.nivelBots) === 7)
+      );
       return (
         <div className="access-modal-card">
           <h3 className="access-modal-title">📨 Invitación a partida</h3>
-          <p className="form-hint" style={{ marginTop: 0, marginBottom: 16 }}>
+          <p className="form-hint" style={{ marginTop: 0, marginBottom: 12 }}>
             Has recibido una invitación para jugar en la mesa. Ingresa tu nombre para entrar y elegir tu silla:
           </p>
+          {infoInvitacion && metaInv && (
+            <div className={`red-invitacion-meta-pill${esInvRayosX ? ' rayos-x' : ''}`}>
+              <span>{infoInvitacion.nombre_sala}</span>
+              <strong>{metaInv.etiqueta}</strong>
+            </div>
+          )}
+          {esInvRayosX && (
+            <div className="red-n7-warning-banner" role="alert">
+              <strong>⚠️ {AVISO_RAYOS_X_N7.titulo}</strong>
+              <p>{AVISO_RAYOS_X_N7.textoSala}</p>
+            </div>
+          )}
           <form
             className="modal-form"
             onSubmit={(e) => { e.preventDefault(); alAceptarInvitacion(); }}
@@ -242,6 +304,73 @@ const MenuAcceso = ({ onVolver, esInvitadoPublico = false }) => {
               />
               <span>Mostrar guía al seleccionar ficha</span>
             </label>
+
+            <div className="red-bot-level-group">
+              <span className="input-label">Nivel uniforme de bots (sillas robot y reemplazos)</span>
+              <div className="red-bot-level-selector">
+                {catalogoHumano.map((item) => (
+                  <button
+                    key={item.nivel}
+                    type="button"
+                    className={`red-bot-level-btn ${item.nivel === 5 ? 'n5' : ''} ${item.nivel === 6 ? 'n6' : ''} ${item.nivel === 7 ? 'n7' : ''} ${nivelBots === item.nivel ? 'active' : ''}`}
+                    onClick={() => setNivelBots(item.nivel)}
+                    title={item.tooltip || item.etiqueta}
+                  >
+                    {item.etiqueta}
+                  </button>
+                ))}
+              </div>
+              {nivelBots === 7 && (
+                <div className="red-n7-warning-banner" role="alert">
+                  <strong>⚠️ {AVISO_RAYOS_X_N7.titulo}</strong>
+                  <p>
+                    {AVISO_RAYOS_X_N7.textoSala} Este aviso será visible para todos los invitados en el enlace de invitación, en la sala de espera y en la cabecera de la partida.
+                  </p>
+                </div>
+              )}
+              <p className="red-bot-level-hint">
+                Todos los bots de la sala jugarán en el mismo nivel ({obtenerMetaNivelBot(nivelBots, 5).etiqueta}), sin consumir cupo Gemini VIP.
+              </p>
+            </div>
+
+            <div className="red-bot-level-group">
+              <span className="input-label">Velocidad de respuesta de los bots</span>
+              <div className="red-bot-level-selector">
+                {CATALOGO_VELOCIDADES_BOT.map((vel) => (
+                  <button
+                    key={vel.id}
+                    type="button"
+                    className={`red-bot-level-btn ${velocidadBots === vel.id ? 'active' : ''}`}
+                    onClick={() => setVelocidadBots(vel.id)}
+                    title={vel.descripcion}
+                  >
+                    {vel.etiqueta}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="red-bot-level-group">
+              <label
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  cursor: admiteSenalRapida ? 'pointer' : 'not-allowed',
+                  opacity: admiteSenalRapida ? 1 : 0.55
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={usarSenalRapidaEfectivo}
+                  disabled={!admiteSenalRapida}
+                  onChange={(e) => setUsarSenalRapida(e.target.checked)}
+                />
+                <span className="input-label" style={{ margin: 0 }}>
+                  Pensada rápida (+) y destello violeta {admiteSenalRapida ? '(N4–N7)' : '(solo N4–N7)'}
+                </span>
+              </label>
+            </div>
 
             {conectando && <p className="form-hint">Conectando al servidor...</p>}
             <button

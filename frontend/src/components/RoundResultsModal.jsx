@@ -1,7 +1,9 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GripHorizontal } from 'lucide-react';
 import { nombreCamelCase, formatearEquipoTotales } from '../utils/nombre';
+import useVentanaModal from '../hooks/useVentanaModal';
+import ResizeHandles8 from './ResizeHandles8';
 import './RoundResultsModal.css';
 
 const REASON_LABELS = {
@@ -26,78 +28,20 @@ const RoundResultsModal = ({
   hayCampeon,
   onAbrirLaboratorio,
   laboratorioAbierto,
-  draggable = false,
 }) => {
   const [expandido, setExpandido] = useState(false);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const [arrastrando, setArrastrando] = useState(false);
-  const modalRef = useRef(null);
-  const dragRef = useRef(null);
-
-  useEffect(() => {
-    if (!draggable) return undefined;
-
-    const onPointerMove = (e) => {
-      if (!dragRef.current) return;
-      const { startX, startY, origX, origY, baseLeft, baseTop, width } = dragRef.current;
-      const rawX = origX + (e.clientX - startX);
-      const rawY = origY + (e.clientY - startY);
-
-      const minVisX = 120;
-      const minX = 8 - baseLeft - Math.max(0, width - minVisX);
-      const maxX = window.innerWidth - 8 - baseLeft - Math.min(width, minVisX);
-      const minY = 8 - baseTop;
-      const maxY = window.innerHeight - 54 - baseTop;
-
-      const clampedX = Math.max(minX, Math.min(maxX, rawX));
-      const clampedY = Math.max(minY, Math.min(maxY, rawY));
-      setOffset({ x: Math.round(clampedX), y: Math.round(clampedY) });
-    };
-
-    const onPointerUp = () => {
-      if (dragRef.current) {
-        dragRef.current = null;
-        setArrastrando(false);
-      }
-    };
-
-    window.addEventListener('pointermove', onPointerMove);
-    window.addEventListener('pointerup', onPointerUp);
-    window.addEventListener('pointercancel', onPointerUp);
-    return () => {
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerup', onPointerUp);
-      window.removeEventListener('pointercancel', onPointerUp);
-    };
-  }, [draggable]);
-
-  const iniciarArrastre = useCallback(
-    (e) => {
-      if (!draggable) return;
-      if (e.button !== 0 && e.pointerType === 'mouse') return;
-      if (e.target && e.target.closest && e.target.closest('button')) return;
-
-      const rect = modalRef.current ? modalRef.current.getBoundingClientRect() : null;
-      const width = rect ? rect.width : 520;
-      const height = rect ? rect.height : 420;
-      const baseLeft = rect ? rect.left - offset.x : Math.max(12, (window.innerWidth - width) / 2);
-      const baseTop = rect ? rect.top - offset.y : Math.max(12, (window.innerHeight - height) / 2);
-
-      dragRef.current = {
-        startX: e.clientX,
-        startY: e.clientY,
-        origX: offset.x,
-        origY: offset.y,
-        baseLeft,
-        baseTop,
-        width,
-        height,
-      };
-      setArrastrando(true);
-      e.preventDefault();
-    },
-    [draggable, offset.x, offset.y]
-  );
+  const {
+    modalRef,
+    interactuando: arrastrando,
+    iniciarArrastre,
+    iniciarRedimension,
+    ventanaStyle
+  } = useVentanaModal({
+    initialWidth: 540,
+    initialHeight: 540,
+    minWidth: 340,
+    minHeight: 320
+  });
 
   if (!matchHistory) return null;
 
@@ -137,26 +81,22 @@ const RoundResultsModal = ({
 
   const modalContent = (
     <div
-      className={`rr-overlay ${draggable ? 'rr-overlay-draggable' : ''}`}
-      onClick={draggable ? undefined : onClose}
+      className="rr-overlay rr-overlay-draggable"
+      onClick={onClose}
     >
       <div
         ref={modalRef}
-        className={`rr-modal ${draggable ? 'rr-draggable' : ''} ${arrastrando ? 'rr-dragging' : ''}`}
-        style={
-          draggable
-            ? { transform: `translate3d(${offset.x}px, ${offset.y}px, 0)` }
-            : undefined
-        }
+        className={`rr-modal rr-draggable wm-movable-modal ${arrastrando ? 'rr-dragging wm-interacting' : ''}`}
+        style={ventanaStyle}
         onClick={(e) => e.stopPropagation()}
       >
         <div
-          className={`rr-header ${draggable ? 'rr-drag-handle' : ''}`}
-          onPointerDown={draggable ? iniciarArrastre : undefined}
-          title={draggable ? 'Arrastra para mover la ventana y ver la mesa' : undefined}
+          className="rr-header rr-drag-handle wm-drag-header"
+          onPointerDown={iniciarArrastre}
+          title="Arrastra para mover la ventana y ver la mesa"
         >
           <h2 className="rr-header-title">
-            {draggable && <GripHorizontal size={16} className="rr-drag-grip" aria-hidden="true" />}
+            <GripHorizontal size={16} className="rr-drag-grip" aria-hidden="true" />
             <span>🏆 {titulo}</span>
           </h2>
           <button className="rr-close" onClick={onClose} title="Cerrar">✕</button>
@@ -243,11 +183,12 @@ const RoundResultsModal = ({
           )}
           <button className="rr-btn-close" onClick={onClose}>Cerrar</button>
         </div>
+        <ResizeHandles8 onStartResize={iniciarRedimension} />
       </div>
     </div>
   );
 
-  if (draggable && typeof document !== 'undefined') {
+  if (typeof document !== 'undefined') {
     return createPortal(modalContent, document.body);
   }
   return modalContent;

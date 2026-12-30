@@ -7,6 +7,7 @@ import useSonidosJuego from '../../hooks/useSonidosJuego';
 import useBarajando from '../../hooks/useBarajando';
 import { toggleSonido, setSonidoActivado } from '../../utils/audioEngine';
 import { obtenerNombreSalidor } from '../../utils/nombre';
+import { obtenerMetaNivelBot } from '../../utils/catalogoNivelesBot';
 import PlayerHand from '../PlayerHand';
 import Table from '../Table';
 import RoundResultsModal from '../RoundResultsModal';
@@ -127,6 +128,9 @@ const GuestBotsGame = ({ initialMatch, onSalirMesa }) => {
               attemptId: initialMatch.attemptId,
               attemptNumber: initialMatch.attemptNumber,
               nickname: initialMatch.nickname || (user && user.nickname) || 'Invitado',
+              nivelBots: Number(initialMatch.nivelBots) || 5,
+              velocidadBots: initialMatch.velocidadBots || 'normal',
+              usarSenalRapida: Boolean(initialMatch.usarSenalRapida === true),
             },
             (initRes) => {
               if (!initRes || !initRes.ok) {
@@ -241,11 +245,12 @@ const GuestBotsGame = ({ initialMatch, onSalirMesa }) => {
   useEffect(() => {
     if (gameOver && !prevGameOver.current) {
       prevGameOver.current = true;
-      setShowConfetti(true);
-      if (!matchWinnerTeamId) {
-        setShowResults(true);
-      } else {
+      if (matchWinnerTeamId) {
+        setShowConfetti(true);
         setShowResults(false);
+      } else {
+        setShowConfetti(false);
+        setShowResults(true);
       }
     } else if (!gameOver && prevGameOver.current) {
       prevGameOver.current = false;
@@ -253,6 +258,12 @@ const GuestBotsGame = ({ initialMatch, onSalirMesa }) => {
       setShowResults(false);
     }
   }, [gameOver, matchWinnerTeamId]);
+
+  useEffect(() => {
+    if (!showConfetti) return undefined;
+    const timer = setTimeout(() => setShowConfetti(false), 30600);
+    return () => clearTimeout(timer);
+  }, [showConfetti]);
 
   const jugarFicha = useCallback((tile, extreme) => {
     if (!socketRef.current) return;
@@ -278,6 +289,13 @@ const GuestBotsGame = ({ initialMatch, onSalirMesa }) => {
     socketRef.current.emit('guest_nueva_ronda', {}, () => {});
   }, []);
 
+  const nivelBotsActual = Number(
+    (gameState && gameState.guestMeta && gameState.guestMeta.nivelBots) ||
+    (initialMatch && initialMatch.nivelBots) ||
+    5
+  );
+  const metaNivelGuest = obtenerMetaNivelBot(nivelBotsActual, 5);
+
   const handleJugarOtraPartida = useCallback(() => {
     if (!socketRef.current || iniciandoOtra) return;
     setIniciandoOtra(true);
@@ -286,7 +304,20 @@ const GuestBotsGame = ({ initialMatch, onSalirMesa }) => {
       || (user && user.nickname)
       || 'Invitado';
 
-    socketRef.current.emit('guest_iniciar_partida', { nickname: apodo }, (res) => {
+    const velocidadActual = (gameState && gameState.guestMeta && gameState.guestMeta.velocidadBots)
+      || (initialMatch && initialMatch.velocidadBots)
+      || 'normal';
+    const usarSenalActual = Boolean(
+      (gameState && gameState.guestMeta && gameState.guestMeta.usarSenalRapida === true) ||
+      (initialMatch && initialMatch.usarSenalRapida === true)
+    );
+
+    socketRef.current.emit('guest_iniciar_partida', {
+      nickname: apodo,
+      nivelBots: nivelBotsActual,
+      velocidadBots: velocidadActual,
+      usarSenalRapida: usarSenalActual,
+    }, (res) => {
       setIniciandoOtra(false);
       if (!res || !res.ok) {
         setMensajeError((res && res.error) || 'No se pudo iniciar otra partida');
@@ -306,7 +337,7 @@ const GuestBotsGame = ({ initialMatch, onSalirMesa }) => {
         }
       }
     });
-  }, [gameState, user, iniciandoOtra, aplicarEstadoGeminiGuard]);
+  }, [gameState, user, iniciandoOtra, nivelBotsActual, aplicarEstadoGeminiGuard]);
 
   const confirmarAbandono = useCallback(() => {
     setConfirmandoSalida(false);
@@ -365,6 +396,7 @@ const GuestBotsGame = ({ initialMatch, onSalirMesa }) => {
       egoId: humanPlayerId,
       barajandoActivo,
       barajandoFase,
+      senalRapidaEvento: gameState.senalRapidaEvento || null,
     };
   }, [
     gameState,
@@ -381,7 +413,7 @@ const GuestBotsGame = ({ initialMatch, onSalirMesa }) => {
     return (
       <div className="v2-screen">
         <div className="v2-card">
-          <div className="v2-badge-vip">🀄 MESA VIP — BOTS N4</div>
+          <div className="v2-badge-vip">🀄 MESA VIP — {metaNivelGuest.badge}</div>
           <h2 className="v2-title">Preparando tu mesa...</h2>
           <p className="v2-subtitle">
             {mensajeError || (conectado ? 'Repartiendo fichas...' : 'Conectando con el servidor...')}
@@ -422,8 +454,14 @@ const GuestBotsGame = ({ initialMatch, onSalirMesa }) => {
     <div className={`red-view v2-guest-view ${isInspectionMode ? 'modo-inspeccion' : ''} ${esMiTurno ? 'mi-turno-movil' : ''}`}>
       {/* HUD minimalista superior izquierdo: Nosotros vs Ellos + Partidas X/5 */}
       <div className="red-equipos-panel v2-guest-hud">
-        <div className="red-equipos-titulo">
-          🀄 Partida {usedCount}/{maxUses} · R{gameState.roundNumber || 1}
+        <div className="red-equipos-titulo v2-guest-titulo-flex">
+          <span>🀄 Partida {usedCount}/{maxUses} · R{gameState.roundNumber || 1}</span>
+          <span
+            className={`v2-level-badge nivel-${metaNivelGuest.nivel}`}
+            title={metaNivelGuest.etiqueta}
+          >
+            {metaNivelGuest.badge}
+          </span>
         </div>
         <div className="red-equipo-linea">
           <span className="red-pto-dot r1" />
@@ -435,7 +473,7 @@ const GuestBotsGame = ({ initialMatch, onSalirMesa }) => {
         </div>
         {geminiGuard && (
           <div className={`v2-gemini-pill ${geminiGuard.mode === 'GEMINI' ? 'ia' : 'local'}`}>
-            {geminiGuard.mode === 'GEMINI' ? '✨ IA Avanzada' : '⚙️ Motor Local N4'}
+            {geminiGuard.mode === 'GEMINI' ? '✨ IA Avanzada' : `⚙️ Motor Local (${metaNivelGuest.codigo})`}
           </div>
         )}
       </div>
@@ -591,10 +629,10 @@ const GuestBotsGame = ({ initialMatch, onSalirMesa }) => {
         </div>
       </div>
 
-      {showConfetti && (
+      {showConfetti && matchWinnerTeamId && (
         <ConfettiOverlay
-          magnitud={matchWinnerTeamId ? 'partida' : 'ronda'}
-          durMs={matchWinnerTeamId ? 8000 : null}
+          magnitud="partida"
+          durMs={30000}
         />
       )}
 
@@ -621,7 +659,7 @@ const GuestBotsGame = ({ initialMatch, onSalirMesa }) => {
               {ganoHumano ? '🏆 ¡VICTORIA!' : '🀄 PARTIDA FINALIZADA'}
             </div>
             <h2 className="v2-title">
-              {ganoHumano ? '¡Ganaste la partida!' : 'Ganaron los Bots N4'}
+              {ganoHumano ? '¡Ganaste la partida!' : `Ganaron los Bots (${metaNivelGuest.badge})`}
             </h2>
             {esZapatero && <p className="v2-invite-label">👞 ¡Zapatero! (0 puntos rival)</p>}
 

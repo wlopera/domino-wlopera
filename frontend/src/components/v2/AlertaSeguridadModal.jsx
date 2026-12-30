@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ShieldAlert, Lock, Unlock, Power, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import useVentanaModal from '../../hooks/useVentanaModal';
+import ResizeHandles8 from '../ResizeHandles8';
 
 /**
  * Modal emergente en vivo para SUPER_ADMIN disparado por `admin_security_alert`.
@@ -19,6 +22,18 @@ const AlertaSeguridadModal = () => {
   const [confirmandoApagado, setConfirmandoApagado] = useState(false);
   const [feedback, setFeedback] = useState('');
   const [errorAccion, setErrorAccion] = useState('');
+  const {
+    modalRef,
+    interactuando,
+    iniciarArrastre,
+    iniciarRedimension,
+    ventanaStyle
+  } = useVentanaModal({
+    initialWidth: 520,
+    initialHeight: 420,
+    minWidth: 340,
+    minHeight: 280
+  });
 
   if (role !== 'SUPER_ADMIN' || !alertaSeguridad) {
     return null;
@@ -63,10 +78,18 @@ const AlertaSeguridadModal = () => {
     }
   };
 
-  return (
+  const contenido = (
     <div className="v2-alert-backdrop" role="dialog" aria-modal="true" aria-labelledby="v2-alert-title">
-      <div className="v2-alert-card">
-        <div className="v2-alert-header">
+      <div
+        ref={modalRef}
+        className={`v2-alert-card wm-movable-modal ${interactuando ? 'wm-interacting' : ''}`}
+        style={ventanaStyle}
+      >
+        <div
+          className="v2-alert-header wm-drag-header"
+          onPointerDown={iniciarArrastre}
+          title="Arrastra para mover la ventana"
+        >
           <div className="v2-alert-title-wrap">
             <ShieldAlert size={22} />
             <h2 id="v2-alert-title" className="v2-alert-title">
@@ -179,9 +202,12 @@ const AlertaSeguridadModal = () => {
             </div>
           </div>
         )}
+        <ResizeHandles8 onStartResize={iniciarRedimension} />
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(contenido, document.body) : contenido;
 };
 
 export default AlertaSeguridadModal;

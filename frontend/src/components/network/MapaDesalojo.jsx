@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useRed } from '../../context/NetworkContext';
 import { HeaderBanner } from './MenuAcceso';
+import { obtenerMetaNivelBot, AVISO_RAYOS_X_N7 } from '../../utils/catalogoNivelesBot';
 
 // El usuario (creador) se ve SIEMPRE abajo: silla 0 -> ABAJO.
 // En sentido antihorario visual: 0 abajo, 1 derecha, 2 arriba, 3 izquierda.
@@ -17,6 +18,8 @@ const MapaDesalojo = ({ onVolver, onIrAtras }) => {
 
   const salaReal = sala || mapaSala;
   const jugadores = (salaReal && salaReal.jugadores) || [];
+  const metaNivelSala = salaReal ? obtenerMetaNivelBot(salaReal.nivelBots ?? salaReal.botLevel, 5) : null;
+  const esSalaRayosX = Boolean(salaReal && (salaReal.requiereAvisoRayosX || (metaNivelSala && metaNivelSala.esRayosX)));
   const miId = miSesion && miSesion.id;
   const miJugador = jugadores.find((j) => j.id === miId && j.tipo === 'HUMANO');
   const miSilla = miJugador && miJugador.silla;
@@ -56,7 +59,10 @@ const MapaDesalojo = ({ onVolver, onIrAtras }) => {
         <div className="green-game-mat">
           <div className="central-mesh-badge">
             <h3>🪑 {salaReal ? salaReal.nombre_sala : 'Sala'}</h3>
-            <p>Haz clic sobre una silla disponible 🤖 (robot) para tomar asiento.</p>
+            <p>
+              {metaNivelSala ? `${metaNivelSala.etiqueta} · ` : ''}
+              Haz clic sobre una silla disponible 🤖 (robot) para tomar asiento.
+            </p>
           </div>
           {salaReal && POSICIONES.map(({ silla, css }) => {
             const jug = jugadorEn(silla);
@@ -104,6 +110,12 @@ const MapaDesalojo = ({ onVolver, onIrAtras }) => {
           })}
         </div>
         <div className="right-actions-panel">
+          {esSalaRayosX && (
+            <div className="red-n7-warning-banner" role="alert">
+              <strong>⚠️ {AVISO_RAYOS_X_N7.titulo}</strong>
+              <p>{AVISO_RAYOS_X_N7.textoSala}</p>
+            </div>
+          )}
           <p className="panel-hint">
             Haz clic en cualquiera de las sillas libres con (robot) para sentarte.
             Las posiciones vacías se convertirán en bots automáticos al iniciar.

@@ -128,12 +128,111 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
     )
   );
 
+  const senalRapidaEvento = ctx.senalRapidaEvento !== undefined
+    ? ctx.senalRapidaEvento
+    : (gameState && gameState.senalRapidaEvento) || null;
+  const [destelloRapidoActivo, setDestelloRapidoActivo] = useState(false);
+  const destelloTimerRef = useRef(null);
+  const ultimoSeqProcesadoRef = useRef(
+    senalRapidaEvento && Number.isFinite(Number(senalRapidaEvento.seq))
+      ? Number(senalRapidaEvento.seq)
+      : 0
+  );
+  const sesionDestelloKey =
+    (gameState && gameState.botsIaMeta && gameState.botsIaMeta.sessionId) ||
+    (gameState && gameState.guestMeta && gameState.guestMeta.attemptId) ||
+    (gameState && gameState.torneoIaMeta && gameState.torneoIaMeta.matchId) ||
+    'default';
+  const sesionDestelloKeyRef = useRef(sesionDestelloKey);
+
   // Si cambia de turno, restauramos el estado normal
   useEffect(() => {
     if (!isMyTurn) {
       setPassPhase('IDLE');
     }
   }, [isMyTurn]);
+
+  useEffect(() => () => {
+    if (destelloTimerRef.current) {
+      clearTimeout(destelloTimerRef.current);
+      destelloTimerRef.current = null;
+    }
+  }, []);
+
+  // Destello temporal exclusivo de bots N5+ ante señal pública de jugada rápida.
+  // Secuencia monotónica: evita re-disparos en reconexión y no deja marcas persistentes.
+  const roundNumberActual = gameState ? gameState.roundNumber : null;
+  const boardLengthActual = gameState && Array.isArray(gameState.board) ? gameState.board.length : 0;
+  const gameOverActual = Boolean(gameState && gameState.gameOver);
+  const playerIdActual = player ? player.id : null;
+  const playerTypeActual = player ? player.type : null;
+
+  useEffect(() => {
+    if (sesionDestelloKeyRef.current !== sesionDestelloKey) {
+      sesionDestelloKeyRef.current = sesionDestelloKey;
+      if (destelloTimerRef.current) {
+        clearTimeout(destelloTimerRef.current);
+        destelloTimerRef.current = null;
+      }
+      setDestelloRapidoActivo(false);
+      ultimoSeqProcesadoRef.current =
+        senalRapidaEvento && Number.isFinite(Number(senalRapidaEvento.seq))
+          ? Number(senalRapidaEvento.seq)
+          : 0;
+      return;
+    }
+
+    if (roundNumberActual === 1 && boardLengthActual === 0 && !senalRapidaEvento) {
+      ultimoSeqProcesadoRef.current = 0;
+    }
+
+    if (enBarajadoOReparto || gameOverActual) {
+      if (destelloTimerRef.current) {
+        clearTimeout(destelloTimerRef.current);
+        destelloTimerRef.current = null;
+      }
+      setDestelloRapidoActivo(false);
+      return;
+    }
+
+    if (!senalRapidaEvento) {
+      return;
+    }
+
+    const seq = Number(senalRapidaEvento.seq);
+    if (!Number.isFinite(seq) || seq <= 0 || seq <= ultimoSeqProcesadoRef.current) {
+      return;
+    }
+
+    ultimoSeqProcesadoRef.current = seq;
+
+    if (senalRapidaEvento.playerId !== playerIdActual) {
+      return;
+    }
+
+    const duracionRaw = Number(senalRapidaEvento.duracionMs);
+    const duracionMs = duracionRaw > 0
+      ? Math.min(5000, Math.max(1200, duracionRaw))
+      : 3000;
+
+    if (destelloTimerRef.current) {
+      clearTimeout(destelloTimerRef.current);
+    }
+    setDestelloRapidoActivo(true);
+    destelloTimerRef.current = setTimeout(() => {
+      setDestelloRapidoActivo(false);
+      destelloTimerRef.current = null;
+    }, duracionMs);
+  }, [
+    senalRapidaEvento,
+    sesionDestelloKey,
+    enBarajadoOReparto,
+    gameOverActual,
+    roundNumberActual,
+    boardLengthActual,
+    playerIdActual,
+    playerTypeActual
+  ]);
 
   // Si el nombre completo no cabe en la cápsula del jugador, abreviar apellido
   // con su inicial y punto ("Carlos Aristeguite" -> "Carlos A."). Solo aplica al
@@ -354,7 +453,7 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
 
   return (
     <div className={clasesAtril}>
-      <div ref={playerInfoRef} className={`player-info${marcarCls}${esSalidor ? ' is-starter-info' : ''}`}>
+      <div ref={playerInfoRef} className={`player-info${marcarCls}${esSalidor ? ' is-starter-info' : ''}${destelloRapidoActivo ? ' con-destello-rapido' : ''}`}>
         {/* Pipeline visual de Paso: si no hay jugadas válidas (y ya se abrió la mesa), el nombre muta a botón/texto Paso */}
         {canInteract && !gameState.hasValidMoves && (gameState.board || []).length > 0 ? (
           passPhase === 'CONFIRMED' ? (
@@ -374,7 +473,7 @@ const PlayerHand = ({ player, position, lastPassedId, jugarBots, adjustMode, gam
             Paso
           </span>
         ) : (
-          <span ref={namePillRef} className={`player-name${esSalidor ? ' is-starter' : ''}`} title={nombreNormal}>
+          <span ref={namePillRef} className={`player-name${esSalidor ? ' is-starter' : ''}${destelloRapidoActivo ? ' senal-rapida-destello' : ''}`} title={nombreNormal}>
             {modoColorActivo ? (
               <span ref={gemRef} className={`player-color-gem ${colorJugadorCls}`} />
             ) : (

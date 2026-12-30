@@ -1,0 +1,5978 @@
+{
+  "version": 1,
+  "tipo": "bots_avanzados_partida",
+  "partidaId": "partida_1798594302436_64_vtyca",
+  "creadaEn": "2026-12-30T01:32:56.737Z",
+  "actualizadaEn": "2026-12-30T01:36:12.440Z",
+  "nombreHumano": "Wlopera",
+  "nivelBots": 7,
+  "esRayosX": true,
+  "nivelesPorBot": {
+    "BOT_IA_ESTE": 7,
+    "BOT_IA_COMPANERO": 7,
+    "BOT_IA_OESTE": 7
+  },
+  "equipos": {
+    "team1": {
+      "id": "team1",
+      "name": "Wlopera & Tigre de Carayaca",
+      "players": [
+        "HUMANO_IA",
+        "BOT_IA_COMPANERO"
+      ]
+    },
+    "team2": {
+      "id": "team2",
+      "name": "Huracán del Caribe & Halcón Milenario",
+      "players": [
+        "BOT_IA_ESTE",
+        "BOT_IA_OESTE"
+      ]
+    }
+  },
+  "marcador": {
+    "team1": 5,
+    "team2": 81
+  },
+  "finalizada": false,
+  "ganadorPartidoTeamId": null,
+  "rondas": [
+    {
+      "roundNumber": 1,
+      "nivelBots": 7,
+      "esRayosX": true,
+      "fecha": "2026-12-30T01:32:56.735Z",
+      "salidorId": "HUMANO_IA",
+      "requireDoubleSix": true,
+      "marcadorInicial": {
+        "team1": 0,
+        "team2": 0
+      },
+      "marcadorFinal": {
+        "team1": 0,
+        "team2": 36
+      },
+      "resultado": {
+        "roundNumber": 1,
+        "reason": "auto_deadlock",
+        "draw": false,
+        "winnerTeamId": "team2",
+        "winnerPlayerId": null,
+        "winnerName": "Huracán del Caribe & Halcón Milenario",
+        "pointsAwarded": 36,
+        "pipsTeam1": 36,
+        "pipsTeam2": 30,
+        "team1Pips": 36,
+        "team2Pips": 30,
+        "team1Scores": 0,
+        "team2Scores": 36,
+        "teamScores": {
+          "team1": 0,
+          "team2": 36
+        },
+        "totalPlays": 16
+      },
+      "jugadores": [
+        {
+          "id": "HUMANO_IA",
+          "nombre": "Wlopera",
+          "silla": 0,
+          "equipo": "A",
+          "esBot": false,
+          "nivel": null,
+          "fichasIniciales": [
+            {
+              "left": 4,
+              "right": 4
+            },
+            {
+              "left": 6,
+              "right": 2
+            },
+            {
+              "left": 6,
+              "right": 3
+            },
+            {
+              "left": 4,
+              "right": 2
+            },
+            {
+              "left": 6,
+              "right": 6
+            },
+            {
+              "left": 1,
+              "right": 0
+            },
+            {
+              "left": 4,
+              "right": 1
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_ESTE",
+          "nombre": "Huracán del Caribe N7",
+          "silla": 1,
+          "equipo": "B",
+          "esBot": true,
+          "nivel": 7,
+          "fichasIniciales": [
+            {
+              "left": 5,
+              "right": 5
+            },
+            {
+              "left": 6,
+              "right": 1
+            },
+            {
+              "left": 3,
+              "right": 1
+            },
+            {
+              "left": 2,
+              "right": 1
+            },
+            {
+              "left": 5,
+              "right": 0
+            },
+            {
+              "left": 5,
+              "right": 2
+            },
+            {
+              "left": 4,
+              "right": 0
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_COMPANERO",
+          "nombre": "Tigre de Carayaca N7",
+          "silla": 2,
+          "equipo": "A",
+          "esBot": true,
+          "nivel": 7,
+          "fichasIniciales": [
+            {
+              "left": 0,
+              "right": 0
+            },
+            {
+              "left": 4,
+              "right": 3
+            },
+            {
+              "left": 3,
+              "right": 2
+            },
+            {
+              "left": 3,
+              "right": 3
+            },
+            {
+              "left": 2,
+              "right": 2
+            },
+            {
+              "left": 6,
+              "right": 4
+            },
+            {
+              "left": 5,
+              "right": 1
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_OESTE",
+          "nombre": "Halcón Milenario N7",
+          "silla": 3,
+          "equipo": "B",
+          "esBot": true,
+          "nivel": 7,
+          "fichasIniciales": [
+            {
+              "left": 2,
+              "right": 0
+            },
+            {
+              "left": 1,
+              "right": 1
+            },
+            {
+              "left": 6,
+              "right": 0
+            },
+            {
+              "left": 5,
+              "right": 4
+            },
+            {
+              "left": 5,
+              "right": 3
+            },
+            {
+              "left": 3,
+              "right": 0
+            },
+            {
+              "left": 6,
+              "right": 5
+            }
+          ]
+        }
+      ],
+      "acciones": [
+        {
+          "paso": 1,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 6
+          },
+          "extremo": "CENTER",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [6|6] al centro, abriendo la mesa en 6|6 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 2,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Huracán del Caribe N7 jugó [6|1] por la izquierda, cambiando extremos de 6|6 a 1|6 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 3,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 4
+          },
+          "extremo": "RIGHT",
+          "origen": "n7_solver_acotado",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 20, 85000 nodos, 467 ms).",
+          "descripcion": "Tigre de Carayaca N7 jugó [6|4] por la derecha, cambiando extremos de 1|6 a 1|4 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 4,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 4
+          },
+          "extremo": "RIGHT",
+          "origen": "n7_solver_acotado",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 28, 76891 nodos, 268 ms).",
+          "descripcion": "Halcón Milenario N7 jugó [5|4] por la derecha, cambiando extremos de 1|4 a 1|5 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 5,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [4|1] por la izquierda, cambiando extremos de 1|5 a 4|5 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 6,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "origen": "n7_solver_acotado",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 28, 28457 nodos, 113 ms).",
+          "descripcion": "Huracán del Caribe N7 jugó [4|0] por la izquierda, cambiando extremos de 4|5 a 0|5 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 7,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "origen": "n7_solver_acotado",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 28, 41811 nodos, 144 ms).",
+          "descripcion": "Tigre de Carayaca N7 jugó [5|1] por la derecha, cambiando extremos de 0|5 a 0|1 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 8,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "origen": "n7_solver_acotado",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 28, 11523 nodos, 53 ms).",
+          "descripcion": "Halcón Milenario N7 jugó [6|0] por la izquierda, cambiando extremos de 0|1 a 6|1 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 9,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [6|2] por la izquierda, cambiando extremos de 6|1 a 2|1 (le quedan 4 fichas)."
+        },
+        {
+          "paso": 10,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 2,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "origen": "n7_solver_exacto",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 25, 8877 nodos, 48 ms).",
+          "descripcion": "Huracán del Caribe N7 jugó [2|1] por la izquierda, cambiando extremos de 2|1 a 1|1, cuadrando a 1 (4/7 en mesa) (le quedan 4 fichas)."
+        },
+        {
+          "paso": 11,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 1).",
+          "descripcion": "Tigre de Carayaca N7 pasó con extremos 1|1 (falla confirmada a 1); le quedan 5 fichas."
+        },
+        {
+          "paso": 12,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 1,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Halcón Milenario N7 jugó [1|1] por la derecha, cambiando extremos de 1|1 a 1|1, cuadrando a 1 (5/7 en mesa) (le quedan 4 fichas)."
+        },
+        {
+          "paso": 13,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 1,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [1|0] por la derecha, cambiando extremos de 1|1 a 1|0 (le quedan 3 fichas)."
+        },
+        {
+          "paso": 14,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "n7_solver_exacto",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 18, 864 nodos, 5 ms).",
+          "descripcion": "Huracán del Caribe N7 jugó [5|0] por la derecha, cambiando extremos de 1|0 a 1|5 (le quedan 3 fichas)."
+        },
+        {
+          "paso": 15,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 1 y 5).",
+          "descripcion": "Tigre de Carayaca N7 pasó con extremos 1|5 (falla confirmada a 1 y 5); le quedan 5 fichas."
+        },
+        {
+          "paso": 16,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 5
+          },
+          "extremo": "RIGHT",
+          "origen": "n7_solver_exacto",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 13, 207 nodos, 9 ms).",
+          "descripcion": "Halcón Milenario N7 jugó [6|5] por la derecha, cambiando extremos de 1|5 a 1|6 (le quedan 3 fichas)."
+        },
+        {
+          "paso": 17,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 3
+          },
+          "extremo": "RIGHT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [6|3] por la derecha, cambiando extremos de 1|6 a 1|3 (le quedan 2 fichas)."
+        },
+        {
+          "paso": 18,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 3,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "origen": "n7_solver_exacto",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 12, 215 nodos, 8 ms).",
+          "descripcion": "Huracán del Caribe N7 jugó [3|1] por la derecha, cambiando extremos de 1|3 a 1|1, y trancó automáticamente la mesa al agotarse los 7 1s (le quedan 2 fichas)."
+        }
+      ],
+      "historialDecisiones": [
+        {
+          "turno": 1,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 6
+          },
+          "extremo": "CENTER",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": null,
+              "rightValue": null
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 6
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": null,
+            "pintasEnMesaPunta": null,
+            "esSalida": true,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Salida"
+            ],
+            "resumenPublico": "Wlopera jugó [6|6] al centro, abriendo la mesa en 6|6 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 2,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 11,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 6
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 6
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán del Caribe N7 jugó [6|1] por la izquierda, cambiando extremos de 6|6 a 1|6 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "HUMANO_IA",
+            "salidorNombre": "Wlopera",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": null,
+            "ultimaPintaCompanero": null
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 3,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_acotado",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 4
+          },
+          "extremo": "RIGHT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 20, 85000 nodos, 467 ms).",
+          "tiempoMs": 467,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 6
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 4
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 4,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre de Carayaca N7 jugó [6|4] por la derecha, cambiando extremos de 1|6 a 1|4 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 20,
+            "esExacto": false,
+            "nodosEvaluados": 85000,
+            "ttEntradas": 19926,
+            "timeoutAlcanzado": true,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": -36,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "HUMANO_IA",
+            "salidorNombre": "Wlopera",
+            "posicionRespectoSalidor": 2,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": null,
+            "ultimaPintaCompanero": 6
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 4,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_acotado",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 4
+          },
+          "extremo": "RIGHT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 28, 76891 nodos, 268 ms).",
+          "tiempoMs": 268,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 4
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 5
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 5,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón Milenario N7 jugó [5|4] por la derecha, cambiando extremos de 1|4 a 1|5 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 28,
+            "esExacto": false,
+            "nodosEvaluados": 76891,
+            "ttEntradas": 21371,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 36,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "HUMANO_IA",
+            "salidorNombre": "Wlopera",
+            "posicionRespectoSalidor": 3,
+            "soyMano": false,
+            "soyPie": true,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": true
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 6,
+            "ultimaPintaCompanero": 1
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 5,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 5
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 4,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [4|1] por la izquierda, cambiando extremos de 1|5 a 4|5 (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 6,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_acotado",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 28, 28457 nodos, 113 ms).",
+          "tiempoMs": 113,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 5
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán del Caribe N7 jugó [4|0] por la izquierda, cambiando extremos de 4|5 a 0|5 (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 28,
+            "esExacto": false,
+            "nodosEvaluados": 28457,
+            "ttEntradas": 29084,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 36,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "HUMANO_IA",
+            "salidorNombre": "Wlopera",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 4,
+            "ultimaPintaCompanero": 5
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 7,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_acotado",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 28, 41811 nodos, 144 ms).",
+          "tiempoMs": 144,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 1
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre de Carayaca N7 jugó [5|1] por la derecha, cambiando extremos de 0|5 a 0|1 (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 28,
+            "esExacto": false,
+            "nodosEvaluados": 41811,
+            "ttEntradas": 23697,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": -36,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "HUMANO_IA",
+            "salidorNombre": "Wlopera",
+            "posicionRespectoSalidor": 2,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 5,
+            "ultimaPintaCompanero": 4
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 8,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_acotado",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 28, 11523 nodos, 53 ms).",
+          "tiempoMs": 53,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 1
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 1
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 6,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón Milenario N7 jugó [6|0] por la izquierda, cambiando extremos de 0|1 a 6|1 (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 28,
+            "esExacto": false,
+            "nodosEvaluados": 11523,
+            "ttEntradas": 30987,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 36,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "HUMANO_IA",
+            "salidorNombre": "Wlopera",
+            "posicionRespectoSalidor": 3,
+            "soyMano": false,
+            "soyPie": true,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": true
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 4,
+            "ultimaPintaCompanero": 0
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 9,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 1
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 1
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 2,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [6|2] por la izquierda, cambiando extremos de 6|1 a 2|1 (le quedan 4 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 10,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_exacto",
+          "reglaId": null,
+          "ficha": {
+            "left": 2,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 25, 8877 nodos, 48 ms).",
+          "tiempoMs": 48,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 1
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 1
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": true,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Cuadre a 1"
+            ],
+            "resumenPublico": "Huracán del Caribe N7 jugó [2|1] por la izquierda, cambiando extremos de 2|1 a 1|1, cuadrando a 1 (4/7 en mesa) (le quedan 4 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 25,
+            "esExacto": true,
+            "nodosEvaluados": 8877,
+            "ttEntradas": 31839,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 36,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "HUMANO_IA",
+            "salidorNombre": "Wlopera",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 1,
+            "ultimaPintaCompanero": 6
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 11,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 1).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 1
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 1
+            },
+            "fichasRestantes": 5,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 1"
+            ],
+            "resumenPublico": "Tigre de Carayaca N7 pasó con extremos 1|1 (falla confirmada a 1); le quedan 5 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 12,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 1,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 1,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 1
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 1
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 5,
+            "esSalida": false,
+            "esCuadre": true,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Cuadre a 1"
+            ],
+            "resumenPublico": "Halcón Milenario N7 jugó [1|1] por la derecha, cambiando extremos de 1|1 a 1|1, cuadrando a 1 (5/7 en mesa) (le quedan 4 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "HUMANO_IA",
+            "salidorNombre": "Wlopera",
+            "posicionRespectoSalidor": 3,
+            "soyMano": false,
+            "soyPie": true,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": true
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 2,
+            "ultimaPintaCompanero": 1
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 13,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 1,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 1
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 0
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [1|0] por la derecha, cambiando extremos de 1|1 a 1|0 (le quedan 3 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 14,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_exacto",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 18, 864 nodos, 5 ms).",
+          "tiempoMs": 5,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 5
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 5,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán del Caribe N7 jugó [5|0] por la derecha, cambiando extremos de 1|0 a 1|5 (le quedan 3 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 18,
+            "esExacto": true,
+            "nodosEvaluados": 864,
+            "ttEntradas": 31959,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 36,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "HUMANO_IA",
+            "salidorNombre": "Wlopera",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 1,
+            "ultimaPintaCompanero": 1
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 15,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 1 y 5).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 5
+            },
+            "fichasRestantes": 5,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 1 y 5"
+            ],
+            "resumenPublico": "Tigre de Carayaca N7 pasó con extremos 1|5 (falla confirmada a 1 y 5); le quedan 5 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 16,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_exacto",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 5
+          },
+          "extremo": "RIGHT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 13, 207 nodos, 9 ms).",
+          "tiempoMs": 9,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 6
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 6,
+            "pintasEnMesaPunta": 6,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón Milenario N7 jugó [6|5] por la derecha, cambiando extremos de 1|5 a 1|6 (le quedan 3 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 13,
+            "esExacto": true,
+            "nodosEvaluados": 207,
+            "ttEntradas": 31989,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 36,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "HUMANO_IA",
+            "salidorNombre": "Wlopera",
+            "posicionRespectoSalidor": 3,
+            "soyMano": false,
+            "soyPie": true,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": true
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 0,
+            "ultimaPintaCompanero": 5
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 17,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 3
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 6
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 3
+            },
+            "fichasRestantes": 2,
+            "nuevaPunta": 3,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [6|3] por la derecha, cambiando extremos de 1|6 a 1|3 (le quedan 2 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 18,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_exacto",
+          "reglaId": null,
+          "ficha": {
+            "left": 3,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 12, 215 nodos, 8 ms).",
+          "tiempoMs": 8,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 3
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 1
+            },
+            "fichasRestantes": 2,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 7,
+            "esSalida": false,
+            "esCuadre": true,
+            "matoPinta": true,
+            "esAutoTranca": true,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Auto-tranca a 1",
+              "Pinta 1 muerta (7/7)"
+            ],
+            "resumenPublico": "Huracán del Caribe N7 jugó [3|1] por la derecha, cambiando extremos de 1|3 a 1|1, y trancó automáticamente la mesa al agotarse los 7 1s (le quedan 2 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 12,
+            "esExacto": true,
+            "nodosEvaluados": 215,
+            "ttEntradas": 32017,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 36,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "HUMANO_IA",
+            "salidorNombre": "Wlopera",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 1,
+            "ultimaPintaCompanero": 6
+          },
+          "creenciasResumen": null
+        }
+      ],
+      "auditoriaMC": null
+    },
+    {
+      "roundNumber": 2,
+      "nivelBots": 7,
+      "esRayosX": true,
+      "fecha": "2026-12-30T01:34:18.778Z",
+      "salidorId": "BOT_IA_ESTE",
+      "requireDoubleSix": false,
+      "marcadorInicial": {
+        "team1": 0,
+        "team2": 36
+      },
+      "marcadorFinal": {
+        "team1": 0,
+        "team2": 81
+      },
+      "resultado": {
+        "roundNumber": 2,
+        "reason": "auto_deadlock",
+        "draw": false,
+        "winnerTeamId": "team2",
+        "winnerPlayerId": null,
+        "winnerName": "Huracán del Caribe & Halcón Milenario",
+        "pointsAwarded": 45,
+        "pipsTeam1": 45,
+        "pipsTeam2": 7,
+        "team1Pips": 45,
+        "team2Pips": 7,
+        "team1Scores": 0,
+        "team2Scores": 81,
+        "teamScores": {
+          "team1": 0,
+          "team2": 81
+        },
+        "totalPlays": 18
+      },
+      "jugadores": [
+        {
+          "id": "HUMANO_IA",
+          "nombre": "Wlopera",
+          "silla": 0,
+          "equipo": "A",
+          "esBot": false,
+          "nivel": null,
+          "fichasIniciales": [
+            {
+              "left": 2,
+              "right": 0
+            },
+            {
+              "left": 5,
+              "right": 4
+            },
+            {
+              "left": 5,
+              "right": 1
+            },
+            {
+              "left": 1,
+              "right": 1
+            },
+            {
+              "left": 5,
+              "right": 0
+            },
+            {
+              "left": 6,
+              "right": 5
+            },
+            {
+              "left": 6,
+              "right": 0
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_ESTE",
+          "nombre": "Huracán del Caribe N7",
+          "silla": 1,
+          "equipo": "B",
+          "esBot": true,
+          "nivel": 7,
+          "fichasIniciales": [
+            {
+              "left": 5,
+              "right": 5
+            },
+            {
+              "left": 1,
+              "right": 0
+            },
+            {
+              "left": 6,
+              "right": 3
+            },
+            {
+              "left": 6,
+              "right": 4
+            },
+            {
+              "left": 2,
+              "right": 1
+            },
+            {
+              "left": 2,
+              "right": 2
+            },
+            {
+              "left": 5,
+              "right": 2
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_COMPANERO",
+          "nombre": "Tigre de Carayaca N7",
+          "silla": 2,
+          "equipo": "A",
+          "esBot": true,
+          "nivel": 7,
+          "fichasIniciales": [
+            {
+              "left": 4,
+              "right": 1
+            },
+            {
+              "left": 6,
+              "right": 6
+            },
+            {
+              "left": 4,
+              "right": 2
+            },
+            {
+              "left": 3,
+              "right": 0
+            },
+            {
+              "left": 4,
+              "right": 3
+            },
+            {
+              "left": 5,
+              "right": 3
+            },
+            {
+              "left": 4,
+              "right": 0
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_OESTE",
+          "nombre": "Halcón Milenario N7",
+          "silla": 3,
+          "equipo": "B",
+          "esBot": true,
+          "nivel": 7,
+          "fichasIniciales": [
+            {
+              "left": 3,
+              "right": 3
+            },
+            {
+              "left": 3,
+              "right": 2
+            },
+            {
+              "left": 6,
+              "right": 2
+            },
+            {
+              "left": 3,
+              "right": 1
+            },
+            {
+              "left": 0,
+              "right": 0
+            },
+            {
+              "left": 6,
+              "right": 1
+            },
+            {
+              "left": 4,
+              "right": 4
+            }
+          ]
+        }
+      ],
+      "acciones": [
+        {
+          "paso": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 2,
+            "right": 2
+          },
+          "extremo": "CENTER",
+          "origen": "n7_solver_acotado",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 16, 85000 nodos, 493 ms).",
+          "descripcion": "Huracán del Caribe N7 jugó [2|2] al centro, abriendo la mesa en 2|2 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 2,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Tigre de Carayaca N7 jugó [4|2] por la izquierda, cambiando extremos de 2|2 a 4|2 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 3,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 4
+          },
+          "extremo": "LEFT",
+          "origen": "n7_solver_acotado",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 20, 85000 nodos, 335 ms).",
+          "descripcion": "Halcón Milenario N7 jugó [4|4] por la izquierda, cambiando extremos de 4|2 a 4|2 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 4,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 2,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [2|0] por la derecha, cambiando extremos de 4|2 a 4|0 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 5,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 4
+          },
+          "extremo": "LEFT",
+          "origen": "n7_solver_acotado",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 20, 85000 nodos, 295 ms).",
+          "descripcion": "Huracán del Caribe N7 jugó [6|4] por la izquierda, cambiando extremos de 4|0 a 6|0 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 6,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 6
+          },
+          "extremo": "LEFT",
+          "origen": "n7_solver_acotado",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 28, 54374 nodos, 228 ms).",
+          "descripcion": "Tigre de Carayaca N7 jugó [6|6] por la izquierda, cambiando extremos de 6|0 a 6|0 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 7,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "origen": "n7_solver_acotado",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 26, 85000 nodos, 241 ms).",
+          "descripcion": "Halcón Milenario N7 jugó [6|2] por la izquierda, cambiando extremos de 6|0 a 2|0 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 8,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [5|0] por la derecha, cambiando extremos de 2|0 a 2|5 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 9,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 5
+          },
+          "extremo": "RIGHT",
+          "origen": "n7_solver_exacto",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 25, 42900 nodos, 148 ms).",
+          "descripcion": "Huracán del Caribe N7 jugó [5|5] por la derecha, cambiando extremos de 2|5 a 2|5 (le quedan 4 fichas)."
+        },
+        {
+          "paso": 10,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 3
+          },
+          "extremo": "RIGHT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Tigre de Carayaca N7 jugó [5|3] por la derecha, cambiando extremos de 2|5 a 2|3 (le quedan 4 fichas)."
+        },
+        {
+          "paso": 11,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 3,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "origen": "n7_solver_exacto",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 26, 17523 nodos, 55 ms).",
+          "descripcion": "Halcón Milenario N7 jugó [3|1] por la derecha, cambiando extremos de 2|3 a 2|1 (le quedan 4 fichas)."
+        },
+        {
+          "paso": 12,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [5|1] por la derecha, cambiando extremos de 2|1 a 2|5 (le quedan 4 fichas)."
+        },
+        {
+          "paso": 13,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 2
+          },
+          "extremo": "RIGHT",
+          "origen": "n7_solver_exacto",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 20, 2939 nodos, 13 ms).",
+          "descripcion": "Huracán del Caribe N7 jugó [5|2] por la derecha, cambiando extremos de 2|5 a 2|2, cuadrando a 2 (5/7 en mesa) (le quedan 3 fichas)."
+        },
+        {
+          "paso": 14,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 2).",
+          "descripcion": "Tigre de Carayaca N7 pasó con extremos 2|2 (falla confirmada a 2); le quedan 4 fichas."
+        },
+        {
+          "paso": 15,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 3,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Halcón Milenario N7 jugó [3|2] por la izquierda, cambiando extremos de 2|2 a 3|2 (le quedan 3 fichas)."
+        },
+        {
+          "paso": 16,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 3 y 2).",
+          "descripcion": "Wlopera pasó con extremos 3|2 (falla confirmada a 3 y 2); le quedan 4 fichas."
+        },
+        {
+          "paso": 17,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 3
+          },
+          "extremo": "LEFT",
+          "origen": "n7_solver_exacto",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 14, 830 nodos, 4 ms).",
+          "descripcion": "Huracán del Caribe N7 jugó [6|3] por la izquierda, cambiando extremos de 3|2 a 6|2 (le quedan 2 fichas)."
+        },
+        {
+          "paso": 18,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 6 y 2).",
+          "descripcion": "Tigre de Carayaca N7 pasó con extremos 6|2 (falla confirmada a 6 y 2); le quedan 4 fichas."
+        },
+        {
+          "paso": 19,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Halcón Milenario N7 jugó [6|1] por la izquierda, cambiando extremos de 6|2 a 1|2 (le quedan 2 fichas)."
+        },
+        {
+          "paso": 20,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 1,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [1|1] por la izquierda, cambiando extremos de 1|2 a 1|2 (le quedan 3 fichas)."
+        },
+        {
+          "paso": 21,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 2,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "origen": "n7_solver_exacto",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 5, 36 nodos, 2 ms).",
+          "descripcion": "Huracán del Caribe N7 jugó [2|1] por la izquierda, cambiando extremos de 1|2 a 2|2, y trancó automáticamente la mesa al agotarse los 7 2s (le quedan 1 ficha)."
+        }
+      ],
+      "historialDecisiones": [
+        {
+          "turno": 1,
+          "manoNumero": 2,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_acotado",
+          "reglaId": null,
+          "ficha": {
+            "left": 2,
+            "right": 2
+          },
+          "extremo": "CENTER",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 16, 85000 nodos, 493 ms).",
+          "tiempoMs": 493,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": null,
+              "rightValue": null
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 2
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": null,
+            "pintasEnMesaPunta": null,
+            "esSalida": true,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Salida"
+            ],
+            "resumenPublico": "Huracán del Caribe N7 jugó [2|2] al centro, abriendo la mesa en 2|2 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 16,
+            "esExacto": false,
+            "nodosEvaluados": 85000,
+            "ttEntradas": 38792,
+            "timeoutAlcanzado": true,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 13,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_ESTE",
+            "salidorNombre": "Huracán del Caribe N7",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": null,
+            "ultimaPintaCompanero": null
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 2,
+          "manoNumero": 2,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 1,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 2
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 4,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre de Carayaca N7 jugó [4|2] por la izquierda, cambiando extremos de 2|2 a 4|2 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_ESTE",
+            "salidorNombre": "Huracán del Caribe N7",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": null,
+            "ultimaPintaCompanero": null
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 3,
+          "manoNumero": 2,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_acotado",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 4
+          },
+          "extremo": "LEFT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 20, 85000 nodos, 335 ms).",
+          "tiempoMs": 335,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 2
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 4,
+            "pintasEnMesaPunta": 2,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón Milenario N7 jugó [4|4] por la izquierda, cambiando extremos de 4|2 a 4|2 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 20,
+            "esExacto": false,
+            "nodosEvaluados": 85000,
+            "ttEntradas": 50000,
+            "timeoutAlcanzado": true,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 21,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_ESTE",
+            "salidorNombre": "Huracán del Caribe N7",
+            "posicionRespectoSalidor": 2,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": null,
+            "ultimaPintaCompanero": 2
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 4,
+          "manoNumero": 2,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 2,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [2|0] por la derecha, cambiando extremos de 4|2 a 4|0 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 5,
+          "manoNumero": 2,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_acotado",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 4
+          },
+          "extremo": "LEFT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 20, 85000 nodos, 295 ms).",
+          "tiempoMs": 295,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 0
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 6,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán del Caribe N7 jugó [6|4] por la izquierda, cambiando extremos de 4|0 a 6|0 (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 20,
+            "esExacto": false,
+            "nodosEvaluados": 85000,
+            "ttEntradas": 50000,
+            "timeoutAlcanzado": true,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 15,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_ESTE",
+            "salidorNombre": "Huracán del Caribe N7",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 4,
+            "ultimaPintaCompanero": 4
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 6,
+          "manoNumero": 2,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_acotado",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 6
+          },
+          "extremo": "LEFT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 28, 54374 nodos, 228 ms).",
+          "tiempoMs": 228,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 0
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 6,
+            "pintasEnMesaPunta": 2,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre de Carayaca N7 jugó [6|6] por la izquierda, cambiando extremos de 6|0 a 6|0 (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 28,
+            "esExacto": false,
+            "nodosEvaluados": 54374,
+            "ttEntradas": 8352,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": -19,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_ESTE",
+            "salidorNombre": "Huracán del Caribe N7",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 4,
+            "ultimaPintaCompanero": 0
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 7,
+          "manoNumero": 2,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_acotado",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 26, 85000 nodos, 241 ms).",
+          "tiempoMs": 241,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 0
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 2,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón Milenario N7 jugó [6|2] por la izquierda, cambiando extremos de 6|0 a 2|0 (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 26,
+            "esExacto": false,
+            "nodosEvaluados": 85000,
+            "ttEntradas": 50000,
+            "timeoutAlcanzado": true,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 19,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_ESTE",
+            "salidorNombre": "Huracán del Caribe N7",
+            "posicionRespectoSalidor": 2,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 0,
+            "ultimaPintaCompanero": 6
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 8,
+          "manoNumero": 2,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 5
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 5,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [5|0] por la derecha, cambiando extremos de 2|0 a 2|5 (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 9,
+          "manoNumero": 2,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_exacto",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 5
+          },
+          "extremo": "RIGHT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 25, 42900 nodos, 148 ms).",
+          "tiempoMs": 148,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 5
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 5,
+            "pintasEnMesaPunta": 2,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán del Caribe N7 jugó [5|5] por la derecha, cambiando extremos de 2|5 a 2|5 (le quedan 4 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 25,
+            "esExacto": true,
+            "nodosEvaluados": 42900,
+            "ttEntradas": 50000,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 45,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_ESTE",
+            "salidorNombre": "Huracán del Caribe N7",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 6,
+            "ultimaPintaCompanero": 2
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 10,
+          "manoNumero": 2,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 3
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 3
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 3,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre de Carayaca N7 jugó [5|3] por la derecha, cambiando extremos de 2|5 a 2|3 (le quedan 4 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_ESTE",
+            "salidorNombre": "Huracán del Caribe N7",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 2,
+            "ultimaPintaCompanero": 5
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 11,
+          "manoNumero": 2,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_exacto",
+          "reglaId": null,
+          "ficha": {
+            "left": 3,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 26, 17523 nodos, 55 ms).",
+          "tiempoMs": 55,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 3
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 1
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón Milenario N7 jugó [3|1] por la derecha, cambiando extremos de 2|3 a 2|1 (le quedan 4 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 26,
+            "esExacto": true,
+            "nodosEvaluados": 17523,
+            "ttEntradas": 50000,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 45,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_ESTE",
+            "salidorNombre": "Huracán del Caribe N7",
+            "posicionRespectoSalidor": 2,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 5,
+            "ultimaPintaCompanero": 5
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 12,
+          "manoNumero": 2,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 1
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 5
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 5,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [5|1] por la derecha, cambiando extremos de 2|1 a 2|5 (le quedan 4 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 13,
+          "manoNumero": 2,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_exacto",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 2
+          },
+          "extremo": "RIGHT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 20, 2939 nodos, 13 ms).",
+          "tiempoMs": 13,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 2
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 2,
+            "pintasEnMesaPunta": 5,
+            "esSalida": false,
+            "esCuadre": true,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Cuadre a 2"
+            ],
+            "resumenPublico": "Huracán del Caribe N7 jugó [5|2] por la derecha, cambiando extremos de 2|5 a 2|2, cuadrando a 2 (5/7 en mesa) (le quedan 3 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 20,
+            "esExacto": true,
+            "nodosEvaluados": 2939,
+            "ttEntradas": 50000,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 45,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_ESTE",
+            "salidorNombre": "Huracán del Caribe N7",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 3,
+            "ultimaPintaCompanero": 1
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 14,
+          "manoNumero": 2,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 2).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 2
+            },
+            "fichasRestantes": 4,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 2"
+            ],
+            "resumenPublico": "Tigre de Carayaca N7 pasó con extremos 2|2 (falla confirmada a 2); le quedan 4 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 15,
+          "manoNumero": 2,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 3,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 1,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 3,
+              "rightValue": 2
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 3,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón Milenario N7 jugó [3|2] por la izquierda, cambiando extremos de 2|2 a 3|2 (le quedan 3 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_ESTE",
+            "salidorNombre": "Huracán del Caribe N7",
+            "posicionRespectoSalidor": 2,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 5,
+            "ultimaPintaCompanero": 2
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 16,
+          "manoNumero": 2,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 3 y 2).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 3,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 3,
+              "rightValue": 2
+            },
+            "fichasRestantes": 4,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 3 y 2"
+            ],
+            "resumenPublico": "Wlopera pasó con extremos 3|2 (falla confirmada a 3 y 2); le quedan 4 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 17,
+          "manoNumero": 2,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_exacto",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 3
+          },
+          "extremo": "LEFT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 14, 830 nodos, 4 ms).",
+          "tiempoMs": 4,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 3,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 2
+            },
+            "fichasRestantes": 2,
+            "nuevaPunta": 6,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán del Caribe N7 jugó [6|3] por la izquierda, cambiando extremos de 3|2 a 6|2 (le quedan 2 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 14,
+            "esExacto": true,
+            "nodosEvaluados": 830,
+            "ttEntradas": 50000,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 45,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_ESTE",
+            "salidorNombre": "Huracán del Caribe N7",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 3,
+            "ultimaPintaCompanero": 3
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 18,
+          "manoNumero": 2,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 6 y 2).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 2
+            },
+            "fichasRestantes": 4,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 6 y 2"
+            ],
+            "resumenPublico": "Tigre de Carayaca N7 pasó con extremos 6|2 (falla confirmada a 6 y 2); le quedan 4 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 19,
+          "manoNumero": 2,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 2,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 2
+            },
+            "fichasRestantes": 2,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón Milenario N7 jugó [6|1] por la izquierda, cambiando extremos de 6|2 a 1|2 (le quedan 2 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_ESTE",
+            "salidorNombre": "Huracán del Caribe N7",
+            "posicionRespectoSalidor": 2,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 5,
+            "ultimaPintaCompanero": 6
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 20,
+          "manoNumero": 2,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 1,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 2
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [1|1] por la izquierda, cambiando extremos de 1|2 a 1|2 (le quedan 3 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 21,
+          "manoNumero": 2,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_exacto",
+          "reglaId": null,
+          "ficha": {
+            "left": 2,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 5, 36 nodos, 2 ms).",
+          "tiempoMs": 2,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 2
+            },
+            "fichasRestantes": 1,
+            "nuevaPunta": 2,
+            "pintasEnMesaPunta": 7,
+            "esSalida": false,
+            "esCuadre": true,
+            "matoPinta": true,
+            "esAutoTranca": true,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Auto-tranca a 2",
+              "Pinta 2 muerta (7/7)"
+            ],
+            "resumenPublico": "Huracán del Caribe N7 jugó [2|1] por la izquierda, cambiando extremos de 1|2 a 2|2, y trancó automáticamente la mesa al agotarse los 7 2s (le quedan 1 ficha)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 5,
+            "esExacto": true,
+            "nodosEvaluados": 36,
+            "ttEntradas": 50000,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 45,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_ESTE",
+            "salidorNombre": "Huracán del Caribe N7",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 3,
+            "ultimaPintaCompanero": 1
+          },
+          "creenciasResumen": null
+        }
+      ],
+      "auditoriaMC": null
+    },
+    {
+      "roundNumber": 3,
+      "nivelBots": 7,
+      "esRayosX": true,
+      "fecha": "2026-12-30T01:36:12.437Z",
+      "salidorId": "BOT_IA_COMPANERO",
+      "requireDoubleSix": false,
+      "marcadorInicial": {
+        "team1": 0,
+        "team2": 81
+      },
+      "marcadorFinal": {
+        "team1": 5,
+        "team2": 81
+      },
+      "resultado": {
+        "roundNumber": 3,
+        "reason": "empty_hand",
+        "draw": false,
+        "winnerTeamId": "team1",
+        "winnerPlayerId": "BOT_IA_COMPANERO",
+        "winnerName": "Wlopera & Tigre de Carayaca",
+        "pointsAwarded": 5,
+        "pipsTeam1": 12,
+        "pipsTeam2": 5,
+        "team1Pips": 12,
+        "team2Pips": 5,
+        "team1Scores": 5,
+        "team2Scores": 81,
+        "teamScores": {
+          "team1": 5,
+          "team2": 81
+        },
+        "totalPlays": 25
+      },
+      "jugadores": [
+        {
+          "id": "HUMANO_IA",
+          "nombre": "Wlopera",
+          "silla": 0,
+          "equipo": "A",
+          "esBot": false,
+          "nivel": null,
+          "fichasIniciales": [
+            {
+              "left": 5,
+              "right": 2
+            },
+            {
+              "left": 6,
+              "right": 6
+            },
+            {
+              "left": 6,
+              "right": 3
+            },
+            {
+              "left": 4,
+              "right": 3
+            },
+            {
+              "left": 6,
+              "right": 1
+            },
+            {
+              "left": 3,
+              "right": 0
+            },
+            {
+              "left": 6,
+              "right": 5
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_ESTE",
+          "nombre": "Huracán del Caribe N7",
+          "silla": 1,
+          "equipo": "B",
+          "esBot": true,
+          "nivel": 7,
+          "fichasIniciales": [
+            {
+              "left": 6,
+              "right": 4
+            },
+            {
+              "left": 4,
+              "right": 0
+            },
+            {
+              "left": 2,
+              "right": 1
+            },
+            {
+              "left": 6,
+              "right": 0
+            },
+            {
+              "left": 6,
+              "right": 2
+            },
+            {
+              "left": 2,
+              "right": 0
+            },
+            {
+              "left": 3,
+              "right": 2
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_COMPANERO",
+          "nombre": "Tigre de Carayaca N7",
+          "silla": 2,
+          "equipo": "A",
+          "esBot": true,
+          "nivel": 7,
+          "fichasIniciales": [
+            {
+              "left": 2,
+              "right": 2
+            },
+            {
+              "left": 5,
+              "right": 4
+            },
+            {
+              "left": 5,
+              "right": 5
+            },
+            {
+              "left": 0,
+              "right": 0
+            },
+            {
+              "left": 5,
+              "right": 1
+            },
+            {
+              "left": 1,
+              "right": 0
+            },
+            {
+              "left": 5,
+              "right": 0
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_OESTE",
+          "nombre": "Halcón Milenario N7",
+          "silla": 3,
+          "equipo": "B",
+          "esBot": true,
+          "nivel": 7,
+          "fichasIniciales": [
+            {
+              "left": 3,
+              "right": 1
+            },
+            {
+              "left": 4,
+              "right": 2
+            },
+            {
+              "left": 1,
+              "right": 1
+            },
+            {
+              "left": 4,
+              "right": 1
+            },
+            {
+              "left": 4,
+              "right": 4
+            },
+            {
+              "left": 5,
+              "right": 3
+            },
+            {
+              "left": 3,
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "acciones": [
+        {
+          "paso": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 5
+          },
+          "extremo": "CENTER",
+          "origen": "n7_solver_acotado",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 20, 85048 nodos, 323 ms).",
+          "descripcion": "Tigre de Carayaca N7 jugó [5|5] al centro, abriendo la mesa en 5|5 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 2,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 3
+          },
+          "extremo": "LEFT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Halcón Milenario N7 jugó [5|3] por la izquierda, cambiando extremos de 5|5 a 3|5 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 3,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 3
+          },
+          "extremo": "LEFT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [6|3] por la izquierda, cambiando extremos de 3|5 a 6|5 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 4,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "origen": "n7_solver_acotado",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 21, 85000 nodos, 320 ms).",
+          "descripcion": "Huracán del Caribe N7 jugó [6|2] por la izquierda, cambiando extremos de 6|5 a 2|5 (le quedan 6 fichas)."
+        },
+        {
+          "paso": 5,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 2,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "origen": "n7_solver_acotado",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 20, 85000 nodos, 265 ms).",
+          "descripcion": "Tigre de Carayaca N7 jugó [2|2] por la izquierda, cambiando extremos de 2|5 a 2|5 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 6,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Halcón Milenario N7 jugó [4|2] por la izquierda, cambiando extremos de 2|5 a 4|5 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 7,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 3
+          },
+          "extremo": "LEFT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [4|3] por la izquierda, cambiando extremos de 4|5 a 3|5 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 8,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 3,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Huracán del Caribe N7 jugó [3|2] por la izquierda, cambiando extremos de 3|5 a 2|5 (le quedan 5 fichas)."
+        },
+        {
+          "paso": 9,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "origen": "n7_solver_acotado",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 28, 34559 nodos, 94 ms).",
+          "descripcion": "Tigre de Carayaca N7 jugó [5|1] por la derecha, cambiando extremos de 2|5 a 2|1 (le quedan 4 fichas)."
+        },
+        {
+          "paso": 10,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 3,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "origen": "n7_solver_exacto",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 23, 6328 nodos, 26 ms).",
+          "descripcion": "Halcón Milenario N7 jugó [3|1] por la derecha, cambiando extremos de 2|1 a 2|3 (le quedan 4 fichas)."
+        },
+        {
+          "paso": 11,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [5|2] por la izquierda, cambiando extremos de 2|3 a 5|3 (le quedan 4 fichas)."
+        },
+        {
+          "paso": 12,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 5 y 3).",
+          "descripcion": "Huracán del Caribe N7 pasó con extremos 5|3 (falla confirmada a 5 y 3); le quedan 5 fichas."
+        },
+        {
+          "paso": 13,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "origen": "n7_solver_exacto",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 21, 6863 nodos, 52 ms).",
+          "descripcion": "Tigre de Carayaca N7 jugó [5|0] por la izquierda, cambiando extremos de 5|3 a 0|3 (le quedan 3 fichas)."
+        },
+        {
+          "paso": 14,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 3,
+            "right": 3
+          },
+          "extremo": "RIGHT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Halcón Milenario N7 jugó [3|3] por la derecha, cambiando extremos de 0|3 a 0|3 (le quedan 3 fichas)."
+        },
+        {
+          "paso": 15,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 3,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [3|0] por la derecha, cambiando extremos de 0|3 a 0|0, cuadrando a 0 (2/7 en mesa) (le quedan 3 fichas)."
+        },
+        {
+          "paso": 16,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "n7_solver_exacto",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 17, 1536 nodos, 13 ms).",
+          "descripcion": "Huracán del Caribe N7 jugó [4|0] por la derecha, cambiando extremos de 0|0 a 0|4 (le quedan 4 fichas)."
+        },
+        {
+          "paso": 17,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 4
+          },
+          "extremo": "RIGHT",
+          "origen": "n7_solver_exacto",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 16, 2652 nodos, 7 ms).",
+          "descripcion": "Tigre de Carayaca N7 jugó [5|4] por la derecha, cambiando extremos de 0|4 a 0|5 (le quedan 2 fichas)."
+        },
+        {
+          "paso": 18,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 0 y 5).",
+          "descripcion": "Halcón Milenario N7 pasó con extremos 0|5 (falla confirmada a 0 y 5); le quedan 3 fichas."
+        },
+        {
+          "paso": 19,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 5
+          },
+          "extremo": "RIGHT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [6|5] por la derecha, cambiando extremos de 0|5 a 0|6 (le quedan 2 fichas)."
+        },
+        {
+          "paso": 20,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 4
+          },
+          "extremo": "RIGHT",
+          "origen": "n7_solver_exacto",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 13, 230 nodos, 4 ms).",
+          "descripcion": "Huracán del Caribe N7 jugó [6|4] por la derecha, cambiando extremos de 0|6 a 0|4 (le quedan 3 fichas)."
+        },
+        {
+          "paso": 21,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 0,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "origen": "n7_solver_exacto",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 11, 290 nodos, 2 ms).",
+          "descripcion": "Tigre de Carayaca N7 jugó [0|0] por la izquierda, cambiando extremos de 0|4 a 0|4 (le quedan 1 ficha)."
+        },
+        {
+          "paso": 22,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 4
+          },
+          "extremo": "RIGHT",
+          "origen": "n7_solver_exacto",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 10, 61 nodos, 1 ms).",
+          "descripcion": "Halcón Milenario N7 jugó [4|4] por la derecha, cambiando extremos de 0|4 a 0|4 (le quedan 2 fichas)."
+        },
+        {
+          "paso": 23,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 0 y 4).",
+          "descripcion": "Wlopera pasó con extremos 0|4 (falla confirmada a 0 y 4); le quedan 2 fichas."
+        },
+        {
+          "paso": 24,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 2,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "origen": "n7_solver_exacto",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 8, 39 nodos, 1 ms).",
+          "descripcion": "Huracán del Caribe N7 jugó [2|0] por la izquierda, cambiando extremos de 0|4 a 2|4 (le quedan 2 fichas)."
+        },
+        {
+          "paso": 25,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 2 y 4).",
+          "descripcion": "Tigre de Carayaca N7 pasó con extremos 2|4 (falla confirmada a 2 y 4); le quedan 1 ficha."
+        },
+        {
+          "paso": 26,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Halcón Milenario N7 jugó [4|1] por la derecha, cambiando extremos de 2|4 a 2|1 (le quedan 1 ficha)."
+        },
+        {
+          "paso": 27,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [6|1] por la derecha, cambiando extremos de 2|1 a 2|6 (le quedan 1 ficha)."
+        },
+        {
+          "paso": 28,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "n7_solver_exacto",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 2, 2 nodos, 1 ms).",
+          "descripcion": "Huracán del Caribe N7 jugó [6|0] por la derecha, cambiando extremos de 2|6 a 2|0 (le quedan 1 ficha)."
+        },
+        {
+          "paso": 29,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 1,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Tigre de Carayaca N7 jugó [1|0] por la derecha, cambiando extremos de 2|0 a 2|1 — ganó la ronda por dominó."
+        }
+      ],
+      "historialDecisiones": [
+        {
+          "turno": 1,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_acotado",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 5
+          },
+          "extremo": "CENTER",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 20, 85048 nodos, 323 ms).",
+          "tiempoMs": 323,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": null,
+              "rightValue": null
+            },
+            "extremosDespues": {
+              "leftValue": 5,
+              "rightValue": 5
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": null,
+            "pintasEnMesaPunta": null,
+            "esSalida": true,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Salida"
+            ],
+            "resumenPublico": "Tigre de Carayaca N7 jugó [5|5] al centro, abriendo la mesa en 5|5 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 20,
+            "esExacto": false,
+            "nodosEvaluados": 85048,
+            "ttEntradas": 50000,
+            "timeoutAlcanzado": true,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 0,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N7",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": null,
+            "ultimaPintaCompanero": null
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 2,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 3
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 1,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 5,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 3,
+              "rightValue": 5
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 3,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón Milenario N7 jugó [5|3] por la izquierda, cambiando extremos de 5|5 a 3|5 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N7",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": null,
+            "ultimaPintaCompanero": null
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 3,
+          "manoNumero": 3,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 3
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 3,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 5
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 6,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [6|3] por la izquierda, cambiando extremos de 3|5 a 6|5 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 4,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_acotado",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 21, 85000 nodos, 320 ms).",
+          "tiempoMs": 320,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 5
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 2,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán del Caribe N7 jugó [6|2] por la izquierda, cambiando extremos de 6|5 a 2|5 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 21,
+            "esExacto": false,
+            "nodosEvaluados": 85000,
+            "ttEntradas": 32336,
+            "timeoutAlcanzado": true,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 0,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N7",
+            "posicionRespectoSalidor": 3,
+            "soyMano": false,
+            "soyPie": true,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": true
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 5,
+            "ultimaPintaCompanero": 3
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 5,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_acotado",
+          "reglaId": null,
+          "ficha": {
+            "left": 2,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 20, 85000 nodos, 265 ms).",
+          "tiempoMs": 265,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 5
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 2,
+            "pintasEnMesaPunta": 2,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre de Carayaca N7 jugó [2|2] por la izquierda, cambiando extremos de 2|5 a 2|5 (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 20,
+            "esExacto": false,
+            "nodosEvaluados": 85000,
+            "ttEntradas": 50000,
+            "timeoutAlcanzado": true,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 0,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N7",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 3,
+            "ultimaPintaCompanero": 6
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 6,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 5
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 4,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón Milenario N7 jugó [4|2] por la izquierda, cambiando extremos de 2|5 a 4|5 (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N7",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 6,
+            "ultimaPintaCompanero": 2
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 7,
+          "manoNumero": 3,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 3
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 3,
+              "rightValue": 5
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 3,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [4|3] por la izquierda, cambiando extremos de 4|5 a 3|5 (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 8,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 3,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 3,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 5
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 2,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán del Caribe N7 jugó [3|2] por la izquierda, cambiando extremos de 3|5 a 2|5 (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N7",
+            "posicionRespectoSalidor": 3,
+            "soyMano": false,
+            "soyPie": true,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": true
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 2,
+            "ultimaPintaCompanero": 4
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 9,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_acotado",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 28, 34559 nodos, 94 ms).",
+          "tiempoMs": 94,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 1
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre de Carayaca N7 jugó [5|1] por la derecha, cambiando extremos de 2|5 a 2|1 (le quedan 4 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 28,
+            "esExacto": false,
+            "nodosEvaluados": 34559,
+            "ttEntradas": 50000,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 5,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N7",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 4,
+            "ultimaPintaCompanero": 3
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 10,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_exacto",
+          "reglaId": null,
+          "ficha": {
+            "left": 3,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 23, 6328 nodos, 26 ms).",
+          "tiempoMs": 26,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 1
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 3
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 3,
+            "pintasEnMesaPunta": 5,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón Milenario N7 jugó [3|1] por la derecha, cambiando extremos de 2|1 a 2|3 (le quedan 4 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 23,
+            "esExacto": true,
+            "nodosEvaluados": 6328,
+            "ttEntradas": 33323,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": -5,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N7",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 3,
+            "ultimaPintaCompanero": 2
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 11,
+          "manoNumero": 3,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 2
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 3
+            },
+            "extremosDespues": {
+              "leftValue": 5,
+              "rightValue": 3
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 5,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [5|2] por la izquierda, cambiando extremos de 2|3 a 5|3 (le quedan 4 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 12,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 5 y 3).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 5,
+              "rightValue": 3
+            },
+            "extremosDespues": {
+              "leftValue": 5,
+              "rightValue": 3
+            },
+            "fichasRestantes": 5,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 5 y 3"
+            ],
+            "resumenPublico": "Huracán del Caribe N7 pasó con extremos 5|3 (falla confirmada a 5 y 3); le quedan 5 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 13,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_exacto",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 21, 6863 nodos, 52 ms).",
+          "tiempoMs": 52,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 5,
+              "rightValue": 3
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 3
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre de Carayaca N7 jugó [5|0] por la izquierda, cambiando extremos de 5|3 a 0|3 (le quedan 3 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 21,
+            "esExacto": true,
+            "nodosEvaluados": 6863,
+            "ttEntradas": 50000,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 5,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N7",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 3,
+            "ultimaPintaCompanero": 5
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 14,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 3,
+            "right": 3
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 1,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 3
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 3
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 3,
+            "pintasEnMesaPunta": 6,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón Milenario N7 jugó [3|3] por la derecha, cambiando extremos de 0|3 a 0|3 (le quedan 3 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N7",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 5,
+            "ultimaPintaCompanero": 2
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 15,
+          "manoNumero": 3,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 3,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 3
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 0
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 2,
+            "esSalida": false,
+            "esCuadre": true,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Cuadre a 0"
+            ],
+            "resumenPublico": "Wlopera jugó [3|0] por la derecha, cambiando extremos de 0|3 a 0|0, cuadrando a 0 (2/7 en mesa) (le quedan 3 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 16,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_exacto",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 17, 1536 nodos, 13 ms).",
+          "tiempoMs": 13,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 4
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 4,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán del Caribe N7 jugó [4|0] por la derecha, cambiando extremos de 0|0 a 0|4 (le quedan 4 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 17,
+            "esExacto": true,
+            "nodosEvaluados": 1536,
+            "ttEntradas": 33603,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": -5,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N7",
+            "posicionRespectoSalidor": 3,
+            "soyMano": false,
+            "soyPie": true,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": true
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 0,
+            "ultimaPintaCompanero": 3
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 17,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_exacto",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 4
+          },
+          "extremo": "RIGHT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 16, 2652 nodos, 7 ms).",
+          "tiempoMs": 7,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 4
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 5
+            },
+            "fichasRestantes": 2,
+            "nuevaPunta": 5,
+            "pintasEnMesaPunta": 6,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre de Carayaca N7 jugó [5|4] por la derecha, cambiando extremos de 0|4 a 0|5 (le quedan 2 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 16,
+            "esExacto": true,
+            "nodosEvaluados": 2652,
+            "ttEntradas": 50000,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 5,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N7",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 3,
+            "ultimaPintaCompanero": 0
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 18,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 0 y 5).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 5
+            },
+            "fichasRestantes": 3,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 0 y 5"
+            ],
+            "resumenPublico": "Halcón Milenario N7 pasó con extremos 0|5 (falla confirmada a 0 y 5); le quedan 3 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 19,
+          "manoNumero": 3,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 5
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 6
+            },
+            "fichasRestantes": 2,
+            "nuevaPunta": 6,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [6|5] por la derecha, cambiando extremos de 0|5 a 0|6 (le quedan 2 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 20,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_exacto",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 4
+          },
+          "extremo": "RIGHT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 13, 230 nodos, 4 ms).",
+          "tiempoMs": 4,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 6
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 4
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 4,
+            "pintasEnMesaPunta": 5,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán del Caribe N7 jugó [6|4] por la derecha, cambiando extremos de 0|6 a 0|4 (le quedan 3 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 13,
+            "esExacto": true,
+            "nodosEvaluados": 230,
+            "ttEntradas": 33618,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": -5,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N7",
+            "posicionRespectoSalidor": 3,
+            "soyMano": false,
+            "soyPie": true,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": true
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 5,
+            "ultimaPintaCompanero": 3
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 21,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_exacto",
+          "reglaId": null,
+          "ficha": {
+            "left": 0,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 11, 290 nodos, 2 ms).",
+          "tiempoMs": 2,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 4
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 4
+            },
+            "fichasRestantes": 1,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre de Carayaca N7 jugó [0|0] por la izquierda, cambiando extremos de 0|4 a 0|4 (le quedan 1 ficha)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 11,
+            "esExacto": true,
+            "nodosEvaluados": 290,
+            "ttEntradas": 50000,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": 5,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N7",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 3,
+            "ultimaPintaCompanero": 6
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 22,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_exacto",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 4
+          },
+          "extremo": "RIGHT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 10, 61 nodos, 1 ms).",
+          "tiempoMs": 1,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 4
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 4
+            },
+            "fichasRestantes": 2,
+            "nuevaPunta": 4,
+            "pintasEnMesaPunta": 6,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón Milenario N7 jugó [4|4] por la derecha, cambiando extremos de 0|4 a 0|4 (le quedan 2 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 10,
+            "esExacto": true,
+            "nodosEvaluados": 61,
+            "ttEntradas": 33620,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": -5,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N7",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": true,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 6,
+            "ultimaPintaCompanero": 4
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 23,
+          "manoNumero": 3,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 0 y 4).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 4
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 4
+            },
+            "fichasRestantes": 2,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 0 y 4"
+            ],
+            "resumenPublico": "Wlopera pasó con extremos 0|4 (falla confirmada a 0 y 4); le quedan 2 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 24,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_exacto",
+          "reglaId": null,
+          "ficha": {
+            "left": 2,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 8, 39 nodos, 1 ms).",
+          "tiempoMs": 1,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 4
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 4
+            },
+            "fichasRestantes": 2,
+            "nuevaPunta": 2,
+            "pintasEnMesaPunta": 6,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán del Caribe N7 jugó [2|0] por la izquierda, cambiando extremos de 0|4 a 2|4 (le quedan 2 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 8,
+            "esExacto": true,
+            "nodosEvaluados": 39,
+            "ttEntradas": 33621,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": -5,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N7",
+            "posicionRespectoSalidor": 3,
+            "soyMano": false,
+            "soyPie": true,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": true
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": true,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 0,
+            "ultimaPintaCompanero": 4
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 25,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 2 y 4).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 4
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 4
+            },
+            "fichasRestantes": 1,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 2 y 4"
+            ],
+            "resumenPublico": "Tigre de Carayaca N7 pasó con extremos 2|4 (falla confirmada a 2 y 4); le quedan 1 ficha."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 26,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 4
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 1
+            },
+            "fichasRestantes": 1,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón Milenario N7 jugó [4|1] por la derecha, cambiando extremos de 2|4 a 2|1 (le quedan 1 ficha)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N7",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": true,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 6,
+            "ultimaPintaCompanero": 2
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 27,
+          "manoNumero": 3,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 1
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 6
+            },
+            "fichasRestantes": 1,
+            "nuevaPunta": 6,
+            "pintasEnMesaPunta": 5,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [6|1] por la derecha, cambiando extremos de 2|1 a 2|6 (le quedan 1 ficha)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 28,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "n7_solver_exacto",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Motor N7 Alpha-Beta (profundidad 2, 2 nodos, 1 ms).",
+          "tiempoMs": 1,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 6
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 0
+            },
+            "fichasRestantes": 1,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 6,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán del Caribe N7 jugó [6|0] por la derecha, cambiando extremos de 2|6 a 2|0 (le quedan 1 ficha)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": {
+            "profundidadAlcanzada": 2,
+            "esExacto": true,
+            "nodosEvaluados": 2,
+            "ttEntradas": 33621,
+            "timeoutAlcanzado": false,
+            "desempateParejaHumanaAplicado": false,
+            "difPuntosProyectado": -5,
+            "cierra100Nosotros": false
+          },
+          "presionPuntos": null,
+          "fuenteSimulacion": "solver_n7",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N7",
+            "posicionRespectoSalidor": 3,
+            "soyMano": false,
+            "soyPie": true,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": true
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": true,
+            "rivalAnteriorA1Ficha": true,
+            "companeroA1Ficha": true,
+            "ultimaPintaRivalSiguiente": 0,
+            "ultimaPintaCompanero": 1
+          },
+          "creenciasResumen": null
+        },
+        {
+          "turno": 29,
+          "manoNumero": 3,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N7",
+          "esHumano": false,
+          "nivel": 7,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 1,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 2,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 2,
+              "rightValue": 1
+            },
+            "fichasRestantes": 0,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 5,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": true,
+            "eventosPublicos": [
+              "Dominó (mano vacía)"
+            ],
+            "resumenPublico": "Tigre de Carayaca N7 jugó [1|0] por la derecha, cambiando extremos de 2|0 a 2|1 — ganó la ronda por dominó."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "matrizNivel6": null,
+          "n7Resumen": null,
+          "presionPuntos": null,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N7",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": true,
+            "rivalAnteriorA1Ficha": true,
+            "companeroA1Ficha": true,
+            "ultimaPintaRivalSiguiente": 1,
+            "ultimaPintaCompanero": 6
+          },
+          "creenciasResumen": null
+        }
+      ],
+      "auditoriaMC": null
+    }
+  ]
+}

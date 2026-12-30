@@ -33,6 +33,7 @@ const {
 
 const {
   crearBotDecisionService,
+  crearContextoServidorNivel7,
   cargarConfigDefecto,
   formatearRankingParaTelemetria
 } = require('./botDecisionService');
@@ -54,6 +55,22 @@ const {
 } = require('./auditorPartida');
 const { construirContextoBot } = require('./contextoBot');
 const { evaluarOpcionesMonteCarlo } = require('./monteCarlo');
+const {
+  CANALES_BOTS,
+  VELOCIDAD_BOTS_DEFECTO,
+  USAR_SENAL_RAPIDA_DEFECTO,
+  normalizarVelocidadBots,
+  obtenerPerfilVelocidadBots,
+  formatearNombreOficialNivel
+} = require('./catalogoNivelesBot');
+const {
+  resolverUsoSenalRapida,
+  esBotElegibleSenalRapida,
+  evaluarSenalRapida,
+  normalizarNivelUniforme,
+  calcularRitmoBotMs,
+  construirEventoSenalRapidaPublico
+} = require('./protocoloSenalRapida');
 
 const WIN_SCORE = 100;
 
@@ -98,35 +115,28 @@ function sumarMano(mano) {
   return total;
 }
 
-function normalizarNivelBot(nivel, defecto) {
-  if (typeof nivel === 'string') {
-    const limpio = nivel.trim().toUpperCase();
-    if (limpio === 'N4' || limpio === '4') return 4;
-    if (limpio === 'N3' || limpio === '3') return 3;
-    if (limpio === 'N2' || limpio === '2') return 2;
-    if (limpio === 'N1' || limpio === '1') return 1;
-  }
-  const n = Number(nivel);
-  if (n === 1 || n === 2 || n === 3 || n === 4) return n;
-  return defecto;
+function normalizarNivelBot(nivel, defecto = 5) {
+  return normalizarNivelUniforme(nivel, defecto, { canal: CANALES_BOTS.BOTS_IA });
 }
 
 /**
  * Calcula la demora restante (ms) para respetar un ritmo percibido de turno
- * (por defecto 4000-5000 ms en Bots Avanzados) descontando el cómputo real.
+ * según el nivel (`N1–N7`), `usarSenalRapida`, la señal `+` y `velocidadBots` (`rapida|normal|lenta`).
  */
-function calcularRitmoTurnoBotMs(config, sinTiemposAnimacion = false, rng = Math.random) {
-  if (sinTiemposAnimacion) {
-    return { minMs: 0, maxMs: 0, objetivoMs: 0 };
-  }
-  const ritmo = (config && config.ritmoTurnoMs) || {};
-  const ui = (config && config.tiemposUi) || {};
-  const minMs = typeof ritmo.min === 'number' ? ritmo.min : (ui.demoraMinBotMs || 4000);
-  const maxMs = typeof ritmo.max === 'number' ? ritmo.max : (ui.demoraMaxBotMs || 5000);
-  const piso = Math.max(0, Math.min(minMs, maxMs));
-  const techo = Math.max(piso, maxMs);
-  const objetivoMs = piso + Math.floor(rng() * (techo - piso + 1));
-  return { minMs: piso, maxMs: techo, objetivoMs };
+function calcularRitmoTurnoBotMs(config, sinTiemposAnimacion = false, rng = Math.random, opciones = null) {
+  const nivelOpcion = opciones ? Number(opciones.nivel) : 1;
+  const velocidadBots = opciones && opciones.velocidadBots
+    ? opciones.velocidadBots
+    : ((config && config.velocidadBotsPorDefecto) || VELOCIDAD_BOTS_DEFECTO);
+  return calcularRitmoBotMs({
+    nivelBot: Number.isFinite(nivelOpcion) ? nivelOpcion : 1,
+    senalRapida: Boolean(opciones && opciones.senalRapida),
+    usarSenalRapida: Boolean(opciones && opciones.usarSenalRapida === true),
+    velocidadBots,
+    config,
+    sinTiemposAnimacion,
+    rng
+  });
 }
 
 function calcularDemoraRestanteMs(objetivoMs, transcurridoMs, sinTiemposAnimacion = false) {
@@ -134,10 +144,33 @@ function calcularDemoraRestanteMs(objetivoMs, transcurridoMs, sinTiemposAnimacio
   return Math.max(0, Math.round(objetivoMs - Math.max(0, transcurridoMs)));
 }
 
+function resolverNivelUniformeMesa(nivelBots, nivelesPorBot, botIds, defecto) {
+  if (nivelBots !== null && nivelBots !== undefined && nivelBots !== '') {
+    return normalizarNivelBot(nivelBots, defecto);
+  }
+  if (nivelesPorBot && typeof nivelesPorBot === 'object') {
+    const candidato =
+      nivelesPorBot.uniforme ??
+      nivelesPorBot.asiento1 ??
+      nivelesPorBot[botIds[0]] ??
+      nivelesPorBot.asiento2 ??
+      nivelesPorBot[botIds[1]] ??
+      nivelesPorBot.asiento3 ??
+      nivelesPorBot[botIds[2]];
+    if (candidato !== null && candidato !== undefined && candidato !== '') {
+      return normalizarNivelBot(candidato, defecto);
+    }
+  }
+  return normalizarNivelBot(defecto, 5);
+}
+
 function crearSesionBotsAvanzados({
   sessionId,
   nombreHumano = 'Jugador',
+  nivelBots = null,
   nivelesPorBot = null,
+  velocidadBots = VELOCIDAD_BOTS_DEFECTO,
+  usarSenalRapida = USAR_SENAL_RAPIDA_DEFECTO,
   emitir,
   decisionService = null,
   sinTiemposAnimacion = false,
@@ -151,21 +184,49 @@ function crearSesionBotsAvanzados({
   const botEsteId = 'BOT_IA_ESTE';
   const botCompId = 'BOT_IA_COMPANERO';
   const botOesteId = 'BOT_IA_OESTE';
+  const botIdsLista = [botEsteId, botCompId, botOesteId];
+
+  const defectoUniforme =
+    config.nivelUniformePorDefecto ??
+    (config.nivelesPorDefecto && config.nivelesPorDefecto.asiento1) ??
+    5;
+  let nivelMesa = resolverNivelUniformeMesa(nivelBots, nivelesPorBot, botIdsLista, defectoUniforme);
+  let velocidadMesa = normalizarVelocidadBots(
+    velocidadBots,
+    config.velocidadBotsPorDefecto || VELOCIDAD_BOTS_DEFECTO
+  );
+  let usarSenalRapidaMesa = resolverUsoSenalRapida(nivelMesa, usarSenalRapida === true);
 
   const niveles = {
-    [botEsteId]: normalizarNivelBot(
-      nivelesPorBot && (nivelesPorBot[botEsteId] || nivelesPorBot.asiento1),
-      config.nivelesPorDefecto.asiento1
-    ),
-    [botCompId]: normalizarNivelBot(
-      nivelesPorBot && (nivelesPorBot[botCompId] || nivelesPorBot.asiento2),
-      config.nivelesPorDefecto.asiento2
-    ),
-    [botOesteId]: normalizarNivelBot(
-      nivelesPorBot && (nivelesPorBot[botOesteId] || nivelesPorBot.asiento3),
-      config.nivelesPorDefecto.asiento3
-    )
+    [botEsteId]: nivelMesa,
+    [botCompId]: nivelMesa,
+    [botOesteId]: nivelMesa
   };
+
+  function aplicarNivelUniforme(nuevoNivel) {
+    nivelMesa = normalizarNivelBot(nuevoNivel, nivelMesa);
+    usarSenalRapidaMesa = resolverUsoSenalRapida(nivelMesa, usarSenalRapidaMesa);
+    niveles[botEsteId] = nivelMesa;
+    niveles[botCompId] = nivelMesa;
+    niveles[botOesteId] = nivelMesa;
+    if (nivelMesa === 7 && state && !state.gameOver) {
+      modoEntrenamiento = false;
+      verFichasBots = false;
+    }
+    if (memoria && memoria.meta) {
+      memoria.meta.nivelBotsMesa = nivelMesa;
+      memoria.meta.usarSenalRapida = usarSenalRapidaMesa;
+    }
+    if (memoria && memoria.jugadores) {
+      for (let i = 0; i < botIdsLista.length; i++) {
+        const bid = botIdsLista[i];
+        if (memoria.jugadores[bid]) {
+          memoria.jugadores[bid].esBot = true;
+          memoria.jugadores[bid].nivelBot = nivelMesa;
+        }
+      }
+    }
+  }
 
   let nombreJugador = String(nombreHumano || 'Jugador').trim().slice(0, 25) || 'Jugador';
 
@@ -186,7 +247,12 @@ function crearSesionBotsAvanzados({
   }
 
   const turnOrder = [humanId, botEsteId, botCompId, botOesteId];
-  const memoria = crearMemoriaPublica({ partidaId: sessionId, metaPuntos: WIN_SCORE });
+  const memoria = crearMemoriaPublica({
+    partidaId: sessionId,
+    metaPuntos: WIN_SCORE,
+    nivelBotsMesa: nivelMesa,
+    usarSenalRapida: usarSenalRapidaMesa
+  });
 
   let state = null;
   let pausado = false;
@@ -195,6 +261,7 @@ function crearSesionBotsAvanzados({
   let stopped = false;
   let llamadasGeminiUsadas = 0;
   let turnoToken = 0;
+  let senalRapidaSeq = 0;
   let botPensando = false;
 
   let inicioRondaTimer = null;
@@ -208,6 +275,17 @@ function crearSesionBotsAvanzados({
   let partidaGuardadaId = null;
   let rondasGuardadas = [];
   let marcadorInicioRonda = { team1: 0, team2: 0 };
+  let ttManoN7 = { A: new Map(), B: new Map() };
+
+  function limpiarTtManoN7() {
+    if (ttManoN7.A) ttManoN7.A.clear();
+    if (ttManoN7.B) ttManoN7.B.clear();
+    ttManoN7 = { A: new Map(), B: new Map() };
+  }
+
+  function esBloqueoJuegoLimpioN7() {
+    return Boolean(nivelMesa === 7 && (!state || !state.gameOver));
+  }
 
   function limpiarTimersBot() {
     if (botTimer) { clearTimeout(botTimer); botTimer = null; }
@@ -250,7 +328,8 @@ function crearSesionBotsAvanzados({
   }
 
   function sanitizarHistorialParaCliente() {
-    const mostrarTodo = Boolean(modoEntrenamiento || verFichasBots || (state && state.gameOver));
+    const bloqueoN7 = esBloqueoJuegoLimpioN7();
+    const mostrarTodo = !bloqueoN7 && Boolean(modoEntrenamiento || verFichasBots || (state && state.gameOver));
     return historialDecisiones.map((entry) => {
       if (mostrarTodo || entry.esHumano) {
         return { ...entry, ocultoPorAntiSpoiler: false };
@@ -258,16 +337,34 @@ function crearSesionBotsAvanzados({
 
       // Modo Juego Limpio: no revelar otras fichas en mano del bot mientras la ronda sigue viva,
       // pero sí conservar los hechos 100% públicos de la mesa (detallePublico).
+      const esJugadaN7Oculta =
+        entry.nivel === 7 &&
+        entry.origen !== 'paso' &&
+        entry.origen !== 'obligada';
       const ocultarMotivo =
+        esJugadaN7Oculta ||
         entry.origen === 'gemini' ||
         entry.origen === 'monte_carlo' ||
         entry.origen === 'solver_exacto' ||
+        entry.origen === 'pimc_solver' ||
+        entry.origen === 'solver_puro_sudoku' ||
         entry.origen === 'auto_domino_2_fichas' ||
         entry.origen === 'heuristica_n1' ||
         entry.origen === 'fallback_mc' ||
         entry.origen === 'n4_consenso' ||
         entry.origen === 'n4_desempate_mc_bloqueo' ||
-        entry.origen === 'n4_fallback_local';
+        entry.origen === 'n4_fallback_local' ||
+        entry.origen === 'n5_consenso' ||
+        entry.origen === 'n5_utilidad_tactica' ||
+        entry.origen === 'n5_fallback_local' ||
+        entry.origen === 'n6_solver_exacto' ||
+        entry.origen === 'n6_consenso' ||
+        entry.origen === 'n6_utilidad_tactica' ||
+        entry.origen === 'n6_fallback_local' ||
+        entry.origen === 'n7_solver_exacto' ||
+        entry.origen === 'n7_solver_acotado' ||
+        entry.origen === 'n7_fallback_estatico' ||
+        entry.origen === 'n7_fallback_sin_reparto';
 
       return {
         turno: entry.turno,
@@ -281,7 +378,9 @@ function crearSesionBotsAvanzados({
         ficha: entry.ficha,
         extremo: entry.extremo,
         motivo: ocultarMotivo
-          ? 'Decisión completada (activa Modo Entrenamiento o termina la ronda para ver alternativas evaluadas).'
+          ? (bloqueoN7
+              ? 'Decisión completada (en Nivel 7 el análisis completo se desbloquea al terminar la ronda).'
+              : 'Decisión completada (activa Modo Entrenamiento o termina la ronda para ver alternativas evaluadas).')
           : entry.motivo,
         tiempoMs: entry.tiempoMs,
         usoGemini: entry.usoGemini,
@@ -291,6 +390,10 @@ function crearSesionBotsAvanzados({
         rankingN1: [],
         respuestaGemini: null,
         matrizNivel4: null,
+        matrizNivel5: null,
+        matrizNivel6: null,
+        n7Resumen: null,
+        presionPuntos: null,
         fuenteSimulacion: null,
         solverFinales: null,
         autoDomino2Fichas: null,
@@ -305,7 +408,8 @@ function crearSesionBotsAvanzados({
   function construirEstadoParaCliente() {
     if (!state) return null;
 
-    const revelarTodo = Boolean(state.gameOver || verFichasBots);
+    const bloqueoJuegoLimpioN7 = esBloqueoJuegoLimpioN7();
+    const revelarTodo = Boolean(state.gameOver || (!bloqueoJuegoLimpioN7 && verFichasBots));
     const handsVisibles = {};
     const dealtVisibles = {};
 
@@ -331,6 +435,30 @@ function crearSesionBotsAvanzados({
     }
 
     const resumenPub = obtenerResumenPublico(memoria);
+    // Cero ayudas de deducción humanas: omitir fallasSenalRapida del estado enviado al cliente.
+    const jugadoresPublicosSinDeducciones = {};
+    const idsResumen = Object.keys(resumenPub.jugadores || {});
+    for (let i = 0; i < idsResumen.length; i++) {
+      const id = idsResumen[i];
+      const { fallasSenalRapida: _omitida, ...restoJugador } = resumenPub.jugadores[id];
+      jugadoresPublicosSinDeducciones[id] = restoJugador;
+    }
+
+    const limiteGeminiMano = nivelMesa === 7
+      ? 0
+      : (nivelMesa === 5 || nivelMesa === 6)
+        ? Math.max(
+            Number(config.gemini.maxLlamadasPorMano) || 4,
+            Number((nivelMesa === 6 ? config.nivel6 : config.nivel5) && (nivelMesa === 6 ? config.nivel6 : config.nivel5).maxLlamadasGeminiMano) ||
+              Number(config.nivel5 && config.nivel5.maxLlamadasGeminiMano) ||
+              21
+          )
+        : nivelMesa === 4
+          ? Math.max(
+              Number(config.gemini.maxLlamadasPorMano) || 4,
+              Number(config.nivel4 && config.nivel4.maxLlamadasGeminiMano) || 21
+            )
+          : config.gemini.maxLlamadasPorMano;
 
     return {
       ...state,
@@ -344,25 +472,39 @@ function crearSesionBotsAvanzados({
       botsIaMeta: {
         sessionId,
         humanPlayerId: humanId,
+        nivelBots: nivelMesa,
+        nivelBotsEtiqueta: formatearNombreOficialNivel(nivelMesa),
+        velocidadBots: velocidadMesa,
+        velocidadBotsEtiqueta: obtenerPerfilVelocidadBots(velocidadMesa).etiqueta,
+        usarSenalRapida: usarSenalRapidaMesa,
+        esRayosX: nivelMesa === 7,
         nivelesPorBot: { ...niveles },
         llamadasGeminiUsadas,
-        limiteGeminiMano: Object.values(niveles).includes(4)
-          ? Math.max(
-              Number(config.gemini.maxLlamadasPorMano) || 4,
-              Number(config.nivel4 && config.nivel4.maxLlamadasGeminiMano) || 21
-            )
-          : config.gemini.maxLlamadasPorMano,
-        ritmoTurnoMs: config.ritmoTurnoMs || { min: 4000, max: 5000 },
+        limiteGeminiMano,
+        ritmoTurnoMs: obtenerPerfilVelocidadBots(velocidadMesa).ritmoN1N4Ms,
+        ritmoNivel5Ms: usarSenalRapidaMesa
+          ? {
+              rapido: obtenerPerfilVelocidadBots(velocidadMesa).ritmoRapidoMs,
+              normal: obtenerPerfilVelocidadBots(velocidadMesa).ritmoNormalMs
+            }
+          : null,
+        ritmoNivel7Ms: nivelMesa === 7 && usarSenalRapidaMesa
+          ? {
+              rapido: obtenerPerfilVelocidadBots(velocidadMesa).ritmoRapidoMs,
+              normal: obtenerPerfilVelocidadBots(velocidadMesa).ritmoNormalMs
+            }
+          : null,
         geminiDisponible: estaGeminiDisponible(),
-        modoEntrenamiento,
-        verFichasBots,
+        modoEntrenamiento: bloqueoJuegoLimpioN7 ? false : modoEntrenamiento,
+        verFichasBots: bloqueoJuegoLimpioN7 ? false : verFichasBots,
+        bloqueoJuegoLimpioN7,
         partidaGuardadaId,
         rondasGuardadasCount: rondasGuardadas.length,
         botPensando,
         resumenPublico: {
           inventarioPintas: resumenPub.inventarioPintas,
           pintasMuertas: resumenPub.pintasMuertas,
-          jugadores: resumenPub.jugadores
+          jugadores: jugadoresPublicosSinDeducciones
         }
       },
       historialDecisiones: sanitizarHistorialParaCliente()
@@ -383,11 +525,13 @@ function crearSesionBotsAvanzados({
     roundNumber = 1
   } = {}) {
     limpiarTimers();
+    limpiarTtManoN7();
     turnoToken += 1;
     botPensando = false;
     llamadasGeminiUsadas = 0;
     historialDecisiones = [];
     ultimoCoachCache = null;
+    limpiarTtManoN7();
 
     const hands = repartirManos();
     const dealtHands = {};
@@ -444,6 +588,7 @@ function crearSesionBotsAvanzados({
       lastPassedId: null,
       turnLocked: !sinTiemposAnimacion,
       ultimaJugada: null,
+      senalRapidaEvento: null,
       feed: []
     };
 
@@ -451,12 +596,16 @@ function crearSesionBotsAvanzados({
       manoNumero: roundNumber,
       salidorId: starter,
       requireDoubleSix,
+      nivelBotsMesa: nivelMesa,
+      usarSenalRapida: usarSenalRapidaMesa,
       marcador: { A: teamScores.team1, B: teamScores.team2 },
       jugadores: players.map((p) => ({
         id: p.id,
         nombre: p.name,
         equipo: obtenerEquipo(p.id) === 'team1' ? 'A' : 'B',
         asiento: p.silla,
+        esBot: p.type === 'bot',
+        nivelBot: p.type === 'bot' ? nivelMesa : null,
         fichasEnMano: hands[p.id].length
       }))
     });
@@ -511,7 +660,7 @@ function crearSesionBotsAvanzados({
     const acciones = (memoria.tablero.historialCompleto || []).map((h, idx) => {
       const dec = historialDecisiones[idx] || null;
       const esPase = h.accion === 'PASO' || !h.ficha;
-      return {
+      const accionBase = {
         paso: idx + 1,
         jugadorId: h.jugadorId,
         tipo: esPase ? 'pasar' : 'jugar',
@@ -523,10 +672,16 @@ function crearSesionBotsAvanzados({
           ? dec.detallePublico.resumenPublico
           : (esPase ? 'Paso oficial' : '')
       };
+      if (usarSenalRapidaMesa && !esPase) {
+        accionBase.senalRapida = Boolean(h.senalRapida);
+      }
+      return accionBase;
     });
 
     return {
       partidaId: partidaGuardadaId || sessionId,
+      nivelBots: nivelMesa,
+      usarSenalRapida: usarSenalRapidaMesa,
       roundNumber: state.roundNumber,
       fecha: new Date().toISOString(),
       salidorId: state.starter,
@@ -543,6 +698,7 @@ function crearSesionBotsAvanzados({
 
   function finalizarRonda(reason, ganadorDominoId = null) {
     limpiarTimers();
+    limpiarTtManoN7();
     turnoToken += 1;
     botPensando = false;
 
@@ -622,6 +778,8 @@ function crearSesionBotsAvanzados({
             partidaGuardadaId,
             {
               nombreHumano: nombreJugador,
+              nivelBots: nivelMesa,
+              usarSenalRapida: usarSenalRapidaMesa,
               nivelesPorBot: { ...niveles },
               equipos: state.teams,
               marcador: { ...state.teamScores },
@@ -652,7 +810,7 @@ function crearSesionBotsAvanzados({
     }
   }
 
-  function ejecutarJugada(playerId, tile, extreme, decisionMeta = null) {
+  function ejecutarJugada(playerId, tile, extreme, decisionMeta = null, senalRapidaFlag = false) {
     if (!state || state.gameOver) return { ok: false, error: 'La ronda ya finalizó' };
     if (state.barajando) return { ok: false, error: 'Espera a que termine el reparto' };
     if (state.currentTurn !== playerId) return { ok: false, error: 'No es tu turno' };
@@ -674,6 +832,15 @@ function crearSesionBotsAvanzados({
       leftValue: state.extremes.leftValue,
       rightValue: state.extremes.rightValue
     };
+    const esHumanoActor = playerId === humanId;
+    const esSalidaAntes = state.board.length === 0;
+    const pintaGolpeadaAntes = !esSalidaAntes
+      ? (extremeNorm === 'LEFT' ? extremosAntes.leftValue : extremeNorm === 'RIGHT' ? extremosAntes.rightValue : null)
+      : null;
+    const manoAntesCopia = esHumanoActor && usarSenalRapidaMesa
+      ? mano.map((t) => ({ left: t.left, right: t.right }))
+      : null;
+
     const nuevosExtremos = calcularExtremosTrasColocar(fichaReal, extremeNorm);
     mano.splice(idxMano, 1);
 
@@ -694,6 +861,34 @@ function crearSesionBotsAvanzados({
     };
 
     const proximo = nextTurn(playerId, state);
+    const nivelActor = esHumanoActor ? null : niveles[playerId];
+    let emitioSenalRapida = false;
+    if (esHumanoActor) {
+      if (manoAntesCopia) {
+        const umbralSalidaLibre =
+          config && config.nivel5 && typeof config.nivel5.umbralSalidaLibreFuerte === 'number'
+            ? config.nivel5.umbralSalidaLibreFuerte
+            : 3;
+        emitioSenalRapida = Boolean(evaluarSenalRapida({
+          nivelMesa,
+          usarSenalRapida: usarSenalRapidaMesa,
+          esHumano: true,
+          manoAntes: manoAntesCopia,
+          ficha: fichaReal,
+          extremo: extremeNorm,
+          esSalida: esSalidaAntes,
+          esSalidaObligada: Boolean(esSalidaAntes && state.requireDoubleSix),
+          pintaGolpeada: pintaGolpeadaAntes,
+          umbralSalidaLibre
+        }).senalRapida);
+      }
+    } else {
+      emitioSenalRapida = Boolean(
+        typeof nivelActor === 'number' &&
+        resolverUsoSenalRapida(nivelActor, usarSenalRapidaMesa) &&
+        senalRapidaFlag === true
+      );
+    }
 
     // Actualizar MemoriaPublica autocontenida
     registrarJugada(memoria, {
@@ -702,8 +897,25 @@ function crearSesionBotsAvanzados({
       extremo: extremeNorm,
       extremosResultantes: nuevosExtremos,
       proximoTurno: proximo,
+      esHumano: esHumanoActor,
+      nivelBot: nivelActor,
+      usarSenalRapida: usarSenalRapidaMesa,
+      senalRapida: emitioSenalRapida,
       tiempoMs: decisionMeta ? decisionMeta.tiempoMs : null
     });
+
+    if (emitioSenalRapida) {
+      senalRapidaSeq += 1;
+      state.senalRapidaEvento = construirEventoSenalRapidaPublico({
+        seq: senalRapidaSeq,
+        playerId,
+        turno: memoria.meta.turnoActual,
+        ronda: state.roundNumber,
+        config
+      });
+    } else {
+      state.senalRapidaEvento = null;
+    }
 
     if (decisionMeta && decisionMeta.usoGemini) {
       llamadasGeminiUsadas += 1;
@@ -794,6 +1006,11 @@ function crearSesionBotsAvanzados({
       rankingN1: decisionMeta && Array.isArray(decisionMeta.rankingN1) ? decisionMeta.rankingN1 : [],
       respuestaGemini: decisionMeta ? (decisionMeta.respuestaGemini || null) : null,
       matrizNivel4: decisionMeta ? (decisionMeta.matrizNivel4 || null) : null,
+      matrizNivel5: decisionMeta ? (decisionMeta.matrizNivel5 || null) : null,
+      matrizNivel6: decisionMeta ? (decisionMeta.matrizNivel6 || null) : null,
+      n7Resumen: decisionMeta ? (decisionMeta.n7Resumen || null) : null,
+      presionPuntos: decisionMeta ? (decisionMeta.presionPuntos || null) : null,
+      ...(usarSenalRapidaMesa ? { senalRapida: emitioSenalRapida } : {}),
       fuenteSimulacion: decisionMeta ? (decisionMeta.fuenteSimulacion || null) : null,
       solverFinales: decisionMeta ? (decisionMeta.solverFinales || null) : null,
       autoDomino2Fichas: decisionMeta ? (decisionMeta.autoDomino2Fichas || null) : null,
@@ -837,6 +1054,7 @@ function crearSesionBotsAvanzados({
 
     state.consecutivePasses += 1;
     state.lastPassedId = playerId;
+    state.senalRapidaEvento = null;
 
     if (!state.fallasDetectadas[playerId]) {
       state.fallasDetectadas[playerId] = [];
@@ -925,10 +1143,8 @@ function crearSesionBotsAvanzados({
     }
 
     const tokenEsperado = turnoToken;
-    const nivelBot = niveles[actualId] || 2;
-    const ritmoTurno = calcularRitmoTurnoBotMs(config, sinTiemposAnimacion);
+    const nivelBot = niveles[actualId] || nivelMesa;
     const demoraPasoMs = sinTiemposAnimacion ? 0 : (config.tiemposUi.demoraPasoMs || 3500);
-    const demoraObjetivoMs = ritmoTurno.objetivoMs;
     const tInicio = Date.now();
 
     // Si el bot no tiene jugadas legales -> esperar pausa natural antes de anunciar el paso
@@ -953,7 +1169,7 @@ function crearSesionBotsAvanzados({
           rankingMC: [],
           respuestaGemini: null,
           usoGemini: false
-        });
+        }, false);
         if (res && res.ok) return;
       }
       const resPaso = ejecutarPaso(actualId);
@@ -963,7 +1179,7 @@ function crearSesionBotsAvanzados({
       }
     };
 
-    const aplicarDecisionBot = (accion) => {
+    const aplicarDecisionBot = (accion, esSenalRapidaBot = false) => {
       advanceTimer = null;
       botPensando = false;
       if (stopped || !state || state.gameOver || tokenEsperado !== turnoToken) return;
@@ -982,7 +1198,13 @@ function crearSesionBotsAvanzados({
           return;
         }
 
-        const aplicada = ejecutarJugada(actualId, accion.tile, accion.extreme, accion.decisionMeta);
+        const aplicada = ejecutarJugada(
+          actualId,
+          accion.tile,
+          accion.extreme,
+          accion.decisionMeta,
+          esSenalRapidaBot
+        );
         if (!aplicada.ok) {
           // Respaldo absoluto contra cualquier desfase: primera jugada legal de game-engine
           aplicarRespaldoLegal(aplicada.error);
@@ -1001,30 +1223,58 @@ function crearSesionBotsAvanzados({
       emitirEstado();
 
       const cfgNivel = (config.niveles && config.niveles[String(nivelBot)]) || {};
-      const timeoutMcEsperado = nivelBot === 4
-        ? (Number(config.nivel4 && config.nivel4.timeoutMcMs) || 1500)
-        : (Number(cfgNivel.timeoutMs) || 1000);
-      const timeoutGemEsperado = nivelBot === 4
-        ? (Number(config.nivel4 && config.nivel4.timeoutGeminiMs) || 2000)
-        : (Number(config.gemini && config.gemini.timeoutMs) || 2600);
+      const timeoutMcEsperado = nivelBot === 7
+        ? (Number(config.nivel7 && config.nivel7.timeoutTotalMs) || 700)
+        : nivelBot === 6
+          ? (Number(config.nivel6 && config.nivel6.timeoutTotalMs) || 1500)
+          : nivelBot === 5
+            ? (Number(config.nivel5 && config.nivel5.timeoutMcMs) || Number(config.nivel4 && config.nivel4.timeoutMcMs) || 1500)
+            : nivelBot === 4
+              ? (Number(config.nivel4 && config.nivel4.timeoutMcMs) || 1500)
+              : (Number(cfgNivel.timeoutMs) || 1000);
+      const timeoutGemEsperado = nivelBot === 7
+        ? 0
+        : nivelBot === 6
+          ? (Number(config.nivel6 && config.nivel6.timeoutGeminiMs) || Number(config.nivel5 && config.nivel5.timeoutGeminiMs) || 2000)
+          : nivelBot === 5
+            ? (Number(config.nivel5 && config.nivel5.timeoutGeminiMs) || Number(config.nivel4 && config.nivel4.timeoutGeminiMs) || 2000)
+            : nivelBot === 4
+              ? (Number(config.nivel4 && config.nivel4.timeoutGeminiMs) || 2000)
+              : (Number(config.gemini && config.gemini.timeoutMs) || 2600);
       const limiteGuardiaMs = typeof limiteGuardiaBotMs === 'number' && limiteGuardiaBotMs > 0
         ? limiteGuardiaBotMs
         : Math.max(4500, timeoutMcEsperado + timeoutGemEsperado + 1500);
-      const maxLlamadasBot = nivelBot === 4
-        ? (Number(config.nivel4 && config.nivel4.maxLlamadasGeminiMano) || 21)
-        : config.gemini.maxLlamadasPorMano;
+      const maxLlamadasBot = nivelBot === 7
+        ? 0
+        : nivelBot === 6
+          ? (Number(config.nivel6 && config.nivel6.maxLlamadasGeminiMano) || Number(config.nivel5 && config.nivel5.maxLlamadasGeminiMano) || 21)
+          : nivelBot === 5
+            ? (Number(config.nivel5 && config.nivel5.maxLlamadasGeminiMano) || Number(config.nivel4 && config.nivel4.maxLlamadasGeminiMano) || 21)
+            : nivelBot === 4
+              ? (Number(config.nivel4 && config.nivel4.maxLlamadasGeminiMano) || 21)
+              : config.gemini.maxLlamadasPorMano;
 
       let accionCalculada = null;
       let timerGuardiaLocal = null;
       try {
         const manoBot = (state.hands[actualId] || []).map((t) => ({ left: t.left, right: t.right }));
+        const contextoServidorN7 = nivelBot === 7
+          ? crearContextoServidorNivel7({
+              manosReales: state.hands,
+              canal: CANALES_BOTS.BOTS_IA,
+              ttPorEquipo: ttManoN7
+            })
+          : null;
         const promesaDecision = Promise.resolve().then(() =>
           service.getMove(memoria, actualId, manoBot, {
             nivel: nivelBot,
+            usarSenalRapida: usarSenalRapidaMesa,
             requireDoubleSix: state.requireDoubleSix,
+            permitirGemini: nivelBot !== 7,
             llamadasGeminiUsadas,
-            maxLlamadasPorMano: maxLlamadasBot
-          })
+            maxLlamadasPorMano: maxLlamadasBot,
+            companeroEsHumano: actualId === botCompId
+          }, contextoServidorN7)
         );
         // Evitar rechazo no controlado si el watchdog vence antes de que resuelva la promesa
         promesaDecision.catch(() => {});
@@ -1080,31 +1330,63 @@ function crearSesionBotsAvanzados({
         return;
       }
 
+      const esSenalRapidaBot = Boolean(
+        esBotElegibleSenalRapida(nivelBot, false, usarSenalRapidaMesa) &&
+        accionCalculada &&
+        !accionCalculada.pasar &&
+        accionCalculada.tile &&
+        accionCalculada.senalRapida === true
+      );
+      const ritmoTurno = calcularRitmoTurnoBotMs(config, sinTiemposAnimacion, Math.random, {
+        nivel: nivelBot,
+        senalRapida: esSenalRapidaBot,
+        usarSenalRapida: usarSenalRapidaMesa,
+        velocidadBots: velocidadMesa
+      });
       const transcurridoMs = Date.now() - tInicio;
-      const restanteMs = calcularDemoraRestanteMs(demoraObjetivoMs, transcurridoMs, sinTiemposAnimacion);
+      const restanteMs = calcularDemoraRestanteMs(ritmoTurno.objetivoMs, transcurridoMs, sinTiemposAnimacion);
 
       if (restanteMs > 0) {
-        advanceTimer = setTimeout(() => aplicarDecisionBot(accionCalculada), restanteMs);
+        advanceTimer = setTimeout(() => aplicarDecisionBot(accionCalculada, esSenalRapidaBot), restanteMs);
       } else {
-        aplicarDecisionBot(accionCalculada);
+        aplicarDecisionBot(accionCalculada, esSenalRapidaBot);
       }
     }, 0);
   }
 
-  function configurar({ nombreJugador: nuevoNombre, nivelesPorBot: nuevosNiveles } = {}) {
+  function configurar({
+    nombreJugador: nuevoNombre,
+    nivelBots: nuevoNivelBots,
+    nivelesPorBot: nuevosNiveles,
+    velocidadBots: nuevaVelocidad,
+    usarSenalRapida: nuevoUsarSenalRapida
+  } = {}) {
     if (nuevoNombre && typeof nuevoNombre === 'string') {
       const limpio = nuevoNombre.trim().slice(0, 25);
       if (limpio) nombreJugador = limpio;
     }
-    if (nuevosNiveles && typeof nuevosNiveles === 'object') {
-      if (nuevosNiveles.asiento1 !== undefined || nuevosNiveles[botEsteId] !== undefined) {
-        niveles[botEsteId] = normalizarNivelBot(nuevosNiveles[botEsteId] ?? nuevosNiveles.asiento1, niveles[botEsteId]);
+    if (nuevaVelocidad !== undefined && nuevaVelocidad !== null && nuevaVelocidad !== '') {
+      velocidadMesa = normalizarVelocidadBots(nuevaVelocidad, velocidadMesa);
+    }
+    if (nuevoNivelBots !== undefined && nuevoNivelBots !== null && nuevoNivelBots !== '') {
+      aplicarNivelUniforme(nuevoNivelBots);
+    } else if (nuevosNiveles && typeof nuevosNiveles === 'object') {
+      const candidato =
+        nuevosNiveles.uniforme ??
+        nuevosNiveles.asiento1 ??
+        nuevosNiveles[botEsteId] ??
+        nuevosNiveles.asiento2 ??
+        nuevosNiveles[botCompId] ??
+        nuevosNiveles.asiento3 ??
+        nuevosNiveles[botOesteId];
+      if (candidato !== undefined && candidato !== null && candidato !== '') {
+        aplicarNivelUniforme(candidato);
       }
-      if (nuevosNiveles.asiento2 !== undefined || nuevosNiveles[botCompId] !== undefined) {
-        niveles[botCompId] = normalizarNivelBot(nuevosNiveles[botCompId] ?? nuevosNiveles.asiento2, niveles[botCompId]);
-      }
-      if (nuevosNiveles.asiento3 !== undefined || nuevosNiveles[botOesteId] !== undefined) {
-        niveles[botOesteId] = normalizarNivelBot(nuevosNiveles[botOesteId] ?? nuevosNiveles.asiento3, niveles[botOesteId]);
+    }
+    if (typeof nuevoUsarSenalRapida === 'boolean') {
+      usarSenalRapidaMesa = resolverUsoSenalRapida(nivelMesa, nuevoUsarSenalRapida);
+      if (memoria && memoria.meta) {
+        memoria.meta.usarSenalRapida = usarSenalRapidaMesa;
       }
     }
     if (state) {
@@ -1130,11 +1412,21 @@ function crearSesionBotsAvanzados({
   }
 
   function setModoEntrenamiento(valor) {
+    if (esBloqueoJuegoLimpioN7()) {
+      modoEntrenamiento = false;
+      emitirEstado();
+      return;
+    }
     modoEntrenamiento = Boolean(valor);
     emitirEstado();
   }
 
   function setVerFichasBots(valor) {
+    if (esBloqueoJuegoLimpioN7()) {
+      verFichasBots = false;
+      emitirEstado();
+      return;
+    }
     verFichasBots = Boolean(valor);
     emitirEstado();
   }
@@ -1357,6 +1649,13 @@ function crearSesionBotsAvanzados({
    */
   async function auditarRondaSesion(numeroRonda = null, opciones = {}) {
     if (opciones && opciones.enVivo && state && !state.gameOver) {
+      if (nivelMesa === 7) {
+        return {
+          ok: false,
+          bloqueadoPorNivel7: true,
+          error: 'En Nivel 7 (Dios — Rayos X), la auditoría y revelación completa se habilitan únicamente al finalizar la ronda o en el replay post-ronda.'
+        };
+      }
       if (!verFichasBots) {
         return {
           ok: false,
@@ -1429,7 +1728,9 @@ function crearSesionBotsAvanzados({
       return { ok: false, error: 'No se encontró la jugada solicitada.' };
     }
 
-    const puedeVerManosBots = Boolean(verFichasBots || state.gameOver);
+    const puedeVerManosBots = nivelMesa === 7
+      ? Boolean(state.gameOver)
+      : Boolean(verFichasBots || state.gameOver);
     const esActorHumano = accion.jugadorId === humanId;
     const ocultoPorJuegoLimpio = !puedeVerManosBots && !esActorHumano;
 
@@ -1439,7 +1740,9 @@ function crearSesionBotsAvanzados({
 
     if (!ocultoPorJuegoLimpio && accion.tipo === 'jugar') {
       const ctx = construirContextoBot(recon.memoria, accion.jugadorId, manoActor, {
-        requireDoubleSix: Boolean(datosRonda.requireDoubleSix)
+        requireDoubleSix: Boolean(datosRonda.requireDoubleSix),
+        esHumano: esActorHumano,
+        nivelBot: esActorHumano ? null : (niveles[accion.jugadorId] || nivelMesa)
       });
       oxigenoOculto = ctx.oxigenoOculto;
       if (ctx.candidatas.length >= 1) {
@@ -1494,9 +1797,46 @@ function crearSesionBotsAvanzados({
     };
   }
 
+  /**
+   * Devuelve el snapshot de partida completa con las rondas YA FINALIZADAS (100% anti-spoiler)
+   * para el Modal "Tutor de Partida IA".
+   */
+  function obtenerPartidaCompletaParaTutor() {
+    if (!state) {
+      return { ok: false, error: 'No hay una partida activa.' };
+    }
+    const rondas = rondasGuardadas.length > 0
+      ? [...rondasGuardadas]
+      : (state.gameOver ? [construirDatosRondaActual(matchHistory[matchHistory.length - 1] || null)].filter(Boolean) : []);
+
+    if (rondas.length === 0) {
+      return {
+        ok: false,
+        error: 'El Tutor de Partida IA se habilita al finalizar al menos una mano o la partida completa.'
+      };
+    }
+
+    return {
+      ok: true,
+      partida: {
+        partidaId: partidaGuardadaId,
+        nombreHumano: nombreJugador,
+        nivelBots: nivelMesa,
+        usarSenalRapida: usarSenalRapidaMesa,
+        nivelesPorBot: { ...niveles },
+        equipos: state.teams,
+        marcador: { ...state.teamScores },
+        finalizada: Boolean(state.matchWinnerTeamId),
+        ganadorPartidoTeamId: state.matchWinnerTeamId || null,
+        rondas
+      }
+    };
+  }
+
   function stop() {
     stopped = true;
     limpiarTimers();
+    limpiarTtManoN7();
   }
 
   return {
@@ -1513,6 +1853,7 @@ function crearSesionBotsAvanzados({
     obtenerEstadoParaCliente: construirEstadoParaCliente,
     obtenerHistorialFiltrado: sanitizarHistorialParaCliente,
     obtenerReplayRonda,
+    obtenerPartidaCompletaParaTutor,
     auditarRondaSesion,
     preguntarJugadaEnVivo,
     consultarCoachHumanoMC,

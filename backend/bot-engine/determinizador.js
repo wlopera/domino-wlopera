@@ -57,6 +57,25 @@ function calcularPesoMundo(manos, pesosPorJugador) {
   return Math.max(1e-12, producto);
 }
 
+function construirFallasEfectivas(obj, opciones = {}) {
+  const fallas = new Set(obj.fallasConfirmadas || []);
+  if (opciones.interpretarSenalRapida === true && Array.isArray(obj.fallasSenalRapida)) {
+    for (let i = 0; i < obj.fallasSenalRapida.length; i++) {
+      fallas.add(obj.fallasSenalRapida[i]);
+    }
+  }
+  if (
+    opciones.fallasExtraPorJugador &&
+    Array.isArray(opciones.fallasExtraPorJugador[obj.id])
+  ) {
+    const extra = opciones.fallasExtraPorJugador[obj.id];
+    for (let i = 0; i < extra.length; i++) {
+      fallas.add(extra[i]);
+    }
+  }
+  return fallas;
+}
+
 function jugadorPuedeRecibirFicha(ficha, fallasSet, jugadorId = null, dominiosPorClave = null) {
   if (fallasSet.has(ficha.left)) return false;
   if (fallasSet.has(ficha.right)) return false;
@@ -90,7 +109,8 @@ function intentarAsignacionMRV(
   objetivos,
   rng,
   pesosPorJugador = null,
-  dominiosPorClave = null
+  dominiosPorClave = null,
+  opcionesFallas = null
 ) {
   const manos = {};
   const cupos = {};
@@ -100,7 +120,7 @@ function intentarAsignacionMRV(
     const obj = objetivos[i];
     manos[obj.id] = [];
     cupos[obj.id] = obj.fichasEnMano;
-    fallasPorId[obj.id] = new Set(obj.fallasConfirmadas || []);
+    fallasPorId[obj.id] = construirFallasEfectivas(obj, opcionesFallas || {});
   }
 
   // Anotar opciones válidas por ficha y ordenar por menor cantidad de candidatos (MRV)
@@ -168,7 +188,8 @@ function intentarBacktrackingAcotado(
   objetivos,
   maxNodos = 600,
   pesosPorJugador = null,
-  dominiosPorClave = null
+  dominiosPorClave = null,
+  opcionesFallas = null
 ) {
   const manos = {};
   const cupos = {};
@@ -178,7 +199,7 @@ function intentarBacktrackingAcotado(
     const obj = objetivos[i];
     manos[obj.id] = [];
     cupos[obj.id] = obj.fichasEnMano;
-    fallasPorId[obj.id] = new Set(obj.fallasConfirmadas || []);
+    fallasPorId[obj.id] = construirFallasEfectivas(obj, opcionesFallas || {});
   }
 
   // Ordenar fichas de más restringidas a menos restringidas
@@ -274,7 +295,8 @@ function generarDeterminizacion(fichasOcultas, otrosJugadores, opciones = {}) {
       otrosJugadores,
       rng,
       pesosPorJugador,
-      dominiosPorClave
+      dominiosPorClave,
+      opciones
     );
     if (manos) {
       return {
@@ -292,7 +314,8 @@ function generarDeterminizacion(fichasOcultas, otrosJugadores, opciones = {}) {
     otrosJugadores,
     600,
     pesosPorJugador,
-    dominiosPorClave
+    dominiosPorClave,
+    opciones
   );
   if (respaldo) {
     return {

@@ -23,8 +23,13 @@ const {
   construirModeloCreencias,
   deducirCapaExacta
 } = require('./modeloCreencias');
+const {
+  esBotElegibleSenalRapida,
+  resolverUsoSenalRapida
+} = require('./protocoloSenalRapida');
 
 const TOTAL_PIPS_MAZO = 168;
+const UMBRAL_FICHA_PESADA_PIPS = 9;
 const TRANCA_EXACTA_DEFECTO = Object.freeze({
   maxFichasOcultasExacto: 9,
   maxNodosExacto: 2500,
@@ -434,21 +439,39 @@ function calcularCotasPipsCompaneroCapaA(
   pesosPorJugador = null,
   opciones = {}
 ) {
+  const combinarFallas = (jugador) => {
+    const lista = [...(jugador.fallasConfirmadas || [])];
+    const emisorElegible =
+      opciones.interpretarSenalRapida === true &&
+      (typeof jugador.nivelBot === 'number'
+        ? esBotElegibleSenalRapida(jugador.nivelBot, false, true)
+        : true);
+    if (emisorElegible && Array.isArray(jugador.fallasSenalRapida)) {
+      for (let i = 0; i < jugador.fallasSenalRapida.length; i++) {
+        const p = jugador.fallasSenalRapida[i];
+        if (!lista.includes(p)) {
+          lista.push(p);
+        }
+      }
+    }
+    return lista;
+  };
+
   const otros = [
     {
       id: companero.id,
       fichasEnMano: companero.fichasEnMano,
-      fallasConfirmadas: [...(companero.fallasConfirmadas || [])]
+      fallasConfirmadas: combinarFallas(companero)
     },
     {
       id: rivalSiguiente.id,
       fichasEnMano: rivalSiguiente.fichasEnMano,
-      fallasConfirmadas: [...(rivalSiguiente.fallasConfirmadas || [])]
+      fallasConfirmadas: combinarFallas(rivalSiguiente)
     },
     {
       id: rivalAnterior.id,
       fichasEnMano: rivalAnterior.fichasEnMano,
-      fallasConfirmadas: [...(rivalAnterior.fallasConfirmadas || [])]
+      fallasConfirmadas: combinarFallas(rivalAnterior)
     }
   ];
 
@@ -813,7 +836,10 @@ function evaluarTranca100Segura(jugada, manoBot, memoria, botId, creencias = nul
     rivalSiguiente,
     rivalAnterior,
     pintasMuertasTras,
-    pesosPorJugador
+    pesosPorJugador,
+    {
+      interpretarSenalRapida: Boolean(creencias && creencias.interpretarSenalRapida)
+    }
   );
 
   if (!cotas.ok) {
@@ -902,6 +928,230 @@ function filtrarTrancasNoSeguras(jugadasUnicas, manoBot, memoria, botId, creenci
 }
 
 /**
+ * Tracker limpio de Presión sobre 168 pips y Riesgo de Tranca en Tiempo Real.
+ * Solo consume `memoria` pública, `manoBot`, `fichasOcultas`, `roles` y `creencias`.
+ * Jamás lee manos ocultas reales.
+ */
+function calcularPresionPuntos(
+  memoria,
+  manoBot,
+  fichasOcultas,
+  roles,
+  creencias,
+  balancePuntos = null,
+  marcador = null
+) {
+  const balance = balancePuntos || calcularBalancePuntos(memoria, manoBot || [], fichasOcultas || []);
+  const otros = [roles.rivalSiguiente, roles.companero, roles.rivalAnterior].filter(Boolean);
+  const otrosIds = otros.map((j) => j.id);
+  const totalFichasOcultas = Array.isArray(fichasOcultas) ? fichasOcultas.length : 0;
+
+  const pipsConfirmados100PorJugador = {};
+  const pipsEsperadosPorJugador = {};
+  const duenoConfirmadoPorClave = {};
+
+  for (let i = 0; i < otrosIds.length; i++) {
+    pipsConfirmados100PorJugador[otrosIds[i]] = 0;
+    pipsEsperadosPorJugador[otrosIds[i]] = 0;
+  }
+
+  if (creencias && creencias.fichasDetectadas100) {
+    for (let i = 0; i < otrosIds.length; i++) {
+      const id = otrosIds[i];
+      const lista = creencias.fichasDetectadas100[id];
+      if (!Array.isArray(lista)) continue;
+      for (let k = 0; k < lista.length; k++) {
+        const f = lista[k];
+        pipsConfirmados100PorJugador[id] += sumarPips(f);
+        duenoConfirmadoPorClave[claveFicha(f)] = id;
+      }
+    }
+  }
+
+  const probPorFicha = (creencias && creencias.probabilidadPorFicha) || {};
+  const totalCuposOtros = otros.reduce((acc, j) => acc + Math.max(0, Number(j.fichasEnMano) || 0), 0);
+
+  const compId = roles.companero ? roles.companero.id : null;
+  const rivSigId = roles.rivalSiguiente ? roles.rivalSiguiente.id : null;
+  const rivAntId = roles.rivalAnterior ? roles.rivalAnterior.id : null;
+
+  const fichasPesadasOcultas = [];
+  let totalPipsPesadosOcultos = 0;
+  let pipsPesadosEsperadosRivales = 0;
+  let pipsPesadosEsperadosCompanero = 0;
+  let pipsPesadosConfirmadosRivales = 0;
+  let pipsPesadosConfirmadosCompanero = 0;
+
+  for (let t = 0; t < totalFichasOcultas; t++) {
+    const f = fichasOcultas[t];
+    const clave = claveFicha(f);
+    const pips = sumarPips(f);
+    const distCruda = probPorFicha[clave] || null;
+    const dist = {};
+
+    let sumaDist = 0;
+    if (distCruda) {
+      for (let i = 0; i < otrosIds.length; i++) {
+        const id = otrosIds[i];
+        const v = Number(distCruda[id]);
+        if (Number.isFinite(v) && v > 0) {
+          dist[id] = v;
+          sumaDist += v;
+        } else {
+          dist[id] = 0;
+        }
+      }
+    }
+
+    if (sumaDist > 0) {
+      for (let i = 0; i < otrosIds.length; i++) {
+        const id = otrosIds[i];
+        const probNorm = dist[id] / sumaDist;
+        pipsEsperadosPorJugador[id] += pips * probNorm;
+        dist[id] = probNorm;
+      }
+    } else if (totalCuposOtros > 0) {
+      for (let i = 0; i < otros.length; i++) {
+        const j = otros[i];
+        const probNorm = Math.max(0, Number(j.fichasEnMano) || 0) / totalCuposOtros;
+        pipsEsperadosPorJugador[j.id] += pips * probNorm;
+        dist[j.id] = probNorm;
+      }
+    }
+
+    if (pips >= UMBRAL_FICHA_PESADA_PIPS) {
+      totalPipsPesadosOcultos += pips;
+      const probCompanero = Number((compId ? (dist[compId] || 0) : 0).toFixed(3));
+      const probRivalesRaw = (rivSigId ? (dist[rivSigId] || 0) : 0) + (rivAntId ? (dist[rivAntId] || 0) : 0);
+      const probRivales = Number(probRivalesRaw.toFixed(3));
+      const duenoConfirmado100 = duenoConfirmadoPorClave[clave] || null;
+      const esRivalConfirmado = Boolean(
+        duenoConfirmado100 && (duenoConfirmado100 === rivSigId || duenoConfirmado100 === rivAntId)
+      );
+      const esCompConfirmado = Boolean(duenoConfirmado100 && duenoConfirmado100 === compId);
+      const atrapadaEnRival = esRivalConfirmado || probRivales >= 0.65;
+
+      pipsPesadosEsperadosRivales += pips * probRivalesRaw;
+      pipsPesadosEsperadosCompanero += pips * (compId ? (dist[compId] || 0) : 0);
+      if (esRivalConfirmado) {
+        pipsPesadosConfirmadosRivales += pips;
+      } else if (esCompConfirmado) {
+        pipsPesadosConfirmadosCompanero += pips;
+      }
+
+      fichasPesadasOcultas.push({
+        ficha: { left: f.left, right: f.right },
+        clave,
+        pips,
+        esDoble: esDoble(f),
+        probRivales,
+        probCompanero,
+        duenoConfirmado100,
+        atrapadaEnRival
+      });
+    }
+  }
+
+  fichasPesadasOcultas.sort((a, b) => b.pips - a.pips);
+
+  for (let i = 0; i < otrosIds.length; i++) {
+    const id = otrosIds[i];
+    pipsEsperadosPorJugador[id] = Number(pipsEsperadosPorJugador[id].toFixed(2));
+  }
+
+  const pipsEsperadosCompanero = compId ? pipsEsperadosPorJugador[compId] : 0;
+  const pipsEsperadosRivales = Number(
+    ((rivSigId ? pipsEsperadosPorJugador[rivSigId] : 0) +
+     (rivAntId ? pipsEsperadosPorJugador[rivAntId] : 0)).toFixed(2)
+  );
+  const pipsEsperadosNosotros = Number((balance.pipsMiMano + pipsEsperadosCompanero).toFixed(2));
+  const diferencialEsperadoTranca = Number((pipsEsperadosRivales - pipsEsperadosNosotros).toFixed(2));
+
+  const pintasCriticas = [];
+  const inv = (memoria && memoria.inventarioPintas) || {};
+  for (let pIdx = 0; pIdx < PINTAS.length; pIdx++) {
+    const p = PINTAS[pIdx];
+    const faltantes = Number(inv[p]);
+    if (Number.isFinite(faltantes) && faltantes > 0 && faltantes <= 2) {
+      pintasCriticas.push(p);
+    }
+  }
+
+  const extremos = (memoria && memoria.tablero && memoria.tablero.extremos) || {
+    leftValue: null,
+    rightValue: null
+  };
+  const pasesConsecutivos = (memoria && memoria.meta && Number(memoria.meta.pasesConsecutivos)) || 0;
+  const extremoIzqCritico = extremos.leftValue !== null && pintasCriticas.includes(extremos.leftValue);
+  const extremoDerCritico = extremos.rightValue !== null && pintasCriticas.includes(extremos.rightValue);
+
+  let riesgoTrancaActual = 'BAJO';
+  if (
+    pasesConsecutivos >= 2 ||
+    (extremoIzqCritico && extremoDerCritico) ||
+    pintasCriticas.length >= 4
+  ) {
+    riesgoTrancaActual = 'ALTO';
+  } else if (
+    pasesConsecutivos >= 1 ||
+    extremoIzqCritico ||
+    extremoDerCritico ||
+    pintasCriticas.length >= 2
+  ) {
+    riesgoTrancaActual = 'MEDIO';
+  }
+
+  let posturaTranca = 'NEUTRAL';
+  if (diferencialEsperadoTranca >= 6 && (riesgoTrancaActual !== 'BAJO' || balance.pipsEnMesa >= 60)) {
+    posturaTranca = 'BUSCAR_TRANCA';
+  } else if (diferencialEsperadoTranca <= -6) {
+    posturaTranca = 'EVITAR_TRANCA';
+  }
+
+  const meta = (marcador && Number(marcador.meta)) || (memoria && memoria.meta && Number(memoria.meta.metaPuntos)) || 100;
+  const puntosNosotros = marcador ? (Number(marcador.nosotros) || 0) : 0;
+  const puntosRivales = marcador ? (Number(marcador.rivales) || 0) : 0;
+  const puntosFaltantesNosotros = Math.max(0, meta - puntosNosotros);
+  const puntosFaltantesRivales = Math.max(0, meta - puntosRivales);
+  const cierrePotencialNosotros100 =
+    diferencialEsperadoTranca > 0 && pipsEsperadosRivales >= puntosFaltantesNosotros;
+  const riesgoCierreRivales100 =
+    diferencialEsperadoTranca < 0 && pipsEsperadosNosotros >= puntosFaltantesRivales;
+
+  return {
+    totalMazo: TOTAL_PIPS_MAZO,
+    pipsEnMesa: balance.pipsEnMesa,
+    pipsMiMano: balance.pipsMiMano,
+    pipsOcultos: balance.pipsOcultos,
+    consistente: Boolean(balance.consistente),
+    porcentajePipsJugados: Number(((balance.pipsEnMesa / TOTAL_PIPS_MAZO) * 100).toFixed(1)),
+    pipsConfirmados100PorJugador,
+    pipsEsperadosPorJugador,
+    pipsEsperadosCompanero,
+    pipsEsperadosNosotros,
+    pipsEsperadosRivales,
+    diferencialEsperadoTranca,
+    umbralFichaPesadaPips: UMBRAL_FICHA_PESADA_PIPS,
+    totalPipsPesadosOcultos,
+    pipsPesadosEsperadosRivales: Number(pipsPesadosEsperadosRivales.toFixed(2)),
+    pipsPesadosEsperadosCompanero: Number(pipsPesadosEsperadosCompanero.toFixed(2)),
+    pipsPesadosConfirmadosRivales,
+    pipsPesadosConfirmadosCompanero,
+    fichasPesadasOcultas,
+    pintasCriticas,
+    riesgoTrancaActual,
+    posturaTranca,
+    marcadorObjetivo: {
+      meta,
+      puntosFaltantesNosotros,
+      puntosFaltantesRivales,
+      cierrePotencialNosotros100,
+      riesgoCierreRivales100
+    }
+  };
+}
+
+/**
  * Construye el contexto privado completo para el turno del bot o del humano (Coach).
  */
 function construirContextoBot(memoria, botId, manoBot, opciones = {}) {
@@ -916,8 +1166,32 @@ function construirContextoBot(memoria, botId, manoBot, opciones = {}) {
 
   const fichasOcultas = calcularFichasOcultas(memoria, manoBot);
   const balancePuntos = calcularBalancePuntos(memoria, manoBot, fichasOcultas);
+  const nivelBotResuelto = typeof opciones.nivelBot === 'number'
+    ? opciones.nivelBot
+    : (opciones.creencias && typeof opciones.creencias.nivelBot === 'number'
+      ? opciones.creencias.nivelBot
+      : (memoria && memoria.meta && typeof memoria.meta.nivelBotsMesa === 'number'
+        ? memoria.meta.nivelBotsMesa
+        : null));
+  const usarSenalRapidaRaw = typeof opciones.usarSenalRapida === 'boolean'
+    ? opciones.usarSenalRapida
+    : (opciones.creencias && typeof opciones.creencias.usarSenalRapida === 'boolean'
+      ? opciones.creencias.usarSenalRapida
+      : Boolean(memoria && memoria.meta && memoria.meta.usarSenalRapida === true));
+  const usarSenalRapida = resolverUsoSenalRapida(nivelBotResuelto, usarSenalRapidaRaw);
+
   const creencias = construirModeloCreencias(memoria, botId, manoBot, {
     ...(opciones.creencias || {}),
+    nivelBot: typeof opciones.nivelBot === 'number'
+      ? opciones.nivelBot
+      : (opciones.creencias && opciones.creencias.nivelBot),
+    esHumano: typeof opciones.esHumano === 'boolean'
+      ? opciones.esHumano
+      : (opciones.creencias && opciones.creencias.esHumano),
+    usarSenalRapida,
+    interpretarSenalRapida: typeof opciones.interpretarSenalRapida === 'boolean'
+      ? opciones.interpretarSenalRapida
+      : (opciones.creencias && opciones.creencias.interpretarSenalRapida),
     fichasOcultas
   });
 
@@ -1016,6 +1290,20 @@ function construirContextoBot(memoria, botId, manoBot, opciones = {}) {
   const equipoRival = equipoPropio === 'A' ? 'B' : 'A';
   const marcadorPropio = memoria.meta.marcador[equipoPropio] || 0;
   const marcadorRival = memoria.meta.marcador[equipoRival] || 0;
+  const marcadorObj = {
+    nosotros: marcadorPropio,
+    rivales: marcadorRival,
+    meta: memoria.meta.metaPuntos
+  };
+  const presionPuntos = calcularPresionPuntos(
+    memoria,
+    manoBot,
+    fichasOcultas,
+    roles,
+    creencias,
+    balancePuntos,
+    marcadorObj
+  );
 
   return {
     botId,
@@ -1026,11 +1314,8 @@ function construirContextoBot(memoria, botId, manoBot, opciones = {}) {
     contextoCompanero,
     creencias,
     balancePuntos,
-    marcador: {
-      nosotros: marcadorPropio,
-      rivales: marcadorRival,
-      meta: memoria.meta.metaPuntos
-    },
+    presionPuntos,
+    marcador: marcadorObj,
     misPintasEnMano,
     oxigenoPublico: { ...memoria.inventarioPintas },
     oxigenoOculto,
@@ -1043,12 +1328,14 @@ function construirContextoBot(memoria, botId, manoBot, opciones = {}) {
     trancaForzada,
     esTableroVacio: memoria.tablero.totalFichasEnMesa === 0,
     requireDoubleSix,
+    usarSenalRapida,
     memoria
   };
 }
 
 module.exports = {
   TOTAL_PIPS_MAZO,
+  UMBRAL_FICHA_PESADA_PIPS,
   contarPintasEnMano,
   obtenerRolesRelativos,
   calcularRolMano,
@@ -1056,6 +1343,7 @@ module.exports = {
   resolverDuenoExtremos,
   calcularContextoCompanero,
   calcularBalancePuntos,
+  calcularPresionPuntos,
   calcularCotasPipsCompaneroCapaA,
   listarJugadasLegalesLocal,
   deduplicarJugadasEspejo,

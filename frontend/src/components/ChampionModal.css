@@ -101,6 +101,8 @@
 .champ-footer {
   padding: 16px 22px 22px;
   display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   justify-content: center;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -122,6 +124,16 @@
 .champ-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 24px rgba(255, 209, 102, 0.5);
+}
+
+.champ-btn-tutor {
+  background: linear-gradient(135deg, #22d3ee 0%, #0284c7 100%) !important;
+  color: #061820 !important;
+  box-shadow: 0 4px 16px rgba(34, 211, 238, 0.38) !important;
+}
+
+.champ-btn-tutor:hover {
+  box-shadow: 0 6px 24px rgba(34, 211, 238, 0.55) !important;
 }
 
 .champ-btn-new-game {

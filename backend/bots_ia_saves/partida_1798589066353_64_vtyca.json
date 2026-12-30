@@ -1,0 +1,5619 @@
+{
+  "version": 1,
+  "tipo": "bots_avanzados_partida",
+  "partidaId": "partida_1798589066353_64_vtyca",
+  "creadaEn": "2026-12-30T00:06:03.081Z",
+  "actualizadaEn": "2026-12-30T00:06:03.081Z",
+  "nombreHumano": "Wlopera",
+  "nivelBots": 5,
+  "nivelesPorBot": {
+    "BOT_IA_ESTE": 5,
+    "BOT_IA_COMPANERO": 5,
+    "BOT_IA_OESTE": 5
+  },
+  "equipos": {
+    "team1": {
+      "id": "team1",
+      "name": "Wlopera & Tigre de Carayaca",
+      "players": [
+        "HUMANO_IA",
+        "BOT_IA_COMPANERO"
+      ]
+    },
+    "team2": {
+      "id": "team2",
+      "name": "Huracán del Caribe & Halcón Milenario",
+      "players": [
+        "BOT_IA_ESTE",
+        "BOT_IA_OESTE"
+      ]
+    }
+  },
+  "marcador": {
+    "team1": 48,
+    "team2": 0
+  },
+  "finalizada": false,
+  "ganadorPartidoTeamId": null,
+  "rondas": [
+    {
+      "roundNumber": 1,
+      "nivelBots": 5,
+      "fecha": "2026-12-30T00:06:03.079Z",
+      "salidorId": "BOT_IA_COMPANERO",
+      "requireDoubleSix": true,
+      "marcadorInicial": {
+        "team1": 0,
+        "team2": 0
+      },
+      "marcadorFinal": {
+        "team1": 48,
+        "team2": 0
+      },
+      "resultado": {
+        "roundNumber": 1,
+        "reason": "auto_deadlock",
+        "draw": false,
+        "winnerTeamId": "team1",
+        "winnerPlayerId": null,
+        "winnerName": "Wlopera & Tigre de Carayaca",
+        "pointsAwarded": 48,
+        "pipsTeam1": 34,
+        "pipsTeam2": 48,
+        "team1Pips": 34,
+        "team2Pips": 48,
+        "team1Scores": 48,
+        "team2Scores": 0,
+        "teamScores": {
+          "team1": 48,
+          "team2": 0
+        },
+        "totalPlays": 17
+      },
+      "jugadores": [
+        {
+          "id": "HUMANO_IA",
+          "nombre": "Wlopera",
+          "silla": 0,
+          "equipo": "A",
+          "esBot": false,
+          "nivel": null,
+          "fichasIniciales": [
+            {
+              "left": 4,
+              "right": 2
+            },
+            {
+              "left": 5,
+              "right": 3
+            },
+            {
+              "left": 5,
+              "right": 0
+            },
+            {
+              "left": 4,
+              "right": 0
+            },
+            {
+              "left": 6,
+              "right": 3
+            },
+            {
+              "left": 1,
+              "right": 0
+            },
+            {
+              "left": 6,
+              "right": 1
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_ESTE",
+          "nombre": "Huracán del Caribe N5",
+          "silla": 1,
+          "equipo": "B",
+          "esBot": true,
+          "nivel": 5,
+          "fichasIniciales": [
+            {
+              "left": 4,
+              "right": 4
+            },
+            {
+              "left": 6,
+              "right": 5
+            },
+            {
+              "left": 3,
+              "right": 1
+            },
+            {
+              "left": 6,
+              "right": 2
+            },
+            {
+              "left": 6,
+              "right": 0
+            },
+            {
+              "left": 1,
+              "right": 1
+            },
+            {
+              "left": 2,
+              "right": 1
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_COMPANERO",
+          "nombre": "Tigre de Carayaca N5",
+          "silla": 2,
+          "equipo": "A",
+          "esBot": true,
+          "nivel": 5,
+          "fichasIniciales": [
+            {
+              "left": 3,
+              "right": 0
+            },
+            {
+              "left": 5,
+              "right": 2
+            },
+            {
+              "left": 5,
+              "right": 4
+            },
+            {
+              "left": 2,
+              "right": 2
+            },
+            {
+              "left": 0,
+              "right": 0
+            },
+            {
+              "left": 6,
+              "right": 6
+            },
+            {
+              "left": 4,
+              "right": 1
+            }
+          ]
+        },
+        {
+          "id": "BOT_IA_OESTE",
+          "nombre": "Halcón Milenario N5",
+          "silla": 3,
+          "equipo": "B",
+          "esBot": true,
+          "nivel": 5,
+          "fichasIniciales": [
+            {
+              "left": 3,
+              "right": 3
+            },
+            {
+              "left": 5,
+              "right": 1
+            },
+            {
+              "left": 6,
+              "right": 4
+            },
+            {
+              "left": 3,
+              "right": 2
+            },
+            {
+              "left": 4,
+              "right": 3
+            },
+            {
+              "left": 5,
+              "right": 5
+            },
+            {
+              "left": 2,
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "acciones": [
+        {
+          "paso": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 6
+          },
+          "extremo": "CENTER",
+          "origen": "obligada",
+          "motivo": "Salida obligatoria de primera mano con [6|6].",
+          "descripcion": "Tigre de Carayaca N5 jugó [6|6] al centro, abriendo la mesa en 6|6 (le quedan 6 fichas).",
+          "senalRapida": true
+        },
+        {
+          "paso": 2,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 4
+          },
+          "extremo": "LEFT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Halcón Milenario N5 jugó [6|4] por la izquierda, cambiando extremos de 6|6 a 4|6 (le quedan 6 fichas).",
+          "senalRapida": true
+        },
+        {
+          "paso": 3,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [4|0] por la izquierda, cambiando extremos de 4|6 a 0|6 (le quedan 6 fichas).",
+          "senalRapida": false
+        },
+        {
+          "paso": 4,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "origen": "n5_consenso",
+          "motivo": "Nivel 5 (Consenso estricto N5 (4/4 votos: Estadística + Monte Carlo + Cooperativa + Táctico N5)): [6|0] por LEFT.",
+          "descripcion": "Huracán del Caribe N5 jugó [6|0] por la izquierda, cambiando extremos de 0|6 a 6|6, cuadrando a 6 (3/7 en mesa) (le quedan 6 fichas).",
+          "senalRapida": true
+        },
+        {
+          "paso": 5,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 6).",
+          "descripcion": "Tigre de Carayaca N5 pasó con extremos 6|6 (falla confirmada a 6); le quedan 6 fichas."
+        },
+        {
+          "paso": 6,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "pasar",
+          "ficha": null,
+          "extremo": null,
+          "origen": "paso",
+          "motivo": "Paso oficial (falla confirmada a 6).",
+          "descripcion": "Halcón Milenario N5 pasó con extremos 6|6 (falla confirmada a 6); le quedan 6 fichas."
+        },
+        {
+          "paso": 7,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 3
+          },
+          "extremo": "RIGHT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [6|3] por la derecha, cambiando extremos de 6|6 a 6|3 (le quedan 5 fichas).",
+          "senalRapida": false
+        },
+        {
+          "paso": 8,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 3,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "origen": "n5_consenso",
+          "motivo": "Nivel 5 (Consenso estricto N5 (4/4 votos: Estadística + Monte Carlo + Cooperativa + Táctico N5)): [3|1] por RIGHT.",
+          "descripcion": "Huracán del Caribe N5 jugó [3|1] por la derecha, cambiando extremos de 6|3 a 6|1 (le quedan 5 fichas).",
+          "senalRapida": true
+        },
+        {
+          "paso": 9,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Tigre de Carayaca N5 jugó [4|1] por la derecha, cambiando extremos de 6|1 a 6|4 (le quedan 5 fichas).",
+          "senalRapida": true
+        },
+        {
+          "paso": 10,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 4,
+            "right": 3
+          },
+          "extremo": "RIGHT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Halcón Milenario N5 jugó [4|3] por la derecha, cambiando extremos de 6|4 a 6|3 (le quedan 5 fichas).",
+          "senalRapida": true
+        },
+        {
+          "paso": 11,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 6,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [6|1] por la izquierda, cambiando extremos de 6|3 a 1|3 (le quedan 4 fichas).",
+          "senalRapida": false
+        },
+        {
+          "paso": 12,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 1,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "origen": "n5_consenso",
+          "motivo": "Nivel 5 (Consenso estricto N5 (4/4 votos: Estadística + Monte Carlo + Cooperativa + Táctico N5)): [1|1] por LEFT.",
+          "descripcion": "Huracán del Caribe N5 jugó [1|1] por la izquierda, cambiando extremos de 1|3 a 1|3 (le quedan 4 fichas).",
+          "senalRapida": false
+        },
+        {
+          "paso": 13,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 3,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Tigre de Carayaca N5 jugó [3|0] por la derecha, cambiando extremos de 1|3 a 1|0 (le quedan 4 fichas).",
+          "senalRapida": true
+        },
+        {
+          "paso": 14,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 2,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "n5_consenso",
+          "motivo": "Nivel 5 (Consenso estricto N5 (4/5 votos: Monte Carlo + Gemini N5 + Cooperativa + Táctico N5)): [2|0] por RIGHT.",
+          "descripcion": "Halcón Milenario N5 jugó [2|0] por la derecha, cambiando extremos de 1|0 a 1|2 (le quedan 4 fichas).",
+          "senalRapida": true
+        },
+        {
+          "paso": 15,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 1,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [1|0] por la izquierda, cambiando extremos de 1|2 a 0|2 (le quedan 3 fichas).",
+          "senalRapida": false
+        },
+        {
+          "paso": 16,
+          "jugadorId": "BOT_IA_ESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 2,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "origen": "n5_consenso",
+          "motivo": "Nivel 5 (Consenso estricto N5 (3/5 votos: Gemini N5 + Cooperativa + Táctico N5)): [2|1] por RIGHT.",
+          "descripcion": "Huracán del Caribe N5 jugó [2|1] por la derecha, cambiando extremos de 0|2 a 0|1 (le quedan 3 fichas).",
+          "senalRapida": false
+        },
+        {
+          "paso": 17,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 0,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Tigre de Carayaca N5 jugó [0|0] por la izquierda, cambiando extremos de 0|1 a 0|1 (le quedan 3 fichas).",
+          "senalRapida": true
+        },
+        {
+          "paso": 18,
+          "jugadorId": "BOT_IA_OESTE",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "origen": "obligada",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "descripcion": "Halcón Milenario N5 jugó [5|1] por la derecha, cambiando extremos de 0|1 a 0|5 (le quedan 3 fichas).",
+          "senalRapida": true
+        },
+        {
+          "paso": 19,
+          "jugadorId": "HUMANO_IA",
+          "tipo": "jugar",
+          "ficha": {
+            "left": 5,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "origen": "humano",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "descripcion": "Wlopera jugó [5|0] por la derecha, cambiando extremos de 0|5 a 0|0, y trancó automáticamente la mesa al agotarse los 7 0s (le quedan 2 fichas).",
+          "senalRapida": false
+        }
+      ],
+      "historialDecisiones": [
+        {
+          "turno": 1,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N5",
+          "esHumano": false,
+          "nivel": 5,
+          "origen": "obligada",
+          "reglaId": "SALIDA_OBLIGADA_6_6",
+          "ficha": {
+            "left": 6,
+            "right": 6
+          },
+          "extremo": "CENTER",
+          "motivo": "Salida obligatoria de primera mano con [6|6].",
+          "tiempoMs": 7,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": null,
+              "rightValue": null
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 6
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": null,
+            "pintasEnMesaPunta": null,
+            "esSalida": true,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Salida"
+            ],
+            "resumenPublico": "Tigre de Carayaca N5 jugó [6|6] al centro, abriendo la mesa en 6|6 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "senalRapida": true,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N5",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": null,
+            "ultimaPintaCompanero": null
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_OESTE": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_OESTE": []
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 7,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                },
+                "BOT_IA_ESTE": {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "fichasEnMano": 7,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                },
+                "BOT_IA_OESTE": {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "fichasEnMano": 7,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                }
+              },
+              "doblesPocoProbables": [],
+              "pintasProbables": [],
+              "pintasEvitadasProbables": [],
+              "eventosAnalizados": 0,
+              "senalesRapidasActivas": true
+            }
+          }
+        },
+        {
+          "turno": 2,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N5",
+          "esHumano": false,
+          "nivel": 5,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 4
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 1,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 6
+            },
+            "extremosDespues": {
+              "leftValue": 4,
+              "rightValue": 6
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 4,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón Milenario N5 jugó [6|4] por la izquierda, cambiando extremos de 6|6 a 4|6 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "senalRapida": true,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N5",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": null,
+            "ultimaPintaCompanero": null
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_COMPANERO": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_COMPANERO": [
+                6
+              ]
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 7,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                },
+                "BOT_IA_ESTE": {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "fichasEnMano": 7,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                },
+                "BOT_IA_COMPANERO": {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "fichasEnMano": 6,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    6
+                  ],
+                  "pintasProbables": [],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      6
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                }
+              },
+              "doblesPocoProbables": [],
+              "pintasProbables": [],
+              "pintasEvitadasProbables": [],
+              "eventosAnalizados": 1,
+              "senalesRapidasActivas": true
+            }
+          }
+        },
+        {
+          "turno": 3,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 4,
+              "rightValue": 6
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 6
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [4|0] por la izquierda, cambiando extremos de 4|6 a 0|6 (le quedan 6 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "senalRapida": false,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 4,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N5",
+          "esHumano": false,
+          "nivel": 5,
+          "origen": "n5_consenso",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "motivo": "Nivel 5 (Consenso estricto N5 (4/4 votos: Estadística + Monte Carlo + Cooperativa + Táctico N5)): [6|0] por LEFT.",
+          "tiempoMs": 107,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 600,
+          "brechaMcPct": 7,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 6
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 6
+            },
+            "fichasRestantes": 6,
+            "nuevaPunta": 6,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": true,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Cuadre a 6"
+            ],
+            "resumenPublico": "Huracán del Caribe N5 jugó [6|0] por la izquierda, cambiando extremos de 0|6 a 6|6, cuadrando a 6 (3/7 en mesa) (le quedan 6 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 6,
+                "right": 0
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 6,
+              "winRatePct": 52,
+              "difPuntosProm": 0.6,
+              "playouts": 150,
+              "pinchaRivalSiguiente": true,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 6,
+                "right": 2
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 2,
+              "winRatePct": 45,
+              "difPuntosProm": -1.2,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_3",
+              "tile": {
+                "left": 6,
+                "right": 5
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 5,
+              "winRatePct": 35.7,
+              "difPuntosProm": -4.5,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_4",
+              "tile": {
+                "left": 6,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 0,
+              "winRatePct": 34.7,
+              "difPuntosProm": -4.6,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": {
+            "tipoResolucion": "consenso_4_de_4",
+            "totalVotantes": 4,
+            "votosGanadora": 4,
+            "reglaAplicada": "Consenso estricto N5 (4/4 votos: Estadística + Monte Carlo + Cooperativa + Táctico N5)",
+            "fuenteSimulacion": "monte_carlo",
+            "lecturaRelativa": {
+              "jugadorId": "BOT_IA_ESTE",
+              "misFichas": 7,
+              "pipsMiMano": 42,
+              "promedioPipsPropio": 6,
+              "pipsOcultos": 100,
+              "promedioPipsOcultos": 5.56,
+              "asimetriaPips": 0.44,
+              "ventajaTempoFichas": -1,
+              "minFichasRivales": 6,
+              "doblesEnMano": 2,
+              "doblesPeligrosos": [],
+              "pintasCubiertas": 7,
+              "pintaDominante": 6,
+              "maxFrecuenciaMano": 3,
+              "senalesRapidas": {
+                "activas": true,
+                "companero": {
+                  "fallasConfirmadasSenal": [
+                    6
+                  ],
+                  "salidasFuertes": [],
+                  "pintasRetenidas": []
+                },
+                "rivalSiguiente": {
+                  "fallasConfirmadasSenal": [
+                    6
+                  ],
+                  "salidasFuertes": [],
+                  "pintasRetenidas": []
+                },
+                "rivalAnterior": {
+                  "fallasConfirmadasSenal": [],
+                  "salidasFuertes": [],
+                  "pintasRetenidas": []
+                }
+              },
+              "posturaTactica": "CONTROL_PAREJA"
+            },
+            "planTrancaResumen": {
+              "hayOportunidadTranca": false,
+              "hayRiesgoTrancaRival": false,
+              "mejorPreparacion": null
+            },
+            "utilidadNormalizada": {
+              "fase": "inicio",
+              "pesosBase": {
+                "sim": 0.32,
+                "n5": 0.22,
+                "gem": 0.2,
+                "coop": 0.16,
+                "est": 0.1
+              },
+              "pesosAplicados": {
+                "sim": 0.4,
+                "n5": 0.275,
+                "gem": 0,
+                "coop": 0.2,
+                "est": 0.125
+              },
+              "fuenteSimulacion": "monte_carlo",
+              "salvaguardaConsensoActivada": false
+            },
+            "gemini": {
+              "requerido": false,
+              "consultado": false,
+              "omitidoPorConsensoLocal": true,
+              "omitidoPorMayoriaN5": false,
+              "motivoCompuerta": "consenso_local_4_de_4",
+              "ok": false,
+              "error": null,
+              "cuotaAgotada": false,
+              "tiempoMs": 0
+            },
+            "pasos": {
+              "paso1": {
+                "nombre": "Estadística Básica",
+                "tile": {
+                  "left": 6,
+                  "right": 0
+                },
+                "extreme": "LEFT",
+                "claveJugada": "6-0@LEFT",
+                "puntaje": 74.6,
+                "motivo": "Paso 1 (Estadística): abre pinta dominante en mano (6), mantiene cobertura en ambos extremos."
+              },
+              "paso2": {
+                "nombre": "Monte Carlo",
+                "fuenteSimulacion": "monte_carlo",
+                "esExacto": false,
+                "ok": true,
+                "tile": {
+                  "left": 6,
+                  "right": 0
+                },
+                "extreme": "LEFT",
+                "claveJugada": "6-0@LEFT",
+                "winRatePct": 52,
+                "difPuntosProm": 0.6,
+                "probCierre100Pct": null,
+                "brechaMcPct": 7,
+                "playouts": 150,
+                "motivo": "Monte Carlo (150 muestras): [6|0] con 52% victoria y +0.6 pts (brecha 7%)."
+              },
+              "paso3": {
+                "nombre": "Gemini API N5",
+                "consultado": false,
+                "ok": false,
+                "tile": null,
+                "extreme": null,
+                "claveJugada": null,
+                "confianza": null,
+                "motivo": "Omitido (consenso_local_4_de_4).",
+                "error": null
+              },
+              "paso4": {
+                "nombre": "Heurística Cooperativa",
+                "tile": {
+                  "left": 6,
+                  "right": 0
+                },
+                "extreme": "LEFT",
+                "claveJugada": "6-0@LEFT",
+                "puntaje": 42.8,
+                "bonoBloqueo": 3,
+                "juegoAvanzado": false,
+                "enDesventaja": false,
+                "motivo": "Paso 4 (Cooperativa): pinche 100% confirmado al rival siguiente, corta punta activa rival (0), riesgo: deja ambos extremos en fallas del compañero."
+              },
+              "paso5": {
+                "nombre": "Táctico N5 (2-ply + Tranca)",
+                "tile": {
+                  "left": 6,
+                  "right": 0
+                },
+                "extreme": "LEFT",
+                "claveJugada": "6-0@LEFT",
+                "puntaje": 66.56,
+                "posturaTactica": "CONTROL_PAREJA",
+                "planTrancaResumen": {
+                  "hayOportunidadTranca": false,
+                  "hayRiesgoTrancaRival": false,
+                  "mejorPreparacion": null
+                },
+                "motivo": "Paso 5 (N5 CONTROL_PAREJA): Pinche 100% Capa A al rival siguiente (continuidad comp. 16.4).."
+              }
+            },
+            "tablaDecision": [
+              {
+                "claveJugada": "6-0@LEFT",
+                "tile": {
+                  "left": 6,
+                  "right": 0
+                },
+                "extreme": "LEFT",
+                "votosPor": [
+                  "paso1",
+                  "paso2",
+                  "paso4",
+                  "paso5"
+                ],
+                "votosEtiquetas": [
+                  "Estadística",
+                  "Monte Carlo",
+                  "Cooperativa",
+                  "Táctico N5"
+                ],
+                "totalVotos": 4,
+                "winRateMc": 52,
+                "difPuntosPromMc": 0.6,
+                "probCierre100Pct": null,
+                "bonoBloqueo": 3,
+                "puntajeEstadistico": 74.6,
+                "puntajeCooperativo": 42.8,
+                "puntajeTacticoN5": 66.56,
+                "uSim": 51.73,
+                "uN5": 100,
+                "uGem": null,
+                "uCoop": 100,
+                "uEst": 100,
+                "utilidadFinal": 80.69,
+                "riesgoRivalUnaFicha": 0,
+                "esGanadora": true
+              },
+              {
+                "claveJugada": "6-2@RIGHT",
+                "tile": {
+                  "left": 6,
+                  "right": 2
+                },
+                "extreme": "RIGHT",
+                "votosPor": [],
+                "votosEtiquetas": [],
+                "totalVotos": 0,
+                "winRateMc": 45,
+                "difPuntosPromMc": -1.2,
+                "probCierre100Pct": null,
+                "bonoBloqueo": 2,
+                "puntajeEstadistico": 40.8,
+                "puntajeCooperativo": 32.4,
+                "puntajeTacticoN5": 61.24,
+                "uSim": 45.77,
+                "uN5": 62.19,
+                "uGem": null,
+                "uCoop": 38.82,
+                "uEst": 63.26,
+                "utilidadFinal": 51.08,
+                "riesgoRivalUnaFicha": 0,
+                "esGanadora": false
+              },
+              {
+                "claveJugada": "6-5@RIGHT",
+                "tile": {
+                  "left": 6,
+                  "right": 5
+                },
+                "extreme": "RIGHT",
+                "votosPor": [],
+                "votosEtiquetas": [],
+                "totalVotos": 0,
+                "winRateMc": 35.7,
+                "difPuntosPromMc": -4.5,
+                "probCierre100Pct": null,
+                "bonoBloqueo": 2,
+                "puntajeEstadistico": 10.1,
+                "puntajeCooperativo": 32.3,
+                "puntajeTacticoN5": 55.85,
+                "uSim": 37.61,
+                "uN5": 23.88,
+                "uGem": null,
+                "uCoop": 38.24,
+                "uEst": 29.89,
+                "utilidadFinal": 33,
+                "riesgoRivalUnaFicha": 0,
+                "esGanadora": false
+              },
+              {
+                "claveJugada": "6-0@RIGHT",
+                "tile": {
+                  "left": 6,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "votosPor": [],
+                "votosEtiquetas": [],
+                "totalVotos": 0,
+                "winRateMc": 34.7,
+                "difPuntosPromMc": -4.6,
+                "probCierre100Pct": null,
+                "bonoBloqueo": 2,
+                "puntajeEstadistico": -17.4,
+                "puntajeCooperativo": 25.8,
+                "puntajeTacticoN5": 52.49,
+                "uSim": 36.8,
+                "uN5": 0,
+                "uGem": null,
+                "uCoop": 0,
+                "uEst": 0,
+                "utilidadFinal": 14.72,
+                "riesgoRivalUnaFicha": 0,
+                "esGanadora": false
+              }
+            ]
+          },
+          "senalRapida": true,
+          "fuenteSimulacion": "monte_carlo",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N5",
+            "posicionRespectoSalidor": 3,
+            "soyMano": false,
+            "soyPie": true,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": true
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 6,
+            "ultimaPintaCompanero": 4
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "interpretarSenalRapida": true,
+            "totalDetectadas100": 2,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [
+                {
+                  "left": 6,
+                  "right": 1
+                },
+                {
+                  "left": 6,
+                  "right": 3
+                }
+              ],
+              "BOT_IA_COMPANERO": [],
+              "BOT_IA_OESTE": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_COMPANERO": [
+                6
+              ],
+              "BOT_IA_OESTE": [
+                6
+              ]
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 6,
+                  "fichasDetectadas100": [
+                    {
+                      "left": 6,
+                      "right": 1
+                    },
+                    {
+                      "left": 6,
+                      "right": 3
+                    }
+                  ],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.81,
+                      "probabilidadEstimada": 0.38
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.2,
+                      "probabilidadEstimada": 0.46
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.27
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                },
+                "BOT_IA_COMPANERO": {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "fichasEnMano": 6,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    6
+                  ],
+                  "pintasProbables": [],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      6
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                },
+                "BOT_IA_OESTE": {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "fichasEnMano": 6,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    6
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 1.65,
+                      "probabilidadEstimada": 0.5
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.22,
+                      "probabilidadEstimada": 0.39
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      6
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                }
+              },
+              "doblesPocoProbables": [],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 0,
+                  "pesoPromedio": 1.81,
+                  "probabilidadEstimada": 0.38
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 1,
+                  "pesoPromedio": 1.2,
+                  "probabilidadEstimada": 0.46
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 2,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.27
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "pinta": 1,
+                  "pesoPromedio": 1.22,
+                  "probabilidadEstimada": 0.39
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "pinta": 4,
+                  "pesoPromedio": 1.65,
+                  "probabilidadEstimada": 0.5
+                }
+              ],
+              "pintasEvitadasProbables": [],
+              "eventosAnalizados": 3,
+              "senalesRapidasActivas": true
+            }
+          }
+        },
+        {
+          "turno": 5,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N5",
+          "esHumano": false,
+          "nivel": 5,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 6).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 6
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 6
+            },
+            "fichasRestantes": 6,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 6"
+            ],
+            "resumenPublico": "Tigre de Carayaca N5 pasó con extremos 6|6 (falla confirmada a 6); le quedan 6 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 6,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N5",
+          "esHumano": false,
+          "nivel": 5,
+          "origen": "paso",
+          "reglaId": null,
+          "ficha": null,
+          "extremo": null,
+          "motivo": "Paso oficial (falla confirmada a 6).",
+          "tiempoMs": 0,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 6
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 6
+            },
+            "fichasRestantes": 6,
+            "cerroTrancaPasos": false,
+            "eventosPublicos": [
+              "Falla a 6"
+            ],
+            "resumenPublico": "Halcón Milenario N5 pasó con extremos 6|6 (falla confirmada a 6); le quedan 6 fichas."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null
+        },
+        {
+          "turno": 7,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 3
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 6
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 3
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 3,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [6|3] por la derecha, cambiando extremos de 6|6 a 6|3 (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "senalRapida": false,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 8,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N5",
+          "esHumano": false,
+          "nivel": 5,
+          "origen": "n5_consenso",
+          "reglaId": null,
+          "ficha": {
+            "left": 3,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "motivo": "Nivel 5 (Consenso estricto N5 (4/4 votos: Estadística + Monte Carlo + Cooperativa + Táctico N5)): [3|1] por RIGHT.",
+          "tiempoMs": 80,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 450,
+          "brechaMcPct": 4,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 3
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 1
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán del Caribe N5 jugó [3|1] por la derecha, cambiando extremos de 6|3 a 6|1 (le quedan 5 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 3,
+                "right": 1
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 1,
+              "winRatePct": 46.7,
+              "difPuntosProm": -0.7,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 6,
+                "right": 2
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 2,
+              "winRatePct": 42.7,
+              "difPuntosProm": -2.6,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_3",
+              "tile": {
+                "left": 6,
+                "right": 5
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 5,
+              "winRatePct": 26.7,
+              "difPuntosProm": -7.9,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": {
+            "tipoResolucion": "consenso_4_de_4",
+            "totalVotantes": 4,
+            "votosGanadora": 4,
+            "reglaAplicada": "Consenso estricto N5 (4/4 votos: Estadística + Monte Carlo + Cooperativa + Táctico N5)",
+            "fuenteSimulacion": "monte_carlo",
+            "lecturaRelativa": {
+              "jugadorId": "BOT_IA_ESTE",
+              "misFichas": 6,
+              "pipsMiMano": 36,
+              "promedioPipsPropio": 6,
+              "pipsOcultos": 91,
+              "promedioPipsOcultos": 5.35,
+              "asimetriaPips": 0.65,
+              "ventajaTempoFichas": -1,
+              "minFichasRivales": 5,
+              "doblesEnMano": 2,
+              "doblesPeligrosos": [],
+              "pintasCubiertas": 6,
+              "pintaDominante": 1,
+              "maxFrecuenciaMano": 3,
+              "senalesRapidas": {
+                "activas": true,
+                "companero": {
+                  "fallasConfirmadasSenal": [
+                    6
+                  ],
+                  "salidasFuertes": [],
+                  "pintasRetenidas": []
+                },
+                "rivalSiguiente": {
+                  "fallasConfirmadasSenal": [
+                    6
+                  ],
+                  "salidasFuertes": [],
+                  "pintasRetenidas": []
+                },
+                "rivalAnterior": {
+                  "fallasConfirmadasSenal": [],
+                  "salidasFuertes": [],
+                  "pintasRetenidas": []
+                }
+              },
+              "posturaTactica": "OFENSIVA_DOMINO"
+            },
+            "planTrancaResumen": {
+              "hayOportunidadTranca": false,
+              "hayRiesgoTrancaRival": false,
+              "mejorPreparacion": null
+            },
+            "utilidadNormalizada": {
+              "fase": "inicio",
+              "pesosBase": {
+                "sim": 0.32,
+                "n5": 0.22,
+                "gem": 0.2,
+                "coop": 0.16,
+                "est": 0.1
+              },
+              "pesosAplicados": {
+                "sim": 0.4,
+                "n5": 0.275,
+                "gem": 0,
+                "coop": 0.2,
+                "est": 0.125
+              },
+              "fuenteSimulacion": "monte_carlo",
+              "salvaguardaConsensoActivada": false
+            },
+            "gemini": {
+              "requerido": false,
+              "consultado": false,
+              "omitidoPorConsensoLocal": true,
+              "omitidoPorMayoriaN5": false,
+              "motivoCompuerta": "consenso_local_4_de_4",
+              "ok": false,
+              "error": null,
+              "cuotaAgotada": false,
+              "tiempoMs": 0
+            },
+            "pasos": {
+              "paso1": {
+                "nombre": "Estadística Básica",
+                "tile": {
+                  "left": 3,
+                  "right": 1
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "3-1@RIGHT",
+                "puntaje": 72.4,
+                "motivo": "Paso 1 (Estadística): abre pinta dominante en mano (1), mantiene cobertura en ambos extremos."
+              },
+              "paso2": {
+                "nombre": "Monte Carlo",
+                "fuenteSimulacion": "monte_carlo",
+                "esExacto": false,
+                "ok": true,
+                "tile": {
+                  "left": 3,
+                  "right": 1
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "3-1@RIGHT",
+                "winRatePct": 46.7,
+                "difPuntosProm": -0.7,
+                "probCierre100Pct": null,
+                "brechaMcPct": 4,
+                "playouts": 150,
+                "motivo": "Monte Carlo (150 muestras): [3|1] con 46.7% victoria y -0.7 pts (brecha 4%)."
+              },
+              "paso3": {
+                "nombre": "Gemini API N5",
+                "consultado": false,
+                "ok": false,
+                "tile": null,
+                "extreme": null,
+                "claveJugada": null,
+                "confianza": null,
+                "motivo": "Omitido (consenso_local_4_de_4).",
+                "error": null
+              },
+              "paso4": {
+                "nombre": "Heurística Cooperativa",
+                "tile": {
+                  "left": 3,
+                  "right": 1
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "3-1@RIGHT",
+                "puntaje": 31.2,
+                "bonoBloqueo": 2,
+                "juegoAvanzado": false,
+                "enDesventaja": false,
+                "motivo": "Paso 4 (Cooperativa): corta punta activa rival (3)."
+              },
+              "paso5": {
+                "nombre": "Táctico N5 (2-ply + Tranca)",
+                "tile": {
+                  "left": 3,
+                  "right": 1
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "3-1@RIGHT",
+                "puntaje": 62.9,
+                "posturaTactica": "OFENSIVA_DOMINO",
+                "planTrancaResumen": {
+                  "hayOportunidadTranca": false,
+                  "hayRiesgoTrancaRival": false,
+                  "mejorPreparacion": null
+                },
+                "motivo": "Paso 5 (N5 OFENSIVA_DOMINO): 2-ply: rival [5|1] por der."
+              }
+            },
+            "tablaDecision": [
+              {
+                "claveJugada": "3-1@RIGHT",
+                "tile": {
+                  "left": 3,
+                  "right": 1
+                },
+                "extreme": "RIGHT",
+                "votosPor": [
+                  "paso1",
+                  "paso2",
+                  "paso4",
+                  "paso5"
+                ],
+                "votosEtiquetas": [
+                  "Estadística",
+                  "Monte Carlo",
+                  "Cooperativa",
+                  "Táctico N5"
+                ],
+                "totalVotos": 4,
+                "winRateMc": 46.7,
+                "difPuntosPromMc": -0.7,
+                "probCierre100Pct": null,
+                "bonoBloqueo": 2,
+                "puntajeEstadistico": 72.4,
+                "puntajeCooperativo": 31.2,
+                "puntajeTacticoN5": 62.9,
+                "uSim": 47.23,
+                "uN5": 100,
+                "uGem": null,
+                "uCoop": 100,
+                "uEst": 100,
+                "utilidadFinal": 78.89,
+                "riesgoRivalUnaFicha": 0,
+                "esGanadora": true
+              },
+              {
+                "claveJugada": "6-2@LEFT",
+                "tile": {
+                  "left": 6,
+                  "right": 2
+                },
+                "extreme": "LEFT",
+                "votosPor": [],
+                "votosEtiquetas": [],
+                "totalVotos": 0,
+                "winRateMc": 42.7,
+                "difPuntosPromMc": -2.6,
+                "probCierre100Pct": null,
+                "bonoBloqueo": 1,
+                "puntajeEstadistico": 40.8,
+                "puntajeCooperativo": 26.4,
+                "puntajeTacticoN5": 62.37,
+                "uSim": 43.59,
+                "uN5": 89.05,
+                "uGem": null,
+                "uCoop": 2.04,
+                "uEst": 49.28,
+                "utilidadFinal": 48.49,
+                "riesgoRivalUnaFicha": 0,
+                "esGanadora": false
+              },
+              {
+                "claveJugada": "6-5@LEFT",
+                "tile": {
+                  "left": 6,
+                  "right": 5
+                },
+                "extreme": "LEFT",
+                "votosPor": [],
+                "votosEtiquetas": [],
+                "totalVotos": 0,
+                "winRateMc": 26.7,
+                "difPuntosPromMc": -7.9,
+                "probCierre100Pct": null,
+                "bonoBloqueo": 1,
+                "puntajeEstadistico": 10.1,
+                "puntajeCooperativo": 26.3,
+                "puntajeTacticoN5": 58.06,
+                "uSim": 29.65,
+                "uN5": 0,
+                "uGem": null,
+                "uCoop": 0,
+                "uEst": 0,
+                "utilidadFinal": 11.86,
+                "riesgoRivalUnaFicha": 0,
+                "esGanadora": false
+              }
+            ]
+          },
+          "senalRapida": true,
+          "fuenteSimulacion": "monte_carlo",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N5",
+            "posicionRespectoSalidor": 3,
+            "soyMano": false,
+            "soyPie": true,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": true
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 6,
+            "ultimaPintaCompanero": 4
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "interpretarSenalRapida": true,
+            "totalDetectadas100": 1,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [
+                {
+                  "left": 6,
+                  "right": 1
+                }
+              ],
+              "BOT_IA_COMPANERO": [],
+              "BOT_IA_OESTE": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_COMPANERO": [
+                6
+              ],
+              "BOT_IA_OESTE": [
+                6
+              ]
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 5,
+                  "fichasDetectadas100": [
+                    {
+                      "left": 6,
+                      "right": 1
+                    }
+                  ],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 2.05,
+                      "probabilidadEstimada": 0.4
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 1.92,
+                      "probabilidadEstimada": 0.37
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.29,
+                      "probabilidadEstimada": 0.29
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.24,
+                      "probabilidadEstimada": 0.28
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.2,
+                      "probabilidadEstimada": 0.46
+                    },
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.22
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                },
+                "BOT_IA_COMPANERO": {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "fichasEnMano": 6,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    6
+                  ],
+                  "pintasProbables": [],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      6
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                },
+                "BOT_IA_OESTE": {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "fichasEnMano": 6,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    6
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 1.65,
+                      "probabilidadEstimada": 0.48
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.22,
+                      "probabilidadEstimada": 0.39
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      6
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                }
+              },
+              "doblesPocoProbables": [],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 0,
+                  "pesoPromedio": 2.05,
+                  "probabilidadEstimada": 0.4
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 1,
+                  "pesoPromedio": 1.2,
+                  "probabilidadEstimada": 0.46
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 2,
+                  "pesoPromedio": 1.29,
+                  "probabilidadEstimada": 0.29
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 3,
+                  "pesoPromedio": 1.92,
+                  "probabilidadEstimada": 0.37
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 4,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.22
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 5,
+                  "pesoPromedio": 1.24,
+                  "probabilidadEstimada": 0.28
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "pinta": 1,
+                  "pesoPromedio": 1.22,
+                  "probabilidadEstimada": 0.39
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "pinta": 4,
+                  "pesoPromedio": 1.65,
+                  "probabilidadEstimada": 0.48
+                }
+              ],
+              "pintasEvitadasProbables": [],
+              "eventosAnalizados": 7,
+              "senalesRapidasActivas": true
+            }
+          }
+        },
+        {
+          "turno": 9,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N5",
+          "esHumano": false,
+          "nivel": 5,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 1,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 1
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 4
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 4,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre de Carayaca N5 jugó [4|1] por la derecha, cambiando extremos de 6|1 a 6|4 (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "senalRapida": true,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N5",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 4,
+            "ultimaPintaCompanero": 3
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_OESTE": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [
+                0,
+                3
+              ],
+              "BOT_IA_OESTE": [
+                6
+              ]
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 5,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.82,
+                      "probabilidadEstimada": 0.6
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 1.65,
+                      "probabilidadEstimada": 0.55
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.29,
+                      "probabilidadEstimada": 0.44
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.29,
+                      "probabilidadEstimada": 0.45
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.35
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 4,
+                        "right": 4
+                      },
+                      "clave": "4-4",
+                      "peso": 0.35,
+                      "probabilidad": 0.105
+                    }
+                  ],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                },
+                "BOT_IA_ESTE": {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "fichasEnMano": 5,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    0,
+                    3
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.77,
+                      "probabilidadEstimada": 0.49
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.24,
+                      "probabilidadEstimada": 0.39
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.24,
+                      "probabilidadEstimada": 0.41
+                    },
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 1.15,
+                      "probabilidadEstimada": 0.52
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      0,
+                      3
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                },
+                "BOT_IA_OESTE": {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "fichasEnMano": 6,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    6
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 1.65,
+                      "probabilidadEstimada": 0.55
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.4
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.45
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      6
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                }
+              },
+              "doblesPocoProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "ficha": {
+                    "left": 4,
+                    "right": 4
+                  },
+                  "clave": "4-4",
+                  "peso": 0.35,
+                  "probabilidad": 0.105
+                }
+              ],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 0,
+                  "pesoPromedio": 1.82,
+                  "probabilidadEstimada": 0.6
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 1,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.35
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 2,
+                  "pesoPromedio": 1.29,
+                  "probabilidadEstimada": 0.44
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 3,
+                  "pesoPromedio": 1.65,
+                  "probabilidadEstimada": 0.55
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 5,
+                  "pesoPromedio": 1.29,
+                  "probabilidadEstimada": 0.45
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 1,
+                  "pesoPromedio": 1.77,
+                  "probabilidadEstimada": 0.49
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 2,
+                  "pesoPromedio": 1.24,
+                  "probabilidadEstimada": 0.39
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 5,
+                  "pesoPromedio": 1.24,
+                  "probabilidadEstimada": 0.41
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 6,
+                  "pesoPromedio": 1.15,
+                  "probabilidadEstimada": 0.52
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "pinta": 2,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.4
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "pinta": 3,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.45
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "pinta": 4,
+                  "pesoPromedio": 1.65,
+                  "probabilidadEstimada": 0.55
+                }
+              ],
+              "pintasEvitadasProbables": [],
+              "eventosAnalizados": 8,
+              "senalesRapidasActivas": true
+            }
+          }
+        },
+        {
+          "turno": 10,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N5",
+          "esHumano": false,
+          "nivel": 5,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 4,
+            "right": 3
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 2,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 4
+            },
+            "extremosDespues": {
+              "leftValue": 6,
+              "rightValue": 3
+            },
+            "fichasRestantes": 5,
+            "nuevaPunta": 3,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón Milenario N5 jugó [4|3] por la derecha, cambiando extremos de 6|4 a 6|3 (le quedan 5 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "senalRapida": true,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N5",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 3,
+            "ultimaPintaCompanero": 1
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 1,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [
+                {
+                  "left": 1,
+                  "right": 0
+                }
+              ],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_COMPANERO": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [
+                0,
+                3
+              ],
+              "BOT_IA_COMPANERO": [
+                1,
+                6
+              ]
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 5,
+                  "fichasDetectadas100": [
+                    {
+                      "left": 1,
+                      "right": 0
+                    }
+                  ],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 2.32,
+                      "probabilidadEstimada": 0.64
+                    },
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.91,
+                      "probabilidadEstimada": 0.72
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.29,
+                      "probabilidadEstimada": 0.43
+                    }
+                  ],
+                  "pintasEvitadasProbables": [
+                    {
+                      "pinta": 4,
+                      "vecesEvitada": 0,
+                      "pesoPromedio": 0.78
+                    }
+                  ],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 4,
+                        "right": 4
+                      },
+                      "clave": "4-4",
+                      "peso": 0.35,
+                      "probabilidad": 0.087
+                    }
+                  ],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                },
+                "BOT_IA_ESTE": {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "fichasEnMano": 5,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    0,
+                    3
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.76,
+                      "probabilidadEstimada": 0.69
+                    },
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 1.15,
+                      "probabilidadEstimada": 0.58
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      0,
+                      3
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                },
+                "BOT_IA_COMPANERO": {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "fichasEnMano": 5,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    1,
+                    6
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 1.92,
+                      "probabilidadEstimada": 0.54
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.31,
+                      "probabilidadEstimada": 0.41
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.23,
+                      "probabilidadEstimada": 0.43
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      1,
+                      6
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                }
+              },
+              "doblesPocoProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "ficha": {
+                    "left": 4,
+                    "right": 4
+                  },
+                  "clave": "4-4",
+                  "peso": 0.35,
+                  "probabilidad": 0.087
+                }
+              ],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 0,
+                  "pesoPromedio": 1.91,
+                  "probabilidadEstimada": 0.72
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 3,
+                  "pesoPromedio": 2.32,
+                  "probabilidadEstimada": 0.64
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 5,
+                  "pesoPromedio": 1.29,
+                  "probabilidadEstimada": 0.43
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 1,
+                  "pesoPromedio": 1.76,
+                  "probabilidadEstimada": 0.69
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 6,
+                  "pesoPromedio": 1.15,
+                  "probabilidadEstimada": 0.58
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "pinta": 2,
+                  "pesoPromedio": 1.31,
+                  "probabilidadEstimada": 0.41
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "pinta": 4,
+                  "pesoPromedio": 1.92,
+                  "probabilidadEstimada": 0.54
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "pinta": 5,
+                  "pesoPromedio": 1.23,
+                  "probabilidadEstimada": 0.43
+                }
+              ],
+              "pintasEvitadasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 4,
+                  "vecesEvitada": 0,
+                  "pesoPromedio": 0.78
+                }
+              ],
+              "eventosAnalizados": 9,
+              "senalesRapidasActivas": true
+            }
+          }
+        },
+        {
+          "turno": 11,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 6,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 6,
+              "rightValue": 3
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 3
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [6|1] por la izquierda, cambiando extremos de 6|3 a 1|3 (le quedan 4 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "senalRapida": false,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 12,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N5",
+          "esHumano": false,
+          "nivel": 5,
+          "origen": "n5_consenso",
+          "reglaId": null,
+          "ficha": {
+            "left": 1,
+            "right": 1
+          },
+          "extremo": "LEFT",
+          "motivo": "Nivel 5 (Consenso estricto N5 (4/4 votos: Estadística + Monte Carlo + Cooperativa + Táctico N5)): [1|1] por LEFT.",
+          "tiempoMs": 28,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 300,
+          "brechaMcPct": 21.3,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 3
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 3
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 4,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán del Caribe N5 jugó [1|1] por la izquierda, cambiando extremos de 1|3 a 1|3 (le quedan 4 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 1,
+                "right": 1
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 1,
+              "winRatePct": 48,
+              "difPuntosProm": -1.8,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 2,
+                "right": 1
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 2,
+              "winRatePct": 26.7,
+              "difPuntosProm": -8.3,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": {
+            "tipoResolucion": "consenso_4_de_4",
+            "totalVotantes": 4,
+            "votosGanadora": 4,
+            "reglaAplicada": "Consenso estricto N5 (4/4 votos: Estadística + Monte Carlo + Cooperativa + Táctico N5)",
+            "fuenteSimulacion": "monte_carlo",
+            "lecturaRelativa": {
+              "jugadorId": "BOT_IA_ESTE",
+              "misFichas": 5,
+              "pipsMiMano": 32,
+              "promedioPipsPropio": 6.4,
+              "pipsOcultos": 72,
+              "promedioPipsOcultos": 5.14,
+              "asimetriaPips": 1.26,
+              "ventajaTempoFichas": -1,
+              "minFichasRivales": 4,
+              "doblesEnMano": 2,
+              "doblesPeligrosos": [
+                {
+                  "ficha": "[4|4]",
+                  "pinta": 4,
+                  "oxigenoOculto": 2
+                }
+              ],
+              "pintasCubiertas": 5,
+              "pintaDominante": 6,
+              "maxFrecuenciaMano": 2,
+              "senalesRapidas": {
+                "activas": true,
+                "companero": {
+                  "fallasConfirmadasSenal": [
+                    4,
+                    6
+                  ],
+                  "salidasFuertes": [],
+                  "pintasRetenidas": []
+                },
+                "rivalSiguiente": {
+                  "fallasConfirmadasSenal": [
+                    1,
+                    6
+                  ],
+                  "salidasFuertes": [],
+                  "pintasRetenidas": []
+                },
+                "rivalAnterior": {
+                  "fallasConfirmadasSenal": [],
+                  "salidasFuertes": [],
+                  "pintasRetenidas": []
+                }
+              },
+              "posturaTactica": "DESCARGA_DEFENSIVA"
+            },
+            "planTrancaResumen": {
+              "hayOportunidadTranca": false,
+              "hayRiesgoTrancaRival": false,
+              "mejorPreparacion": null
+            },
+            "utilidadNormalizada": {
+              "fase": "desarrollo",
+              "pesosBase": {
+                "sim": 0.36,
+                "n5": 0.24,
+                "gem": 0.22,
+                "coop": 0.14,
+                "est": 0.04
+              },
+              "pesosAplicados": {
+                "sim": 0.4615,
+                "n5": 0.3077,
+                "gem": 0,
+                "coop": 0.1795,
+                "est": 0.0513
+              },
+              "fuenteSimulacion": "monte_carlo",
+              "salvaguardaConsensoActivada": false
+            },
+            "gemini": {
+              "requerido": false,
+              "consultado": false,
+              "omitidoPorConsensoLocal": true,
+              "omitidoPorMayoriaN5": false,
+              "motivoCompuerta": "consenso_local_4_de_4",
+              "ok": false,
+              "error": null,
+              "cuotaAgotada": false,
+              "tiempoMs": 0
+            },
+            "pasos": {
+              "paso1": {
+                "nombre": "Estadística Básica",
+                "tile": {
+                  "left": 1,
+                  "right": 1
+                },
+                "extreme": "LEFT",
+                "claveJugada": "1-1@LEFT",
+                "puntaje": 50.2,
+                "motivo": "Paso 1 (Estadística): evacúa doble [1|1]."
+              },
+              "paso2": {
+                "nombre": "Monte Carlo",
+                "fuenteSimulacion": "monte_carlo",
+                "esExacto": false,
+                "ok": true,
+                "tile": {
+                  "left": 1,
+                  "right": 1
+                },
+                "extreme": "LEFT",
+                "claveJugada": "1-1@LEFT",
+                "winRatePct": 48,
+                "difPuntosProm": -1.8,
+                "probCierre100Pct": null,
+                "brechaMcPct": 21.3,
+                "playouts": 150,
+                "motivo": "Monte Carlo (150 muestras): [1|1] con 48% victoria y -1.8 pts (brecha 21.3%)."
+              },
+              "paso3": {
+                "nombre": "Gemini API N5",
+                "consultado": false,
+                "ok": false,
+                "tile": null,
+                "extreme": null,
+                "claveJugada": null,
+                "confianza": null,
+                "motivo": "Omitido (consenso_local_4_de_4).",
+                "error": null
+              },
+              "paso4": {
+                "nombre": "Heurística Cooperativa",
+                "tile": {
+                  "left": 1,
+                  "right": 1
+                },
+                "extreme": "LEFT",
+                "claveJugada": "1-1@LEFT",
+                "puntaje": 60.6,
+                "bonoBloqueo": 5,
+                "juegoAvanzado": false,
+                "enDesventaja": false,
+                "motivo": "Paso 4 (Cooperativa): bloquea falla confirmada (1) del rival siguiente, descarga doble [1|1]."
+              },
+              "paso5": {
+                "nombre": "Táctico N5 (2-ply + Tranca)",
+                "tile": {
+                  "left": 1,
+                  "right": 1
+                },
+                "extreme": "LEFT",
+                "claveJugada": "1-1@LEFT",
+                "puntaje": 58.69,
+                "posturaTactica": "DESCARGA_DEFENSIVA",
+                "planTrancaResumen": {
+                  "hayOportunidadTranca": false,
+                  "hayRiesgoTrancaRival": false,
+                  "mejorPreparacion": null
+                },
+                "motivo": "Paso 5 (N5 DESCARGA_DEFENSIVA): 2-ply: rival [5|3] por der."
+              }
+            },
+            "tablaDecision": [
+              {
+                "claveJugada": "1-1@LEFT",
+                "tile": {
+                  "left": 1,
+                  "right": 1
+                },
+                "extreme": "LEFT",
+                "votosPor": [
+                  "paso1",
+                  "paso2",
+                  "paso4",
+                  "paso5"
+                ],
+                "votosEtiquetas": [
+                  "Estadística",
+                  "Monte Carlo",
+                  "Cooperativa",
+                  "Táctico N5"
+                ],
+                "totalVotos": 4,
+                "winRateMc": 48,
+                "difPuntosPromMc": -1.8,
+                "probCierre100Pct": null,
+                "bonoBloqueo": 5,
+                "puntajeEstadistico": 50.2,
+                "puntajeCooperativo": 60.6,
+                "puntajeTacticoN5": 58.69,
+                "uSim": 47.95,
+                "uN5": 100,
+                "uGem": null,
+                "uCoop": 100,
+                "uEst": 100,
+                "utilidadFinal": 75.98,
+                "riesgoRivalUnaFicha": 0,
+                "esGanadora": true
+              },
+              {
+                "claveJugada": "2-1@LEFT",
+                "tile": {
+                  "left": 2,
+                  "right": 1
+                },
+                "extreme": "LEFT",
+                "votosPor": [],
+                "votosEtiquetas": [],
+                "totalVotos": 0,
+                "winRateMc": 26.7,
+                "difPuntosPromMc": -8.3,
+                "probCierre100Pct": null,
+                "bonoBloqueo": 2,
+                "puntajeEstadistico": 25.3,
+                "puntajeCooperativo": 25.9,
+                "puntajeTacticoN5": 53.69,
+                "uSim": 29.54,
+                "uN5": 0,
+                "uGem": null,
+                "uCoop": 0,
+                "uEst": 0,
+                "utilidadFinal": 13.63,
+                "riesgoRivalUnaFicha": 0,
+                "esGanadora": false
+              }
+            ]
+          },
+          "senalRapida": false,
+          "fuenteSimulacion": "monte_carlo",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N5",
+            "posicionRespectoSalidor": 3,
+            "soyMano": false,
+            "soyPie": true,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": true
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 4,
+            "ultimaPintaCompanero": 3
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "interpretarSenalRapida": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_COMPANERO": [],
+              "BOT_IA_OESTE": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [
+                6
+              ],
+              "BOT_IA_COMPANERO": [
+                1,
+                6
+              ],
+              "BOT_IA_OESTE": [
+                4,
+                6
+              ]
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 4,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    6
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 2.55,
+                      "probabilidadEstimada": 0.66
+                    },
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 2.35,
+                      "probabilidadEstimada": 0.49
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 1.83,
+                      "probabilidadEstimada": 0.33
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.38,
+                      "probabilidadEstimada": 0.37
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.29,
+                      "probabilidadEstimada": 0.32
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                },
+                "BOT_IA_COMPANERO": {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "fichasEnMano": 5,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    1,
+                    6
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 1.92,
+                      "probabilidadEstimada": 0.71
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.18,
+                      "probabilidadEstimada": 0.39
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.18,
+                      "probabilidadEstimada": 0.39
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      1,
+                      6
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                },
+                "BOT_IA_OESTE": {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "fichasEnMano": 5,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    4,
+                    6
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 1.81,
+                      "probabilidadEstimada": 0.43
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.2,
+                      "probabilidadEstimada": 0.36
+                    },
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.3
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.37
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      4,
+                      6
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                }
+              },
+              "doblesPocoProbables": [],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 0,
+                  "pesoPromedio": 2.35,
+                  "probabilidadEstimada": 0.49
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 1,
+                  "pesoPromedio": 2.55,
+                  "probabilidadEstimada": 0.66
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 2,
+                  "pesoPromedio": 1.29,
+                  "probabilidadEstimada": 0.32
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 3,
+                  "pesoPromedio": 1.83,
+                  "probabilidadEstimada": 0.33
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 5,
+                  "pesoPromedio": 1.38,
+                  "probabilidadEstimada": 0.37
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "pinta": 2,
+                  "pesoPromedio": 1.18,
+                  "probabilidadEstimada": 0.39
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "pinta": 4,
+                  "pesoPromedio": 1.92,
+                  "probabilidadEstimada": 0.71
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "pinta": 5,
+                  "pesoPromedio": 1.18,
+                  "probabilidadEstimada": 0.39
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "pinta": 0,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.3
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "pinta": 2,
+                  "pesoPromedio": 1.2,
+                  "probabilidadEstimada": 0.36
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "pinta": 3,
+                  "pesoPromedio": 1.81,
+                  "probabilidadEstimada": 0.43
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "pinta": 5,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.37
+                }
+              ],
+              "pintasEvitadasProbables": [],
+              "eventosAnalizados": 11,
+              "senalesRapidasActivas": true
+            }
+          }
+        },
+        {
+          "turno": 13,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N5",
+          "esHumano": false,
+          "nivel": 5,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 3,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 1,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 3
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 0
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 3,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre de Carayaca N5 jugó [3|0] por la derecha, cambiando extremos de 1|3 a 1|0 (le quedan 4 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "senalRapida": true,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N5",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 3,
+            "ultimaPintaCompanero": 1
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_OESTE": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [
+                0,
+                3
+              ],
+              "BOT_IA_OESTE": [
+                4,
+                6
+              ]
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 4,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 2.31,
+                      "probabilidadEstimada": 0.64
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 2.31,
+                      "probabilidadEstimada": 0.43
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.46,
+                      "probabilidadEstimada": 0.46
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.46,
+                      "probabilidadEstimada": 0.42
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 1.44,
+                      "probabilidadEstimada": 0.38
+                    }
+                  ],
+                  "pintasEvitadasProbables": [
+                    {
+                      "pinta": 4,
+                      "vecesEvitada": 0,
+                      "pesoPromedio": 0.68
+                    }
+                  ],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 4,
+                        "right": 4
+                      },
+                      "clave": "4-4",
+                      "peso": 0.35,
+                      "probabilidad": 0.259
+                    }
+                  ],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                },
+                "BOT_IA_ESTE": {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "fichasEnMano": 4,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    0,
+                    3
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 3.5,
+                      "probabilidadEstimada": 0.53
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.8,
+                      "probabilidadEstimada": 0.5
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.8,
+                      "probabilidadEstimada": 0.44
+                    }
+                  ],
+                  "pintasEvitadasProbables": [
+                    {
+                      "pinta": 6,
+                      "vecesEvitada": 2,
+                      "pesoPromedio": 0.91
+                    }
+                  ],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      0,
+                      3
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": [
+                      1
+                    ]
+                  }
+                },
+                "BOT_IA_OESTE": {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "fichasEnMano": 5,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    4,
+                    6
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 1.82,
+                      "probabilidadEstimada": 0.62
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.27,
+                      "probabilidadEstimada": 0.39
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.2,
+                      "probabilidadEstimada": 0.39
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      4,
+                      6
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                }
+              },
+              "doblesPocoProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "ficha": {
+                    "left": 4,
+                    "right": 4
+                  },
+                  "clave": "4-4",
+                  "peso": 0.35,
+                  "probabilidad": 0.259
+                }
+              ],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 0,
+                  "pesoPromedio": 2.31,
+                  "probabilidadEstimada": 0.64
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 1,
+                  "pesoPromedio": 2.31,
+                  "probabilidadEstimada": 0.43
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 2,
+                  "pesoPromedio": 1.46,
+                  "probabilidadEstimada": 0.46
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 3,
+                  "pesoPromedio": 1.44,
+                  "probabilidadEstimada": 0.38
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 5,
+                  "pesoPromedio": 1.46,
+                  "probabilidadEstimada": 0.42
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 1,
+                  "pesoPromedio": 3.5,
+                  "probabilidadEstimada": 0.53
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 2,
+                  "pesoPromedio": 1.8,
+                  "probabilidadEstimada": 0.5
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 5,
+                  "pesoPromedio": 1.8,
+                  "probabilidadEstimada": 0.44
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "pinta": 2,
+                  "pesoPromedio": 1.27,
+                  "probabilidadEstimada": 0.39
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "pinta": 3,
+                  "pesoPromedio": 1.82,
+                  "probabilidadEstimada": 0.62
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "pinta": 5,
+                  "pesoPromedio": 1.2,
+                  "probabilidadEstimada": 0.39
+                }
+              ],
+              "pintasEvitadasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 4,
+                  "vecesEvitada": 0,
+                  "pesoPromedio": 0.68
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 6,
+                  "vecesEvitada": 2,
+                  "pesoPromedio": 0.91
+                }
+              ],
+              "eventosAnalizados": 12,
+              "senalesRapidasActivas": true
+            }
+          }
+        },
+        {
+          "turno": 14,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N5",
+          "esHumano": false,
+          "nivel": 5,
+          "origen": "n5_consenso",
+          "reglaId": null,
+          "ficha": {
+            "left": 2,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Nivel 5 (Consenso estricto N5 (4/5 votos: Monte Carlo + Gemini N5 + Cooperativa + Táctico N5)): [2|0] por RIGHT.",
+          "tiempoMs": 1962,
+          "usoGemini": true,
+          "vetadasTranca": 0,
+          "playoutsTotales": 300,
+          "brechaMcPct": 4.3,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 0
+            },
+            "extremosDespues": {
+              "leftValue": 1,
+              "rightValue": 2
+            },
+            "fichasRestantes": 4,
+            "nuevaPunta": 2,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón Milenario N5 jugó [2|0] por la derecha, cambiando extremos de 1|0 a 1|2 (le quedan 4 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 2,
+                "right": 0
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 2,
+              "winRatePct": 30,
+              "difPuntosProm": -12,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 5,
+                "right": 1
+              },
+              "extreme": "LEFT",
+              "nuevaPunta": 5,
+              "winRatePct": 25.7,
+              "difPuntosProm": -13.2,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": {
+            "opcionElegidaId": "OP_2",
+            "ficha": "2-0",
+            "lado": "der",
+            "confianza": 0.88,
+            "motivoPrincipal": "Jugar [2|0] por la derecha corta la pinta del rival y mantiene mejor continuidad y control de la pareja según la proyección táctica.",
+            "descarteAlternativa": "La opción [5|1] por la izquierda tapa la pinta del compañero y reduce la continuidad estratégica."
+          },
+          "matrizNivel4": null,
+          "matrizNivel5": {
+            "tipoResolucion": "consenso_4_de_5",
+            "totalVotantes": 5,
+            "votosGanadora": 4,
+            "reglaAplicada": "Consenso estricto N5 (4/5 votos: Monte Carlo + Gemini N5 + Cooperativa + Táctico N5)",
+            "fuenteSimulacion": "monte_carlo",
+            "lecturaRelativa": {
+              "jugadorId": "BOT_IA_OESTE",
+              "misFichas": 5,
+              "pipsMiMano": 29,
+              "promedioPipsPropio": 5.8,
+              "pipsOcultos": 70,
+              "promedioPipsOcultos": 5.83,
+              "asimetriaPips": -0.03,
+              "ventajaTempoFichas": -1,
+              "minFichasRivales": 4,
+              "doblesEnMano": 2,
+              "doblesPeligrosos": [],
+              "pintasCubiertas": 5,
+              "pintaDominante": 5,
+              "maxFrecuenciaMano": 2,
+              "senalesRapidas": {
+                "activas": true,
+                "companero": {
+                  "fallasConfirmadasSenal": [
+                    0,
+                    3
+                  ],
+                  "salidasFuertes": [],
+                  "pintasRetenidas": [
+                    1
+                  ]
+                },
+                "rivalSiguiente": {
+                  "fallasConfirmadasSenal": [],
+                  "salidasFuertes": [],
+                  "pintasRetenidas": []
+                },
+                "rivalAnterior": {
+                  "fallasConfirmadasSenal": [
+                    1,
+                    3,
+                    6
+                  ],
+                  "salidasFuertes": [],
+                  "pintasRetenidas": []
+                }
+              },
+              "posturaTactica": "CONTROL_PAREJA"
+            },
+            "planTrancaResumen": {
+              "hayOportunidadTranca": false,
+              "hayRiesgoTrancaRival": false,
+              "mejorPreparacion": null
+            },
+            "utilidadNormalizada": {
+              "fase": "desarrollo",
+              "pesosBase": {
+                "sim": 0.36,
+                "n5": 0.24,
+                "gem": 0.22,
+                "coop": 0.14,
+                "est": 0.04
+              },
+              "pesosAplicados": {
+                "sim": 0.36,
+                "n5": 0.24,
+                "gem": 0.22,
+                "coop": 0.14,
+                "est": 0.04
+              },
+              "fuenteSimulacion": "monte_carlo",
+              "salvaguardaConsensoActivada": false
+            },
+            "gemini": {
+              "requerido": true,
+              "consultado": true,
+              "omitidoPorConsensoLocal": false,
+              "omitidoPorMayoriaN5": false,
+              "motivoCompuerta": "margen_mc_estrecho_3_vs_1",
+              "ok": true,
+              "error": null,
+              "cuotaAgotada": false,
+              "tiempoMs": 1933
+            },
+            "pasos": {
+              "paso1": {
+                "nombre": "Estadística Básica",
+                "tile": {
+                  "left": 5,
+                  "right": 1
+                },
+                "extreme": "LEFT",
+                "claveJugada": "5-1@LEFT",
+                "puntaje": 42.6,
+                "motivo": "Paso 1 (Estadística): abre pinta dominante en mano (5), mantiene cobertura en ambos extremos, evita matar pinta activa del compañero (1)."
+              },
+              "paso2": {
+                "nombre": "Monte Carlo",
+                "fuenteSimulacion": "monte_carlo",
+                "esExacto": false,
+                "ok": true,
+                "tile": {
+                  "left": 2,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "2-0@RIGHT",
+                "winRatePct": 30,
+                "difPuntosProm": -12,
+                "probCierre100Pct": null,
+                "brechaMcPct": 4.3,
+                "playouts": 150,
+                "motivo": "Monte Carlo (150 muestras): [2|0] con 30% victoria y -12 pts (brecha 4.3%)."
+              },
+              "paso3": {
+                "nombre": "Gemini API N5",
+                "consultado": true,
+                "ok": true,
+                "tile": {
+                  "left": 2,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "2-0@RIGHT",
+                "confianza": 0.88,
+                "motivo": "Jugar [2|0] por la derecha corta la pinta del rival y mantiene mejor continuidad y control de la pareja según la proyección táctica.",
+                "error": null
+              },
+              "paso4": {
+                "nombre": "Heurística Cooperativa",
+                "tile": {
+                  "left": 2,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "2-0@RIGHT",
+                "puntaje": 21.6,
+                "bonoBloqueo": 2,
+                "juegoAvanzado": false,
+                "enDesventaja": false,
+                "motivo": "Paso 4 (Cooperativa): corta punta activa rival (0)."
+              },
+              "paso5": {
+                "nombre": "Táctico N5 (2-ply + Tranca)",
+                "tile": {
+                  "left": 2,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "2-0@RIGHT",
+                "puntaje": 56.54,
+                "posturaTactica": "CONTROL_PAREJA",
+                "planTrancaResumen": {
+                  "hayOportunidadTranca": false,
+                  "hayRiesgoTrancaRival": false,
+                  "mejorPreparacion": null
+                },
+                "motivo": "Paso 5 (N5 CONTROL_PAREJA): 2-ply: rival [1|0] por izq."
+              }
+            },
+            "tablaDecision": [
+              {
+                "claveJugada": "2-0@RIGHT",
+                "tile": {
+                  "left": 2,
+                  "right": 0
+                },
+                "extreme": "RIGHT",
+                "votosPor": [
+                  "paso2",
+                  "paso3",
+                  "paso4",
+                  "paso5"
+                ],
+                "votosEtiquetas": [
+                  "Monte Carlo",
+                  "Gemini N5",
+                  "Cooperativa",
+                  "Táctico N5"
+                ],
+                "totalVotos": 4,
+                "winRateMc": 30,
+                "difPuntosPromMc": -12,
+                "probCierre100Pct": null,
+                "bonoBloqueo": 2,
+                "puntajeEstadistico": 34.2,
+                "puntajeCooperativo": 21.6,
+                "puntajeTacticoN5": 56.54,
+                "uSim": 31.1,
+                "uN5": 100,
+                "uGem": 88,
+                "uCoop": 100,
+                "uEst": 0,
+                "utilidadFinal": 68.56,
+                "riesgoRivalUnaFicha": 0,
+                "esGanadora": true
+              },
+              {
+                "claveJugada": "5-1@LEFT",
+                "tile": {
+                  "left": 5,
+                  "right": 1
+                },
+                "extreme": "LEFT",
+                "votosPor": [
+                  "paso1"
+                ],
+                "votosEtiquetas": [
+                  "Estadística"
+                ],
+                "totalVotos": 1,
+                "winRateMc": 25.7,
+                "difPuntosPromMc": -13.2,
+                "probCierre100Pct": null,
+                "bonoBloqueo": 0,
+                "puntajeEstadistico": 42.6,
+                "puntajeCooperativo": -14.2,
+                "puntajeTacticoN5": 47.23,
+                "uSim": 27.42,
+                "uN5": 0,
+                "uGem": 0,
+                "uCoop": 0,
+                "uEst": 100,
+                "utilidadFinal": 13.87,
+                "riesgoRivalUnaFicha": 0,
+                "esGanadora": false
+              }
+            ]
+          },
+          "senalRapida": true,
+          "fuenteSimulacion": "monte_carlo",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N5",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 1,
+            "ultimaPintaCompanero": 1
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "interpretarSenalRapida": true,
+            "totalDetectadas100": 2,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [
+                {
+                  "left": 1,
+                  "right": 0
+                },
+                {
+                  "left": 5,
+                  "right": 3
+                }
+              ],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_COMPANERO": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [
+                0,
+                3
+              ],
+              "BOT_IA_COMPANERO": [
+                1,
+                3,
+                6
+              ]
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 4,
+                  "fichasDetectadas100": [
+                    {
+                      "left": 1,
+                      "right": 0
+                    },
+                    {
+                      "left": 5,
+                      "right": 3
+                    }
+                  ],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.54,
+                      "probabilidadEstimada": 0.55
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.41,
+                      "probabilidadEstimada": 0.6
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.22
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.16,
+                      "probabilidadEstimada": 0.4
+                    }
+                  ],
+                  "pintasEvitadasProbables": [
+                    {
+                      "pinta": 4,
+                      "vecesEvitada": 0,
+                      "pesoPromedio": 0.78
+                    }
+                  ],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 4,
+                        "right": 4
+                      },
+                      "clave": "4-4",
+                      "peso": 0.35,
+                      "probabilidad": 0.056
+                    }
+                  ],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                },
+                "BOT_IA_ESTE": {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "fichasEnMano": 4,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    0,
+                    3
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 3.5,
+                      "probabilidadEstimada": 0.79
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.48,
+                      "probabilidadEstimada": 0.51
+                    }
+                  ],
+                  "pintasEvitadasProbables": [
+                    {
+                      "pinta": 6,
+                      "vecesEvitada": 2,
+                      "pesoPromedio": 0.91
+                    }
+                  ],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      0,
+                      3
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": [
+                      1
+                    ]
+                  }
+                },
+                "BOT_IA_COMPANERO": {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "fichasEnMano": 4,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    1,
+                    3,
+                    6
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.92,
+                      "probabilidadEstimada": 0.68
+                    },
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 1.92,
+                      "probabilidadEstimada": 0.58
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.62,
+                      "probabilidadEstimada": 0.55
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.31,
+                      "probabilidadEstimada": 0.45
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      1,
+                      3,
+                      6
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                }
+              },
+              "doblesPocoProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "ficha": {
+                    "left": 4,
+                    "right": 4
+                  },
+                  "clave": "4-4",
+                  "peso": 0.35,
+                  "probabilidad": 0.056
+                }
+              ],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 0,
+                  "pesoPromedio": 1.54,
+                  "probabilidadEstimada": 0.55
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 1,
+                  "pesoPromedio": 1.41,
+                  "probabilidadEstimada": 0.6
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 2,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.22
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 5,
+                  "pesoPromedio": 1.16,
+                  "probabilidadEstimada": 0.4
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 1,
+                  "pesoPromedio": 3.5,
+                  "probabilidadEstimada": 0.79
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 2,
+                  "pesoPromedio": 1.48,
+                  "probabilidadEstimada": 0.51
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "pinta": 0,
+                  "pesoPromedio": 1.92,
+                  "probabilidadEstimada": 0.68
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "pinta": 2,
+                  "pesoPromedio": 1.31,
+                  "probabilidadEstimada": 0.45
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "pinta": 4,
+                  "pesoPromedio": 1.92,
+                  "probabilidadEstimada": 0.58
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "pinta": 5,
+                  "pesoPromedio": 1.62,
+                  "probabilidadEstimada": 0.55
+                }
+              ],
+              "pintasEvitadasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 4,
+                  "vecesEvitada": 0,
+                  "pesoPromedio": 0.78
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 6,
+                  "vecesEvitada": 2,
+                  "pesoPromedio": 0.91
+                }
+              ],
+              "eventosAnalizados": 13,
+              "senalesRapidasActivas": true
+            }
+          }
+        },
+        {
+          "turno": 15,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 1,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 1,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 2
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 5,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Wlopera jugó [1|0] por la izquierda, cambiando extremos de 1|2 a 0|2 (le quedan 3 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "senalRapida": false,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        },
+        {
+          "turno": 16,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_ESTE",
+          "jugadorNombre": "Huracán del Caribe N5",
+          "esHumano": false,
+          "nivel": 5,
+          "origen": "n5_consenso",
+          "reglaId": null,
+          "ficha": {
+            "left": 2,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "motivo": "Nivel 5 (Consenso estricto N5 (3/5 votos: Gemini N5 + Cooperativa + Táctico N5)): [2|1] por RIGHT.",
+          "tiempoMs": 1381,
+          "usoGemini": true,
+          "vetadasTranca": 0,
+          "playoutsTotales": 300,
+          "brechaMcPct": 6.7,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 2
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 1
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 1,
+            "pintasEnMesaPunta": 6,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Huracán del Caribe N5 jugó [2|1] por la derecha, cambiando extremos de 0|2 a 0|1 (le quedan 3 fichas)."
+          },
+          "rankingMC": [
+            {
+              "id": "OP_1",
+              "tile": {
+                "left": 6,
+                "right": 2
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 6,
+              "winRatePct": 60,
+              "difPuntosProm": 0.9,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            },
+            {
+              "id": "OP_2",
+              "tile": {
+                "left": 2,
+                "right": 1
+              },
+              "extreme": "RIGHT",
+              "nuevaPunta": 1,
+              "winRatePct": 53.3,
+              "difPuntosProm": -2.5,
+              "playouts": 150,
+              "pinchaRivalSiguiente": false,
+              "cierraMesa": false,
+              "tranca100Segura": false
+            }
+          ],
+          "rankingN1": [],
+          "respuestaGemini": {
+            "opcionElegidaId": "OP_2",
+            "ficha": "2-1",
+            "lado": "der",
+            "confianza": 0.85,
+            "motivoPrincipal": "Bajo la postura de descarga defensiva y evaluando la continuidad, jugar [2|1] por la derecha permite mantener opciones y gestionar el tempo mientras se protegen las fichas mayores.",
+            "descarteAlternativa": "[6|2] se descarta para conservar mayor flexibilidad en las puntas y evitar regalar control de la mesa al rival."
+          },
+          "matrizNivel4": null,
+          "matrizNivel5": {
+            "tipoResolucion": "consenso_3_de_5",
+            "totalVotantes": 5,
+            "votosGanadora": 3,
+            "reglaAplicada": "Consenso estricto N5 (3/5 votos: Gemini N5 + Cooperativa + Táctico N5)",
+            "fuenteSimulacion": "monte_carlo",
+            "lecturaRelativa": {
+              "jugadorId": "BOT_IA_ESTE",
+              "misFichas": 4,
+              "pipsMiMano": 30,
+              "promedioPipsPropio": 7.5,
+              "pipsOcultos": 66,
+              "promedioPipsOcultos": 6,
+              "asimetriaPips": 1.5,
+              "ventajaTempoFichas": -1,
+              "minFichasRivales": 3,
+              "doblesEnMano": 1,
+              "doblesPeligrosos": [
+                {
+                  "ficha": "[4|4]",
+                  "pinta": 4,
+                  "oxigenoOculto": 2
+                }
+              ],
+              "pintasCubiertas": 5,
+              "pintaDominante": 6,
+              "maxFrecuenciaMano": 2,
+              "senalesRapidas": {
+                "activas": true,
+                "companero": {
+                  "fallasConfirmadasSenal": [
+                    0,
+                    4,
+                    6
+                  ],
+                  "salidasFuertes": [],
+                  "pintasRetenidas": []
+                },
+                "rivalSiguiente": {
+                  "fallasConfirmadasSenal": [
+                    1,
+                    3,
+                    6
+                  ],
+                  "salidasFuertes": [],
+                  "pintasRetenidas": []
+                },
+                "rivalAnterior": {
+                  "fallasConfirmadasSenal": [],
+                  "salidasFuertes": [],
+                  "pintasRetenidas": []
+                }
+              },
+              "posturaTactica": "DESCARGA_DEFENSIVA"
+            },
+            "planTrancaResumen": {
+              "hayOportunidadTranca": false,
+              "hayRiesgoTrancaRival": false,
+              "mejorPreparacion": null
+            },
+            "utilidadNormalizada": {
+              "fase": "desarrollo",
+              "pesosBase": {
+                "sim": 0.36,
+                "n5": 0.24,
+                "gem": 0.22,
+                "coop": 0.14,
+                "est": 0.04
+              },
+              "pesosAplicados": {
+                "sim": 0.36,
+                "n5": 0.24,
+                "gem": 0.22,
+                "coop": 0.14,
+                "est": 0.04
+              },
+              "fuenteSimulacion": "monte_carlo",
+              "salvaguardaConsensoActivada": false
+            },
+            "gemini": {
+              "requerido": true,
+              "consultado": true,
+              "omitidoPorConsensoLocal": false,
+              "omitidoPorMayoriaN5": false,
+              "motivoCompuerta": "discrepancia_sim_vs_n5",
+              "ok": true,
+              "error": null,
+              "cuotaAgotada": false,
+              "tiempoMs": 1356
+            },
+            "pasos": {
+              "paso1": {
+                "nombre": "Estadística Básica",
+                "tile": {
+                  "left": 6,
+                  "right": 2
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "6-2@RIGHT",
+                "puntaje": 34.8,
+                "motivo": "Paso 1 (Estadística): abre pinta dominante en mano (6), evita matar pinta activa del compañero (2)."
+              },
+              "paso2": {
+                "nombre": "Monte Carlo",
+                "fuenteSimulacion": "monte_carlo",
+                "esExacto": false,
+                "ok": true,
+                "tile": {
+                  "left": 6,
+                  "right": 2
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "6-2@RIGHT",
+                "winRatePct": 60,
+                "difPuntosProm": 0.9,
+                "probCierre100Pct": null,
+                "brechaMcPct": 6.7,
+                "playouts": 150,
+                "motivo": "Monte Carlo (150 muestras): [6|2] con 60% victoria y +0.9 pts (brecha 6.7%)."
+              },
+              "paso3": {
+                "nombre": "Gemini API N5",
+                "consultado": true,
+                "ok": true,
+                "tile": {
+                  "left": 2,
+                  "right": 1
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "2-1@RIGHT",
+                "confianza": 0.85,
+                "motivo": "Bajo la postura de descarga defensiva y evaluando la continuidad, jugar [2|1] por la derecha permite mantener opciones y gestionar el tempo mientras se protegen las fichas mayores.",
+                "error": null
+              },
+              "paso4": {
+                "nombre": "Heurística Cooperativa",
+                "tile": {
+                  "left": 2,
+                  "right": 1
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "2-1@RIGHT",
+                "puntaje": 19.8,
+                "bonoBloqueo": 0,
+                "juegoAvanzado": true,
+                "enDesventaja": true,
+                "motivo": "Paso 4 (Cooperativa): bloquea falla confirmada (1) del rival siguiente, evita matar la pinta activa del compañero (2)."
+              },
+              "paso5": {
+                "nombre": "Táctico N5 (2-ply + Tranca)",
+                "tile": {
+                  "left": 2,
+                  "right": 1
+                },
+                "extreme": "RIGHT",
+                "claveJugada": "2-1@RIGHT",
+                "puntaje": 52.43,
+                "posturaTactica": "DESCARGA_DEFENSIVA",
+                "planTrancaResumen": {
+                  "hayOportunidadTranca": false,
+                  "hayRiesgoTrancaRival": false,
+                  "mejorPreparacion": null
+                },
+                "motivo": "Paso 5 (N5 DESCARGA_DEFENSIVA): 2-ply: rival [0|0] por izq."
+              }
+            },
+            "tablaDecision": [
+              {
+                "claveJugada": "2-1@RIGHT",
+                "tile": {
+                  "left": 2,
+                  "right": 1
+                },
+                "extreme": "RIGHT",
+                "votosPor": [
+                  "paso3",
+                  "paso4",
+                  "paso5"
+                ],
+                "votosEtiquetas": [
+                  "Gemini N5",
+                  "Cooperativa",
+                  "Táctico N5"
+                ],
+                "totalVotos": 3,
+                "winRateMc": 53.3,
+                "difPuntosPromMc": -2.5,
+                "probCierre100Pct": null,
+                "bonoBloqueo": 0,
+                "puntajeEstadistico": -34.7,
+                "puntajeCooperativo": 19.8,
+                "puntajeTacticoN5": 52.43,
+                "uSim": 51.89,
+                "uN5": 100,
+                "uGem": 85,
+                "uCoop": 100,
+                "uEst": 0,
+                "utilidadFinal": 75.38,
+                "riesgoRivalUnaFicha": 0,
+                "esGanadora": true
+              },
+              {
+                "claveJugada": "6-2@RIGHT",
+                "tile": {
+                  "left": 6,
+                  "right": 2
+                },
+                "extreme": "RIGHT",
+                "votosPor": [
+                  "paso1",
+                  "paso2"
+                ],
+                "votosEtiquetas": [
+                  "Estadística",
+                  "Monte Carlo"
+                ],
+                "totalVotos": 2,
+                "winRateMc": 60,
+                "difPuntosPromMc": 0.9,
+                "probCierre100Pct": null,
+                "bonoBloqueo": 0,
+                "puntajeEstadistico": 34.8,
+                "puntajeCooperativo": 10.8,
+                "puntajeTacticoN5": 50.86,
+                "uSim": 58.05,
+                "uN5": 0,
+                "uGem": 0,
+                "uCoop": 0,
+                "uEst": 100,
+                "utilidadFinal": 24.9,
+                "riesgoRivalUnaFicha": 0,
+                "esGanadora": false
+              }
+            ]
+          },
+          "senalRapida": false,
+          "fuenteSimulacion": "monte_carlo",
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N5",
+            "posicionRespectoSalidor": 3,
+            "soyMano": false,
+            "soyPie": true,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": true
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 0,
+            "ultimaPintaCompanero": 2
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "interpretarSenalRapida": true,
+            "totalDetectadas100": 0,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_COMPANERO": [],
+              "BOT_IA_OESTE": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [
+                6
+              ],
+              "BOT_IA_COMPANERO": [
+                1,
+                3,
+                6
+              ],
+              "BOT_IA_OESTE": [
+                0,
+                4,
+                6
+              ]
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 3,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    6
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 3.5,
+                      "probabilidadEstimada": 0.58
+                    },
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.81,
+                      "probabilidadEstimada": 0.58
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.66,
+                      "probabilidadEstimada": 0.39
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 1.44,
+                      "probabilidadEstimada": 0.33
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 2,
+                        "right": 2
+                      },
+                      "clave": "2-2",
+                      "peso": 0.62,
+                      "probabilidad": 0.142
+                    }
+                  ],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                },
+                "BOT_IA_COMPANERO": {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "fichasEnMano": 4,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    1,
+                    3,
+                    6
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 0,
+                      "pesoPromedio": 1.92,
+                      "probabilidadEstimada": 0.42
+                    },
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 1.92,
+                      "probabilidadEstimada": 0.72
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.46,
+                      "probabilidadEstimada": 0.45
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.31,
+                      "probabilidadEstimada": 0.44
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      1,
+                      3,
+                      6
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                },
+                "BOT_IA_OESTE": {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "fichasEnMano": 4,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    0,
+                    4,
+                    6
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 2.31,
+                      "probabilidadEstimada": 0.6
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 2.31,
+                      "probabilidadEstimada": 0.67
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.41,
+                      "probabilidadEstimada": 0.47
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      0,
+                      4,
+                      6
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                }
+              },
+              "doblesPocoProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "ficha": {
+                    "left": 2,
+                    "right": 2
+                  },
+                  "clave": "2-2",
+                  "peso": 0.62,
+                  "probabilidad": 0.142
+                }
+              ],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 0,
+                  "pesoPromedio": 3.5,
+                  "probabilidadEstimada": 0.58
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 1,
+                  "pesoPromedio": 1.81,
+                  "probabilidadEstimada": 0.58
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 3,
+                  "pesoPromedio": 1.44,
+                  "probabilidadEstimada": 0.33
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 5,
+                  "pesoPromedio": 1.66,
+                  "probabilidadEstimada": 0.39
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "pinta": 0,
+                  "pesoPromedio": 1.92,
+                  "probabilidadEstimada": 0.42
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "pinta": 2,
+                  "pesoPromedio": 1.31,
+                  "probabilidadEstimada": 0.44
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "pinta": 4,
+                  "pesoPromedio": 1.92,
+                  "probabilidadEstimada": 0.72
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "pinta": 5,
+                  "pesoPromedio": 1.46,
+                  "probabilidadEstimada": 0.45
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "pinta": 2,
+                  "pesoPromedio": 2.31,
+                  "probabilidadEstimada": 0.6
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "pinta": 3,
+                  "pesoPromedio": 2.31,
+                  "probabilidadEstimada": 0.67
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "pinta": 5,
+                  "pesoPromedio": 1.41,
+                  "probabilidadEstimada": 0.47
+                }
+              ],
+              "pintasEvitadasProbables": [],
+              "eventosAnalizados": 15,
+              "senalesRapidasActivas": true
+            }
+          }
+        },
+        {
+          "turno": 17,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_COMPANERO",
+          "jugadorNombre": "Tigre de Carayaca N5",
+          "esHumano": false,
+          "nivel": 5,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 0,
+            "right": 0
+          },
+          "extremo": "LEFT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 1,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 1
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 1
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 6,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Tigre de Carayaca N5 jugó [0|0] por la izquierda, cambiando extremos de 0|1 a 0|1 (le quedan 3 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "senalRapida": true,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N5",
+            "posicionRespectoSalidor": 0,
+            "soyMano": true,
+            "soyPie": false,
+            "miEquipoEsMano": true,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 2,
+            "ultimaPintaCompanero": 0
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 1,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [
+                {
+                  "left": 5,
+                  "right": 0
+                }
+              ],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_OESTE": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [],
+              "BOT_IA_ESTE": [
+                0,
+                3
+              ],
+              "BOT_IA_OESTE": [
+                0,
+                4,
+                6
+              ]
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 3,
+                  "fichasDetectadas100": [
+                    {
+                      "left": 5,
+                      "right": 0
+                    }
+                  ],
+                  "fallasExtendidas100": [],
+                  "pintasProbables": [
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 1.81,
+                      "probabilidadEstimada": 0.2
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 1.44,
+                      "probabilidadEstimada": 0.24
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.29,
+                      "probabilidadEstimada": 0.43
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.22,
+                      "probabilidadEstimada": 0.26
+                    }
+                  ],
+                  "pintasEvitadasProbables": [
+                    {
+                      "pinta": 4,
+                      "vecesEvitada": 0,
+                      "pesoPromedio": 0.68
+                    }
+                  ],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 4,
+                        "right": 4
+                      },
+                      "clave": "4-4",
+                      "peso": 0.35,
+                      "probabilidad": 0.189
+                    }
+                  ],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                },
+                "BOT_IA_ESTE": {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "fichasEnMano": 3,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    0,
+                    3
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 1,
+                      "pesoPromedio": 3.5,
+                      "probabilidadEstimada": 0.58
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.8,
+                      "probabilidadEstimada": 0.5
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.67,
+                      "probabilidadEstimada": 0.71
+                    },
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 1.38,
+                      "probabilidadEstimada": 0.77
+                    },
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 1.25,
+                      "probabilidadEstimada": 0.64
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      0,
+                      3
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": [
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "BOT_IA_OESTE": {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "fichasEnMano": 4,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    0,
+                    4,
+                    6
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 3.29,
+                      "probabilidadEstimada": 0.8
+                    },
+                    {
+                      "pinta": 3,
+                      "pesoPromedio": 2.31,
+                      "probabilidadEstimada": 0.76
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.27,
+                      "probabilidadEstimada": 0.45
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      0,
+                      4,
+                      6
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                }
+              },
+              "doblesPocoProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "ficha": {
+                    "left": 4,
+                    "right": 4
+                  },
+                  "clave": "4-4",
+                  "peso": 0.35,
+                  "probabilidad": 0.189
+                }
+              ],
+              "pintasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 1,
+                  "pesoPromedio": 1.81,
+                  "probabilidadEstimada": 0.2
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 2,
+                  "pesoPromedio": 1.22,
+                  "probabilidadEstimada": 0.26
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 3,
+                  "pesoPromedio": 1.44,
+                  "probabilidadEstimada": 0.24
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 5,
+                  "pesoPromedio": 1.29,
+                  "probabilidadEstimada": 0.43
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 1,
+                  "pesoPromedio": 3.5,
+                  "probabilidadEstimada": 0.58
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 2,
+                  "pesoPromedio": 1.67,
+                  "probabilidadEstimada": 0.71
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 4,
+                  "pesoPromedio": 1.38,
+                  "probabilidadEstimada": 0.77
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 5,
+                  "pesoPromedio": 1.8,
+                  "probabilidadEstimada": 0.5
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 6,
+                  "pesoPromedio": 1.25,
+                  "probabilidadEstimada": 0.64
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "pinta": 2,
+                  "pesoPromedio": 3.29,
+                  "probabilidadEstimada": 0.8
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "pinta": 3,
+                  "pesoPromedio": 2.31,
+                  "probabilidadEstimada": 0.76
+                },
+                {
+                  "jugadorId": "BOT_IA_OESTE",
+                  "nombre": "Halcón Milenario N5",
+                  "pinta": 5,
+                  "pesoPromedio": 1.27,
+                  "probabilidadEstimada": 0.45
+                }
+              ],
+              "pintasEvitadasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 4,
+                  "vecesEvitada": 0,
+                  "pesoPromedio": 0.68
+                }
+              ],
+              "eventosAnalizados": 16,
+              "senalesRapidasActivas": true
+            }
+          }
+        },
+        {
+          "turno": 18,
+          "manoNumero": 1,
+          "jugadorId": "BOT_IA_OESTE",
+          "jugadorNombre": "Halcón Milenario N5",
+          "esHumano": false,
+          "nivel": 5,
+          "origen": "obligada",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 1
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada obligada (única opción tácticamente distinta).",
+          "tiempoMs": 2,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 1
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 5
+            },
+            "fichasRestantes": 3,
+            "nuevaPunta": 5,
+            "pintasEnMesaPunta": 1,
+            "esSalida": false,
+            "esCuadre": false,
+            "matoPinta": false,
+            "esAutoTranca": false,
+            "esDomino": false,
+            "eventosPublicos": [],
+            "resumenPublico": "Halcón Milenario N5 jugó [5|1] por la derecha, cambiando extremos de 0|1 a 0|5 (le quedan 3 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "senalRapida": true,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": {
+            "salidorId": "BOT_IA_COMPANERO",
+            "salidorNombre": "Tigre de Carayaca N5",
+            "posicionRespectoSalidor": 1,
+            "soyMano": false,
+            "soyPie": false,
+            "miEquipoEsMano": false,
+            "rivalSiguienteEsMano": false
+          },
+          "alertaRivalUnaFicha": {
+            "rivalSiguienteA1Ficha": false,
+            "rivalAnteriorA1Ficha": false,
+            "companeroA1Ficha": false,
+            "ultimaPintaRivalSiguiente": 0,
+            "ultimaPintaCompanero": 1
+          },
+          "creenciasResumen": {
+            "consistente": true,
+            "totalDetectadas100": 2,
+            "fichasDetectadas100": {
+              "HUMANO_IA": [
+                {
+                  "left": 5,
+                  "right": 0
+                },
+                {
+                  "left": 5,
+                  "right": 3
+                }
+              ],
+              "BOT_IA_ESTE": [],
+              "BOT_IA_COMPANERO": []
+            },
+            "fallasExtendidas100": {
+              "HUMANO_IA": [
+                1
+              ],
+              "BOT_IA_ESTE": [
+                0,
+                1,
+                3
+              ],
+              "BOT_IA_COMPANERO": [
+                0,
+                1,
+                3,
+                6
+              ]
+            },
+            "resumenProbabilistico": {
+              "porJugador": {
+                "HUMANO_IA": {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "fichasEnMano": 3,
+                  "fichasDetectadas100": [
+                    {
+                      "left": 5,
+                      "right": 0
+                    },
+                    {
+                      "left": 5,
+                      "right": 3
+                    }
+                  ],
+                  "fallasExtendidas100": [
+                    1
+                  ],
+                  "pintasProbables": [],
+                  "pintasEvitadasProbables": [
+                    {
+                      "pinta": 4,
+                      "vecesEvitada": 0,
+                      "pesoPromedio": 0.78
+                    }
+                  ],
+                  "doblesPocoProbables": [
+                    {
+                      "ficha": {
+                        "left": 4,
+                        "right": 4
+                      },
+                      "clave": "4-4",
+                      "peso": 0.35,
+                      "probabilidad": 0.038
+                    },
+                    {
+                      "ficha": {
+                        "left": 2,
+                        "right": 2
+                      },
+                      "clave": "2-2",
+                      "peso": 0.62,
+                      "probabilidad": 0.09
+                    }
+                  ],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                },
+                "BOT_IA_ESTE": {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "fichasEnMano": 3,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    0,
+                    1,
+                    3
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.54,
+                      "probabilidadEstimada": 0.58
+                    },
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 1.25,
+                      "probabilidadEstimada": 0.36
+                    },
+                    {
+                      "pinta": 6,
+                      "pesoPromedio": 1.25,
+                      "probabilidadEstimada": 0.78
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.22,
+                      "probabilidadEstimada": 0.54
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      0,
+                      3
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": [
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "BOT_IA_COMPANERO": {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "fichasEnMano": 3,
+                  "fichasDetectadas100": [],
+                  "fallasExtendidas100": [
+                    0,
+                    1,
+                    3,
+                    6
+                  ],
+                  "pintasProbables": [
+                    {
+                      "pinta": 4,
+                      "pesoPromedio": 1.92,
+                      "probabilidadEstimada": 0.57
+                    },
+                    {
+                      "pinta": 5,
+                      "pesoPromedio": 1.46,
+                      "probabilidadEstimada": 0.46
+                    },
+                    {
+                      "pinta": 2,
+                      "pesoPromedio": 1.31,
+                      "probabilidadEstimada": 0.41
+                    }
+                  ],
+                  "pintasEvitadasProbables": [],
+                  "doblesPocoProbables": [],
+                  "senalesRapidas": {
+                    "fallasConfirmadasSenal": [
+                      0,
+                      1,
+                      3,
+                      6
+                    ],
+                    "salidasFuertes": [],
+                    "pintasRetenidas": []
+                  }
+                }
+              },
+              "doblesPocoProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "ficha": {
+                    "left": 2,
+                    "right": 2
+                  },
+                  "clave": "2-2",
+                  "peso": 0.62,
+                  "probabilidad": 0.09
+                },
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "ficha": {
+                    "left": 4,
+                    "right": 4
+                  },
+                  "clave": "4-4",
+                  "peso": 0.35,
+                  "probabilidad": 0.038
+                }
+              ],
+              "pintasProbables": [
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 2,
+                  "pesoPromedio": 1.54,
+                  "probabilidadEstimada": 0.58
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 4,
+                  "pesoPromedio": 1.25,
+                  "probabilidadEstimada": 0.36
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 5,
+                  "pesoPromedio": 1.22,
+                  "probabilidadEstimada": 0.54
+                },
+                {
+                  "jugadorId": "BOT_IA_ESTE",
+                  "nombre": "Huracán del Caribe N5",
+                  "pinta": 6,
+                  "pesoPromedio": 1.25,
+                  "probabilidadEstimada": 0.78
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "pinta": 2,
+                  "pesoPromedio": 1.31,
+                  "probabilidadEstimada": 0.41
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "pinta": 4,
+                  "pesoPromedio": 1.92,
+                  "probabilidadEstimada": 0.57
+                },
+                {
+                  "jugadorId": "BOT_IA_COMPANERO",
+                  "nombre": "Tigre de Carayaca N5",
+                  "pinta": 5,
+                  "pesoPromedio": 1.46,
+                  "probabilidadEstimada": 0.46
+                }
+              ],
+              "pintasEvitadasProbables": [
+                {
+                  "jugadorId": "HUMANO_IA",
+                  "nombre": "Wlopera",
+                  "pinta": 4,
+                  "vecesEvitada": 0,
+                  "pesoPromedio": 0.78
+                }
+              ],
+              "eventosAnalizados": 17,
+              "senalesRapidasActivas": true
+            }
+          }
+        },
+        {
+          "turno": 19,
+          "manoNumero": 1,
+          "jugadorId": "HUMANO_IA",
+          "jugadorNombre": "Wlopera",
+          "esHumano": true,
+          "nivel": null,
+          "origen": "humano",
+          "reglaId": null,
+          "ficha": {
+            "left": 5,
+            "right": 0
+          },
+          "extremo": "RIGHT",
+          "motivo": "Jugada elegida por el jugador humano.",
+          "tiempoMs": null,
+          "usoGemini": false,
+          "vetadasTranca": 0,
+          "playoutsTotales": 0,
+          "brechaMcPct": null,
+          "detallePublico": {
+            "extremosAntes": {
+              "leftValue": 0,
+              "rightValue": 5
+            },
+            "extremosDespues": {
+              "leftValue": 0,
+              "rightValue": 0
+            },
+            "fichasRestantes": 2,
+            "nuevaPunta": 0,
+            "pintasEnMesaPunta": 7,
+            "esSalida": false,
+            "esCuadre": true,
+            "matoPinta": true,
+            "esAutoTranca": true,
+            "esDomino": false,
+            "eventosPublicos": [
+              "Auto-tranca a 0",
+              "Pinta 0 muerta (7/7)"
+            ],
+            "resumenPublico": "Wlopera jugó [5|0] por la derecha, cambiando extremos de 0|5 a 0|0, y trancó automáticamente la mesa al agotarse los 7 0s (le quedan 2 fichas)."
+          },
+          "rankingMC": [],
+          "rankingN1": [],
+          "respuestaGemini": null,
+          "matrizNivel4": null,
+          "matrizNivel5": null,
+          "senalRapida": false,
+          "fuenteSimulacion": null,
+          "solverFinales": null,
+          "autoDomino2Fichas": null,
+          "rolMano": null,
+          "alertaRivalUnaFicha": null,
+          "creenciasResumen": null
+        }
+      ],
+      "auditoriaMC": null
+    }
+  ]
+}

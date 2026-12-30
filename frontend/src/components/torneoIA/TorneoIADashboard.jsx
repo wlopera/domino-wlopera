@@ -1,4 +1,4 @@
-import React, { useState, useRef, useMemo } from 'react';
+import React, { useState, useRef, useMemo, useEffect } from 'react';
 import {
   Trophy,
   Play,
@@ -15,6 +15,16 @@ import {
 } from 'lucide-react';
 import { useTorneoIA } from '../../context/TorneoIAContext';
 import { normalizarNombre, MAX_NOMBRE } from '../../utils/nombre';
+import {
+  CANALES_BOTS,
+  CATALOGO_VELOCIDADES_BOT,
+  VELOCIDAD_BOTS_DEFECTO,
+  USAR_SENAL_RAPIDA_DEFECTO,
+  esNivelElegibleSenalRapida,
+  obtenerCatalogoParaCanal,
+  obtenerMetaNivelBot,
+  normalizarNivelUniforme,
+} from '../../utils/catalogoNivelesBot';
 import EquipoIAModal from './EquipoIAModal';
 import GrupoIAModal from './GrupoIAModal';
 import ChampionModal from '../ChampionModal';
@@ -22,6 +32,8 @@ import ConfettiOverlay from '../ConfettiOverlay';
 
 const MAX_GRUPOS_FASE = 8;
 const MAX_PARTIDOS_GRUPO = 64;
+const CONFETTI_CHAMPION_DUR_MS = 30000;
+const CONFETTI_FADE_MS = 700;
 
 const TorneoIADashboard = ({ onVolverInicio }) => {
   const {
@@ -46,6 +58,16 @@ const TorneoIADashboard = ({ onVolverInicio }) => {
     return sessionStorage.getItem('domino_nombre_bots') || 'William';
   });
   const [usarGemini, setUsarGemini] = useState(true);
+  const [nivelBotsVivo, setNivelBotsVivo] = useState(5);
+  const [velocidadBotsVivo, setVelocidadBotsVivo] = useState(VELOCIDAD_BOTS_DEFECTO);
+  const [usarSenalRapidaVivo, setUsarSenalRapidaVivo] = useState(USAR_SENAL_RAPIDA_DEFECTO);
+  const admiteSenalRapidaTorneo = esNivelElegibleSenalRapida(nivelBotsVivo);
+  const usarSenalRapidaTorneoEfectivo = admiteSenalRapidaTorneo && usarSenalRapidaVivo;
+  const [nivelVivoOverride, setNivelVivoOverride] = useState(null);
+  const catalogoTorneo = useMemo(
+    () => obtenerCatalogoParaCanal(CANALES_BOTS.TORNEO_IA),
+    []
+  );
   const [faseSeleccionada, setFaseSeleccionada] = useState(null);
   const [equipoModalId, setEquipoModalId] = useState(null);
   const [grupoModal, setGrupoModal] = useState(null); // { phase, groupId }
@@ -69,14 +91,29 @@ const TorneoIADashboard = ({ onVolverInicio }) => {
     return new Map(torneo.teams.map((t) => [t.id, t]));
   }, [torneo]);
 
+  const celebrationKey =
+    torneo && torneo.championTeamId ? `${torneo.id}_${torneo.championTeamId}` : null;
+
+  useEffect(() => {
+    if (!celebrationKey || confettiDismissedKey === celebrationKey) return undefined;
+    const timer = setTimeout(() => {
+      setConfettiDismissedKey(celebrationKey);
+    }, CONFETTI_CHAMPION_DUR_MS + CONFETTI_FADE_MS);
+    return () => clearTimeout(timer);
+  }, [celebrationKey, confettiDismissedKey]);
+
   const handleCrear = async (e) => {
     e.preventDefault();
     const res = await crearNuevoTorneo({
       nombreTorneo: nombreTorneo.trim() || 'Torneo Mundial Bots IA',
       nombreHumano: normalizarNombre(nombreHumano, MAX_NOMBRE, true) || 'William',
       usarGemini,
+      nivelBots: nivelBotsVivo,
+      velocidadBots: velocidadBotsVivo,
+      usarSenalRapida: usarSenalRapidaTorneoEfectivo,
     });
     if (res && res.ok) {
+      setNivelVivoOverride(null);
       setFaseSeleccionada(1);
       setConfettiDismissedKey(null);
       setChampionModalDismissedKey(null);
@@ -92,6 +129,7 @@ const TorneoIADashboard = ({ onVolverInicio }) => {
       const parsed = JSON.parse(texto);
       const res = await importarTorneoJson(parsed);
       if (res && res.ok && res.torneo) {
+        setNivelVivoOverride(null);
         setFaseSeleccionada(res.torneo.currentPhase);
         setConfettiDismissedKey(null);
       }
@@ -113,7 +151,7 @@ const TorneoIADashboard = ({ onVolverInicio }) => {
           <div className="torneo-ia-header-left">
             <span className="torneo-ia-header-title">🏆 Torneo Mundial Bots IA</span>
             <span className="torneo-ia-header-badge">
-              16 Selecciones · Motor Bots IA (N1 / N2 / N4) · 100 pts
+              16 Selecciones · Simular N1 · Vivo {obtenerMetaNivelBot(nivelBotsVivo, 5).badge} · 100 pts
             </span>
           </div>
           <div className="torneo-ia-header-actions">
@@ -148,10 +186,12 @@ const TorneoIADashboard = ({ onVolverInicio }) => {
             )}
 
             <div className="torneo-ia-matrix-strip">
-              <span className="torneo-ia-matrix-pill">⚡ Simular: Bots N1 (0 ms · sin Gemini)</span>
-              <span className="torneo-ia-matrix-pill">👁️ Ver Bots: N2 (4–5 s · 4 manos abiertas)</span>
+              <span className="torneo-ia-matrix-pill">⚡ Simular: N1: Básico (0 ms · sin Gemini)</span>
               <span className="torneo-ia-matrix-pill">
-                🎮 Jugar Humano: Bots N4 (6–8 s · 21 Gemini/mano)
+                👁️ Ver Bots: {obtenerMetaNivelBot(nivelBotsVivo, 5).etiqueta} (4 manos abiertas)
+              </span>
+              <span className="torneo-ia-matrix-pill">
+                🎮 Jugar Humano: {obtenerMetaNivelBot(nivelBotsVivo, 5).etiqueta} (nivel uniforme)
               </span>
             </div>
 
@@ -186,6 +226,55 @@ const TorneoIADashboard = ({ onVolverInicio }) => {
                       placeholder="Tu nombre"
                     />
                   </div>
+                  <div className="torneo-ia-field">
+                    <label>Nivel uniforme de bots en vivo (Jugar / Ver)</label>
+                    <div className="torneo-ia-level-selector">
+                      {catalogoTorneo.map((item) => (
+                        <button
+                          key={item.nivel}
+                          type="button"
+                          className={`torneo-ia-level-btn ${item.nivel === 5 ? 'n5' : ''} ${item.nivel === 6 ? 'n6' : ''} ${nivelBotsVivo === item.nivel ? 'active' : ''}`}
+                          onClick={() => setNivelBotsVivo(item.nivel)}
+                        >
+                          {item.etiqueta}
+                        </button>
+                      ))}
+                    </div>
+                    <p className="torneo-ia-hint" style={{ marginTop: 6, marginBottom: 0 }}>
+                      Simular (headless) siempre corre en <strong>N1: Básico</strong> a 0 ms sin Gemini.
+                    </p>
+                  </div>
+                  <div className="torneo-ia-field">
+                    <label>Velocidad de respuesta de los bots en vivo</label>
+                    <div className="torneo-ia-level-selector">
+                      {CATALOGO_VELOCIDADES_BOT.map((vel) => (
+                        <button
+                          key={vel.id}
+                          type="button"
+                          className={`torneo-ia-level-btn ${velocidadBotsVivo === vel.id ? 'active' : ''}`}
+                          onClick={() => setVelocidadBotsVivo(vel.id)}
+                          title={vel.descripcion}
+                        >
+                          {vel.etiqueta}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <label
+                    className="torneo-ia-check"
+                    style={{
+                      opacity: admiteSenalRapidaTorneo ? 1 : 0.55,
+                      cursor: admiteSenalRapidaTorneo ? 'pointer' : 'not-allowed',
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={usarSenalRapidaTorneoEfectivo}
+                      disabled={!admiteSenalRapidaTorneo}
+                      onChange={(e) => setUsarSenalRapidaVivo(e.target.checked)}
+                    />
+                    Pensada rápida (+) y destello violeta {admiteSenalRapidaTorneo ? '(N4–N6)' : '(solo N4–N6)'}
+                  </label>
                   <label className="torneo-ia-check">
                     <input
                       type="checkbox"
@@ -289,7 +378,6 @@ const TorneoIADashboard = ({ onVolverInicio }) => {
   const etiquetaVuelta =
     roundsPerGroup === 6 ? (torneo.currentRound <= 3 ? 'Ida' : 'Vuelta') : null;
 
-  const celebrationKey = campeon ? `${torneo.id}_${torneo.championTeamId}` : null;
   const mostrarPapelillosCampeon =
     Boolean(celebrationKey) && confettiDismissedKey !== celebrationKey;
 
@@ -310,6 +398,14 @@ const TorneoIADashboard = ({ onVolverInicio }) => {
     }
   }
   const pendientesRondaCount = partidosRondaActual.filter((p) => p.status !== 'FINALIZADO').length;
+  const nivelVivoEfectivo = normalizarNivelUniforme(
+    nivelVivoOverride !== null
+      ? nivelVivoOverride
+      : (torneo.meta && torneo.meta.nivelBotsVivo),
+    5,
+    { canal: CANALES_BOTS.TORNEO_IA }
+  );
+  const metaNivelVivoEfectivo = obtenerMetaNivelBot(nivelVivoEfectivo, 5);
 
   return (
     <div className="torneo-ia-view">
@@ -326,7 +422,7 @@ const TorneoIADashboard = ({ onVolverInicio }) => {
 
       {mostrarPapelillosCampeon && (
         <>
-          <ConfettiOverlay magnitud="partida" durMs={16000} granFiesta={true} />
+          <ConfettiOverlay magnitud="partida" durMs={CONFETTI_CHAMPION_DUR_MS} granFiesta={true} />
           <button
             type="button"
             className="torneo-ia-btn warn mini torneo-ia-confetti-dismiss"
@@ -616,6 +712,27 @@ const TorneoIADashboard = ({ onVolverInicio }) => {
                 </span>
               </div>
 
+              <div className="torneo-ia-round-level-bar">
+                <label htmlFor="torneo-ia-nivel-vivo-select">Nivel en vivo:</label>
+                <select
+                  id="torneo-ia-nivel-vivo-select"
+                  className="torneo-ia-level-select"
+                  aria-label="Nivel uniforme de bots en vivo"
+                  value={nivelVivoEfectivo}
+                  onChange={(e) =>
+                    setNivelVivoOverride(
+                      normalizarNivelUniforme(e.target.value, 5, { canal: CANALES_BOTS.TORNEO_IA })
+                    )
+                  }
+                >
+                  {catalogoTorneo.map((item) => (
+                    <option key={item.nivel} value={item.nivel}>
+                      {item.etiqueta}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               <button
                 type="button"
                 className="torneo-ia-btn"
@@ -694,11 +811,12 @@ const TorneoIADashboard = ({ onVolverInicio }) => {
                             iniciarPartidoVivo({
                               matchId: m.matchId,
                               executionMode: 'HUMAN_VS_BOTS',
+                              nivelBots: nivelVivoEfectivo,
                             })
                           }
-                          title="Jugar en vivo contra 3 Bots Avanzados Nivel 4 (6–8 s · 21 Gemini/mano)"
+                          title={`Jugar en vivo contra 3 Bots Avanzados ${metaNivelVivoEfectivo.etiqueta}`}
                         >
-                          <Play size={13} /> Jugar (N4)
+                          <Play size={13} /> Jugar ({metaNivelVivoEfectivo.codigo})
                         </button>
                       )}
                       {!finalizado && (
@@ -710,11 +828,12 @@ const TorneoIADashboard = ({ onVolverInicio }) => {
                             iniciarPartidoVivo({
                               matchId: m.matchId,
                               executionMode: 'BOTS_VISIBLE',
+                              nivelBots: nivelVivoEfectivo,
                             })
                           }
-                          title="Ver a los 4 bots Nivel 2 jugando con las 4 manos descubiertas (4–5 s)"
+                          title={`Ver a los 4 bots ${metaNivelVivoEfectivo.etiqueta} jugando con las 4 manos descubiertas`}
                         >
-                          <Eye size={13} /> Ver (N2)
+                          <Eye size={13} /> Ver ({metaNivelVivoEfectivo.codigo})
                         </button>
                       )}
                       {!finalizado && (

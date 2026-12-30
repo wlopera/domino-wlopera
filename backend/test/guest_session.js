@@ -222,12 +222,13 @@ async function main() {
     assert.ok(estado1, 'Debe retornar estado inicial de la mesa');
     assert.strictEqual(estado1.gameOver, false, 'La partida recién iniciada no debe estar terminada');
 
-    // Verificar los 3 bots en nivel N4
+    // Verificar los 3 bots en nivel N5 (default Fase 3)
     const bots = estado1.players.filter((p) => p.type === 'bot');
     assert.strictEqual(bots.length, 3, 'Debe haber exactamente 3 bots');
-    for (const bot of bots) {
-      assert.strictEqual(bot.nivel, 4, `Bot ${bot.name} debe estar fijado en N4`);
+    for (const b of bots) {
+      assert.strictEqual(b.nivel, 5, `Bot ${b.name} debe estar fijado en N5 por defecto`);
     }
+    assert.strictEqual(estado1.guestMeta.nivelBots, 5, 'guestMeta debe exponer nivelBots=5 por defecto');
 
     // Verificar enmascaramiento estricto mientras gameOver === false
     for (const bot of bots) {
@@ -311,9 +312,11 @@ async function main() {
       decisionService: mockDecisionService,
     });
 
-    const inicio2 = await sock3.trigger('guest_iniciar_partida', { nickname: 'CarlosVIP' });
+    const inicio2 = await sock3.trigger('guest_iniciar_partida', { nickname: 'CarlosVIP', nivelBots: 4 });
     assert.strictEqual(inicio2.ok, true);
     assert.strictEqual(inicio2.attemptNumber, 2, 'Debe consumir intento #2');
+    assert.strictEqual(inicio2.nivelBots, 4, 'Debe respetar selección uniforme N4');
+    assert.strictEqual(inicio2.state.guestMeta.nivelBots, 4, 'guestMeta debe reflejar nivelBots=4');
 
     const resAbandono = await sock3.trigger('guest_abandonar', {});
     assert.strictEqual(resAbandono.ok, true);

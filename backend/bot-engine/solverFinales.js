@@ -1,15 +1,17 @@
 'use strict';
 
 /**
- * SolverFinales — Detector exacto de auto-dominó de 2 fichas (0 ms) y
- * Solver Exacto Double-Dummy Alpha-Beta cooperativo para finales cortos (<= 7 ocultas).
+ * SolverFinales — Detector exacto de auto-dominó de 2 fichas (0 ms),
+ * Solver Exacto Double-Dummy Alpha-Beta cooperativo con Iterative Deepening y
+ * Tabla de Transposiciones (TT) por bitmask, y PIMC-Solver async (<= 14 ocultas).
  *
  * Invariantes:
  * - Validez y enumeración de mundos dependen exclusivamente de Capa A (100% certeza).
  * - Ponderación de mundos usa verosimilitud conductual de Capa B (`pesoMundo`).
  * - Respeta todas las reglas del repositorio: doble cuenta 1 sola vez, prohibido doble
  *   sobre doble, tranca gana estrictamente el equipo con menos pips (empate = 0).
- * - Topes explícitos de mundos, nodos de enumeración, nodos por mundo, profundidad y tiempo.
+ * - Topes explícitos de mundos, nodos de enumeración, nodos por mundo, profundidad,
+ *   entradas TT, tiempo y cortes cooperativos con `setImmediate`.
  */
 
 const {
@@ -26,13 +28,69 @@ const {
 
 const SOLVER_DEFECTO = Object.freeze({
   maxFichasOcultas: 7,
+  maxFichasOcultasSolverPuro: 7,
+  maxFichasOcultasPimc: 14,
   maxMundos: 120,
+  maxMundosPimc: 20,
   maxNodosEnumeracion: 3500,
   maxNodosPorMundo: 6000,
+  maxNodosPorMundoPimc: 8000,
   maxProfundidad: 24,
+  profundidadMinimaGarantizada: 2,
   timeoutMs: 250,
+  timeoutPimcMs: 1100,
+  maxEntradasTransposicion: 50000,
+  loteNodosSetImmediate: 1500,
   bonoCierre100: 12
 });
+
+const TT_EXACT = 0;
+const TT_LOWER = 1;
+const TT_UPPER = 2;
+
+const TILE_ID_TABLA = (() => {
+  const tabla = Array.from({ length: 7 }, () => new Array(7).fill(-1));
+  let id = 0;
+  for (let a = 0; a <= 6; a++) {
+    for (let b = a; b <= 6; b++) {
+      tabla[a][b] = id;
+      tabla[b][a] = id;
+      id += 1;
+    }
+  }
+  return tabla;
+})();
+
+function obtenerTileId(ficha) {
+  return TILE_ID_TABLA[ficha.left][ficha.right];
+}
+
+function construirMascaraMano(mano) {
+  let mask = 0;
+  for (let i = 0; i < mano.length; i++) {
+    mask |= 1 << obtenerTileId(mano[i]);
+  }
+  return mask;
+}
+
+function construirClaveTT(
+  m0,
+  m1,
+  m2,
+  m3,
+  idxTurno,
+  leftValue,
+  rightValue,
+  ultimoIzqEsDoble,
+  ultimoDerEsDoble,
+  pasesConsecutivos
+) {
+  return `${m0}|${m1}|${m2}|${m3}|${idxTurno}|${leftValue}|${rightValue}|${ultimoIzqEsDoble ? 1 : 0}${ultimoDerEsDoble ? 1 : 0}|${pasesConsecutivos}`;
+}
+
+function cederEventLoop() {
+  return new Promise((resolve) => setImmediate(resolve));
+}
 
 function sumarPipsMano(mano) {
   let total = 0;
@@ -427,25 +485,44 @@ function enumerarMundosExactos(fichasOcultas, otrosJugadores, opciones = {}) {
   };
 }
 
-function listarJugadasSolver(mano, leftValue, rightValue, ultimoIzqEsDoble, ultimoDerEsDoble) {
+function listarJugadasSolver(
+  mano,
+  leftValue,
+  rightValue,
+  ultimoIzqEsDoble,
+  ultimoDerEsDoble,
+  pintasEnMesa = null,
+  bestMoveKeyTT = null
+) {
   const jugadas = [];
   const extremosIguales = leftValue === rightValue;
+  const esUltimaFicha = mano.length === 1;
 
   for (let i = 0; i < mano.length; i++) {
     const f = mano[i];
     const doble = f.left === f.right;
+    const tileId = obtenerTileId(f);
+    const basePips = (f.left + f.right) * 3;
+    const baseDoble = doble ? 120 + f.left * 4 : 0;
+    const baseDomino = esUltimaFicha ? 5000 : 0;
     let agregadaIzq = false;
 
     if (f.left === leftValue || f.right === leftValue) {
       if (!(doble && ultimoIzqEsDoble)) {
         const nuevaIzq = f.left === leftValue ? f.right : f.left;
+        const moveKey = `${tileId}:LEFT`;
+        const bonoTT = bestMoveKeyTT && moveKey === bestMoveKeyTT ? 10000 : 0;
+        const bonoCuadre = nuevaIzq === rightValue ? 15 : 0;
+        const bonoPresion = pintasEnMesa && pintasEnMesa[nuevaIzq] >= 5 ? 12 : 0;
         jugadas.push({
           indice: i,
           tile: f,
+          tileId,
           extreme: 'LEFT',
+          moveKey,
           newLeft: nuevaIzq,
           newRight: rightValue,
-          ordenScore: (doble ? 100 : 0) + f.left + f.right
+          ordenScore: bonoTT + baseDomino + baseDoble + basePips + bonoCuadre + bonoPresion
         });
         agregadaIzq = true;
       }
@@ -458,19 +535,25 @@ function listarJugadasSolver(mano, leftValue, rightValue, ultimoIzqEsDoble, ulti
       }
       if (!(doble && ultimoDerEsDoble)) {
         const nuevaDer = f.left === rightValue ? f.right : f.left;
+        const moveKey = `${tileId}:RIGHT`;
+        const bonoTT = bestMoveKeyTT && moveKey === bestMoveKeyTT ? 10000 : 0;
+        const bonoCuadre = leftValue === nuevaDer ? 15 : 0;
+        const bonoPresion = pintasEnMesa && pintasEnMesa[nuevaDer] >= 5 ? 12 : 0;
         jugadas.push({
           indice: i,
           tile: f,
+          tileId,
           extreme: 'RIGHT',
+          moveKey,
           newLeft: leftValue,
           newRight: nuevaDer,
-          ordenScore: (doble ? 100 : 0) + f.left + f.right
+          ordenScore: bonoTT + baseDomino + baseDoble + basePips + bonoCuadre + bonoPresion
         });
       }
     }
   }
 
-  // Ordenamiento heurístico para maximizar podas Alpha-Beta (dobles y fichas pesadas primero)
+  // Ordenamiento heurístico para maximizar podas Alpha-Beta (TT, dominó, dobles, pips, cuadre y presión)
   if (jugadas.length > 1) {
     jugadas.sort((a, b) => b.ordenScore - a.ordenScore);
   }
@@ -552,44 +635,104 @@ function puntuarEstadoTerminal(
   };
 }
 
-function puntuarHojaHeuristica(manos, ordenTurnos, equipoPorJugador, miEquipo) {
+function manoTieneJugadaRapida(mano, leftValue, rightValue, ultimoIzqEsDoble, ultimoDerEsDoble) {
+  for (let i = 0; i < mano.length; i++) {
+    const f = mano[i];
+    const doble = f.left === f.right;
+    if (f.left === leftValue || f.right === leftValue) {
+      if (!(doble && ultimoIzqEsDoble)) return true;
+    }
+    if (f.left === rightValue || f.right === rightValue) {
+      if (!(doble && ultimoDerEsDoble)) return true;
+    }
+  }
+  return false;
+}
+
+function puntuarHojaHeuristica(manos, ordenTurnos, equipoPorJugador, miEquipo, infoHoja = null) {
   let pipsNosotros = 0;
   let pipsRivales = 0;
+  let fichasNosotros = 0;
+  let fichasRivales = 0;
+  let alertaNosotrosUnaFicha = false;
+  let alertaRivalUnaFicha = false;
+  let movilidadScore = 0;
+
+  const evaluarMovilidad = Boolean(
+    infoHoja &&
+    typeof infoHoja.leftValue === 'number' &&
+    typeof infoHoja.rightValue === 'number'
+  );
+
   for (let i = 0; i < ordenTurnos.length; i++) {
     const id = ordenTurnos[i];
-    const p = sumarPipsMano(manos[id]);
-    if (equipoPorJugador[id] === miEquipo) {
+    const mano = manos[id] || [];
+    const p = sumarPipsMano(mano);
+    const n = mano.length;
+    const esNuestro = equipoPorJugador[id] === miEquipo;
+
+    if (esNuestro) {
       pipsNosotros += p;
+      fichasNosotros += n;
+      if (n === 1) alertaNosotrosUnaFicha = true;
     } else {
       pipsRivales += p;
+      fichasRivales += n;
+      if (n === 1) alertaRivalUnaFicha = true;
+    }
+
+    if (evaluarMovilidad && n > 0) {
+      const tiene = manoTieneJugadaRapida(
+        mano,
+        infoHoja.leftValue,
+        infoHoja.rightValue,
+        Boolean(infoHoja.ultimoIzqEsDoble),
+        Boolean(infoHoja.ultimoDerEsDoble)
+      );
+      if (tiene) {
+        movilidadScore += esNuestro ? 25 : -25;
+      }
     }
   }
 
   const dif = pipsRivales - pipsNosotros;
+  const tempo = fichasRivales - fichasNosotros;
+  let valor = dif * 24 + tempo * 35 + movilidadScore;
+
+  if (alertaNosotrosUnaFicha) {
+    valor += 110;
+  }
+  if (alertaRivalUnaFicha) {
+    valor -= 110;
+  }
+
+  if (infoHoja) {
+    const pases = Number(infoHoja.pasesConsecutivos) || 0;
+    if (pases >= 2) {
+      valor += dif > 0 ? 45 * pases : (dif < 0 ? -45 * pases : 0);
+    }
+    const metaPuntos = Number(infoHoja.metaPuntos) || 100;
+    const marcadorNosotros = Number(infoHoja.marcadorNosotros) || 0;
+    const marcadorRivales = Number(infoHoja.marcadorRivales) || 0;
+    if (pipsRivales > pipsNosotros && marcadorNosotros + pipsRivales >= metaPuntos) {
+      valor += 180;
+    } else if (pipsNosotros > pipsRivales && marcadorRivales + pipsNosotros >= metaPuntos) {
+      valor -= 180;
+    }
+  }
+
   return {
-    valor: Math.max(-5000, Math.min(5000, dif * 20)),
+    valor: Math.max(-6500, Math.min(6500, valor)),
     ganoNuestroEquipo: dif > 0,
     empate: dif === 0,
     difPuntos: dif,
     cierra100Nosotros: false,
-    cierra100Rivales: false
+    cierra100Rivales: false,
+    esTerminalExacto: false
   };
 }
 
-/**
- * Resuelve un mundo determinista mediante Minimax con poda Alpha-Beta cooperativo por pareja.
- *
- * @param {Object} estadoInicial
- * @param {Object} [opciones]
- */
-function resolverMundoAlphaBeta(estadoInicial, opciones = {}) {
-  const maxNodos = Math.max(50, Number(opciones.maxNodosPorMundo) || SOLVER_DEFECTO.maxNodosPorMundo);
-  const maxProfundidad = Math.max(
-    4,
-    Number(opciones.maxProfundidad) || SOLVER_DEFECTO.maxProfundidad
-  );
-  const deadlineMs = typeof opciones.deadlineMs === 'number' ? opciones.deadlineMs : Infinity;
-
+function prepararContextoBusqueda(estadoInicial) {
   const ordenTurnos = estadoInicial.ordenTurnos;
   const equipoPorJugador = estadoInicial.equipoPorJugador;
   const miEquipo = estadoInicial.miEquipo;
@@ -597,16 +740,84 @@ function resolverMundoAlphaBeta(estadoInicial, opciones = {}) {
   const marcadorRivales = Number(estadoInicial.marcadorRivales) || 0;
   const metaPuntos = Number(estadoInicial.metaPuntos) || 100;
 
-  // Clonar manos y conteo de pintas para mutación in-place con backtrack (cero basura de GC)
   const manos = {};
+  const mascaras = new Array(ordenTurnos.length).fill(0);
   for (let i = 0; i < ordenTurnos.length; i++) {
     const id = ordenTurnos[i];
-    manos[id] = (estadoInicial.manos[id] || []).map((f) => ({ left: f.left, right: f.right }));
+    const copia = (estadoInicial.manos[id] || []).map((f) => ({ left: f.left, right: f.right }));
+    manos[id] = copia;
+    mascaras[i] = construirMascaraMano(copia);
   }
   const pintasEnMesa = estadoInicial.pintasEnMesa.slice();
 
+  return {
+    ordenTurnos,
+    equipoPorJugador,
+    miEquipo,
+    marcadorNosotros,
+    marcadorRivales,
+    metaPuntos,
+    manos,
+    mascaras,
+    pintasEnMesa
+  };
+}
+
+function guardarEnTT(tt, clave, entry, maxEntradas) {
+  if (tt.has(clave)) {
+    tt.set(clave, entry);
+    return;
+  }
+  if (tt.size >= maxEntradas) {
+    return;
+  }
+  tt.set(clave, entry);
+}
+
+/**
+ * Resuelve un mundo determinista mediante Iterative Deepening Alpha-Beta cooperativo
+ * por pareja con tabla de transposiciones (TT) por bitmask.
+ * Versión síncrona (compatible con N2–N5 y suites existentes).
+ */
+function resolverMundoAlphaBeta(estadoInicial, opciones = {}) {
+  const maxNodos = Math.max(50, Number(opciones.maxNodosPorMundo) || SOLVER_DEFECTO.maxNodosPorMundo);
+  const maxProfundidad = Math.max(
+    1,
+    Number(opciones.maxProfundidad) || SOLVER_DEFECTO.maxProfundidad
+  );
+  const forzarCorteTiempo = opciones.permitirCorteTiempo === true;
+  const profundidadMinimaGarantizada = Math.max(
+    1,
+    Math.min(
+      maxProfundidad,
+      Number(opciones.profundidadMinimaGarantizada) || SOLVER_DEFECTO.profundidadMinimaGarantizada
+    )
+  );
+  const maxEntradasTT = Math.max(
+    1000,
+    Number(opciones.maxEntradasTransposicion) || SOLVER_DEFECTO.maxEntradasTransposicion
+  );
+  const deadlineMs = typeof opciones.deadlineMs === 'number' ? opciones.deadlineMs : Infinity;
+  const tt = opciones.tt instanceof Map ? opciones.tt : new Map();
+
+  const ctx = prepararContextoBusqueda(estadoInicial);
+  const {
+    ordenTurnos,
+    equipoPorJugador,
+    miEquipo,
+    marcadorNosotros,
+    marcadorRivales,
+    metaPuntos,
+    manos,
+    mascaras,
+    pintasEnMesa
+  } = ctx;
+
   let nodosEvaluados = 0;
   let cortePorLimite = false;
+  let iteracionAbortada = false;
+  let huboHojaHeuristica = false;
+  let permitirCorteTiempo = false;
 
   function buscar(
     idxTurno,
@@ -615,20 +826,95 @@ function resolverMundoAlphaBeta(estadoInicial, opciones = {}) {
     ultimoIzqEsDoble,
     ultimoDerEsDoble,
     pasesConsecutivos,
-    profundidad,
+    profActual,
+    profRestante,
     alpha,
     beta
   ) {
     if (
-      profundidad >= maxProfundidad ||
       nodosEvaluados >= maxNodos ||
-      (nodosEvaluados % 64 === 0 && Date.now() >= deadlineMs)
+      (permitirCorteTiempo && nodosEvaluados % 32 === 0 && Date.now() >= deadlineMs)
     ) {
+      iteracionAbortada = true;
       cortePorLimite = true;
-      return puntuarHojaHeuristica(manos, ordenTurnos, equipoPorJugador, miEquipo);
+      huboHojaHeuristica = true;
+      return null;
+    }
+
+    if (profRestante <= 0) {
+      huboHojaHeuristica = true;
+      return puntuarHojaHeuristica(manos, ordenTurnos, equipoPorJugador, miEquipo, {
+        leftValue,
+        rightValue,
+        ultimoIzqEsDoble,
+        ultimoDerEsDoble,
+        pasesConsecutivos,
+        marcadorNosotros,
+        marcadorRivales,
+        metaPuntos
+      });
     }
 
     nodosEvaluados += 1;
+
+    const claveTT = construirClaveTT(
+      mascaras[0],
+      mascaras[1],
+      mascaras[2],
+      mascaras[3],
+      idxTurno,
+      leftValue,
+      rightValue,
+      ultimoIzqEsDoble,
+      ultimoDerEsDoble,
+      pasesConsecutivos
+    );
+    const alphaOrig = alpha;
+    const betaOrig = beta;
+    let bestMoveKeyTT = null;
+
+    const entradaTT = tt.get(claveTT);
+    if (entradaTT) {
+      bestMoveKeyTT = entradaTT.bestMoveKey || null;
+      const sirveProfundidad = entradaTT.esTerminalExacto || entradaTT.profRestante >= profRestante;
+      if (sirveProfundidad) {
+        if (entradaTT.flag === TT_EXACT) {
+          if (!entradaTT.esTerminalExacto) {
+            huboHojaHeuristica = true;
+          }
+          return {
+            valor: entradaTT.valor,
+            ganoNuestroEquipo: entradaTT.ganoNuestroEquipo,
+            empate: entradaTT.empate,
+            difPuntos: entradaTT.difPuntos,
+            cierra100Nosotros: entradaTT.cierra100Nosotros,
+            cierra100Rivales: entradaTT.cierra100Rivales,
+            esTerminalExacto: entradaTT.esTerminalExacto,
+            mejorJugadaClave: entradaTT.bestMoveKey || null
+          };
+        }
+        if (entradaTT.flag === TT_LOWER && entradaTT.valor > alpha) {
+          alpha = entradaTT.valor;
+        } else if (entradaTT.flag === TT_UPPER && entradaTT.valor < beta) {
+          beta = entradaTT.valor;
+        }
+        if (alpha >= beta) {
+          if (!entradaTT.esTerminalExacto) {
+            huboHojaHeuristica = true;
+          }
+          return {
+            valor: entradaTT.valor,
+            ganoNuestroEquipo: entradaTT.ganoNuestroEquipo,
+            empate: entradaTT.empate,
+            difPuntos: entradaTT.difPuntos,
+            cierra100Nosotros: entradaTT.cierra100Nosotros,
+            cierra100Rivales: entradaTT.cierra100Rivales,
+            esTerminalExacto: entradaTT.esTerminalExacto,
+            mejorJugadaClave: entradaTT.bestMoveKey || null
+          };
+        }
+      }
+    }
 
     const jugadorId = ordenTurnos[idxTurno];
     const esMax = equipoPorJugador[jugadorId] === miEquipo;
@@ -638,7 +924,9 @@ function resolverMundoAlphaBeta(estadoInicial, opciones = {}) {
       leftValue,
       rightValue,
       ultimoIzqEsDoble,
-      ultimoDerEsDoble
+      ultimoDerEsDoble,
+      pintasEnMesa,
+      bestMoveKeyTT
     );
 
     const siguienteIdx = (idxTurno + 1) % ordenTurnos.length;
@@ -647,42 +935,88 @@ function resolverMundoAlphaBeta(estadoInicial, opciones = {}) {
     if (jugadas.length === 0) {
       const nuevosPases = pasesConsecutivos + 1;
       if (nuevosPases >= 4) {
-        return puntuarEstadoTerminal(
-          manos,
-          ordenTurnos,
-          equipoPorJugador,
-          miEquipo,
-          marcadorNosotros,
-          marcadorRivales,
-          metaPuntos,
-          null,
-          profundidad
-        );
+        const resTerm = {
+          ...puntuarEstadoTerminal(
+            manos,
+            ordenTurnos,
+            equipoPorJugador,
+            miEquipo,
+            marcadorNosotros,
+            marcadorRivales,
+            metaPuntos,
+            null,
+            profActual
+          ),
+          esTerminalExacto: true,
+          mejorJugadaClave: null
+        };
+        guardarEnTT(tt, claveTT, {
+          valor: resTerm.valor,
+          flag: TT_EXACT,
+          profRestante,
+          bestMoveKey: null,
+          esTerminalExacto: true,
+          ganoNuestroEquipo: resTerm.ganoNuestroEquipo,
+          empate: resTerm.empate,
+          difPuntos: resTerm.difPuntos,
+          cierra100Nosotros: resTerm.cierra100Nosotros,
+          cierra100Rivales: resTerm.cierra100Rivales
+        }, maxEntradasTT);
+        return resTerm;
       }
-      return buscar(
+
+      const prevHeur = huboHojaHeuristica;
+      huboHojaHeuristica = false;
+      const resPase = buscar(
         siguienteIdx,
         leftValue,
         rightValue,
         ultimoIzqEsDoble,
         ultimoDerEsDoble,
         nuevosPases,
-        profundidad + 1,
+        profActual + 1,
+        profRestante - 1,
         alpha,
         beta
       );
+      const subExacto = !iteracionAbortada && !huboHojaHeuristica;
+      huboHojaHeuristica = prevHeur || huboHojaHeuristica;
+      if (iteracionAbortada || !resPase) return null;
+
+      if (resPase.valor > alphaOrig && resPase.valor < betaOrig) {
+        guardarEnTT(tt, claveTT, {
+          valor: resPase.valor,
+          flag: TT_EXACT,
+          profRestante,
+          bestMoveKey: null,
+          esTerminalExacto: subExacto,
+          ganoNuestroEquipo: resPase.ganoNuestroEquipo,
+          empate: resPase.empate,
+          difPuntos: resPase.difPuntos,
+          cierra100Nosotros: resPase.cierra100Nosotros,
+          cierra100Rivales: resPase.cierra100Rivales
+        }, maxEntradasTT);
+      }
+      return resPase;
     }
 
+    const prevHeur = huboHojaHeuristica;
+    huboHojaHeuristica = false;
     let mejorRes = null;
+    let mejorClave = null;
     let a = alpha;
     let b = beta;
+    let huboPoda = false;
 
     for (let i = 0; i < jugadas.length; i++) {
       const jug = jugadas[i];
       const f = jug.tile;
       const esFichaDoble = f.left === f.right;
+      const bit = 1 << jug.tileId;
 
       // Aplicar jugada in-place
       manoActual.splice(jug.indice, 1);
+      mascaras[idxTurno] ^= bit;
       pintasEnMesa[f.left] += 1;
       if (!esFichaDoble) {
         pintasEnMesa[f.right] += 1;
@@ -690,29 +1024,35 @@ function resolverMundoAlphaBeta(estadoInicial, opciones = {}) {
 
       let resHijo;
       if (manoActual.length === 0) {
-        resHijo = puntuarEstadoTerminal(
-          manos,
-          ordenTurnos,
-          equipoPorJugador,
-          miEquipo,
-          marcadorNosotros,
-          marcadorRivales,
-          metaPuntos,
-          jugadorId,
-          profundidad + 1
-        );
+        resHijo = {
+          ...puntuarEstadoTerminal(
+            manos,
+            ordenTurnos,
+            equipoPorJugador,
+            miEquipo,
+            marcadorNosotros,
+            marcadorRivales,
+            metaPuntos,
+            jugadorId,
+            profActual + 1
+          ),
+          esTerminalExacto: true
+        };
       } else if (jug.newLeft === jug.newRight && pintasEnMesa[jug.newLeft] >= 7) {
-        resHijo = puntuarEstadoTerminal(
-          manos,
-          ordenTurnos,
-          equipoPorJugador,
-          miEquipo,
-          marcadorNosotros,
-          marcadorRivales,
-          metaPuntos,
-          null,
-          profundidad + 1
-        );
+        resHijo = {
+          ...puntuarEstadoTerminal(
+            manos,
+            ordenTurnos,
+            equipoPorJugador,
+            miEquipo,
+            marcadorNosotros,
+            marcadorRivales,
+            metaPuntos,
+            null,
+            profActual + 1
+          ),
+          esTerminalExacto: true
+        };
       } else {
         const sigIzqDoble = jug.extreme === 'LEFT' ? esFichaDoble : ultimoIzqEsDoble;
         const sigDerDoble = jug.extreme === 'RIGHT' ? esFichaDoble : ultimoDerEsDoble;
@@ -723,7 +1063,8 @@ function resolverMundoAlphaBeta(estadoInicial, opciones = {}) {
           sigIzqDoble,
           sigDerDoble,
           0,
-          profundidad + 1,
+          profActual + 1,
+          profRestante - 1,
           a,
           b
         );
@@ -734,11 +1075,18 @@ function resolverMundoAlphaBeta(estadoInicial, opciones = {}) {
       if (!esFichaDoble) {
         pintasEnMesa[f.right] -= 1;
       }
+      mascaras[idxTurno] ^= bit;
       manoActual.splice(jug.indice, 0, f);
+
+      if (iteracionAbortada || !resHijo) {
+        huboHojaHeuristica = true;
+        return null;
+      }
 
       if (esMax) {
         if (!mejorRes || resHijo.valor > mejorRes.valor) {
           mejorRes = resHijo;
+          mejorClave = jug.moveKey;
         }
         if (resHijo.valor > a) {
           a = resHijo.valor;
@@ -746,6 +1094,7 @@ function resolverMundoAlphaBeta(estadoInicial, opciones = {}) {
       } else {
         if (!mejorRes || resHijo.valor < mejorRes.valor) {
           mejorRes = resHijo;
+          mejorClave = jug.moveKey;
         }
         if (resHijo.valor < b) {
           b = resHijo.valor;
@@ -753,29 +1102,809 @@ function resolverMundoAlphaBeta(estadoInicial, opciones = {}) {
       }
 
       if (b <= a) {
+        huboPoda = true;
         break;
       }
     }
 
-    return mejorRes;
+    const subExacto = !iteracionAbortada && !huboHojaHeuristica && !huboPoda;
+    huboHojaHeuristica = prevHeur || huboHojaHeuristica;
+
+    let flag = TT_EXACT;
+    if (mejorRes.valor <= alphaOrig) {
+      flag = TT_UPPER;
+    } else if (mejorRes.valor >= betaOrig) {
+      flag = TT_LOWER;
+    }
+
+    guardarEnTT(tt, claveTT, {
+      valor: mejorRes.valor,
+      flag,
+      profRestante,
+      bestMoveKey: mejorClave,
+      esTerminalExacto: subExacto || Boolean(flag === TT_EXACT && !huboHojaHeuristica),
+      ganoNuestroEquipo: mejorRes.ganoNuestroEquipo,
+      empate: mejorRes.empate,
+      difPuntos: mejorRes.difPuntos,
+      cierra100Nosotros: mejorRes.cierra100Nosotros,
+      cierra100Rivales: mejorRes.cierra100Rivales
+    }, maxEntradasTT);
+
+    return {
+      ...mejorRes,
+      mejorJugadaClave: mejorClave
+    };
   }
 
-  const resultado = buscar(
-    estadoInicial.idxTurnoInicial,
-    estadoInicial.leftValue,
-    estadoInicial.rightValue,
-    Boolean(estadoInicial.ultimoIzqEsDoble),
-    Boolean(estadoInicial.ultimoDerEsDoble),
-    Number(estadoInicial.pasesConsecutivos) || 0,
-    0,
-    -Infinity,
-    Infinity
-  );
+  let mejorCompleto = null;
+  let profundidadAlcanzada = 0;
+  let esExacto = false;
+
+  for (let profObjetivo = profundidadMinimaGarantizada; profObjetivo <= maxProfundidad; profObjetivo++) {
+    permitirCorteTiempo = forzarCorteTiempo || profObjetivo > profundidadMinimaGarantizada;
+    iteracionAbortada = false;
+    huboHojaHeuristica = false;
+
+    const resIter = buscar(
+      estadoInicial.idxTurnoInicial,
+      estadoInicial.leftValue,
+      estadoInicial.rightValue,
+      Boolean(estadoInicial.ultimoIzqEsDoble),
+      Boolean(estadoInicial.ultimoDerEsDoble),
+      Number(estadoInicial.pasesConsecutivos) || 0,
+      0,
+      profObjetivo,
+      -Infinity,
+      Infinity
+    );
+
+    if (iteracionAbortada || !resIter) {
+      break;
+    }
+
+    mejorCompleto = resIter;
+    profundidadAlcanzada = profObjetivo;
+
+    if (!huboHojaHeuristica) {
+      esExacto = true;
+      break;
+    }
+
+    if (profObjetivo >= profundidadMinimaGarantizada && Date.now() >= deadlineMs) {
+      cortePorLimite = true;
+      break;
+    }
+  }
+
+  if (!mejorCompleto) {
+    mejorCompleto = puntuarHojaHeuristica(manos, ordenTurnos, equipoPorJugador, miEquipo, {
+      leftValue: estadoInicial.leftValue,
+      rightValue: estadoInicial.rightValue,
+      ultimoIzqEsDoble: Boolean(estadoInicial.ultimoIzqEsDoble),
+      ultimoDerEsDoble: Boolean(estadoInicial.ultimoDerEsDoble),
+      pasesConsecutivos: Number(estadoInicial.pasesConsecutivos) || 0,
+      marcadorNosotros,
+      marcadorRivales,
+      metaPuntos
+    });
+    cortePorLimite = true;
+  }
 
   return {
-    ...resultado,
+    ...mejorCompleto,
     nodosEvaluados,
-    cortePorLimite
+    cortePorLimite,
+    profundidadAlcanzada,
+    esExacto,
+    mejorJugadaRaiz: mejorCompleto.mejorJugadaClave || null,
+    ttEntradas: tt.size
+  };
+}
+
+/**
+ * Versión async de Iterative Deepening Alpha-Beta + TT con cesiones cooperativas
+ * al Event Loop (`setImmediate`) cada `loteNodosSetImmediate` nodos y entre profundidades.
+ */
+async function resolverMundoAlphaBetaAsync(estadoInicial, opciones = {}) {
+  const maxNodos = Math.max(50, Number(opciones.maxNodosPorMundo) || SOLVER_DEFECTO.maxNodosPorMundo);
+  const maxProfundidad = Math.max(
+    1,
+    Number(opciones.maxProfundidad) || SOLVER_DEFECTO.maxProfundidad
+  );
+  const forzarCorteTiempo = opciones.permitirCorteTiempo === true;
+  const profundidadMinimaGarantizada = Math.max(
+    1,
+    Math.min(
+      maxProfundidad,
+      Number(opciones.profundidadMinimaGarantizada) || SOLVER_DEFECTO.profundidadMinimaGarantizada
+    )
+  );
+  const maxEntradasTT = Math.max(
+    1000,
+    Number(opciones.maxEntradasTransposicion) || SOLVER_DEFECTO.maxEntradasTransposicion
+  );
+  const loteNodos = Math.max(
+    200,
+    Number(opciones.loteNodosSetImmediate) || SOLVER_DEFECTO.loteNodosSetImmediate
+  );
+  const deadlineMs = typeof opciones.deadlineMs === 'number' ? opciones.deadlineMs : Infinity;
+  const tt = opciones.tt instanceof Map ? opciones.tt : new Map();
+
+  const ctx = prepararContextoBusqueda(estadoInicial);
+  const {
+    ordenTurnos,
+    equipoPorJugador,
+    miEquipo,
+    marcadorNosotros,
+    marcadorRivales,
+    metaPuntos,
+    manos,
+    mascaras,
+    pintasEnMesa
+  } = ctx;
+
+  let nodosEvaluados = 0;
+  let nodosDesdeUltimaCesion = 0;
+  let cortePorLimite = false;
+  let iteracionAbortada = false;
+  let huboHojaHeuristica = false;
+  let permitirCorteTiempo = false;
+
+  async function buscarAsync(
+    idxTurno,
+    leftValue,
+    rightValue,
+    ultimoIzqEsDoble,
+    ultimoDerEsDoble,
+    pasesConsecutivos,
+    profActual,
+    profRestante,
+    alpha,
+    beta
+  ) {
+    if (
+      nodosEvaluados >= maxNodos ||
+      (permitirCorteTiempo && nodosEvaluados % 32 === 0 && Date.now() >= deadlineMs)
+    ) {
+      iteracionAbortada = true;
+      cortePorLimite = true;
+      huboHojaHeuristica = true;
+      return null;
+    }
+
+    if (profRestante <= 0) {
+      huboHojaHeuristica = true;
+      return puntuarHojaHeuristica(manos, ordenTurnos, equipoPorJugador, miEquipo, {
+        leftValue,
+        rightValue,
+        ultimoIzqEsDoble,
+        ultimoDerEsDoble,
+        pasesConsecutivos,
+        marcadorNosotros,
+        marcadorRivales,
+        metaPuntos
+      });
+    }
+
+    nodosEvaluados += 1;
+    nodosDesdeUltimaCesion += 1;
+    if (nodosDesdeUltimaCesion >= loteNodos) {
+      nodosDesdeUltimaCesion = 0;
+      await cederEventLoop();
+      if (permitirCorteTiempo && Date.now() >= deadlineMs) {
+        iteracionAbortada = true;
+        cortePorLimite = true;
+        huboHojaHeuristica = true;
+        return null;
+      }
+    }
+
+    const claveTT = construirClaveTT(
+      mascaras[0],
+      mascaras[1],
+      mascaras[2],
+      mascaras[3],
+      idxTurno,
+      leftValue,
+      rightValue,
+      ultimoIzqEsDoble,
+      ultimoDerEsDoble,
+      pasesConsecutivos
+    );
+    const alphaOrig = alpha;
+    const betaOrig = beta;
+    let bestMoveKeyTT = null;
+
+    const entradaTT = tt.get(claveTT);
+    if (entradaTT) {
+      bestMoveKeyTT = entradaTT.bestMoveKey || null;
+      const sirveProfundidad = entradaTT.esTerminalExacto || entradaTT.profRestante >= profRestante;
+      if (sirveProfundidad) {
+        if (entradaTT.flag === TT_EXACT) {
+          if (!entradaTT.esTerminalExacto) {
+            huboHojaHeuristica = true;
+          }
+          return {
+            valor: entradaTT.valor,
+            ganoNuestroEquipo: entradaTT.ganoNuestroEquipo,
+            empate: entradaTT.empate,
+            difPuntos: entradaTT.difPuntos,
+            cierra100Nosotros: entradaTT.cierra100Nosotros,
+            cierra100Rivales: entradaTT.cierra100Rivales,
+            esTerminalExacto: entradaTT.esTerminalExacto,
+            mejorJugadaClave: entradaTT.bestMoveKey || null
+          };
+        }
+        if (entradaTT.flag === TT_LOWER && entradaTT.valor > alpha) {
+          alpha = entradaTT.valor;
+        } else if (entradaTT.flag === TT_UPPER && entradaTT.valor < beta) {
+          beta = entradaTT.valor;
+        }
+        if (alpha >= beta) {
+          if (!entradaTT.esTerminalExacto) {
+            huboHojaHeuristica = true;
+          }
+          return {
+            valor: entradaTT.valor,
+            ganoNuestroEquipo: entradaTT.ganoNuestroEquipo,
+            empate: entradaTT.empate,
+            difPuntos: entradaTT.difPuntos,
+            cierra100Nosotros: entradaTT.cierra100Nosotros,
+            cierra100Rivales: entradaTT.cierra100Rivales,
+            esTerminalExacto: entradaTT.esTerminalExacto,
+            mejorJugadaClave: entradaTT.bestMoveKey || null
+          };
+        }
+      }
+    }
+
+    const jugadorId = ordenTurnos[idxTurno];
+    const esMax = equipoPorJugador[jugadorId] === miEquipo;
+    const manoActual = manos[jugadorId];
+    const jugadas = listarJugadasSolver(
+      manoActual,
+      leftValue,
+      rightValue,
+      ultimoIzqEsDoble,
+      ultimoDerEsDoble,
+      pintasEnMesa,
+      bestMoveKeyTT
+    );
+
+    const siguienteIdx = (idxTurno + 1) % ordenTurnos.length;
+
+    if (jugadas.length === 0) {
+      const nuevosPases = pasesConsecutivos + 1;
+      if (nuevosPases >= 4) {
+        const resTerm = {
+          ...puntuarEstadoTerminal(
+            manos,
+            ordenTurnos,
+            equipoPorJugador,
+            miEquipo,
+            marcadorNosotros,
+            marcadorRivales,
+            metaPuntos,
+            null,
+            profActual
+          ),
+          esTerminalExacto: true,
+          mejorJugadaClave: null
+        };
+        guardarEnTT(tt, claveTT, {
+          valor: resTerm.valor,
+          flag: TT_EXACT,
+          profRestante,
+          bestMoveKey: null,
+          esTerminalExacto: true,
+          ganoNuestroEquipo: resTerm.ganoNuestroEquipo,
+          empate: resTerm.empate,
+          difPuntos: resTerm.difPuntos,
+          cierra100Nosotros: resTerm.cierra100Nosotros,
+          cierra100Rivales: resTerm.cierra100Rivales
+        }, maxEntradasTT);
+        return resTerm;
+      }
+
+      const prevHeur = huboHojaHeuristica;
+      huboHojaHeuristica = false;
+      const resPase = await buscarAsync(
+        siguienteIdx,
+        leftValue,
+        rightValue,
+        ultimoIzqEsDoble,
+        ultimoDerEsDoble,
+        nuevosPases,
+        profActual + 1,
+        profRestante - 1,
+        alpha,
+        beta
+      );
+      const subExacto = !iteracionAbortada && !huboHojaHeuristica;
+      huboHojaHeuristica = prevHeur || huboHojaHeuristica;
+      if (iteracionAbortada || !resPase) return null;
+
+      if (resPase.valor > alphaOrig && resPase.valor < betaOrig) {
+        guardarEnTT(tt, claveTT, {
+          valor: resPase.valor,
+          flag: TT_EXACT,
+          profRestante,
+          bestMoveKey: null,
+          esTerminalExacto: subExacto,
+          ganoNuestroEquipo: resPase.ganoNuestroEquipo,
+          empate: resPase.empate,
+          difPuntos: resPase.difPuntos,
+          cierra100Nosotros: resPase.cierra100Nosotros,
+          cierra100Rivales: resPase.cierra100Rivales
+        }, maxEntradasTT);
+      }
+      return resPase;
+    }
+
+    const prevHeur = huboHojaHeuristica;
+    huboHojaHeuristica = false;
+    let mejorRes = null;
+    let mejorClave = null;
+    let a = alpha;
+    let b = beta;
+    let huboPoda = false;
+
+    for (let i = 0; i < jugadas.length; i++) {
+      const jug = jugadas[i];
+      const f = jug.tile;
+      const esFichaDoble = f.left === f.right;
+      const bit = 1 << jug.tileId;
+
+      manoActual.splice(jug.indice, 1);
+      mascaras[idxTurno] ^= bit;
+      pintasEnMesa[f.left] += 1;
+      if (!esFichaDoble) {
+        pintasEnMesa[f.right] += 1;
+      }
+
+      let resHijo;
+      if (manoActual.length === 0) {
+        resHijo = {
+          ...puntuarEstadoTerminal(
+            manos,
+            ordenTurnos,
+            equipoPorJugador,
+            miEquipo,
+            marcadorNosotros,
+            marcadorRivales,
+            metaPuntos,
+            jugadorId,
+            profActual + 1
+          ),
+          esTerminalExacto: true
+        };
+      } else if (jug.newLeft === jug.newRight && pintasEnMesa[jug.newLeft] >= 7) {
+        resHijo = {
+          ...puntuarEstadoTerminal(
+            manos,
+            ordenTurnos,
+            equipoPorJugador,
+            miEquipo,
+            marcadorNosotros,
+            marcadorRivales,
+            metaPuntos,
+            null,
+            profActual + 1
+          ),
+          esTerminalExacto: true
+        };
+      } else {
+        const sigIzqDoble = jug.extreme === 'LEFT' ? esFichaDoble : ultimoIzqEsDoble;
+        const sigDerDoble = jug.extreme === 'RIGHT' ? esFichaDoble : ultimoDerEsDoble;
+        resHijo = await buscarAsync(
+          siguienteIdx,
+          jug.newLeft,
+          jug.newRight,
+          sigIzqDoble,
+          sigDerDoble,
+          0,
+          profActual + 1,
+          profRestante - 1,
+          a,
+          b
+        );
+      }
+
+      pintasEnMesa[f.left] -= 1;
+      if (!esFichaDoble) {
+        pintasEnMesa[f.right] -= 1;
+      }
+      mascaras[idxTurno] ^= bit;
+      manoActual.splice(jug.indice, 0, f);
+
+      if (iteracionAbortada || !resHijo) {
+        huboHojaHeuristica = true;
+        return null;
+      }
+
+      if (esMax) {
+        if (!mejorRes || resHijo.valor > mejorRes.valor) {
+          mejorRes = resHijo;
+          mejorClave = jug.moveKey;
+        }
+        if (resHijo.valor > a) {
+          a = resHijo.valor;
+        }
+      } else {
+        if (!mejorRes || resHijo.valor < mejorRes.valor) {
+          mejorRes = resHijo;
+          mejorClave = jug.moveKey;
+        }
+        if (resHijo.valor < b) {
+          b = resHijo.valor;
+        }
+      }
+
+      if (b <= a) {
+        huboPoda = true;
+        break;
+      }
+    }
+
+    const subExacto = !iteracionAbortada && !huboHojaHeuristica && !huboPoda;
+    huboHojaHeuristica = prevHeur || huboHojaHeuristica;
+
+    let flag = TT_EXACT;
+    if (mejorRes.valor <= alphaOrig) {
+      flag = TT_UPPER;
+    } else if (mejorRes.valor >= betaOrig) {
+      flag = TT_LOWER;
+    }
+
+    guardarEnTT(tt, claveTT, {
+      valor: mejorRes.valor,
+      flag,
+      profRestante,
+      bestMoveKey: mejorClave,
+      esTerminalExacto: subExacto || Boolean(flag === TT_EXACT && !huboHojaHeuristica),
+      ganoNuestroEquipo: mejorRes.ganoNuestroEquipo,
+      empate: mejorRes.empate,
+      difPuntos: mejorRes.difPuntos,
+      cierra100Nosotros: mejorRes.cierra100Nosotros,
+      cierra100Rivales: mejorRes.cierra100Rivales
+    }, maxEntradasTT);
+
+    return {
+      ...mejorRes,
+      mejorJugadaClave: mejorClave
+    };
+  }
+
+  let mejorCompleto = null;
+  let profundidadAlcanzada = 0;
+  let esExacto = false;
+
+  for (let profObjetivo = profundidadMinimaGarantizada; profObjetivo <= maxProfundidad; profObjetivo++) {
+    permitirCorteTiempo = forzarCorteTiempo || profObjetivo > profundidadMinimaGarantizada;
+    iteracionAbortada = false;
+    huboHojaHeuristica = false;
+
+    const resIter = await buscarAsync(
+      estadoInicial.idxTurnoInicial,
+      estadoInicial.leftValue,
+      estadoInicial.rightValue,
+      Boolean(estadoInicial.ultimoIzqEsDoble),
+      Boolean(estadoInicial.ultimoDerEsDoble),
+      Number(estadoInicial.pasesConsecutivos) || 0,
+      0,
+      profObjetivo,
+      -Infinity,
+      Infinity
+    );
+
+    if (iteracionAbortada || !resIter) {
+      break;
+    }
+
+    mejorCompleto = resIter;
+    profundidadAlcanzada = profObjetivo;
+
+    if (!huboHojaHeuristica) {
+      esExacto = true;
+      break;
+    }
+
+    if (profObjetivo >= profundidadMinimaGarantizada && Date.now() >= deadlineMs) {
+      cortePorLimite = true;
+      break;
+    }
+
+    await cederEventLoop();
+  }
+
+  if (!mejorCompleto) {
+    mejorCompleto = puntuarHojaHeuristica(manos, ordenTurnos, equipoPorJugador, miEquipo, {
+      leftValue: estadoInicial.leftValue,
+      rightValue: estadoInicial.rightValue,
+      ultimoIzqEsDoble: Boolean(estadoInicial.ultimoIzqEsDoble),
+      ultimoDerEsDoble: Boolean(estadoInicial.ultimoDerEsDoble),
+      pasesConsecutivos: Number(estadoInicial.pasesConsecutivos) || 0,
+      marcadorNosotros,
+      marcadorRivales,
+      metaPuntos
+    });
+    cortePorLimite = true;
+  }
+
+  return {
+    ...mejorCompleto,
+    nodosEvaluados,
+    cortePorLimite,
+    profundidadAlcanzada,
+    esExacto,
+    mejorJugadaRaiz: mejorCompleto.mejorJugadaClave || null,
+    ttEntradas: tt.size
+  };
+}
+
+/**
+ * Evalúa una lista de candidatas raíz sobre un ÚNICO mundo determinista usando
+ * Iterative Deepening Alpha-Beta + TT compartida + cesiones `setImmediate`.
+ * Reutilizable tanto en el caso 1-mundo Sudoku de N6 como en el motor omnisciente N7.
+ */
+async function resolverRaizAlphaBetaAsync(estadoInicial, candidatasRaiz, opciones = {}) {
+  const inicio = Date.now();
+  const maxNodosPorCandidata = Math.max(
+    100,
+    Number(opciones.maxNodosPorMundo) || SOLVER_DEFECTO.maxNodosPorMundoPimc
+  );
+  const maxNodosTotal = Math.max(
+    maxNodosPorCandidata,
+    Number(opciones.maxNodosTotal) || maxNodosPorCandidata * Math.max(1, candidatasRaiz.length)
+  );
+  const maxProfundidad = Math.max(
+    2,
+    Number(opciones.maxProfundidad) || SOLVER_DEFECTO.maxProfundidad
+  );
+  const profundidadMinimaGarantizada = Math.max(
+    1,
+    Math.min(
+      maxProfundidad,
+      Number(opciones.profundidadMinimaGarantizada) || SOLVER_DEFECTO.profundidadMinimaGarantizada
+    )
+  );
+  const timeoutMs = Math.max(30, Number(opciones.timeoutMs) || SOLVER_DEFECTO.timeoutPimcMs);
+  const deadlineMs = typeof opciones.deadlineMs === 'number'
+    ? opciones.deadlineMs
+    : inicio + timeoutMs;
+  const maxEntradasTT = Math.max(
+    1000,
+    Number(opciones.maxEntradasTransposicion) || SOLVER_DEFECTO.maxEntradasTransposicion
+  );
+  const loteNodos = Math.max(
+    200,
+    Number(opciones.loteNodosSetImmediate) || SOLVER_DEFECTO.loteNodosSetImmediate
+  );
+
+  const tt = opciones.tt instanceof Map ? opciones.tt : new Map();
+  const ordenTurnos = estadoInicial.ordenTurnos;
+  const idxYo = estadoInicial.idxTurnoInicial;
+  const botId = ordenTurnos[idxYo];
+  const siguienteIdx = (idxYo + 1) % ordenTurnos.length;
+  const manoBase = (estadoInicial.manos[botId] || []).map((f) => ({ left: f.left, right: f.right }));
+  const pintasBase = estadoInicial.pintasEnMesa.slice();
+
+  const estadosCandidata = candidatasRaiz.map((cand) => {
+    const manoTras = quitarFichaDeLista(manoBase, cand.tile);
+    const pintasTras = pintasBase.slice();
+    pintasTras[cand.tile.left] += 1;
+    if (cand.tile.right !== cand.tile.left) {
+      pintasTras[cand.tile.right] += 1;
+    }
+    const candEsDoble = esDoble(cand.tile);
+    const ultimoIzqEsDoble = cand.extreme === 'LEFT' || cand.extreme === 'CENTER'
+      ? candEsDoble
+      : Boolean(estadoInicial.ultimoIzqEsDoble);
+    const ultimoDerEsDoble = cand.extreme === 'RIGHT' || cand.extreme === 'CENTER'
+      ? candEsDoble
+      : Boolean(estadoInicial.ultimoDerEsDoble);
+
+    return {
+      candidata: cand,
+      manoTras,
+      pintasTras,
+      newLeft: cand.extremosResultantes.leftValue,
+      newRight: cand.extremosResultantes.rightValue,
+      ultimoIzqEsDoble,
+      ultimoDerEsDoble,
+      esTerminalInmediato:
+        manoTras.length === 0 ||
+        (cand.extremosResultantes.leftValue === cand.extremosResultantes.rightValue &&
+          pintasTras[cand.extremosResultantes.leftValue] >= 7)
+    };
+  });
+
+  let nodosTotales = 0;
+  let timeoutAlcanzado = false;
+  let profundidadAlcanzada = 0;
+  let esExactoGlobal = false;
+  let ultimosResultados = null;
+
+  for (let profObjetivo = profundidadMinimaGarantizada; profObjetivo <= maxProfundidad; profObjetivo++) {
+    const permitirCorte = profObjetivo > profundidadMinimaGarantizada;
+    if (permitirCorte && (Date.now() >= deadlineMs || nodosTotales >= maxNodosTotal)) {
+      timeoutAlcanzado = true;
+      break;
+    }
+    const resultadosIter = [];
+    let abortada = false;
+    let todosExactos = true;
+
+    for (let i = 0; i < estadosCandidata.length; i++) {
+      if (permitirCorte && (Date.now() >= deadlineMs || nodosTotales >= maxNodosTotal)) {
+        abortada = true;
+        timeoutAlcanzado = true;
+        break;
+      }
+
+      const st = estadosCandidata[i];
+      const manosMundo = {
+        ...estadoInicial.manos,
+        [botId]: st.manoTras
+      };
+
+      let res;
+      if (st.manoTras.length === 0) {
+        res = {
+          ...puntuarEstadoTerminal(
+            manosMundo,
+            ordenTurnos,
+            estadoInicial.equipoPorJugador,
+            estadoInicial.miEquipo,
+            estadoInicial.marcadorNosotros,
+            estadoInicial.marcadorRivales,
+            estadoInicial.metaPuntos,
+            botId,
+            1
+          ),
+          nodosEvaluados: 1,
+          cortePorLimite: false,
+          profundidadAlcanzada: 1,
+          esExacto: true
+        };
+      } else if (st.newLeft === st.newRight && st.pintasTras[st.newLeft] >= 7) {
+        res = {
+          ...puntuarEstadoTerminal(
+            manosMundo,
+            ordenTurnos,
+            estadoInicial.equipoPorJugador,
+            estadoInicial.miEquipo,
+            estadoInicial.marcadorNosotros,
+            estadoInicial.marcadorRivales,
+            estadoInicial.metaPuntos,
+            null,
+            1
+          ),
+          nodosEvaluados: 1,
+          cortePorLimite: false,
+          profundidadAlcanzada: 1,
+          esExacto: true
+        };
+      } else {
+        const nodosRestantes = Math.max(200, maxNodosTotal - nodosTotales);
+        res = await resolverMundoAlphaBetaAsync(
+          {
+            ordenTurnos,
+            equipoPorJugador: estadoInicial.equipoPorJugador,
+            miEquipo: estadoInicial.miEquipo,
+            marcadorNosotros: estadoInicial.marcadorNosotros,
+            marcadorRivales: estadoInicial.marcadorRivales,
+            metaPuntos: estadoInicial.metaPuntos,
+            manos: manosMundo,
+            pintasEnMesa: st.pintasTras,
+            idxTurnoInicial: siguienteIdx,
+            leftValue: st.newLeft,
+            rightValue: st.newRight,
+            ultimoIzqEsDoble: st.ultimoIzqEsDoble,
+            ultimoDerEsDoble: st.ultimoDerEsDoble,
+            pasesConsecutivos: 0
+          },
+          {
+            maxNodosPorMundo: Math.min(maxNodosPorCandidata, nodosRestantes),
+            maxProfundidad: Math.max(1, profObjetivo - 1),
+            profundidadMinimaGarantizada: Math.max(1, profObjetivo - 1),
+            deadlineMs: permitirCorte ? deadlineMs : Infinity,
+            permitirCorteTiempo: permitirCorte,
+            maxEntradasTransposicion: maxEntradasTT,
+            loteNodosSetImmediate: loteNodos,
+            tt
+          }
+        );
+      }
+
+      nodosTotales += res.nodosEvaluados || 0;
+      if (res.cortePorLimite && permitirCorte) {
+        abortada = true;
+        timeoutAlcanzado = true;
+        break;
+      }
+      if (!res.esExacto) {
+        todosExactos = false;
+      }
+      resultadosIter.push({
+        candidata: st.candidata,
+        ...res
+      });
+    }
+
+    if (abortada) {
+      break;
+    }
+
+    ultimosResultados = resultadosIter;
+    profundidadAlcanzada = profObjetivo;
+    if (resultadosIter.length > 1) {
+      const ordenPorValor = new Map();
+      for (let rIdx = 0; rIdx < resultadosIter.length; rIdx++) {
+        const resCand = resultadosIter[rIdx];
+        ordenPorValor.set(resCand.candidata, resCand.valor);
+      }
+      estadosCandidata.sort((a, b) => (ordenPorValor.get(b.candidata) ?? -Infinity) - (ordenPorValor.get(a.candidata) ?? -Infinity));
+    }
+    if (todosExactos) {
+      esExactoGlobal = true;
+      break;
+    }
+
+    if (permitirCorte && Date.now() >= deadlineMs) {
+      timeoutAlcanzado = true;
+      break;
+    }
+
+    await cederEventLoop();
+  }
+
+  if (!ultimosResultados) {
+    // Fallback estático garantizado si no hubo ninguna iteración completa
+    ultimosResultados = estadosCandidata.map((st) => {
+      const manosMundo = { ...estadoInicial.manos, [botId]: st.manoTras };
+      const h = puntuarHojaHeuristica(
+        manosMundo,
+        ordenTurnos,
+        estadoInicial.equipoPorJugador,
+        estadoInicial.miEquipo,
+        {
+          leftValue: st.newLeft,
+          rightValue: st.newRight,
+          ultimoIzqEsDoble: st.ultimoIzqEsDoble,
+          ultimoDerEsDoble: st.ultimoDerEsDoble,
+          pasesConsecutivos: 0,
+          marcadorNosotros: estadoInicial.marcadorNosotros,
+          marcadorRivales: estadoInicial.marcadorRivales,
+          metaPuntos: estadoInicial.metaPuntos
+        }
+      );
+      return {
+        candidata: st.candidata,
+        ...h,
+        nodosEvaluados: 1,
+        cortePorLimite: true,
+        profundidadAlcanzada: 1,
+        esExacto: false
+      };
+    });
+  }
+
+  ultimosResultados.sort((a, b) => {
+    if (b.valor !== a.valor) return b.valor - a.valor;
+    if (b.difPuntos !== a.difPuntos) return b.difPuntos - a.difPuntos;
+    return sumarPips(b.candidata.tile) - sumarPips(a.candidata.tile);
+  });
+
+  return {
+    ok: ultimosResultados.length > 0,
+    resultados: ultimosResultados,
+    profundidadAlcanzada,
+    esExacto: esExactoGlobal,
+    nodosEvaluados: nodosTotales,
+    ttEntradas: tt.size,
+    timeoutAlcanzado,
+    tiempoMs: Date.now() - inicio
   };
 }
 
@@ -1150,10 +2279,535 @@ function evaluarSolverFinales(contexto, candidatas, opciones = {}) {
   };
 }
 
+/**
+ * PIMC-Solver async cooperativo para Nivel 6 (<= 14 fichas ocultas o 1 mundo Sudoku).
+ * - Si Sudoku/Capa A reduce a 1 mundo válido -> 'solver_puro_sudoku'.
+ * - Si <= maxFichasOcultasSolverPuro (7) y enumeración completa -> 'solver_exacto'.
+ * - En 8..14 ocultas (o enumeración truncada) -> 'pimc_solver' sobre mundos ponderados Capa B.
+ * Cede el Event Loop con `setImmediate` entre mundos y dentro de la búsqueda.
+ */
+async function evaluarPimcSolverAsync(contexto, candidatas, opciones = {}) {
+  const inicio = Date.now();
+  const maxFichasOcultasPimc =
+    typeof opciones.maxFichasOcultas === 'number'
+      ? opciones.maxFichasOcultas
+      : SOLVER_DEFECTO.maxFichasOcultasPimc;
+  const maxFichasOcultasSolverPuro =
+    typeof opciones.maxFichasOcultasSolverPuro === 'number'
+      ? opciones.maxFichasOcultasSolverPuro
+      : SOLVER_DEFECTO.maxFichasOcultasSolverPuro;
+  const maxMundosPimc = Math.max(1, Number(opciones.maxMundosPimc) || SOLVER_DEFECTO.maxMundosPimc);
+  const timeoutMs = Math.max(50, Number(opciones.timeoutMs) || SOLVER_DEFECTO.timeoutPimcMs);
+  const maxProfundidad = Math.max(
+    1,
+    Number(opciones.maxProfundidad) || SOLVER_DEFECTO.maxProfundidad
+  );
+  const forzarCorteTiempo = opciones.permitirCorteTiempo === true;
+  const maxEntradasTT = Math.max(
+    1000,
+    Number(opciones.maxEntradasTransposicion) || SOLVER_DEFECTO.maxEntradasTransposicion
+  );
+  const loteNodos = Math.max(
+    200,
+    Number(opciones.loteNodosSetImmediate) || SOLVER_DEFECTO.loteNodosSetImmediate
+  );
+  const deadlineMs = inicio + timeoutMs;
+
+  if (
+    !contexto ||
+    contexto.esTableroVacio ||
+    !Array.isArray(candidatas) ||
+    candidatas.length === 0
+  ) {
+    return {
+      ok: false,
+      aplica: false,
+      esExacto: false,
+      fuente: 'pimc_solver',
+      modoSolver: 'pimc_solver',
+      ranking: [],
+      mundosEvaluados: 0,
+      totalMundosEnumerados: 0,
+      totalFichasOcultas: contexto && contexto.fichasOcultas ? contexto.fichasOcultas.length : 0,
+      probCierre100Pct: 0,
+      profundidadPromedio: 0,
+      nodosEvaluados: 0,
+      playoutsTotales: 0,
+      tiempoMs: Date.now() - inicio,
+      timeoutAlcanzado: false,
+      motivoFallo: 'sin_candidatas_o_tablero_vacio'
+    };
+  }
+
+  const totalFichasOcultas = Array.isArray(contexto.fichasOcultas)
+    ? contexto.fichasOcultas.length
+    : 0;
+  const creencias = contexto.creencias || null;
+  const sudokuUnMundo = Boolean(creencias && creencias.mundosValidosCapaA === 1);
+
+  if (totalFichasOcultas > maxFichasOcultasPimc && !sudokuUnMundo) {
+    return {
+      ok: false,
+      aplica: false,
+      esExacto: false,
+      fuente: 'pimc_solver',
+      modoSolver: 'pimc_solver',
+      ranking: [],
+      mundosEvaluados: 0,
+      totalMundosEnumerados: 0,
+      totalFichasOcultas,
+      probCierre100Pct: 0,
+      profundidadPromedio: 0,
+      nodosEvaluados: 0,
+      playoutsTotales: 0,
+      tiempoMs: Date.now() - inicio,
+      timeoutAlcanzado: false,
+      motivoFallo: 'excede_max_fichas_ocultas_pimc'
+    };
+  }
+
+  const memoria = contexto.memoria;
+  const ordenTurnos = memoria.ordenTurnos;
+  const { rivalSiguiente, companero, rivalAnterior } = contexto.roles;
+
+  const construirFallasCapaA = (jugador) => {
+    if (
+      creencias &&
+      creencias.consistente &&
+      creencias.fallasExtendidas100 &&
+      Array.isArray(creencias.fallasExtendidas100[jugador.id])
+    ) {
+      return [...creencias.fallasExtendidas100[jugador.id]];
+    }
+    return [...(jugador.fallasConfirmadas || []), ...(contexto.pintasMuertas || [])];
+  };
+
+  const otrosJugadores = [
+    {
+      id: rivalSiguiente.id,
+      fichasEnMano: rivalSiguiente.fichasEnMano,
+      fallasConfirmadas: construirFallasCapaA(rivalSiguiente)
+    },
+    {
+      id: companero.id,
+      fichasEnMano: companero.fichasEnMano,
+      fallasConfirmadas: construirFallasCapaA(companero)
+    },
+    {
+      id: rivalAnterior.id,
+      fichasEnMano: rivalAnterior.fichasEnMano,
+      fallasConfirmadas: construirFallasCapaA(rivalAnterior)
+    }
+  ];
+
+  const pesosPorJugador =
+    opciones.pesosPorJugador || (creencias && creencias.pesosPorJugador) || null;
+  const dominiosPorClave =
+    opciones.dominiosPorClave ||
+    (creencias && creencias.consistente ? creencias.dominiosPorClave : null) ||
+    null;
+
+  const esRangoExacto = totalFichasOcultas <= maxFichasOcultasSolverPuro || sudokuUnMundo;
+  const maxMundosEnum = esRangoExacto
+    ? Math.max(1, Number(opciones.maxMundos) || 80)
+    : maxMundosPimc;
+  const maxNodosEnum = esRangoExacto
+    ? Math.max(500, Number(opciones.maxNodosEnumeracion) || 2500)
+    : Math.max(300, Number(opciones.maxNodosEnumeracionPimc) || 1200);
+
+  const enumRes = enumerarMundosExactos(contexto.fichasOcultas, otrosJugadores, {
+    maxMundos: maxMundosEnum,
+    maxNodosEnumeracion: maxNodosEnum,
+    pesosPorJugador,
+    dominiosPorClave,
+    rng: opciones.rng
+  });
+
+  if (!enumRes.ok || enumRes.mundos.length === 0) {
+    return {
+      ok: false,
+      aplica: true,
+      esExacto: false,
+      fuente: 'pimc_solver',
+      modoSolver: 'pimc_solver',
+      ranking: [],
+      mundosEvaluados: 0,
+      totalMundosEnumerados: 0,
+      totalFichasOcultas,
+      probCierre100Pct: 0,
+      profundidadPromedio: 0,
+      nodosEvaluados: enumRes.nodosEnumeracion || 0,
+      playoutsTotales: 0,
+      tiempoMs: Date.now() - inicio,
+      timeoutAlcanzado: false,
+      motivoFallo: 'sin_mundos_validos'
+    };
+  }
+
+  let modoSolver = 'pimc_solver';
+  if (!enumRes.truncado && enumRes.mundos.length === 1) {
+    modoSolver = 'solver_puro_sudoku';
+  } else if (!enumRes.truncado && totalFichasOcultas <= maxFichasOcultasSolverPuro) {
+    modoSolver = 'solver_exacto';
+  }
+
+  const equipoPorJugador = {};
+  for (let i = 0; i < ordenTurnos.length; i++) {
+    const id = ordenTurnos[i];
+    equipoPorJugador[id] = memoria.jugadores[id].equipo;
+  }
+
+  const miEquipo = contexto.roles.yo.equipo;
+  const marcadorNosotros = contexto.marcador ? Number(contexto.marcador.nosotros) || 0 : 0;
+  const marcadorRivales = contexto.marcador ? Number(contexto.marcador.rivales) || 0 : 0;
+  const metaPuntos = contexto.marcador ? Number(contexto.marcador.meta) || 100 : 100;
+  const idxYo = ordenTurnos.indexOf(contexto.botId);
+  const siguienteIdx = (idxYo + 1) % ordenTurnos.length;
+
+  const pintasBase = [
+    memoria.pintasEnMesa[0] || 0,
+    memoria.pintasEnMesa[1] || 0,
+    memoria.pintasEnMesa[2] || 0,
+    memoria.pintasEnMesa[3] || 0,
+    memoria.pintasEnMesa[4] || 0,
+    memoria.pintasEnMesa[5] || 0,
+    memoria.pintasEnMesa[6] || 0
+  ];
+
+  const ultimoIzqBaseDoble = Boolean(
+    memoria.tablero.ultimoEnExtremo &&
+      memoria.tablero.ultimoEnExtremo.LEFT &&
+      esDoble(memoria.tablero.ultimoEnExtremo.LEFT)
+  );
+  const ultimoDerBaseDoble = Boolean(
+    memoria.tablero.ultimoEnExtremo &&
+      memoria.tablero.ultimoEnExtremo.RIGHT &&
+      esDoble(memoria.tablero.ultimoEnExtremo.RIGHT)
+  );
+
+  // Caso 1: Sudoku / Capa A dejó exactamente 1 mundo posible -> todo el presupuesto a ese mundo
+  if (modoSolver === 'solver_puro_sudoku') {
+    const mundoUnico = enumRes.mundos[0];
+    const manosMundo = {
+      ...mundoUnico.manos,
+      [contexto.botId]: contexto.mano.map((f) => ({ left: f.left, right: f.right }))
+    };
+    const resUnico = await resolverRaizAlphaBetaAsync(
+      {
+        ordenTurnos,
+        equipoPorJugador,
+        miEquipo,
+        marcadorNosotros,
+        marcadorRivales,
+        metaPuntos,
+        manos: manosMundo,
+        pintasEnMesa: pintasBase,
+        idxTurnoInicial: idxYo,
+        leftValue: memoria.tablero.extremos.leftValue,
+        rightValue: memoria.tablero.extremos.rightValue,
+        ultimoIzqEsDoble: ultimoIzqBaseDoble,
+        ultimoDerEsDoble: ultimoDerBaseDoble,
+        pasesConsecutivos: 0
+      },
+      candidatas,
+      {
+        maxNodosPorMundo: Number(opciones.maxNodosPorMundoPimc) || SOLVER_DEFECTO.maxNodosPorMundoPimc,
+        maxNodosTotal: Number(opciones.maxNodosTotal) || 40000,
+        maxProfundidad,
+        profundidadMinimaGarantizada: SOLVER_DEFECTO.profundidadMinimaGarantizada,
+        deadlineMs,
+        maxEntradasTransposicion: maxEntradasTT,
+        loteNodosSetImmediate: loteNodos
+      }
+    );
+
+    const ranking = resUnico.resultados
+      .map((r) => ({
+        candidata: r.candidata,
+        tile: r.candidata.tile,
+        extreme: r.candidata.extreme,
+        nuevaPunta: r.candidata.nuevaPunta,
+        winRatePct: r.ganoNuestroEquipo ? 100 : (r.empate ? 50 : 0),
+        difPuntosProm: Number(r.difPuntos.toFixed(1)),
+        probCierre100Pct: r.cierra100Nosotros ? 100 : 0,
+        valorSolverProm: Number(r.valor.toFixed(2)),
+        peorDifPuntos: r.difPuntos,
+        mejorDifPuntos: r.difPuntos,
+        playouts: 1,
+        pinchaRivalSiguiente: Boolean(r.candidata.pinchaRivalSiguiente),
+        cierraMesa: Boolean(r.candidata.evaluacionTranca && r.candidata.evaluacionTranca.cierraMesa),
+        tranca100Segura: Boolean(r.candidata.evaluacionTranca && r.candidata.evaluacionTranca.tranca100Segura)
+      }))
+      .sort((a, b) => {
+        if (b.valorSolverProm !== a.valorSolverProm) return b.valorSolverProm - a.valorSolverProm;
+        if (b.winRatePct !== a.winRatePct) return b.winRatePct - a.winRatePct;
+        if (b.difPuntosProm !== a.difPuntosProm) return b.difPuntosProm - a.difPuntosProm;
+        return sumarPips(b.tile) - sumarPips(a.tile);
+      });
+
+    return {
+      ok: ranking.length > 0,
+      aplica: true,
+      esExacto: Boolean(resUnico.esExacto),
+      fuente: modoSolver,
+      modoSolver,
+      ranking,
+      mundosEvaluados: 1,
+      totalMundosEnumerados: 1,
+      totalFichasOcultas,
+      probCierre100Pct: ranking[0] ? ranking[0].probCierre100Pct : 0,
+      profundidadPromedio: resUnico.profundidadAlcanzada || 0,
+      nodosEvaluados: (enumRes.nodosEnumeracion || 0) + (resUnico.nodosEvaluados || 0),
+      playoutsTotales: candidatas.length,
+      tiempoMs: Date.now() - inicio,
+      timeoutAlcanzado: Boolean(resUnico.timeoutAlcanzado),
+      motivoFallo: null
+    };
+  }
+
+  // Caso 2: Múltiples mundos (solver_exacto o pimc_solver)
+  const mundos = enumRes.mundos;
+  const acumuladores = candidatas.map((cand) => {
+    const manoTras = quitarFichaDeLista(contexto.mano, cand.tile);
+    const pintasTras = pintasBase.slice();
+    pintasTras[cand.tile.left] += 1;
+    if (cand.tile.right !== cand.tile.left) {
+      pintasTras[cand.tile.right] += 1;
+    }
+    const candEsDoble = esDoble(cand.tile);
+    const ultimoIzqEsDoble = cand.extreme === 'LEFT' ? candEsDoble : ultimoIzqBaseDoble;
+    const ultimoDerEsDoble = cand.extreme === 'RIGHT' ? candEsDoble : ultimoDerBaseDoble;
+
+    return {
+      candidata: cand,
+      manoTras,
+      pintasTras,
+      newLeft: cand.extremosResultantes.leftValue,
+      newRight: cand.extremosResultantes.rightValue,
+      ultimoIzqEsDoble,
+      ultimoDerEsDoble,
+      sumaPeso: 0,
+      sumaVictorias: 0,
+      sumaDifPuntos: 0,
+      sumaCierre100: 0,
+      sumaValor: 0,
+      peorDifPuntos: Infinity,
+      mejorDifPuntos: -Infinity,
+      mundosEvaluados: 0
+    };
+  });
+
+  const maxNodosPorMundo = modoSolver === 'solver_exacto'
+    ? Math.max(100, Number(opciones.maxNodosPorMundo) || SOLVER_DEFECTO.maxNodosPorMundo)
+    : Math.max(100, Number(opciones.maxNodosPorMundoPimc) || SOLVER_DEFECTO.maxNodosPorMundoPimc);
+  const maxProfPorModo = modoSolver === 'solver_exacto'
+    ? maxProfundidad
+    : Math.min(maxProfundidad, 12);
+
+  let mundosEvaluados = 0;
+  let nodosEvaluados = enumRes.nodosEnumeracion || 0;
+  let sumaProfundidades = 0;
+  let conteoProfundidades = 0;
+  let timeoutAlcanzado = false;
+  let todosExactos = modoSolver === 'solver_exacto';
+
+  for (let wIdx = 0; wIdx < mundos.length; wIdx++) {
+    const restanteMs = deadlineMs - Date.now();
+    if (restanteMs <= 5) {
+      timeoutAlcanzado = true;
+      break;
+    }
+
+    const mundosRestantes = Math.max(1, mundos.length - wIdx);
+    const presupuestoMundoMs = Math.max(20, Math.floor(restanteMs / mundosRestantes));
+    const deadlineMundoMs = Math.min(deadlineMs, Date.now() + presupuestoMundoMs);
+    const mundo = mundos[wIdx];
+    const pesoEval = enumRes.esExacto ? mundo.pesoMundo : 1;
+    const ttMundo = new Map();
+
+    for (let cIdx = 0; cIdx < acumuladores.length; cIdx++) {
+      const acc = acumuladores[cIdx];
+      const manosMundo = {
+        ...mundo.manos,
+        [contexto.botId]: acc.manoTras
+      };
+
+      let res;
+      if (acc.manoTras.length === 0) {
+        res = {
+          ...puntuarEstadoTerminal(
+            manosMundo,
+            ordenTurnos,
+            equipoPorJugador,
+            miEquipo,
+            marcadorNosotros,
+            marcadorRivales,
+            metaPuntos,
+            contexto.botId,
+            0
+          ),
+          nodosEvaluados: 1,
+          cortePorLimite: false,
+          profundidadAlcanzada: 1,
+          esExacto: true
+        };
+      } else if (acc.newLeft === acc.newRight && acc.pintasTras[acc.newLeft] >= 7) {
+        res = {
+          ...puntuarEstadoTerminal(
+            manosMundo,
+            ordenTurnos,
+            equipoPorJugador,
+            miEquipo,
+            marcadorNosotros,
+            marcadorRivales,
+            metaPuntos,
+            null,
+            0
+          ),
+          nodosEvaluados: 1,
+          cortePorLimite: false,
+          profundidadAlcanzada: 1,
+          esExacto: true
+        };
+      } else {
+        res = await resolverMundoAlphaBetaAsync(
+          {
+            ordenTurnos,
+            equipoPorJugador,
+            miEquipo,
+            marcadorNosotros,
+            marcadorRivales,
+            metaPuntos,
+            manos: manosMundo,
+            pintasEnMesa: acc.pintasTras,
+            idxTurnoInicial: siguienteIdx,
+            leftValue: acc.newLeft,
+            rightValue: acc.newRight,
+            ultimoIzqEsDoble: acc.ultimoIzqEsDoble,
+            ultimoDerEsDoble: acc.ultimoDerEsDoble,
+            pasesConsecutivos: 0
+          },
+          {
+            maxNodosPorMundo,
+            maxProfundidad: maxProfPorModo,
+            profundidadMinimaGarantizada: SOLVER_DEFECTO.profundidadMinimaGarantizada,
+            deadlineMs: deadlineMundoMs,
+            maxEntradasTransposicion: Math.min(maxEntradasTT, 12000),
+            loteNodosSetImmediate: loteNodos,
+            tt: ttMundo
+          }
+        );
+      }
+
+      nodosEvaluados += res.nodosEvaluados || 0;
+      if (res.profundidadAlcanzada > 0) {
+        sumaProfundidades += res.profundidadAlcanzada;
+        conteoProfundidades += 1;
+      }
+      if (!res.esExacto || res.cortePorLimite) {
+        todosExactos = false;
+      }
+
+      acc.sumaPeso += pesoEval;
+      acc.sumaVictorias += pesoEval * (res.ganoNuestroEquipo ? 1 : res.empate ? 0.5 : 0);
+      acc.sumaDifPuntos += pesoEval * res.difPuntos;
+      acc.sumaCierre100 += pesoEval * (res.cierra100Nosotros ? 1 : 0);
+      acc.sumaValor += pesoEval * res.valor;
+      if (res.difPuntos < acc.peorDifPuntos) acc.peorDifPuntos = res.difPuntos;
+      if (res.difPuntos > acc.mejorDifPuntos) acc.mejorDifPuntos = res.difPuntos;
+      acc.mundosEvaluados += 1;
+    }
+
+    mundosEvaluados += 1;
+    if (wIdx + 1 < mundos.length) {
+      await cederEventLoop();
+    }
+  }
+
+  if (mundosEvaluados === 0) {
+    return {
+      ok: false,
+      aplica: true,
+      esExacto: false,
+      fuente: modoSolver,
+      modoSolver,
+      ranking: [],
+      mundosEvaluados: 0,
+      totalMundosEnumerados: mundos.length,
+      totalFichasOcultas,
+      probCierre100Pct: 0,
+      profundidadPromedio: 0,
+      nodosEvaluados,
+      playoutsTotales: 0,
+      tiempoMs: Date.now() - inicio,
+      timeoutAlcanzado,
+      motivoFallo: 'timeout_sin_mundos'
+    };
+  }
+
+  const ranking = acumuladores
+    .map((acc) => {
+      const denom = acc.sumaPeso > 0 ? acc.sumaPeso : 1;
+      const winRatePct = Number(((acc.sumaVictorias / denom) * 100).toFixed(1));
+      const difPuntosProm = Number((acc.sumaDifPuntos / denom).toFixed(1));
+      const probCierre100Pct = Number(((acc.sumaCierre100 / denom) * 100).toFixed(1));
+      const valorSolverProm = Number((acc.sumaValor / denom).toFixed(2));
+
+      return {
+        candidata: acc.candidata,
+        tile: acc.candidata.tile,
+        extreme: acc.candidata.extreme,
+        nuevaPunta: acc.candidata.nuevaPunta,
+        winRatePct,
+        difPuntosProm,
+        probCierre100Pct,
+        valorSolverProm,
+        peorDifPuntos: Number.isFinite(acc.peorDifPuntos) ? acc.peorDifPuntos : 0,
+        mejorDifPuntos: Number.isFinite(acc.mejorDifPuntos) ? acc.mejorDifPuntos : 0,
+        playouts: acc.mundosEvaluados,
+        pinchaRivalSiguiente: Boolean(acc.candidata.pinchaRivalSiguiente),
+        cierraMesa: Boolean(acc.candidata.evaluacionTranca && acc.candidata.evaluacionTranca.cierraMesa),
+        tranca100Segura: Boolean(acc.candidata.evaluacionTranca && acc.candidata.evaluacionTranca.tranca100Segura)
+      };
+    })
+    .sort((a, b) => {
+      if (b.winRatePct !== a.winRatePct) return b.winRatePct - a.winRatePct;
+      if (b.probCierre100Pct !== a.probCierre100Pct) return b.probCierre100Pct - a.probCierre100Pct;
+      if (b.difPuntosProm !== a.difPuntosProm) return b.difPuntosProm - a.difPuntosProm;
+      return sumarPips(b.tile) - sumarPips(a.tile);
+    });
+
+  return {
+    ok: true,
+    aplica: true,
+    esExacto: Boolean(modoSolver === 'solver_exacto' && todosExactos && !timeoutAlcanzado),
+    fuente: modoSolver,
+    modoSolver,
+    ranking,
+    mundosEvaluados,
+    totalMundosEnumerados: mundos.length,
+    totalFichasOcultas,
+    probCierre100Pct: ranking[0] ? ranking[0].probCierre100Pct : 0,
+    profundidadPromedio: conteoProfundidades > 0
+      ? Number((sumaProfundidades / conteoProfundidades).toFixed(1))
+      : 0,
+    nodosEvaluados,
+    playoutsTotales: mundosEvaluados * candidatas.length,
+    tiempoMs: Date.now() - inicio,
+    timeoutAlcanzado,
+    motivoFallo: null
+  };
+}
+
 module.exports = {
   evaluarFinalDosFichas,
   evaluarSolverFinales,
+  evaluarPimcSolverAsync,
   enumerarMundosExactos,
   resolverMundoAlphaBeta,
+  resolverMundoAlphaBetaAsync,
+  resolverRaizAlphaBetaAsync,
+  puntuarHojaHeuristica,
+  puntuarEstadoTerminal,
   SOLVER_DEFECTO
 };

@@ -187,6 +187,8 @@ function construirPayloadEjecutivo(contexto, rankingMC, opciones = {}) {
   const alias = construirAliasJugadores(mem.ordenTurnos);
   const { yo, rivalSiguiente, companero, rivalAnterior } = contexto.roles;
 
+  const incluirSenalesRapidas = opciones.incluirSenalesRapidas === true;
+
   const historialFuente = Array.isArray(mem.tablero.historialCompleto)
     ? mem.tablero.historialCompleto
     : [];
@@ -203,13 +205,17 @@ function construirPayloadEjecutivo(contexto, rankingMC, opciones = {}) {
           : []
       };
     }
-    return {
+    const entrada = {
       t: h.turno,
       j: nombreActor,
       accion: h.accion,
       ficha: fichaATexto(h.ficha),
       lado: extremoALadoCorto(h.extremo)
     };
+    if (incluirSenalesRapidas && h.emisorElegibleSenalRapida === true && h.senalRapida === true) {
+      entrada.senalRapida = true;
+    }
+    return entrada;
   });
 
   const salidorNombre =
@@ -450,6 +456,71 @@ function construirPayloadEjecutivo(contexto, rankingMC, opciones = {}) {
     },
     opcionesLegales
   };
+
+  if (incluirSenalesRapidas) {
+    const eventosSenal = [];
+    for (let i = 0; i < historialFuente.length; i++) {
+      const h = historialFuente[i];
+      if (!h || h.emisorElegibleSenalRapida !== true || h.senalRapida !== true) continue;
+      const nombreActor = (mem.jugadores[h.jugadorId] && mem.jugadores[h.jugadorId].nombre) || alias[h.jugadorId] || h.jugadorId;
+      eventosSenal.push({
+        t: h.turno,
+        j: nombreActor,
+        accion: h.accion,
+        ficha: fichaATexto(h.ficha),
+        lado: extremoALadoCorto(h.extremo)
+      });
+    }
+
+    const resumenPorActor = {};
+    const porJugador =
+      contexto.creencias &&
+      contexto.creencias.resumenProbabilistico &&
+      contexto.creencias.resumenProbabilistico.porJugador
+        ? contexto.creencias.resumenProbabilistico.porJugador
+        : {};
+    const idsPorJugador = Object.keys(porJugador);
+    for (let i = 0; i < idsPorJugador.length; i++) {
+      const pid = idsPorJugador[i];
+      const reg = porJugador[pid];
+      if (!reg || !reg.senalesRapidas) continue;
+      const nombre = reg.nombre || (mem.jugadores[pid] && mem.jugadores[pid].nombre) || alias[pid] || pid;
+      resumenPorActor[nombre] = {
+        fallasConfirmadasSenal: [...(reg.senalesRapidas.fallasConfirmadasSenal || [])],
+        salidasFuertes: [...(reg.senalesRapidas.salidasFuertes || [])],
+        pintasRetenidas: [...(reg.senalesRapidas.pintasRetenidas || [])]
+      };
+    }
+
+    payload.mesa.senalesRapidasPublicas = {
+      eventos: eventosSenal,
+      resumenPorActor
+    };
+
+    if (opciones.resumenTacticoN5) {
+      payload.analisisTacticoN5 = opciones.resumenTacticoN5;
+    }
+
+    if (opciones.resumenTacticoN6) {
+      payload.analisisTacticoN6 = opciones.resumenTacticoN6;
+      if (contexto.presionPuntos) {
+        payload.mesa.presionPuntos = {
+          pipsEnMesa: contexto.presionPuntos.pipsEnMesa,
+          pipsMiMano: contexto.presionPuntos.pipsMiMano,
+          pipsOcultos: contexto.presionPuntos.pipsOcultos,
+          diferencialEsperadoTranca: contexto.presionPuntos.diferencialEsperadoTranca,
+          pipsPesadosEsperadosRivales: contexto.presionPuntos.pipsPesadosEsperadosRivales,
+          pipsPesadosConfirmadosRivales: contexto.presionPuntos.pipsPesadosConfirmadosRivales,
+          riesgoTrancaActual: contexto.presionPuntos.riesgoTrancaActual,
+          posturaTranca: contexto.presionPuntos.posturaTranca,
+          marcadorObjetivo: contexto.presionPuntos.marcadorObjetivo
+        };
+      }
+      if (contexto.creencias && contexto.creencias.resumenSudoku) {
+        payload.mesa.resumenSudoku = contexto.creencias.resumenSudoku;
+      }
+    }
+  }
 
   if (opciones.miIdea && opciones.miIdea.tile) {
     payload.miIdea = {
@@ -872,6 +943,167 @@ async function consultarGeminiNivel4(contexto, rankingMC, _resumenLocales = null
 }
 
 /**
+ * 1C. Consulta táctica independiente para Bot Nivel 5 (acumulativa sobre N4 + señal `+` + 2-ply).
+ *     No recibe porcentajes ni rankings de Monte Carlo para evitar anclaje.
+ */
+async function consultarGeminiNivel5(contexto, rankingMC, resumenTacticoN5 = null, opciones = {}) {
+  const payload = construirPayloadEjecutivo(contexto, rankingMC, {
+    modo: 'BOT_NIVEL_5',
+    incluirSenalesRapidas: true,
+    resumenTacticoN5
+  });
+
+  const systemPrompt = [
+    'Eres el Paso 3 (estratega independiente Nivel 5) de un bot maestro de dominó venezolano doble-6 por parejas.',
+    'Evalúas la mesa de forma 100% independiente de Monte Carlo: NO recibes winRatePct ni rankings MC y el orden de opcionesLegales NO indica prioridad.',
+    'Heredas todas las reglas de Nivel 4 (deducción de fichasOcultas, rolMano Mano/Pie, alertaRivalUnaFicha, respeto a la pinta activa/Mano del compañero, pinche y control de oxígeno).',
+    'Además, dispones de dos herramientas exclusivas de Nivel 5:',
+    '1) Señales públicas de jugada rápida `+` (mesa.senalesRapidasPublicas y senalRapida: true en historialCompleto): emitidas SOLO por bots N5+, nunca por humanos ni bots N1–N4. En golpe normal o salida obligada [6|6], `+` garantiza 0 fichas adicionales de la pinta conectada/obligada (Capa A). En salida libre, `+` indica fuerza >= 3 fichas de la pinta salida (Capa B). La ausencia de `+` en bot N5+ con fichas restantes es evidencia de retención (Capa B).',
+    '2) analisisTacticoN5: postura relativa de la mano (CANDIDATA_TRANCA / DESCARGA_DEFENSIVA / CONTROL_PAREJA / OFENSIVA_DOMINO), proyección 2-ply (respuesta rival + continuidad de compañero) y planificación proactiva de tranca ganadora o evasión de tranca rival.',
+    'Regla inviolable: jamás fuerces ni sugieras una tranca inmediata que no sea tranca100Segura si existe otra opción legal.',
+    'Prohibido escribir códigos internos como OP_1 o OP_2 en motivoPrincipal o descarteAlternativa; menciona siempre fichas reales (ej. [6|3]) y nombres de jugadores.',
+    'Responde exclusivamente JSON válido en español, claro y breve.'
+  ].join(' ');
+
+  const responseSchema = {
+    type: 'OBJECT',
+    properties: {
+      opcionElegidaId: { type: 'STRING' },
+      ficha: { type: 'STRING' },
+      lado: { type: 'STRING' },
+      confianza: { type: 'NUMBER' },
+      motivoPrincipal: { type: 'STRING' },
+      descarteAlternativa: { type: 'STRING' }
+    },
+    required: ['opcionElegidaId', 'ficha', 'lado', 'confianza', 'motivoPrincipal', 'descarteAlternativa']
+  };
+
+  const res = await invocarGeminiJson({
+    systemPrompt,
+    userPrompt: `Análisis táctico independiente Nivel 5 (JSON):\n${JSON.stringify(payload)}`,
+    timeoutMs: Number(opciones.timeoutMs) || 10000,
+    temperatura: typeof opciones.temperatura === 'number' ? opciones.temperatura : 0.15,
+    maxTokens: Number(opciones.maxTokens) || 1200,
+    responseSchema,
+    thinkingBudget: typeof opciones.thinkingBudget === 'number' ? opciones.thinkingBudget : 512,
+    opciones
+  });
+
+  if (!res.ok) {
+    return res;
+  }
+
+  const jugadaValida = validarEleccionContraRanking(res.data, rankingMC);
+  if (!jugadaValida) {
+    return {
+      ok: false,
+      error: 'Gemini N5 devolvió una jugada fuera de las opciones legales evaluadas',
+      tiempoMs: res.tiempoMs,
+      consumioLlamada: true
+    };
+  }
+
+  return {
+    ok: true,
+    jugadaValida,
+    respuesta: {
+      opcionElegidaId: jugadaValida.id,
+      ficha: fichaATexto(jugadaValida.tile),
+      lado: extremoALadoCorto(jugadaValida.extreme),
+      confianza: normalizarConfianza(res.data.confianza, 0.58),
+      motivoPrincipal: String(res.data.motivoPrincipal || '').trim(),
+      descarteAlternativa: String(res.data.descarteAlternativa || '').trim()
+    },
+    model: res.model,
+    usoFallbackModelo: Boolean(res.usoFallbackModelo),
+    tiempoMs: res.tiempoMs,
+    consumioLlamada: true
+  };
+}
+
+/**
+ * 1D. Consulta táctica independiente para Bot Nivel 6 (Leyenda — acumulativa sobre N5).
+ *     Recibe deducciones Sudoku 100%, libro de aperturas (Capa B), presión de 168 pips,
+ *     WIN_SCORE = 100, señal `+` (solo bots N5/N6) y proyección 4-ply, SIN porcentajes MC.
+ */
+async function consultarGeminiNivel6(contexto, rankingMC, resumenTacticoN6 = null, opciones = {}) {
+  const payload = construirPayloadEjecutivo(contexto, rankingMC, {
+    modo: 'BOT_NIVEL_6',
+    incluirSenalesRapidas: true,
+    resumenTacticoN6
+  });
+
+  const systemPrompt = [
+    'Eres el Paso 3 (estratega independiente Nivel 6: Leyenda) de un bot limpio de dominó venezolano doble-6 por parejas.',
+    'Evalúas la mesa de forma 100% independiente de Monte Carlo y PIMC-Solver: NO recibes winRatePct ni rankings de simulación y el orden de opcionesLegales NO indica prioridad.',
+    'Heredas todas las reglas de N4 y N5 (deducción de fichasOcultas, rolMano Mano/Pie, alertaRivalUnaFicha, respeto a la pinta activa/Mano del compañero, pinche, 2-ply y señales públicas `+` emitidas SOLO por bots N5/N6).',
+    'Además dispones de herramientas exclusivas de Nivel 6:',
+    '1) Deducción Sudoku / CSP en Capa A (mesa.resumenSudoku y analisisTacticoN6.deduccionSudoku): certezas 100% sobre fichas exactas y pintas exclusivas por jugador.',
+    '2) Libro de aperturas venezolano (estrictamente Capa B, nunca certeza dura).',
+    '3) Presión sobre 168 pips y cierre WIN_SCORE=100 (mesa.presionPuntos): estima carga pesada atrapada en rivales, riesgo de tranca y cierres que liquidan o evitan que el rival llegue a 100.',
+    '4) Proyección 4-ply (analisisTacticoN6.proyeccion4Turnos): Yo -> Rival 1 -> Pareja -> Rival 2 -> retorno Yo.',
+    'Regla inviolable: jamás fuerces ni sugieras una tranca inmediata que no sea tranca100Segura si existe otra opción legal.',
+    'Prohibido escribir códigos internos como OP_1 o OP_2 en motivoPrincipal o descarteAlternativa; menciona siempre fichas reales (ej. [6|3]) y nombres de jugadores.',
+    'Responde exclusivamente JSON válido en español, claro y breve.'
+  ].join(' ');
+
+  const responseSchema = {
+    type: 'OBJECT',
+    properties: {
+      opcionElegidaId: { type: 'STRING' },
+      ficha: { type: 'STRING' },
+      lado: { type: 'STRING' },
+      confianza: { type: 'NUMBER' },
+      motivoPrincipal: { type: 'STRING' },
+      descarteAlternativa: { type: 'STRING' }
+    },
+    required: ['opcionElegidaId', 'ficha', 'lado', 'confianza', 'motivoPrincipal', 'descarteAlternativa']
+  };
+
+  const res = await invocarGeminiJson({
+    systemPrompt,
+    userPrompt: `Análisis táctico independiente Nivel 6 (JSON):\n${JSON.stringify(payload)}`,
+    timeoutMs: Number(opciones.timeoutMs) || 10000,
+    temperatura: typeof opciones.temperatura === 'number' ? opciones.temperatura : 0.15,
+    maxTokens: Number(opciones.maxTokens) || 1200,
+    responseSchema,
+    thinkingBudget: typeof opciones.thinkingBudget === 'number' ? opciones.thinkingBudget : 512,
+    opciones
+  });
+
+  if (!res.ok) {
+    return res;
+  }
+
+  const jugadaValida = validarEleccionContraRanking(res.data, rankingMC);
+  if (!jugadaValida) {
+    return {
+      ok: false,
+      error: 'Gemini N6 devolvió una jugada fuera de las opciones legales evaluadas',
+      tiempoMs: res.tiempoMs,
+      consumioLlamada: true
+    };
+  }
+
+  return {
+    ok: true,
+    jugadaValida,
+    respuesta: {
+      opcionElegidaId: jugadaValida.id,
+      ficha: fichaATexto(jugadaValida.tile),
+      lado: extremoALadoCorto(jugadaValida.extreme),
+      confianza: normalizarConfianza(res.data.confianza, 0.62),
+      motivoPrincipal: String(res.data.motivoPrincipal || '').trim(),
+      descarteAlternativa: String(res.data.descarteAlternativa || '').trim()
+    },
+    model: res.model,
+    usoFallbackModelo: Boolean(res.usoFallbackModelo),
+    tiempoMs: res.tiempoMs,
+    consumioLlamada: true
+  };
+}
+
+/**
  * 2. Consulta bajo demanda para el Coach Humano (solo contexto legal del humano + MC).
  */
 async function consultarCoachGemini(contexto, rankingMC, miIdea = null, opciones = {}) {
@@ -1211,6 +1443,221 @@ async function consultarPreguntaJugadaGemini(datosPaso, preguntaUsuario, opcione
   };
 }
 
+function formatoFichaCorchetes(tile) {
+  if (!tile || typeof tile.left !== 'number' || typeof tile.right !== 'number') return 'PASO';
+  return `[${tile.left}|${tile.right}]`;
+}
+
+function formatoExtremoEs(extreme) {
+  if (extreme === 'LEFT') return 'izquierda';
+  if (extreme === 'RIGHT') return 'derecha';
+  if (extreme === 'CENTER') return 'centro';
+  return 'mesa';
+}
+
+/**
+ * Fallback determinista limpio (0 cuota Gemini) en 3 viñetas cuando no hay API key
+ * o Gemini no responde a tiempo.
+ */
+function construirExplicacionTutorFallback(momentoAuditado = {}, motivoFallback = '') {
+  const m = momentoAuditado || {};
+  const categoria = String(m.categoria || 'optima');
+  const delta = Number(m.deltaWinRatePct) || 0;
+  const jugada = m.jugadaHumana || null;
+  const mejor = m.mejorOpcion || null;
+  const fichaJugadaTxt = jugada && jugada.tile ? formatoFichaCorchetes(jugada.tile) : 'PASO';
+  const ladoJugadoTxt = jugada ? formatoExtremoEs(jugada.extreme) : 'mesa';
+  const fichaMejorTxt = mejor && mejor.tile ? formatoFichaCorchetes(mejor.tile) : null;
+  const ladoMejorTxt = mejor ? formatoExtremoEs(mejor.extreme) : null;
+  const extremos = m.extremosAntes || null;
+  const extremosTxt =
+    extremos && extremos.leftValue !== null && extremos.leftValue !== undefined
+      ? `(${extremos.leftValue} | ${extremos.rightValue})`
+      : 'salida inicial';
+
+  let porQue = '';
+  if (categoria === 'paso') {
+    porQue = `En la mano ${m.mano || 1}, turno #${m.paso || 1}, ${m.jugadorNombre || 'el jugador'} pasó ante los extremos ${extremosTxt}, dejando confirmada una falla pública en ambas puntas.`;
+  } else if (categoria === 'brillante' || categoria === 'optima') {
+    porQue = `Jugada acertada: ${fichaJugadaTxt} por ${ladoJugadoTxt} coincide con la línea óptima de Monte Carlo${jugada && typeof jugada.winRatePct === 'number' ? ` (${jugada.winRatePct}% de victoria estimada)` : ''}.`;
+  } else if (fichaMejorTxt) {
+    porQue = `${fichaJugadaTxt} por ${ladoJugadoTxt} cedió ${delta}% de ventaja frente a ${fichaMejorTxt} por ${ladoMejorTxt}${mejor && typeof mejor.winRatePct === 'number' ? ` (${mejor.winRatePct}% vs. ${jugada && typeof jugada.winRatePct === 'number' ? jugada.winRatePct : '—'}%)` : ''}.`;
+  } else {
+    porQue = m.nota || `La jugada ${fichaJugadaTxt} tuvo un impacto estimado de -${delta}% en probabilidad de victoria.`;
+  }
+
+  let claveTactica = '';
+  if (m.motivoHito) {
+    claveTactica = `Hito público en mesa ${extremosTxt}: ${m.motivoHito}.${m.usarSenalRapida && m.senalRapida ? ' Con Pensada (+) activa, la señal rápida aporta información pública de control o agotamiento de pinta.' : ''}`;
+  } else if (m.nota) {
+    claveTactica = `Con extremos ${extremosTxt}, el auditor detectó: ${m.nota}`;
+  } else {
+    claveTactica = `Con extremos ${extremosTxt}, conviene evaluar qué pinta favorece a tu pareja y qué punta presiona las fallas rivales.`;
+  }
+
+  let reglaPractica = '';
+  if (categoria === 'error_grave') {
+    reglaPractica = 'Antes de cerrar o cambiar una punta fuerte, verifica si la tranca es 100% ganadora y evita matar la pinta activa de tu compañero sin compensación clara.';
+  } else if (categoria === 'error') {
+    reglaPractica = 'Cuando tengas dos opciones legales, prioriza mantener flexibilidad de pintas y respaldar la salida o pinta fuerte de tu pareja.';
+  } else if (categoria === 'imprecision') {
+    reglaPractica = 'En posiciones parejas, busca la ficha que descargue más puntos o conserve respaldo propio en la nueva punta.';
+  } else if (categoria === 'paso') {
+    reglaPractica = 'Memoriza las dos puntas del pase: son fallas 100% confirmadas que te permiten pinchar a rivales o evitar encerrar a tu compañero.';
+  } else {
+    reglaPractica = 'Mantén esta disciplina: compara siempre el control de puntas y los pips restantes antes de soltar tu ficha.';
+  }
+
+  return {
+    ok: true,
+    origen: 'fallback_local',
+    geminiDisponible: Boolean(estaGeminiDisponible()),
+    avisoFallback: motivoFallback || 'Diagnóstico generado localmente sin consumir cuota Gemini.',
+    explicacion: {
+      porQue,
+      claveTactica,
+      reglaPractica
+    },
+    model: null,
+    usoFallbackModelo: false,
+    tiempoMs: 0
+  };
+}
+
+/**
+ * 5. Capa Instructor Gemini IA bajo demanda para el Modal "Tutor de Partida IA" (Fase B2).
+ *    Recibe únicamente el resumen estructurado del momento ya auditado por el backend
+ *    y responde en 3 viñetas claras de dominó (con fallback local limpio si no hay API key).
+ */
+async function consultarExplicacionTutorGemini(momentoAuditado, opciones = {}) {
+  if (!momentoAuditado || typeof momentoAuditado !== 'object') {
+    return { ok: false, error: 'Se requiere un momento auditado válido para consultar al Tutor.' };
+  }
+
+  if (!estaGeminiDisponible(opciones)) {
+    return construirExplicacionTutorFallback(
+      momentoAuditado,
+      'GEMINI_API_KEY no configurada en el servidor; se muestra diagnóstico pedagógico local.'
+    );
+  }
+
+  const m = momentoAuditado;
+  const jugada = m.jugadaHumana || null;
+  const mejor = m.mejorOpcion || null;
+
+  const payload = {
+    modo: 'TUTOR_PARTIDA_POST_MORTEM',
+    contextoPartida: {
+      nivelBots: m.nivelBots ?? null,
+      usarSenalRapida: Boolean(m.usarSenalRapida),
+      marcador: m.marcador || null,
+      equipos: m.equipos || null
+    },
+    momento: {
+      mano: Number(m.mano) || 1,
+      paso: Number(m.paso) || 1,
+      actor: String(m.jugadorNombre || 'Jugador').slice(0, 40),
+      esHumano: Boolean(m.esHumano),
+      clasificacion: {
+        simbolo: String(m.simbolo || '!').slice(0, 8),
+        categoria: String(m.categoria || 'optima').slice(0, 24),
+        etiqueta: String(m.etiqueta || '').slice(0, 40),
+        deltaWinRatePct: Number(m.deltaWinRatePct) || 0
+      },
+      extremosAntes: m.extremosAntes
+        ? {
+            izq: m.extremosAntes.leftValue ?? null,
+            der: m.extremosAntes.rightValue ?? null
+          }
+        : null,
+      jugadaRealizada: jugada
+        ? {
+            ficha: jugada.tile ? formatoFichaCorchetes(jugada.tile) : 'PASO',
+            lado: formatoExtremoEs(jugada.extreme),
+            winRatePct: jugada.winRatePct ?? null,
+            difPuntosProm: jugada.difPuntosProm ?? null
+          }
+        : { ficha: 'PASO', lado: 'mesa', winRatePct: null, difPuntosProm: null },
+      mejorOpcionMC: mejor
+        ? {
+            ficha: mejor.tile ? formatoFichaCorchetes(mejor.tile) : null,
+            lado: formatoExtremoEs(mejor.extreme),
+            winRatePct: mejor.winRatePct ?? null,
+            difPuntosProm: mejor.difPuntosProm ?? null
+          }
+        : null,
+      senalRapida: Boolean(m.senalRapida),
+      motivoHito: m.motivoHito ? String(m.motivoHito).slice(0, 140) : null,
+      lecturaMatematica: m.nota ? String(m.nota).slice(0, 240) : null
+    }
+  };
+
+  const systemPrompt = [
+    'Eres un instructor pedagógico de dominó venezolano doble-6 por parejas dentro de la herramienta "Tutor de Partida IA".',
+    'Recibes el resumen estructurado de un momento ya auditado de una partida finalizada (con la jugada realizada, la mejor opción matemática de Monte Carlo y el contexto público de la mesa).',
+    'Tu tarea es explicar esta jugada al jugador humano de forma concisa, amena y accionable en exactamente 3 viñetas en español:',
+    '1) porQue: explica en 1-2 frases por qué la jugada costó puntos/ventaja o qué salió bien (mencionando fichas como [6|4] y extremos reales).',
+    '2) claveTactica: explica en 1-2 frases la clave táctica pública de la mesa (puntas, fallas, cooperación con la pareja, control de oxígeno o señal rápida + si estuvo activa).',
+    '3) reglaPractica: da 1 regla práctica breve y memorable de dominó para aplicar en futuras partidas.',
+    'Prohibido usar códigos internos como OP_1 o inventar fichas que no estén en el resumen.',
+    'Responde exclusivamente JSON válido.'
+  ].join(' ');
+
+  const responseSchema = {
+    type: 'OBJECT',
+    properties: {
+      porQue: { type: 'STRING' },
+      claveTactica: { type: 'STRING' },
+      reglaPractica: { type: 'STRING' }
+    },
+    required: ['porQue', 'claveTactica', 'reglaPractica']
+  };
+
+  const res = await invocarGeminiJson({
+    systemPrompt,
+    userPrompt: `Momento auditado para el Tutor de Partida IA (JSON):\n${JSON.stringify(payload)}`,
+    timeoutMs: Number(opciones.timeoutMs) || 10000,
+    temperatura: typeof opciones.temperatura === 'number' ? opciones.temperatura : 0.25,
+    maxTokens: Number(opciones.maxTokens) || 520,
+    responseSchema,
+    thinkingBudget: 0,
+    opciones
+  });
+
+  if (!res.ok || !res.data) {
+    return construirExplicacionTutorFallback(
+      momentoAuditado,
+      `Gemini no estuvo disponible (${res.error || 'error de red'}); se muestra diagnóstico pedagógico local.`
+    );
+  }
+
+  const porQue = String(res.data.porQue || '').trim();
+  const claveTactica = String(res.data.claveTactica || '').trim();
+  const reglaPractica = String(res.data.reglaPractica || '').trim();
+
+  if (!porQue || !claveTactica || !reglaPractica) {
+    return construirExplicacionTutorFallback(
+      momentoAuditado,
+      'Gemini devolvió un diagnóstico incompleto; se muestra respaldo pedagógico local.'
+    );
+  }
+
+  return {
+    ok: true,
+    origen: 'gemini',
+    geminiDisponible: true,
+    avisoFallback: null,
+    explicacion: {
+      porQue,
+      claveTactica,
+      reglaPractica
+    },
+    model: res.model,
+    usoFallbackModelo: Boolean(res.usoFallbackModelo),
+    tiempoMs: res.tiempoMs
+  };
+}
+
 module.exports = {
   estaGeminiDisponible,
   obtenerListaModelos,
@@ -1218,7 +1665,11 @@ module.exports = {
   validarEleccionContraRanking,
   consultarGeminiBot,
   consultarGeminiNivel4,
+  consultarGeminiNivel5,
+  consultarGeminiNivel6,
   consultarCoachGemini,
   generarResumenPostMano,
-  consultarPreguntaJugadaGemini
+  consultarPreguntaJugadaGemini,
+  construirExplicacionTutorFallback,
+  consultarExplicacionTutorGemini
 };

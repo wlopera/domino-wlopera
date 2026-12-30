@@ -5,6 +5,7 @@ import useSonidosJuego from '../../hooks/useSonidosJuego';
 import { toggleSonido, setSonidoActivado } from '../../utils/audioEngine';
 import { togglePantallaCompleta, isFullscreenActive } from '../../utils/pantallaCompleta';
 import { obtenerNombreSalidor, formatearEquipoTotales, nombreCamelCase } from '../../utils/nombre';
+import { obtenerMetaNivelBot, AVISO_RAYOS_X_N7 } from '../../utils/catalogoNivelesBot';
 import PlayerHand from '../PlayerHand';
 import Table from '../Table';
 import RoundResultsModal from '../RoundResultsModal';
@@ -133,6 +134,7 @@ const NetworkGame = ({ onVolver }) => {
       mostrarGuiaJugada: salaState.mostrarGuiaJugada !== false,
       barajandoActivo,
       barajandoFase,
+      senalRapidaEvento: salaState.senalRapidaEvento || null,
     };
   }, [salaState, selectedTile, jugar, pasar, finPartida, miSesion, barajandoActivo, barajandoFase]);
 
@@ -171,6 +173,14 @@ const NetworkGame = ({ onVolver }) => {
   const puedeSiguiente = esCreador && !jugarAcabo && !!salaState.gameOver;
   const esMiTurno = !barajandoActivo && !salaState.barajando && !salaState.gameOver && salaState.currentTurn === miId;
 
+  const nivelSalaNum = salaState.nivelBots ?? (sala && sala.nivelBots) ?? 5;
+  const metaNivelSala = obtenerMetaNivelBot(nivelSalaNum, 5);
+  const esSalaRayosX = Boolean(
+    salaState.requiereAvisoRayosX ||
+    (sala && sala.requiereAvisoRayosX) ||
+    metaNivelSala.esRayosX
+  );
+
   return (
     <div className={`red-view ${isInspectionMode ? 'modo-inspeccion' : ''} ${esMiTurno ? 'mi-turno-movil' : ''}`}>
       {!isInspectionMode && (
@@ -197,9 +207,22 @@ const NetworkGame = ({ onVolver }) => {
 
       {/* Panel informativo */}
       <div className="red-equipos-panel">
-        <div className="red-equipos-titulo">🀄 {sala ? sala.nombre_sala : 'Partida'}</div>
+        <div className="red-equipos-titulo red-equipos-titulo-flex">
+          <span>🀄 {sala ? sala.nombre_sala : 'Partida'}</span>
+          <span
+            className={`red-level-badge nivel-${metaNivelSala.nivel}${esSalaRayosX ? ' rayos-x' : ''}`}
+            title={metaNivelSala.tooltip || metaNivelSala.etiqueta}
+          >
+            {esSalaRayosX ? `⚠️ ${metaNivelSala.badge}` : metaNivelSala.badge}
+          </span>
+        </div>
         <div className="red-equipo-linea"><span className="red-pto-dot r1" />{formatearEquipoTotales(equiposNombre.team1.name)} — <b>{marcador.team1 ?? 0}</b></div>
         <div className="red-equipo-linea"><span className="red-pto-dot r2" />{formatearEquipoTotales(equiposNombre.team2.name)} — <b>{marcador.team2 ?? 0}</b></div>
+        {esSalaRayosX && (
+          <div className="red-rayos-x-hud-note" title={AVISO_RAYOS_X_N7.textoSala}>
+            ⚠️ {AVISO_RAYOS_X_N7.textoCorto}
+          </div>
+        )}
       </div>
 
       {/* Iconos de mesa (lucide, mismo orden pedido y colores de los bots):

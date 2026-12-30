@@ -39,21 +39,49 @@ const {
   crearBotDecisionService,
   cargarConfigDefecto: cargarConfigBotsDefecto,
 } = require('../bot-engine/botDecisionService');
+const {
+  CANALES_BOTS,
+  VELOCIDAD_BOTS_DEFECTO,
+  USAR_SENAL_RAPIDA_DEFECTO,
+  normalizarVelocidadBots,
+  validarNivelParaCanal,
+  formatearEtiquetaNivel,
+} = require('../bot-engine/catalogoNivelesBot');
+const {
+  resolverUsoSenalRapida,
+  esBotElegibleSenalRapida,
+  evaluarSenalRapida,
+  calcularRitmoBotMs,
+  construirEventoSenalRapidaPublico,
+} = require('../bot-engine/protocoloSenalRapida');
 const { liberarMemoriaPublica } = require('./runnerHeadlessIA');
 
 const WIN_SCORE = Number(configTorneoIA.puntosMeta) || 100;
 const AUTO_NEXT_ROUND_BOTS_MS = 3200;
 
-function obtenerConfigModoIA(executionMode) {
+function obtenerConfigModoIA(executionMode, nivelBotsOverride = null) {
   const modoNorm = executionMode === 'BOTS_VISIBLE' ? 'BOTS_VISIBLE' : 'HUMAN_VS_BOTS';
   const cfg = (configTorneoIA.modos && configTorneoIA.modos[modoNorm]) || {};
   const esHumano = modoNorm === 'HUMAN_VS_BOTS';
 
-  const botLevel = cfg.botLevel || (esHumano ? 'N4' : 'N2');
-  const botLevelNum = botLevel === 'N4' ? 4 : (botLevel === 'N2' ? 2 : 1);
-  const geminiMaxLlamadasPorMano = typeof cfg.geminiMaxLlamadasPorMano === 'number'
+  const defectoNivel = cfg.botLevel || configTorneoIA.nivelVivoPorDefecto || 'N5';
+  const validacionNivel = validarNivelParaCanal(
+    nivelBotsOverride,
+    CANALES_BOTS.TORNEO_IA,
+    defectoNivel
+  );
+  if (!validacionNivel.ok) {
+    const err = new Error(validacionNivel.error);
+    err.code = validacionNivel.code;
+    throw err;
+  }
+  const botLevelNum = validacionNivel.nivel;
+  const botLevel = formatearEtiquetaNivel(botLevelNum);
+
+  const cupoBaseGemini = typeof cfg.geminiMaxLlamadasPorMano === 'number'
     ? cfg.geminiMaxLlamadasPorMano
     : (esHumano ? 21 : 0);
+  const geminiMaxLlamadasPorMano = esHumano && botLevelNum >= 3 ? cupoBaseGemini : 0;
   const delayJugadaMinMs = typeof cfg.delayJugadaMinMs === 'number'
     ? cfg.delayJugadaMinMs
     : (esHumano ? 6000 : 4000);
@@ -68,7 +96,7 @@ function obtenerConfigModoIA(executionMode) {
     executionMode: modoNorm,
     botLevel,
     botLevelNum,
-    usarMonteCarlo: cfg.usarMonteCarlo !== false,
+    usarMonteCarlo: botLevelNum >= 2,
     geminiMaxLlamadasPorMano,
     permitirGemini: geminiMaxLlamadasPorMano > 0,
     delayJugadaMinMs,
@@ -80,19 +108,31 @@ function obtenerConfigModoIA(executionMode) {
 
 /**
  * Calcula el objetivo de ritmo percibido para una jugada de bot (en ms).
+ * - N5+: 2000–4000 ms en jugada rápida (`+`) y 5000–7000 ms en jugada normal.
+ * - N1–N4: preserva los rangos configurados del modo (6–8 s humano / 4–5 s visible).
  */
-function calcularRitmoJugadaMs(executionMode, sinTiemposAnimacion = false, rng = Math.random) {
-  const cfg = obtenerConfigModoIA(executionMode);
+function calcularRitmoJugadaMs(executionMode, sinTiemposAnimacion = false, rng = Math.random, opciones = {}) {
+  const nivelOverride = opciones && opciones.nivelBots !== undefined ? opciones.nivelBots : null;
+  const cfg = obtenerConfigModoIA(executionMode, nivelOverride);
   if (sinTiemposAnimacion) {
     return { minMs: 0, maxMs: 0, objetivoMs: 0, paseMs: 0 };
   }
-  const piso = Math.max(0, Math.min(cfg.delayJugadaMinMs, cfg.delayJugadaMaxMs));
-  const techo = Math.max(piso, cfg.delayJugadaMaxMs);
-  const objetivoMs = piso + Math.floor(rng() * (techo - piso + 1));
+  const botsConfig = cargarConfigBotsDefecto();
+  const velocidadBots = normalizarVelocidadBots(
+    opciones && opciones.velocidadBots,
+    botsConfig.velocidadBotsPorDefecto || VELOCIDAD_BOTS_DEFECTO
+  );
+  const ritmo = calcularRitmoBotMs({
+    nivelBot: cfg.botLevelNum,
+    senalRapida: Boolean(opciones && opciones.senalRapida),
+    usarSenalRapida: Boolean(opciones && opciones.usarSenalRapida === true),
+    velocidadBots,
+    config: botsConfig,
+    sinTiemposAnimacion,
+    rng,
+  });
   return {
-    minMs: piso,
-    maxMs: techo,
-    objetivoMs,
+    ...ritmo,
     paseMs: Math.max(0, cfg.delayPaseMs),
   };
 }
@@ -180,6 +220,10 @@ function crearSesionTorneoIA({
   teamA,
   teamB,
   executionMode = 'HUMAN_VS_BOTS',
+  nivelBots = null,
+  botLevel = null,
+  velocidadBots = VELOCIDAD_BOTS_DEFECTO,
+  usarSenalRapida = USAR_SENAL_RAPIDA_DEFECTO,
   targetPoints = WIN_SCORE,
   emitir,
   onMatchComplete,
@@ -189,16 +233,24 @@ function crearSesionTorneoIA({
   rng = Math.random,
   onMemoriaLifecycle = null,
 }) {
-  const modoCfg = obtenerConfigModoIA(executionMode);
+  const modoCfg = obtenerConfigModoIA(
+    executionMode,
+    nivelBots !== null && nivelBots !== undefined ? nivelBots : botLevel
+  );
   const esModoHumano = modoCfg.executionMode === 'HUMAN_VS_BOTS';
   const esModoEspectador = modoCfg.executionMode === 'BOTS_VISIBLE';
 
   const botsConfig = cargarConfigBotsDefecto();
+  const velocidadBotsNorm = normalizarVelocidadBots(
+    velocidadBots,
+    botsConfig.velocidadBotsPorDefecto || VELOCIDAD_BOTS_DEFECTO
+  );
+  const usarSenalRapidaMesa = resolverUsoSenalRapida(modoCfg.botLevelNum, usarSenalRapida === true);
   const service = decisionService || crearBotDecisionService({
     config: botsConfig,
     ...(modoCfg.permitirGemini
       ? {}
-      : { consultarGeminiBot: null, consultarGeminiNivel4: null }),
+      : { consultarGeminiBot: null, consultarGeminiNivel4: null, consultarGeminiNivel5: null }),
   });
 
   const pA1 = teamA.players[0];
@@ -277,6 +329,8 @@ function crearSesionTorneoIA({
   let memoria = crearMemoriaPublica({
     partidaId: `${torneoId}_${match.matchId}`,
     metaPuntos: targetPoints,
+    nivelBotsMesa: modoCfg.botLevelNum,
+    usarSenalRapida: usarSenalRapidaMesa,
   });
 
   if (typeof onMemoriaLifecycle === 'function') {
@@ -295,6 +349,7 @@ function crearSesionTorneoIA({
   let botPensando = false;
   let llamadasGeminiUsadas = 0;
   let turnoToken = 0;
+  let senalRapidaSeq = 0;
   let memoriaLiberada = false;
 
   const roundsLog = [];
@@ -411,11 +466,19 @@ function crearSesionTorneoIA({
       tiebreakLabel: match.tiebreakLabel || null,
       executionMode: modoCfg.executionMode,
       botLevel: modoCfg.botLevel,
+      nivelBots: modoCfg.botLevelNum,
+      usarSenalRapida: usarSenalRapidaMesa,
       humanPlayerId,
       puntosMeta: targetPoints,
       geminiMaxLlamadasPorMano: modoCfg.geminiMaxLlamadasPorMano,
       llamadasGeminiUsadas,
       ritmoJugadaMs: { min: modoCfg.delayJugadaMinMs, max: modoCfg.delayJugadaMaxMs },
+      ritmoNivel5Ms: usarSenalRapidaMesa
+        ? {
+            rapido: (botsConfig.nivel5 && botsConfig.nivel5.ritmoRapidoMs) || { min: 2000, max: 4000 },
+            normal: (botsConfig.nivel5 && botsConfig.nivel5.ritmoNormalMs) || { min: 5000, max: 7000 },
+          }
+        : null,
       ritmoPaseMs: modoCfg.delayPaseMs,
       botPensando,
       metricasBots: clonarMetricasBots(metricasBotsRonda),
@@ -449,12 +512,16 @@ function crearSesionTorneoIA({
         manoNumero: roundNumber,
         salidorId: starter,
         requireDoubleSix,
+        nivelBotsMesa: modoCfg.botLevelNum,
+        usarSenalRapida: usarSenalRapidaMesa,
         marcador: { A: teamScores.team1, B: teamScores.team2 },
         jugadores: players.map((p) => ({
           id: p.id,
           nombre: p.name,
           equipo: p.equipoMemoria,
           asiento: p.silla,
+          esBot: p.type === 'bot',
+          nivelBot: p.type === 'bot' ? modoCfg.botLevelNum : null,
           fichasEnMano: (hands[p.id] || []).length,
         })),
       });
@@ -500,6 +567,7 @@ function crearSesionTorneoIA({
       lastPassedId: null,
       turnLocked: false,
       ultimaJugada: null,
+      senalRapidaEvento: null,
       feed: [],
       pintasGlobal: contadores.pintasGlobal,
       faltantes: contadores.faltantes,
@@ -820,12 +888,49 @@ function crearSesionTorneoIA({
     }
   }
 
-  function applyPlay(tile, extreme, playerId, decisionMeta = null) {
+  function applyPlay(tile, extreme, playerId, decisionMeta = null, senalRapidaFlag = false) {
+    const esBotActor = botIds.includes(playerId);
+    const esSalidaAntes = state.board.length === 0;
+    const extremesAntes = { ...state.extremes };
+    const manoAntesCopia = !esBotActor && usarSenalRapidaMesa
+      ? (state.hands[playerId] || []).map((t) => ({ left: t.left, right: t.right }))
+      : null;
+
     const colocada = placeTile(tile, extreme, playerId);
     if (!colocada) return false;
 
     const { fichaReal, extremeNorm } = colocada;
     const proximo = nextTurn(playerId, state);
+    const pintaGolpeadaAntes = !esSalidaAntes
+      ? (extremeNorm === 'LEFT' ? extremesAntes.leftValue : extremeNorm === 'RIGHT' ? extremesAntes.rightValue : null)
+      : null;
+
+    let emitioSenalRapida = false;
+    if (!esBotActor) {
+      if (manoAntesCopia) {
+        const umbralSalidaLibre =
+          botsConfig && botsConfig.nivel5 && typeof botsConfig.nivel5.umbralSalidaLibreFuerte === 'number'
+            ? botsConfig.nivel5.umbralSalidaLibreFuerte
+            : 3;
+        emitioSenalRapida = Boolean(evaluarSenalRapida({
+          nivelMesa: modoCfg.botLevelNum,
+          usarSenalRapida: usarSenalRapidaMesa,
+          esHumano: true,
+          manoAntes: manoAntesCopia,
+          ficha: fichaReal,
+          extremo: extremeNorm,
+          esSalida: esSalidaAntes,
+          esSalidaObligada: Boolean(esSalidaAntes && state.requireDoubleSix),
+          pintaGolpeada: pintaGolpeadaAntes,
+          umbralSalidaLibre,
+        }).senalRapida);
+      }
+    } else {
+      emitioSenalRapida = Boolean(
+        usarSenalRapidaMesa &&
+        senalRapidaFlag === true
+      );
+    }
 
     if (memoria && !memoriaLiberada) {
       registrarJugada(memoria, {
@@ -834,8 +939,26 @@ function crearSesionTorneoIA({
         extremo: extremeNorm,
         extremosResultantes: { ...state.extremes },
         proximoTurno: proximo,
+        esHumano: !esBotActor,
+        nivelBot: esBotActor ? modoCfg.botLevelNum : null,
+        usarSenalRapida: usarSenalRapidaMesa,
+        senalRapida: emitioSenalRapida,
         tiempoMs: decisionMeta && typeof decisionMeta.tiempoMs === 'number' ? decisionMeta.tiempoMs : null,
       });
+      if (emitioSenalRapida) {
+        senalRapidaSeq += 1;
+        state.senalRapidaEvento = construirEventoSenalRapidaPublico({
+          seq: senalRapidaSeq,
+          playerId,
+          turno: memoria.meta.turnoActual,
+          ronda: state.roundNumber,
+          config: botsConfig,
+        });
+      } else {
+        state.senalRapidaEvento = null;
+      }
+    } else {
+      state.senalRapidaEvento = null;
     }
 
     if (decisionMeta && decisionMeta.usoGemini) {
@@ -857,6 +980,9 @@ function crearSesionTorneoIA({
           origen === 'n4_consenso' ||
           origen === 'n4_desempate_mc_bloqueo' ||
           origen === 'n4_fallback_local' ||
+          origen === 'n5_consenso' ||
+          origen === 'n5_utilidad_tactica' ||
+          origen === 'n5_fallback_local' ||
           (Array.isArray(decisionMeta.rankingMC) && decisionMeta.rankingMC.length > 0);
         if (usoMc) {
           mBot.consultasMC += 1;
@@ -867,15 +993,23 @@ function crearSesionTorneoIA({
           origen === 'doctrina_salida' ||
           origen === 'n4_consenso' ||
           origen === 'n4_desempate_mc_bloqueo' ||
-          origen === 'n4_fallback_local';
+          origen === 'n4_fallback_local' ||
+          origen === 'n5_consenso' ||
+          origen === 'n5_utilidad_tactica' ||
+          origen === 'n5_fallback_local';
         if (usoHeur) {
           mBot.consultasHeur += 1;
         }
-        if (decisionMeta.nivel === 4) {
+        if (decisionMeta.nivel === 4 || decisionMeta.nivel === 5 || decisionMeta.nivel === 6) {
           metricasBotsRonda.resumenN4.total += 1;
-          if (origen === 'n4_consenso') {
+          if (origen === 'n4_consenso' || origen === 'n5_consenso') {
             metricasBotsRonda.resumenN4.consensos += 1;
-          } else if (origen === 'n4_desempate_mc_bloqueo' || origen === 'n4_fallback_local') {
+          } else if (
+            origen === 'n4_desempate_mc_bloqueo' ||
+            origen === 'n4_fallback_local' ||
+            origen === 'n5_utilidad_tactica' ||
+            origen === 'n5_fallback_local'
+          ) {
             metricasBotsRonda.resumenN4.desempates += 1;
           }
         }
@@ -952,6 +1086,7 @@ function crearSesionTorneoIA({
 
     state.consecutivePasses += 1;
     state.lastPassedId = playerId;
+    state.senalRapidaEvento = null;
     if (metricasBotsRonda && metricasBotsRonda.porBot && metricasBotsRonda.porBot[playerId]) {
       metricasBotsRonda.porBot[playerId].pases += 1;
     }
@@ -1017,7 +1152,9 @@ function crearSesionTorneoIA({
 
     const playerId = state.currentTurn;
     const tokenEsperado = turnoToken;
-    const ritmo = calcularRitmoJugadaMs(modoCfg.executionMode, sinTiemposAnimacion, rng);
+    const ritmoBase = calcularRitmoJugadaMs(modoCfg.executionMode, sinTiemposAnimacion, rng, {
+      nivelBots: modoCfg.botLevelNum,
+    });
     const tInicio = Date.now();
 
     // Si el bot no tiene jugadas legales -> respetar ritmo oficial de pase (4000 ms humano / 3000 ms visible)
@@ -1031,11 +1168,11 @@ function crearSesionTorneoIA({
         if (stopped || !state || state.gameOver || state.paused || tokenEsperado !== turnoToken) return;
         if (state.currentTurn !== playerId || state.turnLocked) return;
         applyPass(playerId);
-      }, ritmo.paseMs);
+      }, ritmoBase.paseMs);
       return;
     }
 
-    const aplicarDecisionBot = (accion) => {
+    const aplicarDecisionBot = (accion, esSenalRapidaBot = false) => {
       advanceTimer = null;
       botPensando = false;
       if (stopped || !state || state.gameOver || state.paused || tokenEsperado !== turnoToken) return;
@@ -1057,7 +1194,7 @@ function crearSesionTorneoIA({
           return;
         }
 
-        applyPlay(accion.tile, extremeNorm, playerId, accion.decisionMeta || null);
+        applyPlay(accion.tile, extremeNorm, playerId, accion.decisionMeta || null, esSenalRapidaBot);
       } catch (err) {
         aplicarRespaldoLegalBot(playerId, err && err.message ? err.message : 'error aplicando jugada');
       }
@@ -1072,12 +1209,16 @@ function crearSesionTorneoIA({
       emitirEstado();
 
       const nivelNum = modoCfg.botLevelNum;
-      const timeoutMcEsperado = nivelNum === 4
-        ? (Number(botsConfig.nivel4 && botsConfig.nivel4.timeoutMcMs) || 1500)
-        : (Number(botsConfig.niveles && botsConfig.niveles['2'] && botsConfig.niveles['2'].timeoutMs) || 800);
-      const timeoutGemEsperado = nivelNum === 4
-        ? (Number(botsConfig.nivel4 && botsConfig.nivel4.timeoutGeminiMs) || 10000)
-        : 0;
+      const timeoutMcEsperado = (nivelNum === 5 || nivelNum === 6)
+        ? (Number(botsConfig.nivel5 && botsConfig.nivel5.timeoutMcMs) || Number(botsConfig.nivel4 && botsConfig.nivel4.timeoutMcMs) || 1500)
+        : nivelNum === 4
+          ? (Number(botsConfig.nivel4 && botsConfig.nivel4.timeoutMcMs) || 1500)
+          : (Number(botsConfig.niveles && botsConfig.niveles['2'] && botsConfig.niveles['2'].timeoutMs) || 800);
+      const timeoutGemEsperado = (nivelNum === 5 || nivelNum === 6)
+        ? (Number(botsConfig.nivel5 && botsConfig.nivel5.timeoutGeminiMs) || Number(botsConfig.nivel4 && botsConfig.nivel4.timeoutGeminiMs) || 10000)
+        : nivelNum === 4
+          ? (Number(botsConfig.nivel4 && botsConfig.nivel4.timeoutGeminiMs) || 10000)
+          : 0;
       const limiteGuardiaMs = typeof limiteGuardiaBotMs === 'number' && limiteGuardiaBotMs > 0
         ? limiteGuardiaBotMs
         : Math.max(5000, timeoutMcEsperado + timeoutGemEsperado + 1500);
@@ -1090,6 +1231,7 @@ function crearSesionTorneoIA({
         const promesaDecision = Promise.resolve().then(() =>
           service.getMove(memoria, playerId, manoBot, {
             nivel: modoCfg.botLevel,
+            usarSenalRapida: usarSenalRapidaMesa,
             requireDoubleSix: state.requireDoubleSix,
             permitirGemini: modoCfg.permitirGemini,
             llamadasGeminiUsadas,
@@ -1144,14 +1286,27 @@ function crearSesionTorneoIA({
         return;
       }
 
-      // Descontar tiempo real de cálculo respecto al objetivo percibido (6-8 s humano / 4-5 s visible)
+      // Descontar tiempo real de cálculo respecto al objetivo percibido
+      const esSenalRapidaBot = Boolean(
+        esBotElegibleSenalRapida(modoCfg.botLevelNum, false, usarSenalRapidaMesa) &&
+        accionCalculada &&
+        !accionCalculada.pasar &&
+        accionCalculada.tile &&
+        accionCalculada.senalRapida === true
+      );
+      const ritmoAplicado = calcularRitmoJugadaMs(modoCfg.executionMode, sinTiemposAnimacion, rng, {
+        nivelBots: modoCfg.botLevelNum,
+        senalRapida: esSenalRapidaBot,
+        usarSenalRapida: usarSenalRapidaMesa,
+        velocidadBots: velocidadBotsNorm,
+      });
       const transcurridoMs = Date.now() - tInicio;
-      const restanteMs = calcularDemoraRestanteMs(ritmo.objetivoMs, transcurridoMs, sinTiemposAnimacion);
+      const restanteMs = calcularDemoraRestanteMs(ritmoAplicado.objetivoMs, transcurridoMs, sinTiemposAnimacion);
 
       if (restanteMs > 0) {
-        advanceTimer = setTimeout(() => aplicarDecisionBot(accionCalculada), restanteMs);
+        advanceTimer = setTimeout(() => aplicarDecisionBot(accionCalculada, esSenalRapidaBot), restanteMs);
       } else {
-        aplicarDecisionBot(accionCalculada);
+        aplicarDecisionBot(accionCalculada, esSenalRapidaBot);
       }
     }, 0);
   }
@@ -1282,6 +1437,7 @@ function crearSesionTorneoIA({
     matchId: match.matchId,
     executionMode: modoCfg.executionMode,
     botLevel: modoCfg.botLevel,
+    nivelBots: modoCfg.botLevelNum,
     getConfigModo: () => ({ ...modoCfg }),
     isMemoriaActiva: () => Boolean(memoria && !memoriaLiberada),
     getState: () => estadoVisible(),

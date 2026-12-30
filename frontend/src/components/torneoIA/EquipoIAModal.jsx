@@ -1,6 +1,9 @@
 import React, { useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { X, Film } from 'lucide-react';
 import { useEsc } from '../../hooks/useEsc';
+import useVentanaModal from '../../hooks/useVentanaModal';
+import ResizeHandles8 from '../ResizeHandles8';
 
 const MAX_FASES = 6;
 const MAX_GRUPOS = 8;
@@ -69,16 +72,37 @@ function construirHistorialLocalIA(torneo, teamId) {
 
 const EquipoIAModal = ({ torneo, teamId, onClose, onAbrirReplay }) => {
   useEsc(onClose);
+  const {
+    modalRef,
+    interactuando,
+    iniciarArrastre,
+    iniciarRedimension,
+    ventanaStyle
+  } = useVentanaModal({
+    initialWidth: 680,
+    initialHeight: 560,
+    minWidth: 380,
+    minHeight: 320
+  });
 
   const detalle = useMemo(() => construirHistorialLocalIA(torneo, teamId), [torneo, teamId]);
   if (!detalle) return null;
 
   const { equipo, stats, historial } = detalle;
 
-  return (
+  const contenido = (
     <div className="torneo-ia-modal-overlay" onClick={onClose}>
-      <div className="torneo-ia-modal-card" onClick={(e) => e.stopPropagation()}>
-        <div className="torneo-ia-modal-head">
+      <div
+        ref={modalRef}
+        className={`torneo-ia-modal-card wm-movable-modal ${interactuando ? 'wm-interacting' : ''}`}
+        style={ventanaStyle}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div
+          className="torneo-ia-modal-head wm-drag-header"
+          onPointerDown={iniciarArrastre}
+          title="Arrastra para mover la ventana"
+        >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ fontSize: 26 }}>{equipo.flag}</span>
             <div>
@@ -205,9 +229,12 @@ const EquipoIAModal = ({ torneo, teamId, onClose, onAbrirReplay }) => {
             </div>
           )}
         </div>
+        <ResizeHandles8 onStartResize={iniciarRedimension} />
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(contenido, document.body) : contenido;
 };
 
 export default EquipoIAModal;

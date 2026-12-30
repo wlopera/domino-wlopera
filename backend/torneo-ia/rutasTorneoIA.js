@@ -30,6 +30,10 @@ const {
 } = require('./torneoEngine');
 const { simularLoteSecuencialIA } = require('./runnerHeadlessIA');
 const { crearSesionTorneoIA } = require('./sesionTorneoIA');
+const {
+  CANALES_BOTS,
+  validarNivelParaCanal,
+} = require('../bot-engine/catalogoNivelesBot');
 
 const torneosIAActivos = new Map();
 const sesionesIAActivas = new Map();
@@ -175,6 +179,16 @@ function rutasTorneoIA({ getIo } = {}) {
   router.post('/crear', async (req, res) => {
     try {
       const body = req.body || {};
+      const nivelSolicitado = body.nivelBots !== undefined ? body.nivelBots : body.botLevel;
+      const validacionNivel = validarNivelParaCanal(nivelSolicitado, CANALES_BOTS.TORNEO_IA, 'N5');
+      if (!validacionNivel.ok) {
+        return res.status(400).json({
+          ok: false,
+          code: validacionNivel.code,
+          error: validacionNivel.error,
+        });
+      }
+
       const nombreTorneo =
         String(body.nombreTorneo || 'Torneo Mundial Bots IA').trim().slice(0, 60) || 'Torneo Mundial Bots IA';
       const nombreHumano = String(body.nombreHumano || '').trim().slice(0, 25);
@@ -187,6 +201,9 @@ function rutasTorneoIA({ getIo } = {}) {
         source: gen.source,
         model: gen.model,
         warning: gen.warning,
+        nivelBotsVivo: validacionNivel.nivel,
+        velocidadBotsVivo: body.velocidadBots,
+        usarSenalRapidaVivo: Boolean(body.usarSenalRapida === true),
       });
 
       torneosIAActivos.set(torneo.id, torneo);
@@ -470,6 +487,22 @@ function registrarSocketTorneoIA(socket, io) {
       socket.join(roomDeTorneoIA(torneoId));
     }
 
+    const nivelBotsSolicitado =
+      (payload && payload.nivelBots !== undefined)
+        ? payload.nivelBots
+        : (payload && payload.botLevel !== undefined)
+          ? payload.botLevel
+          : (torneo.meta && (torneo.meta.nivelBotsVivo || torneo.meta.botLevelVivo));
+
+    const validacionNivel = validarNivelParaCanal(nivelBotsSolicitado, CANALES_BOTS.TORNEO_IA, 'N5');
+    if (!validacionNivel.ok) {
+      return respond(cb, {
+        ok: false,
+        code: validacionNivel.code,
+        error: validacionNivel.error,
+      });
+    }
+
     detenerSesionTorneoIA(torneoId, true);
     match.status = 'EN_CURSO';
 
@@ -479,6 +512,11 @@ function registrarSocketTorneoIA(socket, io) {
       teamA,
       teamB,
       executionMode,
+      nivelBots: validacionNivel.nivel,
+      velocidadBots: (payload && payload.velocidadBots) || (torneo.meta && torneo.meta.velocidadBotsVivo),
+      usarSenalRapida: typeof (payload && payload.usarSenalRapida) === 'boolean'
+        ? payload.usarSenalRapida
+        : Boolean(torneo.meta && torneo.meta.usarSenalRapidaVivo === true),
       targetPoints: (torneo.meta && torneo.meta.targetPoints) || META_PUNTOS_PARTIDO,
       emitir: (evento, data) => emitirATorneoIA(io, torneoId, evento, data),
       onMatchComplete: (resultado) => {
@@ -516,6 +554,7 @@ function registrarSocketTorneoIA(socket, io) {
       matchId,
       executionMode,
       botLevel: sesion.botLevel,
+      nivelBots: sesion.nivelBots,
       state: sesion.getState(),
     });
   });

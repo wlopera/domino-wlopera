@@ -8,11 +8,11 @@
 
 *Dominó WLOPERA v2* es una plataforma web unificada de dominó venezolano/doble-6 por parejas (4 asientos, equipos `{0, 2}` vs `{1, 3}`, meta `100` puntos) consolidada en **un único proceso servidor (`:3001`)** que sirve API REST, Socket.IO v4 y el build estático `frontend/dist`, preparada para exposición bajo demanda por HTTPS mediante **Cloudflare Tunnel**.
 
-Opera **3 modos completos** impulsados al 100% por el motor de **Bots Avanzados (`N1–N4`)**, más el canal aislado de **Invitados VIP (`GUEST`)** y el **Panel de Control `SUPER_ADMIN`**:
-1. **Bots Avanzados (`N1–N4`):** 1 humano vs. 3 bots configurables con `AnalizadorIAModal` (Coach MC/Solver + Gemini, historial anti-spoiler, Auditoría MC post-ronda, `ConsultorJugadaGemini` en caliente y persistencia en `backend/bots_ia_saves/`).
-2. **Multijugador en Red (`N4`):** salas privadas en tiempo real con autenticación JWT, invitación por enlace público (`?salaId=<id>&ticket=<ticket>`), desalojo de sillas robot y reemplazo automático de ausentes/desconectados por **Bot Avanzado `N4`** (sin consumir cupo Gemini de invitados).
-3. **Torneo Mundial Bots IA (`torneo-ia`):** campeonato de 16 selecciones × 2 jugadores fijos en 3 fases Round Robin ida y vuelta a `100` pts (`N1` headless a `0 ms`, `N2` visible a `4–5 s`, `N4` humano a `6–8 s` con cupo `21` Gemini/mano), persistencia en `backend/torneos_ia_saves/` y botón local para ocultar confeti.
-4. **Invitados VIP (`GUEST`):** acceso sin contraseña exclusivamente vía `/?invite=<token_48_hex>` con cupo atómico en SQLite (`5/5` partidas, expiración `4h`, gracia de reconexión `5 min`), entrada directa a 1 humano vs. 3 bots `N4` en UI ultra-limpia, y `GeminiGuard` (cupo rotativo de `2` mesas simultáneas + apagado automático por `HTTP 429`).
+Opera **3 modos completos** impulsados al 100% por el motor de **Bots Avanzados (`N1–N5`)**, más el canal aislado de **Invitados VIP (`GUEST`)** y el **Panel de Control `SUPER_ADMIN`**:
+1. **Bots Avanzados (`N1–N5` uniforme):** 1 humano vs. 3 bots configurables con `AnalizadorIAModal` (Coach MC/Solver + Gemini, historial anti-spoiler, Auditoría MC post-ronda, `ConsultorJugadaGemini` en caliente y persistencia en `backend/bots_ia_saves/`).
+2. **Multijugador en Red (`N1–N5` uniforme, default `N5`):** salas privadas en tiempo real con autenticación JWT, invitación por enlace público (`?salaId=<id>&ticket=<ticket>`), desalojo de sillas robot y reemplazo automático de ausentes/desconectados por **Bot Avanzado** del nivel uniforme de la sala (sin consumir cupo Gemini de invitados).
+3. **Torneo Mundial Bots IA (`torneo-ia`):** campeonato de 16 selecciones × 2 jugadores fijos en 3 fases Round Robin ida y vuelta a `100` pts (`BOTS_HEADLESS` en `N1` a `0 ms`, partidas en vivo `BOTS_VISIBLE` / `HUMAN_VS_BOTS` con selector uniforme `N1–N5` default `N5` y cupo `21` Gemini/mano en `HUMAN_VS_BOTS`), persistencia en `backend/torneos_ia_saves/` y botón local para ocultar confeti.
+4. **Invitados VIP (`GUEST`):** acceso sin contraseña exclusivamente vía `/?invite=<token_48_hex>` con cupo atómico en SQLite (`5/5` partidas, expiración `4h`, gracia de reconexión `5 min`), selector uniforme `N1–N5` (default `N5`) en el acceso previo `InvitacionGuestView.jsx`, entrada directa a 1 humano vs. 3 bots en la UI ultra-limpia `GuestBotsGame.jsx`, y `GeminiGuard` (cupo rotativo de `2` mesas simultáneas + apagado automático por `HTTP 429`).
 5. **Seguridad Activa (6 capas) + Panel `SUPER_ADMIN`:** raíz Zero Trust, `io.use` con JWT obligatorio y tope global de `16` sockets, `trust proxy` + blacklist automática `blocked_ips`, cabeceras HTTP/CORS/anti-flood, alertas en vivo (`AlertaSeguridadModal.jsx`) y Kill Switch en 2 niveles (`lock_public` / `shutdown`).
 
 | Capa | Tecnología Real Verificada | Punto de Entrada / Configuración |
@@ -30,10 +30,10 @@ Opera **3 modos completos** impulsados al 100% por el motor de **Bots Avanzados 
 flowchart TD
     CLIENT["Cliente Web / Movil (React 19 + ResponsiveStage 1440x820)"]
     ZERO["Capa 1 Zero Trust (AccesoRestringido - sin Socket.IO)"]
-    INV["InvitacionGuestView (?invite=TOKEN) -> GuestBotsGame (N4)"]
+    INV["InvitacionGuestView (?invite=TOKEN) -> GuestBotsGame (N1-N5)"]
     ADM["Inicio.jsx (3 Modos + Panel Super Admin)"]
     M1["Bots Avanzados (BotsAvanzadosContext + AnalizadorIAModal)"]
-    M2["Multijugador N4 (NetworkContext + NetworkGame)"]
+    M2["Multijugador (N1-N5)"]
     M3["Torneo Bots IA (TorneoIAContext + TorneoIADashboard/Game)"]
     SA["SuperAdminPanel + AlertaSeguridadModal"]
 
@@ -44,11 +44,11 @@ flowchart TD
 
     BOT_RT["bot-engine/rutasBotsAvanzados + sesionBotsAvanzados + persistenciaBots + auditorPartida"]
     GUEST_RT["bot-engine/sesionGuest (gracia 5 min)"]
-    NET_RT["network/identidad + salas + sesionJuego (bots N4)"]
+    NET_RT["network/identidad + salas + sesionJuego (bots N1-N5)"]
     TOR_RT["torneo-ia/ (torneoEngine + equiposService + runnerHeadlessIA + sesionTorneoIA)"]
 
     CORE["backend/core/reglasDomino.js (Caja Negra Pura)"]
-    BOTENG["backend/bot-engine/ (BotDecisionService N1-N4 + MemoriaPublica + Creencias + Solver + MC + Gemini)"]
+    BOTENG["backend/bot-engine/ (BotDecisionService N1-N5 + Protocolo + + MemoriaPublica + Creencias + Solver + MC + Gemini)"]
     SAVES["Persistencia JSON: bots_ia_saves/ | torneos_ia_saves/"]
 
     CLIENT --> ZERO & INV & ADM
@@ -85,9 +85,10 @@ No utiliza `react-router`. `AuthProvider` (`AuthContext.jsx`) gobierna la raíz:
 
 ### 3.3 Motor de Bots Avanzados (`backend/bot-engine/`)
 Servicio agnóstico `BotDecisionService.getMove(snapshot, botId, perfil)` reutilizado por los 4 contextos de juego:
-- **`memoriaPublica.js`:** notario en memoria por sesión/partido (`{ left, right }`, eventos públicos `INICIO_DE_MANO`, `ALGUIEN_JUGO`, `ALGUIEN_PASO`), liberado explícitamente al cierre.
-- **`modeloCreencias.js`:** separación estricta entre **Capa A (100% certeza matemática: fallas oficiales, pintas muertas, propagación de restricciones)** —única capa válida para legalidad y veto de tranca— y **Capa B (probabilidades puras del tablero, sin tiempos de jugada)** para ponderar Monte Carlo, Solver y Gemini.
-- **`reglasSalida.js`:** doctrina de salida venezolana compartida (`N1–N4`) con prioridad absoluta a dobles en pelo altos (`6-6 > 5-5 > 4-4`).
+- **`protocoloSenalRapida.js`:** compuerta estricta `N5+` para la señal pública de jugada rápida `+` (3 reglas exactas con dobles = `1`, nivel uniforme `N1–N5` por mesa, ritmo `2–4 s` rápida / `5–7 s` normal compensando cómputo y payload público mínimo `senalRapidaEvento`).
+- **`memoriaPublica.js`:** notario en memoria por sesión/partido (`{ left, right }`, eventos públicos `INICIO_DE_MANO`, `ALGUIEN_JUGO`, `ALGUIEN_PASO` y señal pública `+` exclusiva `N5+`), liberado explícitamente al cierre.
+- **`modeloCreencias.js`:** separación estricta entre **Capa A (100% certeza matemática: fallas oficiales, pintas muertas, propagación de restricciones y —exclusivo en `N5+`— falla garantizada de la pinta golpeada `P` al emitir `+` o en salida obligada `[6|6]` único)** —única capa válida para legalidad y veto/planificación de tranca— y **Capa B (probabilidades puras del tablero; en `N5+` incluye evidencia de salida libre `+` con `>= 3` fichas y retención sin `+`, nunca tiempos humanos ni aplicable a `N1–N4`)** para ponderar Monte Carlo, Solver y Gemini.
+- **`reglasSalida.js`:** doctrina de salida venezolana compartida (`N1–N5`) con prioridad absoluta a dobles en pelo altos (`6-6 > 5-5 > 4-4`).
 - **`solverFinales.js`:** detector `0 ms` de auto-dominó en 2 fichas + Solver Exacto Double-Dummy Alpha-Beta cooperativo para `<= 7` fichas ocultas.
 - **`monteCarlo.js` + `determinizador.js`:** simulaciones acotadas (tope `50` reintentos, `<= 60` turnos/playout, lotes con `setImmediate`).
 - **`geminiStrategist.js`:** llamadas a Gemini **independientes de MC** (orden canónico, sin `winRatePct` ni rankings MC), Coach Humano, Resumen Post-Mano y consultas en caliente sobre cualquier jugada.
@@ -96,18 +97,23 @@ Servicio agnóstico `BotDecisionService.getMove(snapshot, botId, perfil)` reutil
   - `N2`: MC ponderado (`40` playouts/opción, `800 ms`) o Solver Exacto (`<= 7` ocultas).
   - `N3`: MC ponderado (`80` playouts/opción, `1000 ms`) o Solver Exacto + Gemini selectivo si `(top1 - top2) < 8%`.
   - `N4` (`evaluadorNivel4.js` + `orquestadorNivel4.js`): Pasos 1 (estadística básica), 2 (Solver o MC `150` playouts/opción, `1500 ms`) y 4 (heurística cooperativa sobre Capa A + `rolMano` + `alertaRivalUnaFicha`); solo invoca Paso 3 (Gemini independiente) ante discrepancia local o margen `< 10%`. Resuelve por consenso `>= 3` votos (con salvaguarda de `difPuntosProm`) o Utilidad Normalizada por Fase (`inicio`/`desarrollo`/`final`).
+  - `N5` (`evaluadorNivel5.js` + `orquestadorNivel5.js`): **herencia acumulativa estricta sobre `N1–N4` (`N5 ⊃ N4`)**, más protocolo público `+` exclusivo de bots `N5+` (`2–4 s` rápida / `5–7 s` normal compensando cómputo; `3` reglas exactas con dobles = `1`), Paso 5 local (lectura relativa de mano, horizonte táctico 2-ply rival + pareja y planificación proactiva de tranca), Paso 3 Gemini `N5` selectivo e independiente de MC con historial `+` y resumen 2-ply, consenso `>= 3` votos (con salvaguarda de puntos) o Utilidad Normalizada por Fase con peso `n5`, y persistencia/auditoría de `+` en `bots_ia_saves/` solo para `N5+`. Nivel siempre uniforme por mesa (sin mesas mixtas).
+  - **Extensión aprobada `N6–N7` (`plan/bots_niveles_6_y_7.md`, pendiente de implementación por fases):** catálogo oficial uniforme (`N1: Básico` … `N7: Dios (Rayos X)`), default `N5` en los 4 canales, `N1–N6` en todos los modos (`BOTS_HEADLESS` fijo `N1`), y **`N7` exclusivo en `BOTS_IA` y salas privadas `HUMANO` con aviso obligatorio** (bloqueado en backend en `TORNEO_IA` y `GUEST`). Los humanos nunca cumplen ni emiten protocolos de bots (`+`, libro de aperturas ni `N7`). **`N6`** (`N6 ⊃ N5`, `<= 1500 ms` con `setImmediate`): mantiene protocolo `+` (`2–4 s`/`5–7 s`) solo sobre bots, propagación iterativa Sudoku en Capa A, libro de aperturas venezolano solo en Capa B, memoria de presión `168` pips, MC filtrado (`> 14` ocultas) / PIMC-Solver `Alpha-Beta` (`<= 14`) y Gemini en discrepancia. **`N7`** (`<= 700 ms`, *Iterative Deepening Alpha-Beta* + tabla de transposiciones por mano + `setImmediate`): reparto real solo en servidor, `0` MC, `0` Gemini, sin `+` ni destello, ritmo constante `2.5–3.5 s` y Coach/`AnalizadorIAModal`/`ConsultorJugadaGemini` 100% en Juego Limpio mientras `gameOver === false`.
 - **Extensiones de Bots Avanzados (solo Admin):**
   - `persistenciaBots.js` → guarda 1 JSON por partida en `backend/bots_ia_saves/`.
   - `auditorPartida.js` → auditoría Monte Carlo post-ronda paso a paso (`optima`, `imprecision`, `error`, `error_grave`) sin leer el futuro ni bloquear sockets.
   - `ConsultorJugadaGemini.jsx` → preguntas rápidas o libres sobre cualquier jugada (en vivo o en replay), respetando *Juego Limpio*.
+  - **Mejoras aprobadas (`plan/bot_mejoras_tutor.md`, pendiente por fases):**
+    - *Fase A:* desacoplar la señal rápida (`+`) y el destello violeta del nivel fijo mediante flag por partida `usarSenalRapida` (**default `false` / OFF**, habilitado exclusivamente en **`N4–N7`**; bloqueado en `N1–N3`).
+    - *Fases B1–B2:* Modal minimalista post-partida **"Tutor de Partida IA"** (`TutorPartidaModal.jsx`) con precisión `0–100%`, curva de ventaja, clasificación estilo ajedrez (`!!`, `!`, `?!`, `?`, `??`, `✦`) calculada `100%` en backend (`0` cuota Gemini) y diagnóstico de instructor Gemini IA estrictamente bajo demanda.
 
 ### 3.4 Multijugador en Red (`backend/network/`)
 - `identidad.js`: JWT HS256 efímero (`12h`, `POST /api/token`), normalización de nombre (`MAX_NOMBRE = 25`) y middleware `autenticarSocket` integrado con `authService` v2 y verificación de `estaAccesoPublicoHabilitado()`.
-- `salas.js` + `sesionJuego.js`: ciclo `EN_ESPERA → INICIADA → FINALIZADA` (con `sala_continuar`), desalojo de sillas `1..3`, tickets de invitación/reconexión de un solo uso y **reemplazo automático por Bot Avanzado `N4`** (`MemoriaPublica` por sala/mano, sin gastar plazas `GUEST` de Gemini).
+- `salas.js` + `sesionJuego.js`: ciclo `EN_ESPERA → INICIADA → FINALIZADA` (con `sala_continuar`), desalojo de sillas `1..3`, tickets de invitación/reconexión de un solo uso y **reemplazo automático por Bot Avanzado de nivel uniforme seleccionable `N1–N5` (default `N5`)** al crear la sala (`MemoriaPublica` por sala/mano, sin gastar plazas `GUEST` de Gemini).
 
 ### 3.5 Torneo Bots IA (`backend/torneo-ia/`)
 - 16 selecciones × 2 jugadores fijos (`Venezuela`: humano + bot; 15 países vía Gemini o `fallback_teams.json`), 3 fases Round Robin ida y vuelta (6 rondas/fase: A–D → `E`/`F` → Mesa Final) a `100` pts fijos, bloqueo estricto de rondas y desempates deterministas (Ronda 7).
-- Matriz: `BOTS_HEADLESS` = **`N1`** (`0 ms`, sin Gemini, secuencial con `setImmediate`), `BOTS_VISIBLE` = **`N2`** (`4–5 s` / pase `3 s`, sin Gemini, 4 manos abiertas), `HUMAN_VS_BOTS` = **`N4`** (`6–8 s` / pase `4 s`, `21` Gemini/mano, manos ajenas enmascaradas).
+- Matriz: `BOTS_HEADLESS` = **`N1`** (`0 ms`, sin Gemini, secuencial con `setImmediate`), y partidas en vivo (`BOTS_VISIBLE` y `HUMAN_VS_BOTS`) con **selector uniforme `N1–N5` (default `N5`)**, ritmo `2–4 s` / `5–7 s` en `N5+` (y `4–5 s` / `6–8 s` en niveles inferiores), `21` Gemini/mano en `HUMAN_VS_BOTS`, y manos ajenas enmascaradas en `HUMAN_VS_BOTS`.
 - Snapshots con `tipoTorneo: "BOTS_AVANZADOS"` en `backend/torneos_ia_saves/`. Botón local para ocultar confeti sin modificar `ConfettiOverlay.jsx`.
 
 ### 3.6 SQLite WAL, `GeminiGuard` y Seguridad Activa
@@ -180,10 +186,12 @@ Servicio agnóstico `BotDecisionService.getMove(snapshot, botId, perfil)` reutil
   - Disparo exclusivo cuando `board.length === prev + 1` (`delta === 1`), ocultamiento temporal `opacity: 0` en la última `.tile-slot` durante ~300–350 ms (respaldo ~450 ms) y cancelación inmediata ante interrupciones.
   - Origen: slot exacto (`data-tile-key`) en manos descubiertas vs. centro de `.tiles-container` (`data-player-id`) en manos enmascaradas.
 - **Audio confiable (`audioEngine.js`, `useSonidosJuego.js`):** mute/unmute con `audio.muted` (preserva `mp3Activos` en OFF→ON) + `masterGain` Web Audio; `golpe` se dispara al aterrizaje del vuelo (`delta === 1`).
+- **Señal visual (`+` / destello violeta):** `PlayerHand.jsx` consume `senalRapidaEvento` exclusivamente desde la fachada `game` con secuencia monotónica (evita re-disparo en reconexión) y muestra un destello violeta temporal (`~3 s`, `0px` *layout shift*, respetando `prefers-reduced-motion`) en el nombre del jugador cuando emite `+`. **Sin ayudas humanas:** la UI de mesa no muestra ni almacena fichas descubiertas ni fallas deducidas. *(En Fase A de `plan/bot_mejoras_tutor.md`, pasa a ser opcional por partida en `N4–N7` con valor por defecto `OFF`.)*
+- **Contrato visual aprobado `N6–N7` (`plan/bots_niveles_6_y_7.md`, pendiente):** nombres cortos `N1`..`N7` en `PlayerHand.jsx`, badge minimalista de solo lectura en cabecera de las 4 vistas de partida (`BotsAvanzadosGame.jsx`, `NetworkGame.jsx`, `TorneoIAGame.jsx`, y estrictamente informativo en `GuestBotsGame.jsx`), nombres oficiales completos (`N1: Básico` … `N7: Dios (Rayos X)`) en selectores, y aviso explícito para `N7` en salas privadas `HUMANO` (creación, espera, enlace `?salaId=&ticket=` y cabecera).
 
 ---
 
 ## 6. Suites de Verificación Automatizada
 
-- **Backend (`npm --prefix backend test` — 9 suites):** `core_reglas.js`, `bot_engine.js`, `torneo_ia_engine.js`, `multijugador_n4.js`, `sqlite_invites.js`, `guest_session.js`, `gemini_guard.js`, `security_layers.js`, `e2e_admin_panel.js`.
+- **Backend (`npm --prefix backend test` — 10 suites):** `core_reglas.js`, `bot_engine.js`, `bots_nivel_5.js`, `torneo_ia_engine.js`, `multijugador_n4.js`, `sqlite_invites.js`, `guest_session.js`, `gemini_guard.js`, `security_layers.js`, `e2e_admin_panel.js`.
 - **Frontend:** `node frontend/src/utils/geometryRegression.mjs`, `npm --prefix frontend run lint` (Oxlint) y `npm --prefix frontend run build` (Vite 8).

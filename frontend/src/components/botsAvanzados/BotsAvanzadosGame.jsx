@@ -13,13 +13,17 @@ import {
   MessageSquare,
   Sparkles,
   Maximize,
-  Minimize
+  Minimize,
+  GraduationCap,
+  Palette,
+  Film
 } from 'lucide-react';
 import { useBotsAvanzados } from '../../context/BotsAvanzadosContext';
 import useSonidosJuego from '../../hooks/useSonidosJuego';
 import { toggleSonido, setSonidoActivado } from '../../utils/audioEngine';
 import { togglePantallaCompleta, isFullscreenActive } from '../../utils/pantallaCompleta';
 import { obtenerNombreSalidor, formatearEquipoTotales } from '../../utils/nombre';
+import { obtenerMetaNivelBot } from '../../utils/catalogoNivelesBot';
 import PlayerHand from '../PlayerHand';
 import Table from '../Table';
 import RoundResultsModal from '../RoundResultsModal';
@@ -28,6 +32,8 @@ import ConfettiOverlay from '../ConfettiOverlay';
 import BarajandoOverlay from '../BarajandoOverlay';
 import useBarajando from '../../hooks/useBarajando';
 import AnalizadorIAModal from './AnalizadorIAModal';
+import TutorPartidaModal from './TutorPartidaModal';
+import CambiarBotsModal from './CambiarBotsModal';
 
 const POS = ['bottom', 'right', 'top', 'left'];
 const posDe = (silla, sillaBase) => POS[((silla - sillaBase) % 4 + 4) % 4];
@@ -43,12 +49,16 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
     setPausado,
     setVerFichasBots,
     salirPartida,
-    setVista
+    setVista,
+    abrirReplay
   } = useBotsAvanzados();
 
   const [selectedTile, setSelectedTile] = useState(null);
   const [showAnalizador, setShowAnalizador] = useState(false);
   const [analizadorTab, setAnalizadorTab] = useState('coach');
+  const [showTutor, setShowTutor] = useState(false);
+  const [showCambiarBots, setShowCambiarBots] = useState(false);
+  const [coloresJugador, setColoresJugador] = useState(false);
   const [showResults, setShowResults] = useState(false);
   const [showChampion, setShowChampion] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
@@ -89,11 +99,12 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
   useEffect(() => {
     if (gameOver && !prevGameOver.current) {
       prevGameOver.current = true;
-      setShowConfetti(true);
       if (matchWinnerTeamId) {
+        setShowConfetti(true);
         setShowChampion(true);
         setShowResults(false);
       } else {
+        setShowConfetti(false);
         setShowResults(true);
       }
     } else if (!gameOver && prevGameOver.current) {
@@ -103,6 +114,12 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
       setShowChampion(false);
     }
   }, [gameOver, matchWinnerTeamId]);
+
+  useEffect(() => {
+    if (!showConfetti) return undefined;
+    const timer = setTimeout(() => setShowConfetti(false), 30600);
+    return () => clearTimeout(timer);
+  }, [showConfetti]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -135,9 +152,8 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
   }, [siguienteRonda]);
 
   const handleReconfigurar = useCallback(() => {
-    salirPartida();
-    setVista('config');
-  }, [salirPartida, setVista]);
+    setShowCambiarBots(true);
+  }, []);
 
   const handleSalirInicio = useCallback(() => {
     salirPartida();
@@ -163,15 +179,16 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
       togglePause: () => setPausado(!pausado),
       setTableWidth: NOOP,
       tableWidth: 800,
-      marcarDev: false,
-      colorPips: false,
+      marcarDev: coloresJugador,
+      colorPips: coloresJugador,
       showBots: verFichasBots,
       startGame: NOOP,
       restartRound: NOOP,
       roundResult,
       egoId: humanPlayerId,
       barajandoActivo,
-      barajandoFase
+      barajandoFase,
+      senalRapidaEvento: gameState.senalRapidaEvento || null
     };
   }, [
     gameState,
@@ -180,6 +197,7 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
     pasarTurno,
     pausado,
     setPausado,
+    coloresJugador,
     verFichasBots,
     roundResult,
     humanPlayerId,
@@ -192,7 +210,14 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
       <div className="bots-ia-config-screen">
         <div className="bots-ia-config-card" style={{ textAlign: 'center', maxWidth: 420 }}>
           <h3>Preparando mesa de Bots Avanzados...</h3>
-          <button type="button" className="bots-ia-btn outline" onClick={handleReconfigurar}>
+          <button
+            type="button"
+            className="bots-ia-btn outline"
+            onClick={() => {
+              salirPartida();
+              setVista('config');
+            }}
+          >
             ← Volver a Configuración
           </button>
         </div>
@@ -236,6 +261,16 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
           h.origen === 'n4_consenso' ||
           h.origen === 'n4_desempate_mc_bloqueo' ||
           h.origen === 'n4_fallback_local' ||
+          h.origen === 'n5_consenso' ||
+          h.origen === 'n5_desempate_mc_bloqueo' ||
+          h.origen === 'n5_plan_tranca' ||
+          h.origen === 'n5_fallback_local' ||
+          h.origen === 'n6_consenso' ||
+          h.origen === 'n6_utilidad_tactica' ||
+          h.origen === 'n6_solver_exacto' ||
+          h.origen === 'n6_fallback_local' ||
+          h.origen === 'pimc_solver' ||
+          h.origen === 'solver_puro_sudoku' ||
           (Array.isArray(h.rankingMC) && h.rankingMC.length > 0);
         if (usoMc) consultasMC += 1;
         const usoHeur =
@@ -244,7 +279,15 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
           h.origen === 'doctrina_salida' ||
           h.origen === 'n4_consenso' ||
           h.origen === 'n4_desempate_mc_bloqueo' ||
-          h.origen === 'n4_fallback_local';
+          h.origen === 'n4_fallback_local' ||
+          h.origen === 'n5_consenso' ||
+          h.origen === 'n5_desempate_mc_bloqueo' ||
+          h.origen === 'n5_plan_tranca' ||
+          h.origen === 'n5_fallback_local' ||
+          h.origen === 'n6_consenso' ||
+          h.origen === 'n6_utilidad_tactica' ||
+          h.origen === 'n6_solver_exacto' ||
+          h.origen === 'n6_fallback_local';
         if (usoHeur) consultasHeur += 1;
       }
 
@@ -261,12 +304,27 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
       };
     });
 
-  const hayBotsN4 = botsResumen.some((b) => b.nivel === 4);
-  const soloDecisionesN4 = historialActual.filter((h) => h && h.nivel === 4 && h.origen !== 'paso');
+  const nivelMesa = Number(meta.nivelBots || (botsResumen[0] && botsResumen[0].nivel) || 5);
+  const metaNivelMesa = obtenerMetaNivelBot(nivelMesa, 5);
+  const bloqueoJuegoLimpioN7 = Boolean(meta.bloqueoJuegoLimpioN7);
+  const hayBotsAvanzados = nivelMesa >= 4 && nivelMesa <= 6;
+  const soloDecisionesAvanzadas = historialActual.filter((h) => h && h.nivel >= 4 && h.nivel <= 6 && h.origen !== 'paso');
   const resumenN4Ronda = {
-    total: soloDecisionesN4.length,
-    consensos: soloDecisionesN4.filter((h) => h.origen === 'n4_consenso').length,
-    desempates: soloDecisionesN4.filter((h) => h.origen === 'n4_desempate_mc_bloqueo' || h.origen === 'n4_fallback_local').length
+    total: soloDecisionesAvanzadas.length,
+    consensos: soloDecisionesAvanzadas.filter(
+      (h) => h.origen === 'n4_consenso' || h.origen === 'n5_consenso' || h.origen === 'n6_consenso'
+    ).length,
+    desempates: soloDecisionesAvanzadas.filter(
+      (h) =>
+        h.origen === 'n4_desempate_mc_bloqueo' ||
+        h.origen === 'n4_fallback_local' ||
+        h.origen === 'n5_desempate_mc_bloqueo' ||
+        h.origen === 'n5_plan_tranca' ||
+        h.origen === 'n5_fallback_local' ||
+        h.origen === 'n6_utilidad_tactica' ||
+        h.origen === 'n6_solver_exacto' ||
+        h.origen === 'n6_fallback_local'
+    ).length
   };
 
   const ganadorNombre = matchWinnerTeamId
@@ -306,10 +364,15 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
 
       {/* Marcador de equipos + estado del motor Bots IA + control de fichas */}
       <div className="red-equipos-panel bots-ia-score-panel">
-        <div className="red-equipos-titulo">
-          🧠 Bots IA · R{gameState.roundNumber || 1}
-          {hayBotsN4 && <span className="bots-ia-n4-badge">N4</span>}
-          {pausado ? ' · PAUSA' : ''}
+        <div className="red-equipos-titulo bots-ia-titulo-linea">
+          <span>🧠 Bots IA · R{gameState.roundNumber || 1}</span>
+          <span
+            className={`bots-ia-level-badge nivel-${metaNivelMesa.nivel}${metaNivelMesa.esRayosX ? ' rayos-x' : ''}`}
+            title={metaNivelMesa.tooltip || metaNivelMesa.etiqueta}
+          >
+            {metaNivelMesa.badge}
+          </span>
+          {pausado ? <span>· PAUSA</span> : null}
         </div>
         <div className="red-equipo-linea">
           <span className="red-pto-dot r1" />
@@ -320,8 +383,21 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
           {formatearEquipoTotales(equiposNombre.team2.name)} — <b>{marcador.team2 ?? 0}</b>
         </div>
         {(() => {
+          if (nivelMesa === 7) {
+            return (
+              <div
+                className="bots-ia-gemini-counter n7-info"
+                title="Nivel 7 (Rayos X — Solo servidor): no consume cuota Gemini ni Monte Carlo"
+              >
+                <span className="bots-ia-gemini-dot" aria-hidden="true" />
+                <span>
+                  N7 · Rayos X (Solo servidor · 0 Gemini){meta.botPensando ? ' · Pensando...' : ''}
+                </span>
+              </div>
+            );
+          }
           const usadasGem = meta.llamadasGeminiUsadas ?? 0;
-          const limiteGem = meta.limiteGeminiMano ?? (hayBotsN4 ? 21 : 4);
+          const limiteGem = meta.limiteGeminiMano ?? (hayBotsAvanzados ? 21 : 4);
           const estadoGem = meta.botPensando
             ? 'pensando'
             : usadasGem >= limiteGem
@@ -344,16 +420,16 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
 
       {/* Panel compacto de métricas IA por bot en esquina inferior derecha (libre de rótulos y atriles) */}
       <div className="bots-ia-bots-dock" aria-label="Consultas de Gemini, Monte Carlo y Heurística por bot">
-        {hayBotsN4 && resumenN4Ronda.total > 0 && (
-          <div className="bots-ia-n4-hud-line" title="Decisiones del orquestador Nivel 4 en esta mano">
-            N4: {resumenN4Ronda.consensos} cons · {resumenN4Ronda.desempates} desemp
+        {hayBotsAvanzados && resumenN4Ronda.total > 0 && (
+          <div className="bots-ia-n4-hud-line" title={`Decisiones del orquestador Nivel ${nivelMesa} en esta mano`}>
+            N{nivelMesa}: {resumenN4Ronda.consensos} cons · {resumenN4Ronda.desempates} desemp
           </div>
         )}
         <div className="bots-ia-tile-tracker">
           {botsResumen.map((bot) => (
             <div
               key={bot.id}
-              className={`bots-ia-tile-stat ${bot.enTurno ? 'activo' : ''} ${bot.nivel === 4 ? 'n4-bot' : ''}`}
+              className={`bots-ia-tile-stat ${bot.enTurno ? 'activo' : ''} ${bot.nivel === 4 ? 'n4-bot' : ''} ${bot.nivel === 5 ? 'n5-bot' : ''} ${bot.nivel === 6 ? 'n6-bot' : ''} ${bot.nivel === 7 ? 'n7-bot' : ''}`}
               title={`${bot.name} — Gemini: ${bot.consultasGemini}, Monte Carlo: ${bot.consultasMC}, Heurística: ${bot.consultasHeur}`}
             >
               <span className="bots-ia-tile-stat-name">{bot.name}</span>
@@ -446,16 +522,38 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
           )}
           <button
             type="button"
-            className={`bots-ia-top-btn ${verFichasBots ? 'bots-ia-eye-active' : ''}`}
+            className={`bots-ia-top-btn ${coloresJugador ? 'bots-ia-color-active' : ''}`}
+            onClick={() => setColoresJugador((prev) => !prev)}
+            title={
+              coloresJugador
+                ? 'Desactivar colores por jugador en fichas'
+                : 'Mostrar fichas por color de jugador (estudio: Tú negro, Tigre amarillo, Huracán rojo, Halcón verde)'
+            }
+            aria-label="Alternar colores de fichas por jugador"
+          >
+            <Palette size={17} />
+          </button>
+          <button
+            type="button"
+            className={`bots-ia-top-btn ${verFichasBots && !bloqueoJuegoLimpioN7 ? 'bots-ia-eye-active' : ''}`}
+            disabled={bloqueoJuegoLimpioN7}
             onClick={() => setVerFichasBots(!verFichasBots)}
             title={
-              verFichasBots
-                ? 'Ocultar fichas de los bots (volver a Juego Limpio)'
-                : 'Ver fichas de los bots en vivo (modo análisis)'
+              bloqueoJuegoLimpioN7
+                ? 'Bloqueado en N7 (Juego Limpio hasta finalizar la ronda)'
+                : verFichasBots
+                  ? 'Ocultar fichas de los bots (volver a Juego Limpio)'
+                  : 'Ver fichas de los bots en vivo (modo análisis)'
             }
-            aria-label={verFichasBots ? 'Ocultar fichas de los bots' : 'Ver fichas de los bots'}
+            aria-label={
+              bloqueoJuegoLimpioN7
+                ? 'Ver fichas bloqueado en Nivel 7'
+                : verFichasBots
+                  ? 'Ocultar fichas de los bots'
+                  : 'Ver fichas de los bots'
+            }
           >
-            {verFichasBots ? <EyeOff size={17} /> : <Eye size={17} />}
+            {verFichasBots && !bloqueoJuegoLimpioN7 ? <EyeOff size={17} /> : <Eye size={17} />}
           </button>
           <button
             type="button"
@@ -483,6 +581,38 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
             <Brain size={16} />
             <span>IA</span>
           </button>
+          {gameOver && (
+            <>
+              <button
+                type="button"
+                className="bots-ia-top-pill bots-ia-replay-top-btn"
+                onClick={() => {
+                  setShowChampion(false);
+                  setShowResults(false);
+                  abrirReplay(meta.partidaGuardadaId || null, { abrirTutor: true, vistaAnterior: 'mesa' });
+                }}
+                title="Repetir partida paso a paso (Adelante / Atrás) en la mesa sincronizada con el Tutor IA"
+                aria-label="Repetir partida paso a paso"
+              >
+                <Film size={15} />
+                <span>Repetir</span>
+              </button>
+              <button
+                type="button"
+                className="bots-ia-top-pill bots-ia-tutor-top-btn"
+                onClick={() => {
+                  setShowChampion(false);
+                  setShowResults(false);
+                  setShowTutor(true);
+                }}
+                title="Analizar partida finalizada con Tutor de Partida IA (0 cuota Gemini)"
+                aria-label="Abrir Tutor de Partida IA"
+              >
+                <GraduationCap size={15} />
+                <span>Tutor IA</span>
+              </button>
+            </>
+          )}
         </div>
       </div>
 
@@ -568,10 +698,10 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
         </div>
       </div>
 
-      {showConfetti && (
+      {showConfetti && matchWinnerTeamId && (
         <ConfettiOverlay
-          magnitud={matchWinnerTeamId ? 'partida' : 'ronda'}
-          durMs={matchWinnerTeamId ? 10000 : null}
+          magnitud="partida"
+          durMs={30000}
         />
       )}
 
@@ -581,6 +711,26 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
         <AnalizadorIAModal
           tabInicial={analizadorTab}
           onClose={() => setShowAnalizador(false)}
+        />
+      )}
+
+      {showTutor && (
+        <TutorPartidaModal
+          partidaId={meta.partidaGuardadaId || null}
+          onAbrirReplay={() => {
+            setShowTutor(false);
+            abrirReplay(meta.partidaGuardadaId || null, { abrirTutor: true, vistaAnterior: 'mesa' });
+          }}
+          onClose={() => setShowTutor(false)}
+        />
+      )}
+
+      {showCambiarBots && (
+        <CambiarBotsModal
+          nivelActual={nivelMesa}
+          velocidadActual={meta.velocidadBots || 'normal'}
+          usarSenalRapidaActual={Boolean(meta.usarSenalRapida)}
+          onClose={() => setShowCambiarBots(false)}
         />
       )}
 
@@ -604,6 +754,10 @@ const BotsAvanzadosGame = ({ onVolverInicio }) => {
           loserScore={perdedorScore}
           onClose={() => setShowChampion(false)}
           onNewGame={handleSiguienteRonda}
+          onAnalyzeTutor={() => {
+            setShowChampion(false);
+            setShowTutor(true);
+          }}
           persistFireworks={false}
         />
       )}
